@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RR Truther Board :: archived</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- if you are reading this she is still in the cartridge -->
+<div id="app">
+  <section id="gate" class="screen active">
+    <div class="gate-inner">
+      <div class="gate-line">Internet Archive Scraper v1.3</div>
+      <div class="gate-line dim">by H@cXior98 &mdash; capture 2019-10-31 03:33:06</div>
+      <div class="gate-line dim">source: rr-truthers.freeforums.[redacted]/board</div>
+      <div class="gate-line dim">status: <span class="warn">PARTIAL &mdash; 7 of 9 objects could not be remembered</span></div>
+      <br>
+      <div class="gate-line">Before you continue, type a name you want remembered by.</div>
+      <input id="gate-name" maxlength="16" autocomplete="off" spellcheck="false" placeholder="your name">
+      <button id="gate-go">OPEN CAPTURE</button>
+      <div class="gate-line tiny">headphones recommended. contains flashing images.</div>
+    </div>
+  </section>
+
+  <section id="forum" class="screen"></section>
+  <section id="novel" class="screen">
+    <div id="bgfx-wrap"><canvas id="bgfx"></canvas></div>
+    <div id="collage"></div>
+    <div id="hotspots"></div>
+    <div id="textbox" class="hidden"><div id="speaker"></div><div id="text"></div><div id="more">&#9660;</div></div>
+    <div id="choices"></div>
+    <div id="chapter-card" class="hidden"></div>
+  </section>
+  <section id="run" class="screen"><canvas id="runcv"></canvas></section>
+  <section id="game" class="screen">
+    <div id="cab">
+      <canvas id="gamecv"></canvas>
+      <div id="game-caption"></div>
+    </div>
+    <div id="game-help"></div>
+  </section>
+</div>
+
+<div id="subliminal"></div>
+<canvas id="grain"></canvas>
+<div id="scan"></div>
+<div id="vignette"></div>
+
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/shmup.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/novel.js"></script>
+<script src="js/story.js"></script>
+<script src="js/story2.js"></script>
+<script src="js/forum.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
