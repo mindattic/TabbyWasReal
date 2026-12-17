@@ -1,0 +1,930 @@
+[
+  {
+    "id": "motel_room_1",
+    "file": "assets/found/photos/motel_room_1.jpg",
+    "kind": "photo",
+    "desc": "Twin beds with floral spreads, console TV on a stand, shag carpet",
+    "tags": [
+      "motel",
+      "room",
+      "interior",
+      "bed",
+      "tv"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017712687/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "motel_room_2",
+    "file": "assets/found/photos/motel_room_2.jpg",
+    "kind": "photo",
+    "desc": "Two beds under patterned wallpaper, harsh lamp light",
+    "tags": [
+      "motel",
+      "room",
+      "interior",
+      "bed"
+    ],
+    "year": 1978,
+    "source": "https://www.loc.gov/item/2017712699/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "motel_room_3",
+    "file": "assets/found/photos/motel_room_3.jpg",
+    "kind": "photo",
+    "desc": "Twin beds and dresser, pale walls, empty room",
+    "tags": [
+      "motel",
+      "room",
+      "interior",
+      "bed"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017712706/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "motel_room_4",
+    "file": "assets/found/photos/motel_room_4.jpg",
+    "kind": "photo",
+    "desc": "Wood-paneled room with two beds and striped wall",
+    "tags": [
+      "motel",
+      "room",
+      "interior",
+      "wood-panel"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017712757/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "motel_room_5",
+    "file": "assets/found/photos/motel_room_5.jpg",
+    "kind": "photo",
+    "desc": "Red carpet, orange bedspreads, paneled wall",
+    "tags": [
+      "motel",
+      "room",
+      "interior",
+      "red"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017712913/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "motel_room_6",
+    "file": "assets/found/photos/motel_room_6.jpg",
+    "kind": "photo",
+    "desc": "Room G40: bed, lamp, chair, window light",
+    "tags": [
+      "motel",
+      "room",
+      "interior"
+    ],
+    "year": 1978,
+    "source": "https://www.loc.gov/item/2017713388/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "lobby_1",
+    "file": "assets/found/photos/lobby_1.jpg",
+    "kind": "photo",
+    "desc": "Empty resort lobby with rows of orange chairs and patterned carpet",
+    "tags": [
+      "lobby",
+      "interior",
+      "empty",
+      "liminal"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017712697/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "lobby_2",
+    "file": "assets/found/photos/lobby_2.jpg",
+    "kind": "photo",
+    "desc": "Dim green lobby, low furniture, nobody there",
+    "tags": [
+      "lobby",
+      "interior",
+      "empty",
+      "liminal",
+      "green"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017713007/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "lobby_3",
+    "file": "assets/found/photos/lobby_3.jpg",
+    "kind": "photo",
+    "desc": "Lobby with pillars and windows, green carpet, empty",
+    "tags": [
+      "lobby",
+      "interior",
+      "empty",
+      "liminal"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017713021/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "dining_room_empty",
+    "file": "assets/found/photos/dining_room_empty.jpg",
+    "kind": "photo",
+    "desc": "Long empty dining hall, tables set for guests who never come",
+    "tags": [
+      "dining",
+      "interior",
+      "empty",
+      "liminal"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017712937/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "porch_chairs",
+    "file": "assets/found/photos/porch_chairs.jpg",
+    "kind": "photo",
+    "desc": "Empty rocking chairs on an old hotel porch",
+    "tags": [
+      "porch",
+      "chairs",
+      "empty",
+      "exterior"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017713692/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "drive_in_neon",
+    "file": "assets/found/photos/drive_in_neon.jpg",
+    "kind": "photo",
+    "desc": "Campus Drive-In neon sign at dusk",
+    "tags": [
+      "sign",
+      "neon",
+      "roadside",
+      "dusk",
+      "drive-in"
+    ],
+    "year": 1979,
+    "source": "https://www.loc.gov/item/2017702416/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "old_house",
+    "file": "assets/found/photos/old_house.jpg",
+    "kind": "photo",
+    "desc": "Big old mansard-roof house in a small town",
+    "tags": [
+      "house",
+      "exterior",
+      "small-town"
+    ],
+    "year": 1976,
+    "source": "https://www.loc.gov/item/2017703014/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "playground_empty",
+    "file": "assets/found/photos/playground_empty.jpg",
+    "kind": "photo",
+    "desc": "Empty playground with swings and a teepee slide",
+    "tags": [
+      "playground",
+      "empty",
+      "exterior",
+      "children"
+    ],
+    "year": 1977,
+    "source": "https://www.loc.gov/item/2017713688/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "motel_office_1",
+    "file": "assets/found/photos/motel_office_1.jpg",
+    "kind": "photo",
+    "desc": "Radiant Motel office with turret and roadside sign",
+    "tags": [
+      "motel",
+      "office",
+      "exterior",
+      "sign"
+    ],
+    "year": 1980,
+    "source": "https://www.loc.gov/item/2017710145/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "motel_office_2",
+    "file": "assets/found/photos/motel_office_2.jpg",
+    "kind": "photo",
+    "desc": "Ship-shaped motel office, Absecon NJ",
+    "tags": [
+      "motel",
+      "office",
+      "exterior"
+    ],
+    "year": 1979,
+    "source": "https://www.loc.gov/item/2017710283/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "motel_sign_sandman",
+    "file": "assets/found/photos/motel_sign_sandman.jpg",
+    "kind": "photo",
+    "desc": "Sandman Motel sign tower against blue sky",
+    "tags": [
+      "motel",
+      "sign",
+      "roadside"
+    ],
+    "year": 1980,
+    "source": "https://www.loc.gov/item/2017710542/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "John Margolies"
+  },
+  {
+    "id": "fog_road_1",
+    "file": "assets/found/photos/fog_road_1.jpg",
+    "kind": "photo",
+    "desc": "Two-lane road bending into fog through autumn woods",
+    "tags": [
+      "road",
+      "fog",
+      "highway",
+      "woods"
+    ],
+    "year": 2021,
+    "source": "https://www.loc.gov/item/2021756571/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "Carol M. Highsmith"
+  },
+  {
+    "id": "fog_road_2",
+    "file": "assets/found/photos/fog_road_2.jpg",
+    "kind": "photo",
+    "desc": "Foggy morning on a winding two-lane road",
+    "tags": [
+      "road",
+      "fog",
+      "highway",
+      "woods"
+    ],
+    "year": 2021,
+    "source": "https://www.loc.gov/item/2021756582/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "Carol M. Highsmith"
+  },
+  {
+    "id": "church_exterior",
+    "file": "assets/found/photos/church_exterior.jpg",
+    "kind": "photo",
+    "desc": "Brick Catholic church with tall white steeple",
+    "tags": [
+      "church",
+      "catholic",
+      "exterior"
+    ],
+    "year": 2016,
+    "source": "https://www.loc.gov/item/2016630408/",
+    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
+    "author": "Carol M. Highsmith"
+  },
+  {
+    "id": "niagara_maid_mist",
+    "file": "assets/found/photos/niagara_maid_mist.jpg",
+    "kind": "photo",
+    "desc": "Maid of the Mist steamer below the falls (old print)",
+    "tags": [
+      "niagara",
+      "falls",
+      "boat",
+      "historic",
+      "print"
+    ],
+    "year": 1890,
+    "source": "https://www.loc.gov/item/2025672734/",
+    "license": "Public domain (published before 1929; no known restrictions)",
+    "author": "Unknown (photographer not recorded by LOC)"
+  },
+  {
+    "id": "niagara_rainbow",
+    "file": "assets/found/photos/niagara_rainbow.jpg",
+    "kind": "photo",
+    "desc": "Double circular rainbows at the Cave of the Winds (tinted card)",
+    "tags": [
+      "niagara",
+      "falls",
+      "rainbow",
+      "historic",
+      "print"
+    ],
+    "year": 1906,
+    "source": "https://www.loc.gov/item/2025672724/",
+    "license": "Public domain (published before 1929; no known restrictions)",
+    "author": "Unknown (photographer not recorded by LOC)"
+  },
+  {
+    "id": "niagara_ice",
+    "file": "assets/found/photos/niagara_ice.jpg",
+    "kind": "photo",
+    "desc": "Tiny figures under the frozen Horseshoe Fall in winter (stereo card half)",
+    "tags": [
+      "niagara",
+      "falls",
+      "ice",
+      "winter",
+      "historic"
+    ],
+    "year": 1890,
+    "source": "https://www.loc.gov/item/2024639238/",
+    "license": "Public domain (published before 1929; no known restrictions)",
+    "author": "George Barker"
+  },
+  {
+    "id": "niagara_horseshoe",
+    "file": "assets/found/photos/niagara_horseshoe.jpg",
+    "kind": "photo",
+    "desc": "Horseshoe Fall from below (old print)",
+    "tags": [
+      "niagara",
+      "falls",
+      "historic",
+      "print"
+    ],
+    "year": 1900,
+    "source": "https://www.loc.gov/item/2025703511/",
+    "license": "Public domain (published before 1929; no known restrictions)",
+    "author": "Unknown (photographer not recorded by LOC)"
+  },
+  {
+    "id": "apple2",
+    "file": "assets/found/photos/apple2.jpg",
+    "kind": "photo",
+    "desc": "Apple II computer with monitor",
+    "tags": [
+      "computer",
+      "apple-ii",
+      "1977"
+    ],
+    "year": 2019,
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_Museum_(Prague)_Apple_II_(1977).jpg",
+    "license": "CC0",
+    "author": "Benoît Prieur"
+  },
+  {
+    "id": "floppy_disk",
+    "file": "assets/found/photos/floppy_disk.jpg",
+    "kind": "photo",
+    "desc": "5-1/4 inch floppy disk in its paper sleeve",
+    "tags": [
+      "computer",
+      "floppy",
+      "disk"
+    ],
+    "year": 2017,
+    "source": "https://commons.wikimedia.org/wiki/File:5.25_inch_floppy_disk_in_sleeve.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Jud McCranie"
+  },
+  {
+    "id": "ice_machine",
+    "file": "assets/found/photos/ice_machine.jpg",
+    "kind": "photo",
+    "desc": "Commercial ice machine against a bare wall",
+    "tags": [
+      "ice-machine",
+      "motel",
+      "hallway"
+    ],
+    "year": 2008,
+    "source": "https://commons.wikimedia.org/wiki/File:Manitowoc_Q210_ice_machine.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "BrokenSphere"
+  },
+  {
+    "id": "angel_weeping",
+    "file": "assets/found/photos/angel_weeping.jpg",
+    "kind": "photo",
+    "desc": "Weathered bronze weeping angel, Spring Grove Cemetery",
+    "tags": [
+      "angel",
+      "statue",
+      "cemetery"
+    ],
+    "year": 2009,
+    "source": "https://commons.wikimedia.org/wiki/File:Cincinnati_-_Spring_Grove_Cemetery_%26_Arboretum_-_Weeping_Angel_statue.jpg",
+    "license": "CC BY 2.0",
+    "author": "David Ohmer from Cincinnati, USA"
+  },
+  {
+    "id": "angel_cherub",
+    "file": "assets/found/photos/angel_cherub.jpg",
+    "kind": "photo",
+    "desc": "Stone cherub looking up, cemetery sculpture",
+    "tags": [
+      "angel",
+      "statue",
+      "cemetery",
+      "child"
+    ],
+    "year": 2014,
+    "source": "https://commons.wikimedia.org/wiki/File:Angel_sculpture_in_the_Cemit%C3%A9rio_da_Consola%C3%A7%C3%A3o,_S%C3%A3o_Paulo.jpg",
+    "license": "CC0",
+    "author": "Wilfredo Rodríguez (Wilfredor)"
+  },
+  {
+    "id": "angel_stained_glass",
+    "file": "assets/found/photos/angel_stained_glass.jpg",
+    "kind": "photo",
+    "desc": "Stained-glass angel face, Catholic church window",
+    "tags": [
+      "angel",
+      "stained-glass",
+      "church",
+      "catholic"
+    ],
+    "year": 2025,
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Francis_de_Sales_Church_(Lebanon,_Ohio)_-_stained-glass,_angel_detail.jpg",
+    "license": "CC0",
+    "author": "Nheyob"
+  },
+  {
+    "id": "church_interior",
+    "file": "assets/found/photos/church_interior.jpg",
+    "kind": "photo",
+    "desc": "Small empty church interior, pews and altar",
+    "tags": [
+      "church",
+      "interior",
+      "empty",
+      "pews"
+    ],
+    "year": 1973,
+    "source": "https://commons.wikimedia.org/wiki/File:INTERIOR_OF_SMALL_CHURCH_IN_KICKAPOO_-_NARA_-_552473.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "Arthur Greenberg"
+  },
+  {
+    "id": "church_altar",
+    "file": "assets/found/photos/church_altar.jpg",
+    "kind": "photo",
+    "desc": "Candlelit altar in a small old church",
+    "tags": [
+      "church",
+      "altar",
+      "interior"
+    ],
+    "year": 1973,
+    "source": "https://commons.wikimedia.org/wiki/File:ALTAR_OF_ST._PIETRO%27S_LUTHERAN_CHURCH_AT_GRYGLA._THE_CHURCH_IS_75_YEARS_OLD_-_NARA_-_554209.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "Jonas Dovydenas"
+  },
+  {
+    "id": "saint_statue",
+    "file": "assets/found/photos/saint_statue.jpg",
+    "kind": "photo",
+    "desc": "Peeling statue of a saint in an abandoned church",
+    "tags": [
+      "statue",
+      "saint",
+      "church",
+      "abandoned",
+      "catholic"
+    ],
+    "year": 1973,
+    "source": "https://commons.wikimedia.org/wiki/File:STATUE_OF_THE_SAINT,_INTERIOR_OF_ST._WILHELMINA_CHURCH_AT_GRANDE_POINTE._UNUSED_FOR_12_YEARS,_THE_CHURCH_IS_SOON_TO..._-_NARA_-_548289.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "John Messina"
+  },
+  {
+    "id": "motel_pool",
+    "file": "assets/found/photos/motel_pool.jpg",
+    "kind": "photo",
+    "desc": "Motel swimming pool by a river and interstate bridge",
+    "tags": [
+      "motel",
+      "pool",
+      "exterior",
+      "bridge"
+    ],
+    "year": 1973,
+    "source": "https://commons.wikimedia.org/wiki/File:SWIMMING_POOL_OF_THUNDERBIRD_MOTEL_ON_THE_COLUMBIA_RIVER_WITHIN_YARDS_OF_THE_INTERSTATE_BRIDGE_CONNECTING_WASHINGTON..._-_NARA_-_548083.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "David Falconer"
+  },
+  {
+    "id": "motel_reno",
+    "file": "assets/found/photos/motel_reno.jpg",
+    "kind": "photo",
+    "desc": "Rows of identical motel balconies",
+    "tags": [
+      "motel",
+      "exterior",
+      "rooms"
+    ],
+    "year": 1973,
+    "source": "https://commons.wikimedia.org/wiki/File:RENO_MOTEL_-_NARA_-_553123.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "Jonas Dovydenas"
+  },
+  {
+    "id": "abandoned_motel",
+    "file": "assets/found/photos/abandoned_motel.jpg",
+    "kind": "photo",
+    "desc": "Abandoned motel and house in the weeds",
+    "tags": [
+      "motel",
+      "abandoned",
+      "exterior",
+      "house"
+    ],
+    "year": 1973,
+    "source": "https://commons.wikimedia.org/wiki/File:ABANDONED_MOTEL_AND_HOUSE_-_NARA_-_545233.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "Gene Daniels"
+  },
+  {
+    "id": "station_wagon",
+    "file": "assets/found/photos/station_wagon.jpg",
+    "kind": "photo",
+    "desc": "Station wagon backed to the water at a boat landing",
+    "tags": [
+      "car",
+      "station-wagon",
+      "lake"
+    ],
+    "year": 1973,
+    "source": "https://commons.wikimedia.org/wiki/File:HUNTERS_LOAD_AN_OUTBOARD_MOTORBOAT_BEHIND_THEIR_STATION_WAGON_AT_THE_STILLWATER_RESERVOIR_AND_PUBLIC_BOAT_LANDING_IN..._-_NARA_-_554684.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "Anne LaBastille"
+  },
+  {
+    "id": "car_buried_sand",
+    "file": "assets/found/photos/car_buried_sand.jpg",
+    "kind": "photo",
+    "desc": "Abandoned car half-buried in beach sand",
+    "tags": [
+      "car",
+      "abandoned",
+      "beach"
+    ],
+    "year": 1973,
+    "source": "https://commons.wikimedia.org/wiki/File:SAND_COVERS_ABANDONED_CAR_ON_BEACH_AT_BREEZY_POINT_SOUTH_OF_JAMAICA_BAY_-_NARA_-_547923.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "Arthur Tress"
+  },
+  {
+    "id": "freeway_traffic",
+    "file": "assets/found/photos/freeway_traffic.jpg",
+    "kind": "photo",
+    "desc": "Freeway traffic jam under concrete interchanges",
+    "tags": [
+      "highway",
+      "freeway",
+      "traffic",
+      "cars"
+    ],
+    "year": 1972,
+    "source": "https://commons.wikimedia.org/wiki/File:TRAFFIC_CONGESTION_ON_SOUTHWEST_FREEWAY._(FROM_THE_DOCUMERICA-1_EXHIBITION._FOR_OTHER_IMAGES_IN_THIS_ASSIGNMENT,_SEE..._-_NARA_-_553019.jpg",
+    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
+    "author": "Blair Pittman"
+  },
+  {
+    "id": "road_rear_1",
+    "file": "assets/found/video/road_rear_1.webm",
+    "kind": "video",
+    "desc": "Detroit freeway receding, as if seen out the rear window (forward POV played in reverse, mirrored)",
+    "tags": [
+      "road",
+      "rear-window",
+      "highway",
+      "car",
+      "day"
+    ],
+    "year": "early 1960s",
+    "source": "https://archive.org/details/HomeMoviesCan11261DetroitFamilyEarly1960s",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "road_rear_2",
+    "file": "assets/found/video/road_rear_2.webm",
+    "kind": "video",
+    "desc": "Concrete-walled freeway cut receding behind the car (reversed, mirrored)",
+    "tags": [
+      "road",
+      "rear-window",
+      "highway",
+      "car",
+      "day"
+    ],
+    "year": "early 1960s",
+    "source": "https://archive.org/details/HomeMoviesCan11261DetroitFamilyEarly1960s",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "road_trees_3",
+    "file": "assets/found/video/road_trees_3.webm",
+    "kind": "video",
+    "desc": "Camera-car process plate gliding past trees and dry fields",
+    "tags": [
+      "road",
+      "car",
+      "trees",
+      "process-plate",
+      "day"
+    ],
+    "year": "ca. 1940s",
+    "source": "https://archive.org/details/PET0980_R-5A",
+    "license": "CC BY 2.0 (Internet Archive 35mm Stock Footage collection terms)",
+    "author": "Internet Archive (35mm Stock Footage collection)"
+  },
+  {
+    "id": "road_night_1",
+    "file": "assets/found/video/road_night_1.webm",
+    "kind": "video",
+    "desc": "Night street from a moving car: wet pavement, streetlights, black",
+    "tags": [
+      "road",
+      "night",
+      "car",
+      "process-plate",
+      "bw"
+    ],
+    "year": "ca. 1950",
+    "source": "https://archive.org/details/IA_35000454_2",
+    "license": "CC BY 2.0 (Internet Archive 35mm Stock Footage collection terms)",
+    "author": "Internet Archive (35mm Stock Footage collection)"
+  },
+  {
+    "id": "motel_sign_1",
+    "file": "assets/found/video/motel_sign_1.webm",
+    "kind": "video",
+    "desc": "Roadside motel sign: MOTEL UNITS IN REAR",
+    "tags": [
+      "motel",
+      "sign",
+      "roadside",
+      "dusk"
+    ],
+    "year": "late 1950s",
+    "source": "https://archive.org/details/HomeMoviesCan11259TripFromDetroitToBeaverPennsylvaniaAnd",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "motel_dusk_1",
+    "file": "assets/found/video/motel_dusk_1.webm",
+    "kind": "video",
+    "desc": "Low motel building at dusk, a few lit windows, parked cars",
+    "tags": [
+      "motel",
+      "exterior",
+      "dusk",
+      "liminal"
+    ],
+    "year": "late 1950s",
+    "source": "https://archive.org/details/HomeMoviesCan11259TripFromDetroitToBeaverPennsylvaniaAnd",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "motel_pool_dusk",
+    "file": "assets/found/video/motel_pool_dusk.webm",
+    "kind": "video",
+    "desc": "Empty motel patio chairs and umbrella going dark",
+    "tags": [
+      "motel",
+      "pool",
+      "chairs",
+      "dusk",
+      "empty"
+    ],
+    "year": "ca. 1964-65",
+    "source": "https://archive.org/details/HomeMoviesCan11281Cross-countryRoadTripVisitToNewYorkCityAndNew",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "falls_railing_home",
+    "file": "assets/found/video/falls_railing_home.webm",
+    "kind": "video",
+    "desc": "Family silhouettes at the Niagara railing, falls behind",
+    "tags": [
+      "niagara",
+      "falls",
+      "family",
+      "home-movie"
+    ],
+    "year": "mid-1950s",
+    "source": "https://archive.org/details/HomeMoviesCan11283NiagaraFallsHomeScenesBirthdayParty",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "falls_rainbow",
+    "file": "assets/found/video/falls_rainbow.webm",
+    "kind": "video",
+    "desc": "Rainbow over the mist at Niagara Falls",
+    "tags": [
+      "niagara",
+      "falls",
+      "rainbow",
+      "home-movie"
+    ],
+    "year": "ca. 1947-48",
+    "source": "https://archive.org/details/WathenCo48",
+    "license": "Public domain (Prelinger Archives, Creative Commons Public Domain dedication)",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "falls_viewer",
+    "file": "assets/found/video/falls_viewer.webm",
+    "kind": "video",
+    "desc": "Couple at a coin binocular viewer, Niagara behind them",
+    "tags": [
+      "niagara",
+      "falls",
+      "viewer",
+      "home-movie"
+    ],
+    "year": "ca. 1947-48",
+    "source": "https://archive.org/details/WathenCo48",
+    "license": "Public domain (Prelinger Archives, Creative Commons Public Domain dedication)",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "garage_child",
+    "file": "assets/found/video/garage_child.webm",
+    "kind": "video",
+    "desc": "Small child alone in front of big garage doors",
+    "tags": [
+      "child",
+      "garage",
+      "home-movie",
+      "alone"
+    ],
+    "year": "mid-1950s",
+    "source": "https://archive.org/details/HomeMoviesCan11283NiagaraFallsHomeScenesBirthdayParty",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "birthday_cake",
+    "file": "assets/found/video/birthday_cake.webm",
+    "kind": "video",
+    "desc": "Dark living room, lit birthday cake, children half-seen",
+    "tags": [
+      "birthday",
+      "cake",
+      "children",
+      "home-movie",
+      "dark"
+    ],
+    "year": "mid-1950s",
+    "source": "https://archive.org/details/HomeMoviesCan11283NiagaraFallsHomeScenesBirthdayParty",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "driveway_garage",
+    "file": "assets/found/video/driveway_garage.webm",
+    "kind": "video",
+    "desc": "Shadowed driveway and open garage, small dog, nobody else",
+    "tags": [
+      "driveway",
+      "garage",
+      "suburban",
+      "home-movie"
+    ],
+    "year": "early 1960s",
+    "source": "https://archive.org/details/HomeMoviesCan11261DetroitFamilyEarly1960s",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "cemetery_flowers",
+    "file": "assets/found/video/cemetery_flowers.webm",
+    "kind": "video",
+    "desc": "Fresh grave heaped with funeral flowers",
+    "tags": [
+      "cemetery",
+      "grave",
+      "flowers",
+      "funeral",
+      "home-movie"
+    ],
+    "year": "late 1950s",
+    "source": "https://archive.org/details/HomeMoviesCan11259TripFromDetroitToBeaverPennsylvaniaAnd",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "dusk_house",
+    "file": "assets/found/video/dusk_house.webm",
+    "kind": "video",
+    "desc": "Figures walking toward a ranch house under a dusk sky",
+    "tags": [
+      "house",
+      "dusk",
+      "suburban",
+      "home-movie"
+    ],
+    "year": "late 1950s",
+    "source": "https://archive.org/details/HomeMoviesCan11259TripFromDetroitToBeaverPennsylvaniaAnd",
+    "license": "CC BY 3.0",
+    "author": "Prelinger Archives"
+  },
+  {
+    "id": "playground_children",
+    "file": "assets/found/video/playground_children.webm",
+    "kind": "video",
+    "desc": "Children on a jungle gym, playground (educational film)",
+    "tags": [
+      "playground",
+      "children",
+      "school"
+    ],
+    "year": "ca. 1964",
+    "source": "https://archive.org/details/say_no_to_strangers",
+    "license": "Public domain (Prelinger Archives, Creative Commons Public Domain dedication)",
+    "author": "Jaymar Productions; Prelinger Archives"
+  },
+  {
+    "id": "field_lone_child",
+    "file": "assets/found/video/field_lone_child.webm",
+    "kind": "video",
+    "desc": "A tiny distant child alone in a field of flowers",
+    "tags": [
+      "child",
+      "field",
+      "alone",
+      "distant"
+    ],
+    "year": "ca. 1967",
+    "source": "https://archive.org/details/Journeyt1967",
+    "license": "Public domain (Prelinger Archives, Creative Commons Public Domain dedication)",
+    "author": "Dale Johnson (producer); Prelinger Archives"
+  },
+  {
+    "id": "clouds_1",
+    "file": "assets/found/video/clouds_1.webm",
+    "kind": "video",
+    "desc": "Double-exposed clouds drifting, dreamlike",
+    "tags": [
+      "clouds",
+      "sky",
+      "dream",
+      "liminal"
+    ],
+    "year": "ca. 1967",
+    "source": "https://archive.org/details/Journeyt1967",
+    "license": "Public domain (Prelinger Archives, Creative Commons Public Domain dedication)",
+    "author": "Dale Johnson (producer); Prelinger Archives"
+  },
+  {
+    "id": "dusk_silhouette",
+    "file": "assets/found/video/dusk_silhouette.webm",
+    "kind": "video",
+    "desc": "Silhouette of a boy against a grey evening sky",
+    "tags": [
+      "dusk",
+      "silhouette",
+      "child",
+      "sky"
+    ],
+    "year": "ca. 1967",
+    "source": "https://archive.org/details/Journeyt1967",
+    "license": "Public domain (Prelinger Archives, Creative Commons Public Domain dedication)",
+    "author": "Dale Johnson (producer); Prelinger Archives"
+  }
+]

@@ -1,0 +1,45 @@
+# Photo prompts
+
+The game ships with mock-ups: procedural "photos" and public-domain Library of Congress prints. To replace a mock-up with
+a real-looking photograph, generate an image from the prompt below and save it as `assets/photos/gen/<slot>.jpg`. The game
+picks it up automatically. Keep each file under about 300 KB (long side around 900 px, JPEG quality 70).
+
+Add this style line to every prompt:
+
+> Amateur 1970s snapshot on Kodak Instamatic 126 film, square-ish print with a white border, faded warm colour, soft focus,
+> visible grain, slight light leak, flash falloff, imperfect framing, the subject a little off-centre. Not cinematic, not
+> retouched, not HDR. The people are ordinary and fictional, and no one is famous.
+
+## The slots the story uses
+
+| slot | where it appears | prompt |
+|---|---|---|
+| `falls_family` | Night 1, the first photo | A family of four at the railing above the Horseshoe Falls in Niagara Falls, Ontario, early morning in June 1978, with mist. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut and a striped tee. The little girl, about 7 and in a red coat, stands at the right edge with her back to the camera, looking down at the water. Her face is never visible. |
+| `birthday_gap` | Night 3, the album | A child's birthday party in a wood-paneled 1970s basement, 1976. A cake with candles, an avocado-green shag carpet, paper party hats. A mustached father, a mother with a perm, and a boy of 8 blowing out the candles. Between the boy and the mother there is an obvious empty space at the table, with an extra party hat on an empty chair. |
+| `rail_man` | Night 2, the hotel window | Seen through a 1970s hotel window, slightly out of focus: a walkway along the Niagara gorge in the early morning. A single very tall, very thin man in a dark suit stands at the rail. He is not looking at the falls; his head is tilted straight up at the sky. He is too far away to see his face. |
+| `girls_2018` | Night 7, "Find him" | A 2018 phone photo printed out and photographed again: a man in his fifties with two girls aged 10 and 7 at a scenic overlook. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up. |
+
+## photos.zip, replacing the Library of Congress prints
+
+Use the same slot name as the file, for example `souvenir.jpg`.
+
+| slot | prompt |
+|---|---|
+| `souvenir` | The front of a tacky 1970s Niagara Falls souvenir and gift shop, with hand-painted signs, barrels and a rack of postcards. In the dark doorway, a very tall shopkeeper is barely visible. |
+| `motel` | Two identical small white motel cottages with red trim in a 1970s motor court, with dusk and the parking lot empty. One cottage has its porch light on. |
+| `motel2` | A 1970s motor inn office with a striped awning and a vacancy sign. Through the office window, a very tall figure stands behind the desk. |
+| `falls1900` | The Horseshoe Falls from the Canadian side on an overcast day, with a heavy plume of mist. The colours are washed out almost to black and white. |
+| `arcade_out` | A small-town arcade storefront in the 1980s, at night, with neon. The sign is partly unlit. |
+| `arcade_in2` | The back corner of an arcade in 1987. A row of cabinets, with one completely black, unbranded cabinet whose screen is the only light. |
+| `arcade_in` | Coin-operated kiddie rides outside a 1980s arcade. A small figure in a red coat sits in a yellow ride car, facing away. |
+| `mall` | A 1980s shopping mall atrium with skylights, fountains and an upper-level railing. Up on the railing, one tall dark-suited figure looks up at the skylight. |
+| `corridor` | A long institutional hospital corridor in 1980, with green paint, buzzing fluorescent lights and a single open door at the end. |
+
+## Ideas for more slots (not wired in yet)
+
+- `motel_window`: a cheap 1970s motel room from inside. The window is pure white light, with no outside visible at all, and a chain lock on the door.
+- `envelope`: a manila interoffice envelope with a red string tie, slid under a motel room door. A 5¼-inch floppy disk peeks out with a typed label reading "RAPTURE RAIDERS".
+- `garage`: a 1970s suburban garage converted into a workshop. An Apple II on a workbench, a Sacred Heart of Jesus picture on the wall, a holy-water font by the door, and stacks of printer paper.
+- `dolores`: a woman in her fifties in 1978, seen only from behind, kneeling to pray in a garage, with a rosary hanging from her hand.
+- `milk_carton`: a 1970s waxed milk carton in a motel mini-fridge. The side panel reads "MISSING", but the photo on it is blank.
+- `road_rear`: the view out the rear window of a wood-sided station wagon on a two-lane highway at dusk, 1978, with the road receding.

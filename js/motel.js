@@ -1,0 +1,395 @@
+/* motel.js — THE FALLS VIEW MOTOR INN
+   Andy is writing his post from a motel room. The window is only white. The door is locked and chained
+   from the inside, and he did not chain it. Every night the room is a little smaller and a little worse,
+   and every night the game is a little better. Nobody checks out. Is this purgatory? Don't ask the desk. */
+(function () {
+  const TW = window.TW, { $, el, sleep, AU, clamp } = TW;
+
+  /* ---------------- the room, drawn at 320x180 ---------------- */
+  const ROOMS = [
+    { name: 'Room 12', beds: 2, bed: 'king', bath: 'tub', desc: 'Two king beds. A bathroom with a hot tub, God help me. Wood paneling. Harvest gold carpet. A painting of the falls over the beds.' },
+    { name: 'Room 12', beds: 2, bed: 'queen', bath: 'shower', desc: 'Two queen beds. I am almost sure there were two kings. The tub is a shower now, with a curtain that has a brown line along the bottom.' },
+    { name: 'Room 12', beds: 1, bed: 'double', bath: 'toilet', desc: 'One bed. The bathroom is a toilet and a sink in a closet. The painting of the falls is the same size but the wall is smaller.' },
+    { name: 'Room 12', beds: 1, bed: 'single', bath: 'toilet', roaches: 5, desc: 'A single bed. The first roach came out from under the fridge while I was looking at it. It did not run. It waited until I looked away.' },
+    { name: 'Room 12', beds: 1, bed: 'cot', bath: 'none', roaches: 16, desc: 'A cot. There is no bathroom door anymore, only paneling where it was. The ceiling has a stain shaped like a wing.' },
+    { name: 'Room 1 2', beds: 1, bed: 'floor', bath: 'none', roaches: 40, desc: 'A mattress on the floor. I can touch both walls if I lie across it. The roaches are on the ceiling now, all facing the window.' },
+    { name: 'Room 12', beds: 2, bed: 'twin', bath: 'tub', child: true, desc: 'Two little beds. A harvest gold bedspread. An Apple ][ hooked up to the television. I know this room. I have always known this room.' },
+  ];
+  const N = 320, M = 180;
+  function geo(lvl) {
+    const s = Math.min(lvl, 5), R = ROOMS[lvl] || ROOMS[0];
+    const bw = R.child ? 190 : 210 - s * 22, bh = 86 - s * 5, bx = (N - bw) / 2, by = 30 + s * 4;
+    return { s, R, bw, bh, bx, by, fy: by + bh,
+      win: { x: bx + bw * .08, y: by + bh * .16, w: bw * .3, h: bh * .46 },
+      tv: { x: bx + bw * .64, y: by + bh * .44, w: 30, h: 22 },
+      fridge: { x: bx + bw * .64 + 34, y: by + bh * .6, w: 18, h: by + bh - (by + bh * .6) },
+      door: { x: N - 46 + s * 4, y: by + 6, w: 34 - s * 2, h: bh + 34 },
+      bath: { x: 10 + s * 2, y: by + 10, w: 30, h: bh + 20 },
+      stand: { x: N / 2 + 46, y: by + bh + 8, w: 22, h: 26 },
+      bed: { x: N / 2 - 70, y: by + bh + 6, w: 120, h: 50 },
+    };
+  }
+  const roachSeed = Array.from({ length: 60 }, (_, i) => ({ x: (i * 97) % N, y: 20 + (i * 53) % 160, a: i * 1.3, sp: .2 + (i % 5) * .15, ceil: i % 3 === 0 }));
+
+  function draw(g, Nn, Mn, t, o) {
+    const lvl = o.lvl || 0, G = geo(lvl), R = G.R, { bx, by, bw, bh, fy } = G, dark = o.dark ? .55 : 0;
+    // ceiling, side walls, floor
+    g.fillStyle = R.child ? '#3a3020' : ['#3a2c1c', '#362a1c', '#30261a', '#2c2418', '#262016', '#201a12'][G.s]; g.fillRect(0, 0, N, M);
+    g.fillStyle = '#4a3a26'; g.beginPath(); g.moveTo(0, 0); g.lineTo(bx, by); g.lineTo(bx, fy); g.lineTo(0, M); g.fill();
+    g.beginPath(); g.moveTo(N, 0); g.lineTo(bx + bw, by); g.lineTo(bx + bw, fy); g.lineTo(N, M); g.fill();
+    g.fillStyle = R.child ? '#9a7a2a' : ['#a8862e', '#9c7a2a', '#8a6c28', '#786026', '#5e4c22', '#4a3c1c'][G.s]; // harvest gold, going brown
+    g.beginPath(); g.moveTo(0, M); g.lineTo(bx, fy); g.lineTo(bx + bw, fy); g.lineTo(N, M); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.12)'; for (let i = 0; i < 14; i++) g.fillRect(0, fy + i * 7 + 2, N, 1);
+    g.fillStyle = '#dcd4bc'; g.beginPath(); g.moveTo(0, 0); g.lineTo(bx, by); g.lineTo(bx + bw, by); g.lineTo(N, 0); g.fill(); // ceiling tiles
+    g.fillStyle = 'rgba(0,0,0,.08)'; for (let i = 1; i < 6; i++) g.fillRect(0, by * i / 6, N, 1);
+    // back wall: wood paneling
+    g.fillStyle = '#6a4a2a'; g.fillRect(bx, by, bw, bh);
+    for (let i = 0; i < bw; i += 7) { g.fillStyle = (i / 7) % 2 ? '#5e4226' : '#72502c'; g.fillRect(bx + i, by, 6, bh); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(bx + i + 6, by, 1, bh); }
+    // stains: a wing on the ceiling
+    if (G.s >= 2) { g.fillStyle = `rgba(90,70,30,${.15 * (G.s - 1)})`; g.beginPath(); g.ellipse(N / 2 + 20, by * .6, 30 + G.s * 6, 8 + G.s * 2, -.2, 0, 7); g.fill(); g.beginPath(); g.ellipse(N / 2 - 10, by * .7, 18 + G.s * 4, 5 + G.s, .3, 0, 7); g.fill(); }
+    if (G.s >= 3) { g.fillStyle = 'rgba(30,20,10,.4)'; for (let i = 0; i < G.s * 4; i++) g.fillRect(bx + (i * 37) % bw, by + bh - 6 - (i * 13) % 30, 3, 8 + i % 6); }
+    // painting of the falls
+    const pw = 46, px = bx + bw * .4, py = by + 10;
+    g.fillStyle = '#8a6a30'; g.fillRect(px - 2, py - 2, pw + 4, 24); g.fillStyle = '#7e93a0'; g.fillRect(px, py, pw, 20);
+    g.fillStyle = '#eef'; for (let i = 0; i < 9; i++) g.fillRect(px + 8 + i * 3, py + 6 + ((t * 20 + i * 5) % 12), 2, 3);
+    if (lvl === 6) { g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(px + 30, py + 4, 2, 10); }
+    // the window: nothing but white. it is too bright to look at.
+    const W_ = G.win, fl = .9 + Math.sin(t * 1.7) * .05;
+    const bloom = g.createRadialGradient(W_.x + W_.w / 2, W_.y + W_.h / 2, 4, W_.x + W_.w / 2, W_.y + W_.h / 2, 60 + G.s * 18);
+    bloom.addColorStop(0, `rgba(255,255,250,${fl})`); bloom.addColorStop(1, 'rgba(255,250,235,0)');
+    g.fillStyle = '#fffef8'; g.fillRect(W_.x, W_.y, W_.w, W_.h);
+    g.fillStyle = '#c06a1c'; g.fillRect(W_.x - 7, W_.y - 4, 7, W_.h + 10); g.fillRect(W_.x + W_.w, W_.y - 4, 7, W_.h + 10);
+    // door: locked, deadbolt, and the chain on, from the inside
+    const D = G.door;
+    g.fillStyle = '#5a3a1e'; g.beginPath(); g.moveTo(D.x, D.y + 6); g.lineTo(D.x + D.w, D.y); g.lineTo(D.x + D.w, D.y + D.h + 10); g.lineTo(D.x, D.y + D.h); g.fill();
+    g.fillStyle = '#c8b060'; g.fillRect(D.x + 5, D.y + D.h * .5, 3, 3); g.fillRect(D.x + 5, D.y + D.h * .4, 3, 2);
+    g.strokeStyle = '#d8d0b0'; g.lineWidth = 1; g.beginPath(); g.moveTo(D.x + 4, D.y + D.h * .32); for (let i = 0; i < 6; i++) g.lineTo(D.x + 6 + i * 3, D.y + D.h * .33 + (i % 2) * 2); g.stroke();
+    g.fillStyle = '#fff'; g.fillRect(D.x + 2, D.y + D.h, D.w - 4, 1); // light under the door
+    g.fillStyle = '#ddd'; g.font = '5px monospace'; g.fillText('12', D.x + D.w / 2 - 3, D.y + 16);
+    // the bathroom doorway on the left wall
+    const B = G.bath;
+    if (R.bath !== 'none') {
+      g.fillStyle = '#1a1612'; g.beginPath(); g.moveTo(B.x, B.y); g.lineTo(B.x + B.w, B.y + 8); g.lineTo(B.x + B.w, B.y + B.h - 6); g.lineTo(B.x, B.y + B.h); g.fill();
+      g.fillStyle = '#7a9a8a';
+      if (R.bath === 'tub') { g.fillRect(B.x + 4, B.y + B.h - 22, 22, 10); g.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 4; i++) g.fillRect(B.x + 8 + i * 4, B.y + B.h - 30 - ((t * 8 + i * 5) % 14), 2, 4); }
+      else if (R.bath === 'shower') { g.fillStyle = '#c8c0a0'; g.fillRect(B.x + 6, B.y + 14, 16, B.h - 30); g.fillStyle = '#6a5a30'; g.fillRect(B.x + 6, B.y + B.h - 18, 16, 2); }
+      else { g.fillStyle = '#d8d8d0'; g.fillRect(B.x + 10, B.y + B.h - 22, 10, 12); }
+    } else { g.fillStyle = '#4a3a26'; g.fillRect(B.x, B.y + 4, B.w, B.h - 4); g.strokeStyle = 'rgba(0,0,0,.4)'; g.strokeRect(B.x + 1, B.y + 6, B.w - 2, B.h - 8); }
+    // dresser, television, and (after the first night) the Apple ][
+    const T = G.tv;
+    g.fillStyle = '#4a2e16'; g.fillRect(T.x - 6, T.y + T.h, T.w + 30, fy - T.y - T.h);
+    g.fillStyle = '#3a3a34'; g.fillRect(T.x, T.y, T.w, T.h);
+    const tvg = o.tvOn !== false ? .5 + Math.random() * .3 : .05;
+    g.fillStyle = `rgba(150,190,200,${tvg})`; g.fillRect(T.x + 3, T.y + 3, T.w - 10, T.h - 6);
+    if (o.apple) { g.fillStyle = '#d6ccb0'; g.fillRect(T.x - 4, T.y + T.h - 7, 24, 7); g.fillStyle = '#b8ae90'; g.fillRect(T.x - 2, T.y + T.h - 3, 20, 2); g.fillStyle = '#c8bea0'; g.fillRect(T.x + 20, T.y + T.h - 8, 12, 8); g.fillStyle = '#222'; g.fillRect(T.x + 22, T.y + T.h - 5, 8, 1); }
+    // mini fridge
+    const F = G.fridge; g.fillStyle = '#d8d0c0'; g.fillRect(F.x, F.y, F.w, F.h); g.fillStyle = '#888'; g.fillRect(F.x + F.w - 4, F.y + 4, 2, 6);
+    // the bed(s)
+    const nb = R.beds, bdw = { king: 96, queen: 84, double: 92, single: 64, cot: 56, floor: 70, twin: 54 }[R.bed], bdh = R.bed === 'floor' ? 26 : 40;
+    for (let i = 0; i < nb; i++) {
+      const x0 = nb === 2 ? N / 2 - bdw - 12 + i * (bdw + 24) : N / 2 - bdw / 2 - 20, y0 = fy + 8 - (R.bed === 'floor' ? -10 : 0);
+      if (R.bed !== 'floor' && R.bed !== 'cot') { g.fillStyle = '#3a2412'; g.fillRect(x0, y0 - 14, bdw, 16); }
+      g.fillStyle = R.bed === 'cot' ? '#5a6050' : R.bed === 'floor' ? '#8a8270' : (R.child ? '#c8a030' : ['#b4602a', '#a4582a', '#94502a', '#7a4a2a'][Math.min(3, G.s)]);
+      g.fillRect(x0, y0, bdw, bdh); g.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < bdw; k += 8) g.fillRect(x0 + k, y0, 3, bdh);
+      g.fillStyle = '#e8e0cc'; g.fillRect(x0 + 6, y0 + 3, bdw * .34, 7); if (bdw > 70) g.fillRect(x0 + bdw * .56, y0 + 3, bdw * .34, 7);
+      if (R.child && i === 1) { g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.ellipse(x0 + bdw / 2, y0 + 20, 14, 6, 0, 0, 7); g.fill(); } // someone lay here
+    }
+    // nightstand, pills
+    const S_ = G.stand; g.fillStyle = '#4a2e16'; g.fillRect(S_.x, S_.y, S_.w, S_.h); g.fillStyle = '#2a1a0c'; g.fillRect(S_.x + 2, S_.y + 8, S_.w - 4, 1);
+    g.fillStyle = '#e07a1a'; g.fillRect(S_.x + 6, S_.y - 7, 5, 7); g.fillStyle = '#fff'; g.fillRect(S_.x + 6, S_.y - 8, 5, 2);
+    g.fillStyle = '#e8d8a0'; g.fillRect(S_.x + 13, S_.y - 3, 6, 3); // the laptop is on the bed; this is the Gideon Bible's drawer
+    // the light: from the window only. everything else is dimmer every night.
+    g.globalCompositeOperation = 'lighter'; g.fillStyle = bloom; g.fillRect(0, 0, N, M); g.globalCompositeOperation = 'source-over';
+    const dim = .08 + G.s * .07 + dark;
+    const vg = g.createRadialGradient(N / 2, M / 2, 40, N / 2, M / 2, 220); vg.addColorStop(0, `rgba(0,0,0,${dim * .4})`); vg.addColorStop(1, `rgba(0,0,0,${Math.min(.9, dim + .35)})`);
+    g.fillStyle = vg; g.fillRect(0, 0, N, M);
+    // roaches. they move when you are not looking (when the text is going).
+    const nr = R.roaches || 0;
+    for (let i = 0; i < nr; i++) {
+      const r = roachSeed[i], tt = t * r.sp, x = (r.x + Math.cos(r.a + tt) * 30 + tt * 4) % N, y = r.ceil && G.s >= 5 ? (r.y * .15) : fy + ((r.y + Math.sin(r.a + tt) * 10) % (M - fy));
+      g.fillStyle = '#1a0e06'; g.save(); g.translate(x, y); g.rotate(r.a + tt); g.fillRect(-2, -1, 4, 2); g.fillRect(-3, 0, 1, 1); g.restore();
+    }
+    // the hum of the ice machine, made visible: a faint roll bar like old video
+    g.fillStyle = 'rgba(255,255,255,.03)'; g.fillRect(0, (t * 22) % M, N, 8);
+  }
+  function pct(r) { return { x: r.x / N * 100, y: r.y / M * 100, w: r.w / N * 100, h: r.h / M * 100 }; }
+
+  /* ---------------- overlays: the desktop, the drawer, the fridge ---------------- */
+  function overlay(cls, html) {
+    return new Promise(res => {
+      const o = el('div', 'ovl ' + cls, `<div class="ovl-win">${html}<button class="ovl-x">close</button></div>`);
+      document.body.appendChild(o);
+      const close = () => { o.remove(); res(o._result); };
+      o.querySelector('.ovl-x').onclick = close; o._close = close;
+      o.addEventListener('pointerdown', e => e.stopPropagation());
+      setTimeout(() => o.classList.add('on'), 20);
+      if (o._init) o._init();
+      overlay.last = o;
+    });
+  }
+
+  // the Gideon Bible: the whole King James, all 66 books. Loaded only when you open the drawer.
+  function loadKJV() {
+    if (TW.KJV) return Promise.resolve(TW.KJV);
+    return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/bible/kjv.js'; s.onload = () => res(TW.KJV); s.onerror = rej; document.head.appendChild(s); });
+  }
+  function words(t) { return t.split(/\s+/).map(w => w.replace(/[^A-Za-z']/g, '')).filter(Boolean); }
+  function lookup(ref) { // "Song of Solomon 5:2:21" -> word
+    const m = String(ref).trim().match(/^(.+?)\s+(\d+):(\d+)(?::(\d+))?$/); if (!m || !TW.KJV) return null;
+    const name = m[1].toLowerCase().replace(/\./g, ''), bk = TW.KJV.find(b => b[0].toLowerCase() === name || b[0].toLowerCase().startsWith(name));
+    if (!bk) return null; const ch = bk[1][+m[2] - 1]; if (!ch) return null; const v = ch[+m[3] - 1]; if (!v) return null;
+    return { book: bk[0], c: +m[2], v: +m[3], text: v, word: m[4] ? (words(v)[+m[4] - 1] || '') : null, wi: m[4] ? +m[4] : 0 };
+  }
+  async function bible() {
+    const p = overlay('bible', `<div class="bib-head">THE HOLY BIBLE<br><small>Placed by The Gideons</small></div>
+      <div class="bib-nav"><select class="bib-b"></select><select class="bib-c"></select><input class="bib-ref" placeholder="look up: Book 1:2:3"><button class="bib-go">find</button></div>
+      <div class="bib-text">opening the drawer&hellip;</div>
+      <div class="bib-fly">Inside the front cover, in ballpoint, not Andy's handwriting:<br><i>Matthew 2:13:26 &middot; Matthew 2:13:27 &middot; Judges 19:26:21 &middot; Matthew 2:13:3 &middot; Daniel 6:18:4</i></div>`);
+    const o = overlay.last; AU.sfx('click');
+    await loadKJV().catch(() => null);
+    const tx = o.querySelector('.bib-text'), sb = o.querySelector('.bib-b'), sc = o.querySelector('.bib-c');
+    if (!TW.KJV) { tx.textContent = 'The pages are stuck together.'; return p; }
+    TW.KJV.forEach((b, i) => sb.appendChild(new Option(b[0], i)));
+    const fillC = () => { sc.innerHTML = ''; TW.KJV[sb.value][1].forEach((_, i) => sc.appendChild(new Option('Chapter ' + (i + 1), i))); };
+    const show = (bi, ci, hv, hw) => {
+      const b = TW.KJV[bi]; sb.value = bi; fillC(); sc.value = ci;
+      tx.innerHTML = `<h3>${b[0].toUpperCase()} ${ci + 1}</h3>` + b[1][ci].map((v, i) => {
+        let h = v; if (hv === i + 1 && hw) { let n = 0; h = v.split(/(\s+)/).map(w => (/\S/.test(w) && ++n === hw) ? `<mark>${w}</mark>` : w).join(''); }
+        return `<p${hv === i + 1 ? ' class="hv"' : ''}><sup>${i + 1}</sup> ${h}</p>`; }).join('');
+      const hvEl = tx.querySelector('.hv'); if (hvEl) hvEl.scrollIntoView({ block: 'center' }); else tx.scrollTop = 0;
+    };
+    sb.onchange = () => show(+sb.value, 0); sc.onchange = () => show(+sb.value, +sc.value);
+    o.querySelector('.bib-go').onclick = () => {
+      const r = lookup(o.querySelector('.bib-ref').value); if (!r) { AU.sfx('static'); return; }
+      const bi = TW.KJV.findIndex(b => b[0] === r.book); show(bi, r.c - 1, r.v, r.wi);
+      if (r.wi && !r.word) { tx.insertAdjacentHTML('afterbegin', '<p class="bib-none">[there is no word there. the verse ends.]</p>'); TW.save.set('noword', 1); }
+    };
+    o.querySelector('.bib-ref').onkeydown = e => { if (e.key === 'Enter') o.querySelector('.bib-go').click(); e.stopPropagation(); };
+    show(18, 90); // it falls open to Psalm 91. "He shall give his angels charge over thee."
+    return p;
+  }
+
+  // the mini fridge: milk cartons. a missing-child panel on the side. scripture on the back.
+  const CARTONS = [
+    { night: 1, refs: 'Lamentations 2:19:27 &middot; Song of Solomon 5:2:21 &middot; Song of Solomon 5:2:31 &middot; 1 Samuel 1:11:27 &middot; Genesis 31:11:17', exp: 'SELL BY JUN 03' },
+    { night: 4, refs: 'Matthew 13:46:7', exp: 'SELL BY JUN 03', note: 'for the garage' },
+    { night: 6, refs: '1 Samuel 1:11:2 &middot; 1 Kings 7:5:14 &middot; Genesis 1:1:11', exp: 'SELL BY JUN 03' },
+  ];
+  function fridge(n) {
+    const cs = CARTONS.filter(c => c.night <= n).slice(-2);
+    AU.sfx('click');
+    return overlay('fridge', `<div class="fr-in">${cs.map(c => `<div class="carton"><div class="ct-front">FARM<br>FRESH<br><b>MILK</b><small>${c.exp}</small></div>
+      <div class="ct-side"><b>MISSING</b><div class="ct-sil"></div>TABITHA S. HANSON<br>AGE 7 &middot; 4'0"<br>LAST SEEN<br>JUNE 3 1978<br>NIAGARA FALLS ONT.<br><small>HAVE YOU SEEN ME?</small></div>
+      <div class="ct-back">${c.refs}${c.note ? '<br><br><i>' + c.note + '</i>' : ''}</div></div>`).join('')}
+      <p class="fr-cap">${n < 3 ? 'The milk is ice cold. The fridge is not plugged in.' : n < 5 ? 'The milk is ice cold. The fridge is not plugged in. There is a carton for every night I have been here.' : 'The cartons are all the same carton. The photo panel is a little more blank each time I look.'}</p></div>`);
+  }
+
+  // the laptop. desktop work.
+  const DESK = {
+    notes: `NOTES.TXT\n\nthings that are true:\n- the door is chained from the inside. I did not chain it.\n- the window is white. not fog. white. it is warm when you put your hand on it.\n- the phone rings the front desk. the front desk is this room. I can hear it ring in here.\n- I checked in on June 2. it is still June 2.\n- 30 pills in the bottle. I take one a night. it still says 30.\n\nthings I am not sure are true:\n- she was real\n- I was ten\n- there are two of every room and I am in the wrong one`,
+    readme: `READ ME FIRST.TXT\n\nThis disk is the property of LADDERTOP SOFTWARE, Tonawanda N.Y.\nDO NOT COPY. DO NOT FINISH.\nIf found please return to Mrs. D. Kowal.\nShe will say she does not know us. That is all right.\n\n- P. & W.`,
+  };
+  async function desktop(n) {
+    const unlocked = TW.save.get('zip') ? ' unlocked' : '', garage = TW.save.get('garage') ? ' unlocked' : '';
+    const files = [
+      ['notes', 'NOTES.TXT', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
+      ...(n >= 4 ? [['garage', 'garage/', 'dir' + garage]] : []), ...(n >= 2 ? [['readme', 'READ ME FIRST.TXT', 'txt']] : []), ['trash', 'Trash', 'trash'],
+    ];
+    const p = overlay('desk', `<div class="dk-bar">&#xF8FF; File Edit View &nbsp;&nbsp;&nbsp; <span class="dk-clock">${n < 7 ? 'Sun Jun 2 11:5' + (8 - (n % 2)) + ' PM' : 'Sat Jun 3 12:00 AM'}</span> &nbsp; Wi-Fi: FALLSVIEW_GUEST</div>
+      <div class="dk-icons">${files.map(f => `<div class="dk-ic ${f[2]}" data-id="${f[0]}"><i></i><span>${f[1]}</span></div>`).join('')}</div>
+      <div class="dk-win hidden"><div class="dk-title"></div><div class="dk-body"></div></div>`);
+    const o = overlay.last, win = o.querySelector('.dk-win'), wt = o.querySelector('.dk-title'), wb = o.querySelector('.dk-body');
+    const open = (title, html) => { win.classList.remove('hidden'); wt.textContent = title; wb.innerHTML = html; };
+    const pw = (id, title, ok, onOk) => {
+      open(title, `<p>"${title}" is protected. Enter password:</p><input class="dk-pw" type="password" autocomplete="off"><button class="dk-ok">OK</button><p class="dk-msg"></p>`);
+      const inp = wb.querySelector('.dk-pw'); inp.focus();
+      const go = () => { const v = inp.value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (ok(v)) { AU.sfx('pickup'); TW.save.set(id, 1); onOk(); } else { AU.sfx('static'); wb.querySelector('.dk-msg').textContent = v === 'lionman' ? 'Password accepted.' : 'Incorrect password.'; if (v === 'lionman') setTimeout(() => { wb.innerHTML = '<p class="dk-msg">0 items. 0 bytes.<br>(it works for everybody once)</p>'; }, 1200); } };
+      wb.querySelector('.dk-ok').onclick = go; inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); };
+    };
+    o.querySelectorAll('.dk-ic').forEach(ic => ic.onclick = () => {
+      AU.sfx('click'); const id = ic.dataset.id;
+      if (id === 'notes' || id === 'readme') open(id === 'notes' ? 'NOTES.TXT' : 'READ ME FIRST.TXT', `<pre>${DESK[id]}</pre>`);
+      else if (id === 'post') open('tabby_was_real_DRAFT.txt', `<pre>My name is Andrew James Hanson. I am 51 years old.\nI am an actuary. I price death for a living.\n\n[${TW.save.d.read ? TW.save.d.read.length : 0} of 7 pages written]\n\nI have been writing this for ${n} night${n > 1 ? 's' : ''}.\nI keep writing it from the beginning.</pre>`);
+      else if (id === 'trash') open('Trash', `<p>1 item</p><p class="dk-file">tabitha.txt &nbsp; <small>0 bytes &middot; modified June 3, 1978</small></p><p class="dk-msg">The file is empty but it uses 41 years of disk space.</p>`);
+      else if (id === 'zip') { if (TW.save.get('zip')) gallery(open); else pw('zip', 'photos.zip', v => v === '030678', () => gallery(open)); }
+      else if (id === 'garage') { if (TW.save.get('garage')) garageDir(open); else pw('garage', 'garage', v => v === 'pearl', () => garageDir(open)); }
+    });
+    return p;
+  }
+  // photos.zip: real photographs. LOC public domain, aged in the browser, with a date and sometimes a visitor.
+  const PHOTOS = [
+    ['../found/photos/motel_room_3.jpg', "'78 6 2", 'Room 12. the first night. two beds.'],
+    ['souvenir.jpg', "'78 6 3", 'the gift shop. it was here. it is a parking garage now.'],
+    ['motel.jpg', "'78 6 2", 'twin cottages. one of them is ours.'],
+    ['motel2.jpg', "'78 6 2", 'the office. Dad went in. the man behind the desk was very tall.'],
+    ['falls1900.jpg', "'78 6 3", 'the falls. on the left, the way I remember.'],
+    ['arcade_out.jpg', "'87 10 30", 'Galaxy Games was not here. something was.'],
+    ['arcade_in2.jpg', "'87 10 30", 'the back corner.'],
+    ['arcade_in.jpg', "'81 7 4", 'the kiddie rides. somebody is still sitting in the yellow car.'],
+    ['mall.jpg', "'87 10 31", 'the mall. look at the upper level railing.'],
+    ['corridor.jpg', "'80 1 9", 'the hallway outside Dr. Ellison\'s office. it was never this long.'],
+    ['../found/photos/niagara_ice.jpg', "'77 1 30", 'the winter before. the little people under the ice.'],
+    ['../found/photos/playground_empty.jpg', "'78 6 5", 'the school playground. she was in the second grade. there is no second grade class photo with her in it.'],
+    ['../found/photos/motel_room_6.jpg', "'19 6 2", 'Room 12. tonight.'],
+  ];
+  function gallery(open) {
+    const tall = (TW.save.get('glass') || 0) + 2;
+    open('photos.zip \u2014 ' + PHOTOS.length + ' items', `<div class="gal">${PHOTOS.map((p, i) => `<figure class="ph70" style="--r:${(i % 3 - 1) * 2}deg"><div class="ph70-im"><img src="assets/photos/${(TW.GEN || []).includes(p[0].replace(/\.jpg$/, '')) ? 'gen/' : ''}${p[0]}" loading="lazy">${i % 3 === 2 || i >= 7 ? `<span class="ph70-tall" style="--x:${70 + (i * 7) % 20}%;--s:${Math.min(1.8, .35 + tall * .12 + i * .06)}"></span>` : ''}<b class="ph70-date">${p[1]}</b></div><figcaption>${p[2]}</figcaption></figure>`).join('')}</div>
+      <p class="dk-msg">the ones at the end have him in them. the ones at the beginning have him in them now too.</p>`);
+  }
+  function garageDir(open) {
+    open('garage/', `<div class="gar">
+      <div class="g-doc"><b>LADDERTOP SOFTWARE</b><br>"Games For The Thinking Family"<br>RR #2, Tonawanda, New York<br><br>RAPTURE RAIDERS &mdash; $14.95<br>APPLE ][ &middot; 48K &middot; 1 or 2 players<br><br><i>"The angels are not your friends."</i><br><small>mimeographed flyer, 1978. found folded in the Gideon Bible at Matthew 2.</small></div>
+      <div class="g-doc letter">Peter &mdash;<br><br>I found the printouts in the garage. I read what you and Wesley wrote about the angels. I prayed over every page. I want you to understand I am not angry. I am afraid.<br><br>Our Lady did not send the angels to guard us. You are right about that and it is the worst thing you have ever been right about. They are not watching over. They are watching.<br><br>I burned the disks in the driveway. All but the ones you already sold. God forgive you. God forgive me for buying you the computer.<br><br>&mdash; Mom<br><small>(St. Amelia's bulletin paper. June 4, 1978.)</small></div>
+      <div class="g-doc census"><b>1990 CENSUS &mdash; ENUMERATOR NOTE</b><br>Address: RR #2 Tonawanda<br>Respondent: KOWAL, Dolores<br>Household: 1<br><br><i>Resp. states she has no children. Garage door painted over from inside. Holy water font by every door. Resp. offered me milk.</i></div>
+      <div class="g-doc"><img src="assets/found/photos/apple2.jpg" style="width:100%"><br><small>Polaroid tucked in the flyer: an Apple ][ on a workbench. On the back: "serial 0603. the first one."</small></div>
+      <div class="g-doc"><img src="assets/found/photos/angel_stained_glass.jpg" style="width:100%"><br><small>St. Amelia's, Tonawanda. The window Petey copied the sprite from. In the glass the angel is holding a cup.</small></div>
+      <div class="g-doc">ROSTER &mdash; SUNY BUFFALO, FALL 1977<br>Intro to Computing (CS 113)<br><br>... KOVACS, M.<br>&#9608;&#9608;&#9608;&#9608;&#9608;, &#9608;&#9608;&#9608;&#9608;&#9608;<br>KRAUSE, D.<br>... AMBERG, L.<br>&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;, W.<br>ANDERS, J.<br><br><small>two names have been removed so neatly the list closed up around them.</small></div>
+    </div>`);
+  }
+
+  /* ---------------- the game in the room: better every night ---------------- */
+  const VERS = {
+    2: { mode: 'apple', moves: { cling: false, shield: false, jump: false }, len: 50, label: 'v1.0  APPLE ][', p2: false },
+    3: { mode: 'apple', moves: { cling: true, shield: false, jump: true }, len: 55, label: 'v1.1  APPLE ][ (the disk was warm)', p2: false },
+    4: { mode: 'nes', moves: { cling: true, shield: true, jump: true }, len: 60, label: 'v2.0  8-BIT', p2: 'ghost' },
+    5: { mode: 'nes', moves: { cling: true, shield: true, jump: true }, len: 60, label: 'v2.1  8-BIT + 2P', p2: true },
+    6: { mode: 'arcade', moves: { cling: true, shield: true, jump: true }, len: 65, label: 'v3.0  16-BIT', p2: true, rear: true },
+  };
+  function motelGame(n) {
+    const v = VERS[n]; if (!v) return null;
+    const script = [[0, a => { a.banner('RAPTURE RAIDERS  ' + v.label.split('  ')[0], 2400); a.say(n === 2 ? 'Only the feathers. Just the one button.' : n === 3 ? 'It let me hold on tonight. It hadn\'t, last night.' : n === 4 ? 'Colours. Eight bits. An Apple can\'t do this. It did this.' : n === 5 ? 'Player 2 was already in when I pressed start.' : 'Sixteen bits. It is beautiful. The room is so small.', 4200); }]];
+    for (let t = 3; t < v.len - 6; t += 2.2) script.push([t, a => { a.cherub(null, { red: Math.random() < .3 }); if (t > 15 && Math.random() < .5) a.cherub(null); }]);
+    if (v.moves.cling) for (let t = 6; t < v.len - 10; t += 11) script.push([t, a => a.carrier({ hp: 34 })]);
+    for (let t = 18; t < v.len - 8; t += 14) script.push([t, a => a.ophan()]);
+    if (n >= 5) script.push([v.len * .5, a => a.seraph()]);
+    if (v.rear) script.push([22, a => a.rear(16, { say: 'It turned around. It looked behind us. Like the back window of the car.' })]);
+    if (v.p2 === 'ghost') script.push([20, a => { a.S.flags.p2label = '2P'; a.say('2P is counting up. Nobody is holding the other controller.', 4000); }]);
+    script.push([v.len - 4, a => { a.banner(n < 6 ? 'TO BE CONTINUED' : 'SEE YOU TOMORROW, ANDY', 3000, '#f878f8'); }]);
+    script.push([v.len, a => a.end({ done: true })]);
+    return { mode: v.mode, music: v.mode === 'arcade' ? 'arcade' : 'nes', moves: v.moves, p2: !!v.p2 && v.p2 !== 'ghost', noDeath: true, credits: 99, script,
+      help: v.moves.cling ? undefined : 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>P</b> pause<br>that is all it does. tonight.' };
+  }
+
+  /* ---------------- dreams. you can see them only if you skip the pills. ---------------- */
+  const DREAMS = [
+    { bg: ['falls', { clip: 'up', rate: .6, freak: .9 }], soft: 'water. a lot of water. going the wrong way.', lines: ['I am at the rail and the falls are going up.', 'All of it, the whole river, lifting off the rocks into the white.', 'A red coat is folded on the rail. It is very small. It is dry.', 'Somebody behind me says, "You\'re on my side, Andy." I don\'t turn around. In the dream you never turn around.'] },
+    { bg: ['motel', { lvl: 0, dark: true }], soft: 'a hallway. doors.', lines: ['A motel hallway with no end. Every door is 12.', 'Behind one of them, two kids are playing a game and laughing at the same time, the way you only laugh with a sibling.', 'I knock. The laughing stops. The game keeps going.', 'A man\'s voice on the other side, very gentle: "Is it your turn?"'] },
+    { bg: ['video', { src: 'assets/found/video/road_rear_2.webm', pixAt: 4, pixDur: 6, tint: 'rgba(255,160,60,.12)' }], soft: 'the back seat. the road.', lines: ['The back seat of the wagon. Vinyl hot on the backs of my legs. Dad\'s mustache in the mirror.', 'The seat next to me is warm. There is a dent in it.', 'The license plate on the car behind us says <b>030678</b>. It follows us the whole way home.', 'The road out the back window turns into squares. Then it\'s a game. Then I\'m the one driving away.'] },
+    { bg: ['static', { bright: 50, roll: true }], soft: 'an arcade. dark.', lines: ['An arcade where every cabinet is black.', 'On every screen: this motel room, from above. A man on a cot, typing.', 'He looks up at the ceiling. He looks right at me.', 'I put a quarter in so he won\'t be alone.'] },
+    { bg: ['gold', {}], soft: 'light. a cup.', lines: ['The tall men are standing in the white with a cup.', 'They are not unkind. That is the worst part. They are so patient.', '"Drink," the nearest one says, "and you will stop being so tired."', 'In his other hand he is holding my pill bottle.'] },
+    { bg: ['tv', {}], soft: 'my girls. a TV.', lines: ['My daughters are on the floor in front of a television in a room I have never been in.', 'Mae has the first controller. The second controller is moving by itself.', 'Junie says, "She says you can have a turn after."', 'I try to say don\'t finish it. My mouth is full of milk.'] },
+  ];
+  async function pills(n) {
+    const V = TW.VN;
+    V.clear(); V.bg('motel', { lvl: n - 1, dark: true, apple: n > 1, tvOn: false });
+    const left = 30;
+    V.add('rx', TW.ART.doc({ head: 'FALLS PHARMACY &middot; Rx 0603781', width: 250, body: `HANSON, ANDREW J.<br><b>HALOPERIDOL 5 MG</b><br>TAKE ONE (1) TABLET BY MOUTH AT BEDTIME<br>QTY: ${left} &nbsp; REFILLS: &infin;<br><br><span style="color:#a00;font-weight:bold">DON'T FORGET YOUR PILLS.</span><br><span class="hand">${n === 1 ? 'I didn\'t bring these.' : n < 5 ? 'still 30.' : 'still 30. it was always 30.'}</span>` }), { x: 34, y: 18, r: -3, tape: true });
+    await V.say(n === 1 ? 'There is a bottle on the nightstand with my name on it. My dose. My pharmacy\'s label, except the pharmacy is in Niagara Falls.' : 'The bottle. Thirty pills. There are always thirty.');
+    const c = await V.choose(['Take your pills.', 'Not tonight.']);
+    V.remove('rx'); const D = DREAMS[(n - 1) % DREAMS.length];
+    if (c === 0) {
+      AU.sfx('click'); TW.save.set('took', (TW.save.get('took') || 0) + 1);
+      await V.say('I took one. Then I lay down and the room got soft at the edges.', {});
+      V.fx('blur', 4000); V.bg(D.bg[0], D.bg[1]);
+      await V.say(D.soft, { style: 'nightmare', center: true });
+      await V.say('...it was fine. I didn\'t mind.', { style: 'nightmare', center: true });
+      V.unfx();
+    } else {
+      TW.save.set('skipped', (TW.save.get('skipped') || 0) + 1);
+      await V.say('Not tonight. I want to see.');
+      V.bg(D.bg[0], D.bg[1]); AU.setDrone(.9); V.fx('breathe');
+      for (const l of D.lines) await V.say(l, { style: 'nightmare', center: true });
+      V.unfx(); V.bg('motel', { lvl: n - 1, dark: true, apple: n > 1, tvOn: false });
+      await V.say('In the morning there were thirty pills in the bottle and a taste in my mouth like I had taken one anyway.');
+    }
+    V.bg('black');
+    await V.say('Don\'t forget your pills.', { style: 'nightmare', center: true, auto: 1600 });
+  }
+
+  /* the television: there is always a tape in the VCR. home movies of a family that is not his. or is. */
+  const F = 'assets/found/video/';
+  const TAPES = [
+    [F + 'falls_railing_home.webm', 'A tape was already in the VCR. Handwritten label: <i>FALLS 78</i>. A family at the railing, all backs, all silhouettes. I counted them. I counted them again.', 'Four. Then three. The tape didn\'t skip. I would have heard it skip.'],
+    [F + 'birthday_cake.webm', 'Label: <i>ANDY 8</i>. A dark room. A cake. Kids leaning in around it, half in the dark. Somebody small at the end of the table is clapping a beat behind everyone else.'],
+    ['assets/video/falls_crowd.webm', 'Label: <i>MAID OF THE MIST</i>. A crowd in blue ponchos at the bottom of the falls. Every one of them has their hood up. Nobody is looking at the water. They are all looking up.'],
+    [F + 'garage_child.webm', 'Label, in a woman\'s handwriting: <i>PETEY \u2014 GARAGE \u2014 DO NOT TAPE OVER</i>. A little boy in front of big garage doors. Behind the doors something is humming, like a computer, years before there should be one.'],
+    [F + 'field_lone_child.webm', 'No label. A field of flowers. Very far away, a child by herself. The camera zooms toward her for a long time and never gets any closer.'],
+    [F + 'motel_dusk_1.webm', 'Label: <i>RM 12</i>. A motel at dusk, filmed from the parking lot. One window is lit white. It\'s this one. Someone is filming my window right now.'],
+    [F + 'dusk_silhouette.webm', 'Label: <i>2P</i>. A boy against a grey sky, not moving. It\'s me. I know it\'s me because of how I\'m standing: like I\'m waiting for someone to catch up.'],
+  ];
+  async function tape(n) {
+    const V = TW.VN, list = (TW.Motel.TAPES || TAPES), t = list[(n - 1) % list.length];
+    AU.sfx('click'); await sleep(200); AU.sfx('tvoff');
+    V.bg('video', { src: t[0], tint: 'rgba(40,60,90,.28)', pixAt: n >= 5 ? 5 : null, pixDur: 8 }); V.fx('dim');
+    await V.say(t[1]);
+    if (t[2]) await V.say(t[2]);
+    V.unfx(); V.bg('motel', { lvl: n - 1, apple: n > 1 });
+  }
+
+  /* ---------------- a night ---------------- */
+  const INTRO = [
+    'I don\'t remember checking in. I remember the key: a green plastic diamond that says FALLS VIEW MOTOR INN, ROOM 12. I remember thinking the girls would love the hot tub. The girls are not here.',
+    'I woke up in Room 12 again. It is not the same room. I wrote that down so I would know I noticed.',
+    'Room 12. Smaller. The painting of the falls is the same size. That is how I can tell.',
+    'There are roaches now. I counted the beds before I counted anything else. One.',
+    'I asked myself the question tonight, out loud, so it would be real: is this a place you go after? Nobody answered. The ice machine answered.',
+    'I can touch both walls. The window is the same size. It is the biggest thing in the room now.',
+    'I know this room. I am ten years old in this room. Two beds. One is made. One is still warm.',
+  ];
+  const SPOTS = (n, G) => [
+    { k: 'window', r: G.win, label: 'the window', fn: async () => { AU.sfx('whine'); TW.VN.fx('invert', 120); await TW.VN.say(['White. Not fog. Not snow. Light, the way light is in a photograph that is all overexposed. It is warm against my palm.', 'I pressed my face to it and tried to see the parking lot. There was a shape at the very edge of the white. Tall. Very still. Then just white.', 'The white is closer to the glass tonight.', 'I wrote HELP backward on the glass with my finger. In the morning someone had written it forward on the other side.', 'I don\'t go near it anymore.', 'If I stand very close it feels like being looked at by something enormous and kind.', 'It is morning out there. It is June 3rd out there. I can hear the falls.'][n - 1]); } },
+    { k: 'door', r: G.door, label: 'the door', fn: async () => { AU.sfx('knock'); await TW.VN.say(['Locked. Deadbolt. And the chain is on, from the inside. I did not put the chain on. I keep taking it off. I turn around and it\'s on.', 'Chain\'s on. Light under the door. A shadow in the light, two feet, standing there.', 'I asked through the door who was there. A man said, "Housekeeping," in a voice like someone reading the word off a card.', 'The chain is shorter. I swear the chain is shorter.', 'I don\'t try the door anymore. The shadow underneath doesn\'t move anymore either.', 'The door is the same size. The room is not. The door is almost the whole wall.', 'Dad\'s voice on the other side: "Andy, are you two up?" Two.'][n - 1]); } },
+    { k: 'fridge', r: G.fridge, label: 'the mini fridge', fn: async () => { await fridge(n); await TW.VN.say(n === 1 ? 'Two cartons of milk. The kind with the missing kids on the side. I don\'t want to look at the side.' : 'Milk. Ice cold. The fridge isn\'t plugged in.'); } },
+    { k: 'drawer', r: G.stand, label: 'the nightstand drawer', fn: async () => { await bible(); await TW.VN.say(n === 1 ? 'A Gideon Bible. King James. It fell open to the Psalms. Somebody wrote in the front cover.' : 'The Bible. The handwriting inside the cover is a little more like mine every night.'); } },
+    { k: 'laptop', r: G.bed, label: 'my laptop', fn: async () => { await desktop(n); await TW.VN.say(n === 1 ? 'The motel Wi-Fi works. Only one site loads. The board. My draft is open. I don\'t remember starting it.' : 'The draft is longer than I left it.'); } },
+    { k: 'tv', r: G.tv, label: 'the television', fn: async () => { await tape(n); } },
+    ...(G.R.bath !== 'none' ? [{ k: 'bath', r: G.bath, label: 'the bathroom', fn: async () => { await TW.VN.say({ tub: n === 7 ? 'The tub has two rubber ducks in it. One is mine.' : 'The hot tub is running. I did not turn it on. The water is warm and smells like the falls.', shower: 'The shower curtain moved when I came in, like someone had just stepped out from behind it.', toilet: 'The mirror over the sink is painted over. White.' }[G.R.bath]); } }] : []),
+  ];
+
+  async function night(n, page) {
+    const V = TW.VN, G = geo(n - 1);
+    await V.chapter('NIGHT ' + n, 'Falls View Motor Inn', ROOMS[n - 1].name + ' \u2014 ' + ['two kings, hot tub', 'two queens, shower', 'one double', 'one single', 'one cot', 'one mattress', 'two twins'][n - 1]);
+    V.clear(); V.bg('motel', { lvl: n - 1, apple: n > 1 }); AU.setDrone(.35 + n * .07); AU.stopMusic(1);
+    await V.say(INTRO[n - 1]);
+    await V.say(ROOMS[n - 1].desc);
+    const sp = SPOTS(n, G).map(s => Object.assign(pct(s.r), { label: s.label, fn: s.fn, cls: 'motel' }));
+    await V.hotspots(sp, Math.min(sp.length, n === 1 ? 4 : 2));
+    await V.say(n === 1 ? 'So I did the only thing I could think of. I sat on the bed and opened the laptop and I started writing it down. All of it. From the beginning.' : 'I opened the laptop and kept writing.');
+    await page();
+    // back in the room
+    V.show('novel'); V.clear(); V.bg('motel', { lvl: n - 1, apple: n > 1, dark: true });
+    if (n === 1) {
+      AU.sfx('knock'); await sleep(500); AU.sfx('knock');
+      await V.say('Something slid under the door. A manila envelope, the old kind with the red string you wind around the button.');
+      V.add('env', TW.ART.doc({ head: 'INTEROFFICE', width: 240, body: 'TO: <b>ANDY</b> &nbsp; RM 12<br>FROM: <s>LADDERTOP</s><br>DEPT: 2P<br><br><span class="hand">you dropped this</span>' }), { x: 8, y: 12, r: -6, tape: false, sfx: 'thump' });
+      await V.say('Inside was a five-and-a-quarter-inch floppy disk. A typed label. A little angel drawn on it in ballpoint.');
+      V.add('fl', TW.ART.floppy({ title: 'RAPTURE RAIDERS', sub: 'APPLE ][  48K  (c) 1978 LTS', w: 240, note: 'legit copy' }), { x: 52, y: 10, r: 5 });
+      await V.say('A legit copy. Not a bootleg, not a story on a message board. The real thing. Somebody in this motel knows my name.');
+      await V.say('When I looked up there was an Apple ][ hooked up to the television. I want to tell you it was there all along. I don\'t think it was there all along.');
+    } else if (VERS[n]) {
+      await V.say(['', '', 'The disk was in the drive when I came back from the bathroom. The light was on. It wanted me to play.', 'I played. I wasn\'t going to.', 'The game was better tonight. It has no right to be better. It is a disk. It cannot get better.', 'The second controller was plugged in. I only brought one.', 'I played it again. It doesn\'t look like an Apple game anymore. It doesn\'t look like anything that could run in this room.'][n]);
+      await TW.STORY.game(motelGame(n));
+      V.clear(); V.bg('motel', { lvl: n - 1, apple: true, dark: true });
+      await V.say(['', '', 'Just feathers and that little sound. I died a lot. I kept putting in a quarter that isn\'t there.', 'When I held onto the ship it gave me a gun. I don\'t remember the gun on the Apple. I remember it on the arcade.', 'Colours I have never seen a television make. The room got colder while I played.', 'She played well. She always played well.', 'When I looked up from the screen the room had gotten smaller. I watched it happen. The paneling slid.'][n]);
+    }
+    await pills(n);
+  }
+
+  /* the long drive home, seen out of the way-back. real road, real film. then it forgets it is real. */
+  async function roadtrip() {
+    const V = TW.VN;
+    V.clear(); V.bg('video', { src: 'assets/found/video/road_rear_1.webm', pixAt: 7, pixDur: 6, tint: 'rgba(255,170,80,.12)' }); AU.setDrone(.5); AU.music('lullaby', { vol: .3, slow: 1.3 });
+    await V.say('Eight hours in the way-back, facing backward, watching the road come out from under us and go away.');
+    await V.say('Facing backward you only ever see what you are leaving.');
+    await V.say('Somewhere in Pennsylvania the road started to come apart into squares.', { auto: 2600 });
+    await sleep(4200);
+    await V.say('And then it was the game. The rear view. The part the hardware couldn\'t do.', { auto: 1800 });
+    AU.stopMusic(.5);
+    await TW.STORY.game({ mode: 'nes', noDeath: true, credits: 99, music: 'nes', moves: { cling: false },
+      help: 'ARROWS steer &nbsp; <b>Z</b> fire<br>don\'t leave her behind',
+      script: [[0, a => a.rear(20, { say: 'DON\'T LEAVE TABBY BEHIND' })], [10, a => a.say('Something small and pink was in the road behind us, getting smaller.', 4000)], [21, a => a.end({})]] });
+  }
+
+  TW.Motel = { TAPES, roadtrip, draw, geo, night, motelGame, bible, fridge, desktop, lookup, loadKJV };
+})();

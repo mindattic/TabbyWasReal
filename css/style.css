@@ -225,3 +225,79 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
   .post .who { width: auto; border-right: none; border-bottom: 1px solid #aaa; }
   #choices button { min-width: 80vw; }
 }
+
+/* the glass of the cabinet: the room behind you, faintly */
+#reflect { position: absolute; display: none; pointer-events: none; mix-blend-mode: screen; filter: blur(1.6px) contrast(1.1); opacity: .1;
+  transform: scaleX(-1); border-radius: inherit; z-index: 2; }
+#cab.nes #reflect { border-radius: 22px / 28px; }
+
+/* ---------- motel overlays: drawer, fridge, laptop ---------- */
+.ovl { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.72); opacity: 0; transition: opacity .4s; }
+.ovl.on { opacity: 1; }
+.ovl-win { position: relative; max-width: 92vw; max-height: 88vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 80px #000; }
+.ovl-x { position: absolute; top: 6px; right: 8px; z-index: 3; font: 12px "Courier New", monospace; background: #222; color: #ddd; border: 1px solid #555; padding: 3px 10px; cursor: pointer; }
+.hot.motel { outline: 1px dashed rgba(255,255,255,.0); }
+.hot.motel:hover { outline-color: rgba(255,255,255,.35); }
+
+/* the Gideon Bible */
+.ovl.bible .ovl-win { width: 640px; height: 82vh; background: #f1ead6; color: #1c140c; font-family: Georgia, "Times New Roman", serif; border: 14px solid #5a1a14; }
+.bib-head { text-align: center; letter-spacing: .3em; padding: 12px 0 6px; font-weight: bold; border-bottom: 1px solid #b9a77f; }
+.bib-head small { letter-spacing: .1em; font-weight: normal; font-style: italic; }
+.bib-nav { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #b9a77f; font: 12px Georgia, serif; }
+.bib-nav select, .bib-nav input, .bib-nav button { font: 12px Georgia, serif; background: #fbf6e7; border: 1px solid #a8956a; color: #1c140c; }
+.bib-nav input { flex: 1; }
+.bib-text { flex: 1; overflow-y: auto; padding: 10px 28px 30px; column-count: 2; column-gap: 26px; column-rule: 1px solid #c9b88e; font-size: 13px; line-height: 1.45; text-align: justify; }
+.bib-text h3 { column-span: all; text-align: center; font-size: 14px; letter-spacing: .2em; margin: 6px 0 10px; }
+.bib-text p { margin: 0 0 3px; } .bib-text sup { font-size: 8px; color: #7a2a1a; }
+.bib-text p.hv { background: rgba(160,40,20,.12); }
+.bib-text mark { background: #1c140c; color: #f1ead6; padding: 0 2px; }
+.bib-none { column-span: all; color: #8a1a10; font-style: italic; text-align: center; }
+.bib-fly { padding: 8px 14px; font: 12px "Segoe Print", "Comic Sans MS", cursive; color: #22306a; background: #e8dfc4; border-top: 1px solid #b9a77f; }
+
+/* the fridge */
+.ovl.fridge .ovl-win { background: #cfd6d4; padding: 26px 30px 16px; border: 8px solid #e8e4da; border-radius: 6px; }
+.fr-in { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: flex-end; }
+.carton { display: flex; gap: 3px; perspective: 600px; }
+.carton > div { width: 120px; height: 190px; padding: 8px; font: 11px/1.25 "Arial Narrow", Arial, sans-serif; text-align: center; box-shadow: inset 0 0 12px rgba(0,0,0,.15); }
+.ct-front { background: #f4f1e8; color: #1a4a9a; font-weight: bold; font-size: 18px; border-top: 22px solid #1a4a9a; }
+.ct-front b { font-size: 30px; display: block; } .ct-front small { display: block; font-size: 9px; color: #444; margin-top: 20px; }
+.ct-side { background: #f4f1e8; color: #222; border-top: 22px solid #1a4a9a; }
+.ct-side b { color: #b00; font-size: 15px; letter-spacing: .1em; }
+.ct-sil { width: 60px; height: 72px; margin: 4px auto; background: radial-gradient(circle at 50% 34%, #9a9a9a 0 14px, transparent 15px), linear-gradient(#9a9a9a, #9a9a9a) 50% 100%/44px 26px no-repeat, #d4d0c4; filter: blur(.6px); }
+.ct-back { background: #f4f1e8; color: #222; font: 12px/1.5 Georgia, serif; font-style: italic; border-top: 22px solid #1a4a9a; display: flex; align-items: center; justify-content: center; }
+.fr-cap { width: 100%; text-align: center; font: 13px Georgia, serif; color: #333; margin: 14px 0 0; font-style: italic; }
+
+/* the laptop */
+.ovl.desk .ovl-win { width: 860px; height: 78vh; background: linear-gradient(160deg, #3a6a8a, #1a2a3a); border: 18px solid #1a1a1a; border-radius: 12px 12px 4px 4px; font: 12px -apple-system, "Segoe UI", sans-serif; color: #fff; }
+.dk-bar { background: rgba(240,240,240,.92); color: #111; padding: 3px 10px; font-size: 12px; }
+.dk-clock { float: right; margin-right: 56px; }
+.dk-icons { display: flex; flex-direction: column; flex-wrap: wrap; gap: 14px; padding: 18px; height: 100%; align-content: flex-start; }
+.dk-ic { width: 88px; text-align: center; cursor: pointer; }
+.dk-ic i { display: block; width: 44px; height: 52px; margin: 0 auto 4px; background: #f4f4f4; clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%); }
+.dk-ic.zip i { background: repeating-linear-gradient(#e8c85a 0 6px, #cfae3a 6px 9px); }
+.dk-ic.zip.unlocked i, .dk-ic.dir.unlocked i { filter: hue-rotate(90deg); }
+.dk-ic.dir i { width: 54px; height: 42px; margin-top: 10px; background: #6ab0e8; clip-path: polygon(0 12%, 40% 12%, 48% 0, 100% 0, 100% 100%, 0 100%); }
+.dk-ic.trash i { width: 38px; background: #aab; clip-path: polygon(10% 10%, 90% 10%, 80% 100%, 20% 100%); }
+.dk-ic span { text-shadow: 0 1px 2px #000; word-break: break-all; }
+.dk-ic:hover span { background: #2a6adf; }
+.dk-win { position: absolute; left: 130px; right: 30px; top: 46px; bottom: 26px; background: #f7f7f7; color: #111; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.6); border-radius: 6px; overflow: hidden; }
+.dk-win.hidden { display: none; }
+.dk-title { background: linear-gradient(#eee, #d8d8d8); text-align: center; padding: 4px; font-weight: bold; border-bottom: 1px solid #aaa; }
+.dk-body { flex: 1; overflow: auto; padding: 14px 18px; }
+.dk-body pre { font: 13px/1.5 Menlo, Consolas, monospace; white-space: pre-wrap; margin: 0; }
+.dk-pw { font: 14px monospace; padding: 4px; width: 200px; } .dk-ok { margin-left: 6px; }
+.dk-msg { color: #8a1a10; font-style: italic; }
+.gal { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; padding: 10px; background: #2a241c; }
+.ph70 { margin: 0; width: 230px; background: #f3eee0; padding: 9px 9px 26px; transform: rotate(var(--r)); box-shadow: 0 6px 16px rgba(0,0,0,.6); }
+.ph70-im { position: relative; overflow: hidden; height: 170px; }
+.ph70-im img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.35) saturate(.85) contrast(.9) brightness(1.04) blur(.3px); }
+.ph70-im::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, transparent 50%, rgba(60,30,0,.35)), linear-gradient(120deg, rgba(255,120,40,.18), transparent 40%); mix-blend-mode: multiply; }
+.ph70-date { position: absolute; right: 8px; bottom: 6px; color: #ff8a1a; font: bold 13px "Courier New", monospace; text-shadow: 0 0 3px rgba(255,80,0,.8); letter-spacing: .05em; }
+.ph70-tall { position: absolute; left: var(--x); bottom: 12%; width: calc(9px * var(--s)); height: calc(70px * var(--s)); background: radial-gradient(circle at 50% 6%, #0c0c10 0 calc(4px * var(--s)), transparent calc(4.5px * var(--s))), linear-gradient(#0c0c10, #0c0c10) 50% 100%/80% 86% no-repeat; opacity: .78; filter: blur(.7px); }
+.ph70 figcaption { font: 13px "Segoe Print", "Comic Sans MS", cursive; color: #2a2a6a; margin-top: 6px; }
+.gar { display: flex; flex-wrap: wrap; gap: 18px; }
+.g-doc { flex: 1 1 340px; background: #f4efdf; border: 1px solid #c9bd98; padding: 14px; font: 13px/1.5 "Courier New", monospace; box-shadow: 2px 3px 8px rgba(0,0,0,.25); }
+.g-doc.letter { font: 14px/1.6 Georgia, serif; font-style: italic; background: #f7f3e6 repeating-linear-gradient(transparent 0 21px, #c8d4e0 21px 22px); }
+.g-doc.census { background: #e6e9df; }
+.realph .ph70.solo { width: auto; transform: none; }
+.realph .realimg { display: block; filter: sepia(.3) saturate(.85) contrast(.92) blur(.25px); }

@@ -108,11 +108,34 @@ TW.Raiders = (() => {
        opts.p2: true for Tabby
        opts.onEnd(result)
      ===================================================================== */
+  /* Apple ][ hi-res: six colours, pixels in pairs, colour that bleeds sideways. Everything renders as the
+     8-bit game and is then crushed down to what a 1977 machine could show. */
+  const APAL = [[0, 0, 0], [255, 255, 255], [20, 245, 60], [255, 68, 253], [255, 106, 60], [20, 207, 255]];
+  function appleize(g, W, H, t) {
+    const im = g.getImageData(0, 0, W, H), d = im.data;
+    for (let y = 0; y < H; y++) {
+      const blank = (y & 1) && (y % 4 === 3);
+      for (let x = 0; x < W; x += 2) {
+        const i = (y * W + x) * 4;
+        let r = (d[i] + d[i + 4]) >> 1, gg = (d[i + 1] + d[i + 5]) >> 1, b = (d[i + 2] + d[i + 6]) >> 1;
+        const lum = r * .3 + gg * .59 + b * .11;
+        let c;
+        if (lum < 40) c = APAL[0]; else if (lum > 200 && Math.max(r, gg, b) - Math.min(r, gg, b) < 60) c = APAL[1];
+        else { let best = 1e9; c = APAL[2]; for (let k = 2; k < 6; k++) { const q = APAL[k], e = (q[0] - r) ** 2 + (q[1] - gg) ** 2 + (q[2] - b) ** 2; if (e < best) { best = e; c = q; } } }
+        const f = blank ? .55 : 1;
+        for (const o of [0, 4]) { d[i + o] = c[0] * f; d[i + o + 1] = c[1] * f; d[i + o + 2] = c[2] * f; }
+      }
+    }
+    g.putImageData(im, 0, 0);
+  }
+
   function create(canvas, opts) {
-    const mode = opts.mode;
+    const apple = opts.mode === 'apple';
+    const mode = apple ? 'nes' : opts.mode;
+    const moves = Object.assign({ cling: true, shield: true, jump: true }, opts.moves || {});
     const W = mode === 'nes' ? 256 : 240, H = mode === 'nes' ? 240 : 320;
     canvas.width = W; canvas.height = H;
-    const g = canvas.getContext('2d'); g.imageSmoothingEnabled = false;
+    const g = canvas.getContext('2d', { willReadFrequently: opts.mode === 'apple' }); g.imageSmoothingEnabled = false;
     fit();
     function fit() {
       const sc = Math.max(1, Math.min((innerWidth - 80) / W, (innerHeight - 170) / H));
@@ -160,7 +183,7 @@ TW.Raiders = (() => {
         S.carriers.push(c); return c;
       },
       throne(o = {}) {
-        S.enemies.push({ kind: 'throne', x: W / 2, y: -60, vy: .3, vx: 0, hp: o.hp || 420, max: o.hp || 420, t: 0, w: 90, h: 60, fire: 50, stop: 64, score: 50000, phase: 0 });
+        S.enemies.push({ kind: 'throne', x: W / 2, y: -60, vy: .3, vx: 0, hp: o.hp || 900, max: o.hp || 900, t: 0, w: 90, h: 60, fire: 50, stop: 64, score: 50000, phase: 0 });
         S.flags.boss = true;
       },
       say(text, ms = 3000) { S.caption = text; caption.innerHTML = text; clearTimeout(S._ct); if (ms) S._ct = setTimeout(() => { if (S.caption === text) { caption.innerHTML = ''; S.caption = ''; } }, ms); },
@@ -223,7 +246,7 @@ TW.Raiders = (() => {
     }
     function shieldTick(p, inp, dt) {
       // the halo: limited invulnerability
-      if (inp.shield && !p.broken && p.shield > 0) { if (!p.shielding) AU.sfx('shield'); p.shielding = true; p.shield -= 55 * dt; if (p.shield <= 0) { p.shield = 0; p.broken = true; p.shielding = false; } }
+      if (inp.shield && moves.shield && !p.broken && p.shield > 0) { if (!p.shielding) AU.sfx('shield'); p.shielding = true; p.shield -= 55 * dt; if (p.shield <= 0) { p.shield = 0; p.broken = true; p.shielding = false; } }
       else { p.shielding = false; p.shield = Math.min(100, p.shield + 14 * dt); if (p.broken && p.shield > 35) p.broken = false; }
     }
 
@@ -243,7 +266,7 @@ TW.Raiders = (() => {
           p.cx = clamp(p.cx + mx * spd, -c.w / 2 - 4, c.w / 2 + 4);
           p.cy = clamp(p.cy + my * spd, -c.h / 2 + 4, c.h / 2 - 4);
           p.x = c.x + p.cx; p.y = c.y + p.cy;
-          if (inp.jump) {
+          if (inp.jump && (moves.jump || c.crit)) {
             p.cling = null; p.jumpCool = .45;
             p.vx = (p.cx < 0 ? -1 : 1) * 3.4; p.vy = -1.2;
             AU.sfx('jump');
@@ -251,9 +274,11 @@ TW.Raiders = (() => {
         }
       }
       if (!p.cling) {
-        p.vx = p.vx * .8 + mx * spd * .2 * 5; p.vy = p.vy * .8 + my * spd * .2 * 5;
-        p.x = clamp(p.x + p.vx, 8, W - 8); p.y = clamp(p.y + p.vy, S.horizon * .4 + 10, H - 10);
-        if (p.jumpCool <= 0) for (const c of S.carriers) {
+        // crisp 8-way flight: no drift. only a jump off a hull carries momentum, and it bleeds off fast.
+        const n = mx && my ? .7071 : 1, fs = p.isP2 ? 1.9 : (inp.fire ? 2.05 : 2.45);
+        p.vx *= .82; p.vy *= .82;
+        p.x = clamp(p.x + mx * fs * n + p.vx, 8, W - 8); p.y = clamp(p.y + my * fs * n + p.vy, S.horizon * .4 + 10, H - 10);
+        if (p.jumpCool <= 0 && moves.cling) for (const c of S.carriers) {
           if (c.dead || c.crit > 1.4) continue;
           if (Math.abs(p.x - c.x) < c.w / 2 + 5 && Math.abs(p.y - c.y) < c.h / 2) {
             p.cling = c; p.cx = clamp(p.x - c.x, -c.w / 2 - 4, c.w / 2 + 4); p.cy = clamp(p.y - c.y, -c.h / 2 + 4, c.h / 2 - 4);
@@ -264,15 +289,25 @@ TW.Raiders = (() => {
       // weapons: rapid-fire cannon only while clinging
       if (inp.fire && p.cool <= 0 && S.control > .5 && !(S.flags.noFire)) {
         if (p.cling) {
-          p.cool = .05;
-          S.shots.push({ x: p.x - 3, y: p.y - 8, vx: -.3, vy: -7, dmg: 1.4, kind: 'can', p2: p.isP2 });
-          S.shots.push({ x: p.x + 3, y: p.y - 8, vx: .3, vy: -7, dmg: 1.4, kind: 'can', p2: p.isP2 });
-          if (S.frame % 3 === 0) S.shots.push({ x: p.x, y: p.y - 8, vx: (Math.random() - .5) * 2, vy: -6.5, dmg: 1, kind: 'can', p2: p.isP2 });
-          if (!p.isP2) AU.sfx('cannon');
+          // the hull turret: a whirling fan that leans toward whatever is nearest. it never runs dry.
+          p.cool = .034;
+          let want = -Math.PI / 2, best = 1e9;
+          for (const e of S.enemies) { if (e.dead || e.y > p.y) continue; const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < best) { best = d; want = Math.atan2(e.y - p.y, e.x - p.x); } }
+          want = clamp(want, -Math.PI / 2 - 1.15, -Math.PI / 2 + 1.15);
+          p.aim = p.aim == null ? -Math.PI / 2 : p.aim + (want - p.aim) * .18;
+          p.sweep = (p.sweep || 0) + .55;
+          const fan = .62, n = 5, wob = Math.sin(p.sweep) * .16;
+          for (let i = 0; i < n; i++) {
+            const a = p.aim + wob + (i - (n - 1) / 2) * (fan / (n - 1)) * (1 + .5 * Math.abs(Math.sin(p.sweep * .37)));
+            const bx = p.x + Math.cos(p.aim) * 9, by = p.y + Math.sin(p.aim) * 9;
+            S.shots.push({ x: bx, y: by, vx: Math.cos(a) * 7.5, vy: Math.sin(a) * 7.5, dmg: .9, kind: 'can', p2: p.isP2 });
+          }
+          p.muzzle = 2;
+          if (!p.isP2 && (S.frame & 1)) AU.sfx('cannon');
         } else {
-          p.cool = .26;
-          S.shots.push({ x: p.x, y: p.y - 6, vx: 0, vy: -4.5, dmg: .8, kind: 'feather', p2: p.isP2 });
-          if (!p.isP2) AU.sfx('feather');
+          p.cool = .12;
+          for (const [vx, ox] of [[-.9, -4], [0, 0], [.9, 4]]) S.shots.push({ x: p.x + ox, y: p.y - 6, vx, vy: -6.2, dmg: .55, kind: 'feather', p2: p.isP2 });
+          if (!p.isP2 && (S.frame % 3 === 0)) AU.sfx('feather');
         }
       }
     }
@@ -507,7 +542,7 @@ TW.Raiders = (() => {
           }
         }
       }
-      S.shots = S.shots.filter(s => !s.dead && s.y > -10 && s.x > -10 && s.x < W + 10);
+      S.shots = S.shots.filter(s => !s.dead && s.y > -10 && s.y < H + 10 && s.x > -10 && s.x < W + 10);
       S.enemies = S.enemies.filter(e => !e.dead && e.y < H + 40);
 
       // enemy bullets: aimed at you, landing on the ship that holds you
@@ -571,7 +606,11 @@ TW.Raiders = (() => {
       for (const e of S.enemies) drawEnemy(e);
       // shots
       for (const s of S.shots) {
-        if (s.kind === 'can') { g.fillStyle = s.p2 ? '#fcc4fc' : '#fcfcfc'; g.fillRect(s.x - 1, s.y - 4, 2, 7); g.fillStyle = s.p2 ? '#f878f8' : '#3cbcfc'; g.fillRect(s.x - 1, s.y + 2, 2, 2); }
+        if (s.kind === 'can') {
+          const l = 1 / Math.hypot(s.vx, s.vy);
+          g.strokeStyle = s.p2 ? '#f878f8' : '#3cbcfc'; g.lineWidth = 3; g.beginPath(); g.moveTo(s.x - s.vx * l * 7, s.y - s.vy * l * 7); g.lineTo(s.x, s.y); g.stroke();
+          g.strokeStyle = s.p2 ? '#fcc4fc' : '#fcfcfc'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(s.x - s.vx * l * 5, s.y - s.vy * l * 5); g.lineTo(s.x + s.vx * l * 2, s.y + s.vy * l * 2); g.stroke();
+        }
         else { g.fillStyle = '#fcfcfc'; g.fillRect(s.x - 1, s.y - 3, 3, 5); g.fillStyle = '#bcbcbc'; g.fillRect(s.x - 2, s.y, 1, 3); g.fillRect(s.x + 2, s.y, 1, 3); }
       }
       // players
@@ -591,6 +630,7 @@ TW.Raiders = (() => {
       post();
     }
     function post() {
+      if (apple) appleize(g, W, H, S.t);
       if (opts.onDraw) opts.onDraw(API, g);
       if (!S.hideHud) drawHud();
       if (S.banner && S.t < S.banner.until) {
@@ -620,9 +660,11 @@ TW.Raiders = (() => {
       for (let i = 0; i < Math.max(0, S.lives); i++) { g.fillStyle = '#fcfcfc'; g.fillRect(4 + i * 9, H - 9, 3, 2); g.fillRect(8 + i * 9, H - 9, 3, 2); g.fillRect(6 + i * 9, H - 10, 2, 4); }
       // shield
       const p = S.player;
-      g.fillStyle = '#222'; g.fillRect(W - 54, H - 10, 50, 5);
-      g.fillStyle = p.broken ? '#a80020' : p.shielding ? '#fcfcfc' : '#3cbcfc'; g.fillRect(W - 54, H - 10, p.shield / 2, 5);
-      txt('HALO', W - 80, H - 5, '#3cbcfc');
+      if (moves.shield) {
+        g.fillStyle = '#222'; g.fillRect(W - 54, H - 10, 50, 5);
+        g.fillStyle = p.broken ? '#a80020' : p.shielding ? '#fcfcfc' : '#3cbcfc'; g.fillRect(W - 54, H - 10, p.shield / 2, 5);
+        txt('HALO', W - 80, H - 5, '#3cbcfc');
+      }
       if (p.cling) txt('CANNON', W / 2, H - 4, (S.frame & 8) ? '#f8b800' : '#fcfcfc', 'center');
       if (S.credits != null && mode === 'arcade') txt('CREDIT ' + S.credits, 4, H - 14, '#7c7c7c');
       // boss bar
@@ -633,9 +675,16 @@ TW.Raiders = (() => {
     function drawPlayer(p) {
       if (p.inv > 0 && (S.frame & 2)) return;
       const sp = p.isP2 ? spr.p2[0] : spr.p1[(S.frame >> 2) & 1];
-      if (p.cling) { // braced against the hull
+      if (p.cling) { // braced against the hull, the turret bolted through her hands
         g.save(); g.translate(p.x, p.y); g.rotate(p.cx < 0 ? -.25 : .25); g.drawImage(sp, -8, -7); g.restore();
+        const a = p.aim == null ? -Math.PI / 2 : p.aim;
+        g.save(); g.translate(p.x, p.y); g.rotate(a + Math.PI / 2);
+        g.fillStyle = '#7c7c7c'; g.fillRect(-2, -13, 4, 10); g.fillStyle = '#bcbcbc'; g.fillRect(-1, -13, 1, 10);
+        g.fillStyle = '#f8b800'; g.fillRect(-3, -4, 6, 3);
+        if (p.muzzle > 0) { p.muzzle--; g.fillStyle = (S.frame & 1) ? '#fcfcfc' : '#fca044'; g.beginPath(); g.arc(0, -15, 3 + (S.frame & 1) * 2, 0, 7); g.fill(); }
+        g.restore();
       } else g.drawImage(sp, (p.x - 8) | 0, (p.y - 7) | 0);
+      if (!p.isP2) { g.fillStyle = (S.frame & 4) ? '#fcfcfc' : '#f83800'; g.fillRect((p.x - 1) | 0, (p.y - 1) | 0, 2, 2); } // your heart: the only part they can hit
       if (p.shielding) {
         g.strokeStyle = (S.frame & 2) ? '#fcfcfc' : '#3cbcfc'; g.lineWidth = 1;
         g.beginPath(); g.arc(p.x, p.y, 12 + Math.sin(S.t * 30), 0, 7); g.stroke();
@@ -737,7 +786,7 @@ TW.Raiders = (() => {
       S.raf = requestAnimationFrame(loop);
       let dt = Math.min(.05, (now - last) / 1000); last = now;
       if (TW.consume('p') || TW.consume('Escape')) S.paused = !S.paused;
-      if (S.paused) { draw(); txt('PAUSE', W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
+      if (S.paused) { draw(); g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H); txt('PAUSE', W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
       // fixed-ish step at 60hz feel
       update(dt); draw();
       S._pj = (TW.pollPad() || {}).jump;

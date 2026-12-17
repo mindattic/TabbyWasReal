@@ -22,7 +22,7 @@
       if (busy) return; busy = true;
       AU.init(); AU.stopMusic();
       VN.show('novel'); VN.clear(); VN.fx('none');
-      try { await TW.STORY.pages[n - 1](); }
+      try { await TW.Motel.night(n, TW.STORY.pages[n - 1]); }
       catch (e) { console.error(e); }
       TW.save.markRead(n);
       AU.stopMusic(1); AU.setDrone(.15, 2000);

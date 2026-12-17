@@ -9,9 +9,9 @@
      PAGE 4 — The Black Cabinet
      ========================================================= */
   async function page4() {
-    await V.chapter('PAGE 4 OF 7', 'The Black Cabinet', 'October 1995');
+    await V.chapter('PAGE 4 OF 7', 'The Black Cabinet', 'October 1987');
     V.bg('static', { bright: 40, roll: true }); AU.setDrone(.5);
-    V.add('mall', A.photo({ seed: 61, scene: 'arcade', people: [], w: 300, h: 190, caption: 'Galaxy Games, last week open', date: "'95 10 27" }), { x: 6, y: 6, r: -3, tape: true });
+    V.add('mall', A.photo({ seed: 61, scene: 'arcade', people: [], w: 300, h: 190, caption: 'Galaxy Games, last week open', date: "'87 10 30" }), { x: 6, y: 6, r: -3, tape: true });
     await say('I was nineteen and living in the dorms and mostly okay. There was a dying mall two bus stops from campus with an arcade in the lower level called Galaxy Games. It was closing. Everything in it was for sale.');
     await say('I went down on the last Friday because I had a roll of quarters and nothing to do. That\'s what I told myself.');
     V.add('door', A.doc({ head: 'EMPLOYEES ONLY', width: 200, body: 'NO ADMITTANCE<br>THIS DOOR IS ALARMED<br><br><span class="hand">(it wasn\'t)</span>' }), { x: 62, y: 10, r: 5 });
@@ -30,7 +30,7 @@
     ]);
     await say('I pressed START.');
     AU.sfx('coin');
-    const r = await ST.game(ST.arcade1995());
+    const r = await ST.game(ST.arcade1987());
     const res = r.tabitha || 'never';
     TW.save.set('tabitha', res);
     V.clear(); V.bg('black'); AU.setDrone(.9);
@@ -42,7 +42,7 @@
       lines: [[.04, '"HEY!"'], [.2, 'I ran. The mall was closed and the gates were down and every store was a store I didn\'t recognize.'], [.45, 'The guard didn\'t run. He didn\'t have to.'], [.7, 'His shoes didn\'t make any sound on the tile.'], [.92, 'I don\'t remember getting back to my dorm.']],
       memories: ['her color was pink', 'TABITHA', 'she was on the ship', 'she was the ship?', 'she was waiting'] });
     V.clear(); V.bg('paper', { color: '#cfc7b0' });
-    V.add('c3', A.clip({ seed: 41, paper: 'The Campus Ledger', date: 'NOVEMBER 2, 1995', head: 'Lower Level Arcade Shutters For Good', sub: 'Owner: "No black machine on any inventory I ever signed"', words: 90 }), { x: 8, y: 6, r: -3, tape: true });
+    V.add('c3', A.clip({ seed: 41, paper: 'The Campus Ledger', date: 'NOVEMBER 4, 1987', head: 'Lower Level Arcade Shutters For Good', sub: 'Owner: "No black machine on any inventory I ever signed"', words: 90 }), { x: 8, y: 6, r: -3, tape: true });
     V.add('c4', A.note('I went back on Monday with a screwdriver.<br><br>the storeroom was empty. swept. the drop cloths were folded in a pile.<br><br>there was a square on the floor where the paint dust wasn\'t.', 'lined'), { x: 58, y: 18, r: 4 });
     await say('I went back on Monday. The storeroom had been swept. There was a clean rectangle on the floor where something had stood for a long time.');
     await say('That was the night I started drinking, and the year after that is when I started with everything else.', { style: 'letter' });
@@ -52,15 +52,15 @@
      PAGE 5 — Twelve Years
      ========================================================= */
   async function page5() {
-    await V.chapter('PAGE 5 OF 7', 'Twelve Years', '1995 \u2013 2007');
+    await V.chapter('PAGE 5 OF 7', 'Twelve Years', '1987 \u2013 1999');
     V.bg('void', { r: 160 }); V.fx('breathe'); AU.setDrone(1); AU.music('dream', { vol: .4, slow: 1.4 }); AU.sour(80);
     const shards = [
       ['rx2', A.doc({ head: 'ER DISCHARGE', width: 220, body: 'HANSON, A.<br>intoxication, mixed<br>released to self<br><span class="hand">tall man in the waiting room</span>' })],
-      ['pawn', A.doc({ head: 'PAWN TICKET #0386', width: 200, body: 'NES console w/ 2 controllers<br>$22.00<br><span class="hand">kept the grey cart. couldn\'t sell it. couldn\'t look at it.</span>' })],
-      ['motel', A.photo({ seed: 102, scene: 'hotel', people: [{ tall: true }], w: 180, h: 120, date: "'99 3 3" })],
-      ['bus', A.note('saw him on the 22 bus.<br>same suit. same face.<br>1986 to 2001 and he did not age', 'red')],
+      ['pawn', A.doc({ head: 'PAWN TICKET #0386', width: 200, body: 'APPLE ][ w/ DISK II drive, 2 paddles<br>$60.00<br><span class="hand">it came home with us from the motel. Dad said we always had it.<br>kept the checkers disk. couldn\'t sell it. couldn\'t look at it.</span>' })],
+      ['motel', A.photo({ seed: 102, scene: 'hotel', people: [{ tall: true }], w: 180, h: 120, date: "'94 3 3" })],
+      ['bus', A.note('saw him on the 22 bus.<br>same suit. same face.<br>1978 to 1997 and he did not age', 'red')],
       ['scr', A.scrawl('dont leave tabby behind', 40)],
-      ['moteL2', A.photo({ seed: 103, scene: 'street', people: [ANDY], w: 160, h: 110, blur: 2, date: "'03 ?? ??" })],
+      ['moteL2', A.photo({ seed: 103, scene: 'street', people: [ANDY], w: 160, h: 110, blur: 2, date: "'93 ?? ??" })],
       ['bill', A.doc({ head: 'FINAL NOTICE', width: 200, body: 'ACCOUNT HOLDER: A. J. HANSON<br><s>A. JAMES HANSON</s><br>AMOUNT DUE: \u2588\u2588\u2588' })],
     ];
     const lines = [
@@ -83,10 +83,10 @@
       lines: [[.04, 'wait up'], [.2, 'WAIT UP'], [.38, 'The trees started looking like the trees in a game. Same tree, over and over.'], [.58, 'And I thought: oh. Oh, it always was.'], [.8, 'Somebody ahead of me, laughing.'], [.97, 'I woke up on a bathroom floor in Modesto.']],
       memories: ['her laugh', 'her laugh (it was my laugh)', 'was it?', 'it was hers', 'it was hers', 'it was hers'] });
     V.clear(); V.bg('paper', { color: '#d6cdb2' });
-    V.add('nh', A.doc({ head: 'from a library book, halfway house, 2006', width: 360, body:
+    V.add('nh', A.doc({ head: 'from a library book, halfway house, 1998', width: 360, body:
       '<i>"...and I forgot that I was a son of kings, and I served their king; and I forgot the pearl for which my parents had sent me, and by reason of the heaviness of their food I fell into a deep sleep."</i><br>\u2014 The Hymn of the Pearl<br><br>' +
       '<span class="hand">heaviness of their food. deep sleep. THAT IS THE PILLS</span>' }), { x: 4, y: 4, r: -2, tape: true });
-    await say('In 2006 I was in a halfway house in Stockton and the only books on the shelf were romance novels and a paperback of something called the Nag Hammadi Library. Gnostic gospels. Dug up in a jar in Egypt in 1945.');
+    await say('In 1998 I was in a halfway house in Stockton and the only books on the shelf were romance novels and a paperback of something called the Nag Hammadi Library. Gnostic gospels. Dug up in a jar in Egypt in 1945.');
     await say('I read it because it was the only thing there I hadn\'t read. I read it four times.');
     V.add('apj', A.doc({ head: 'The Secret Book of John', width: 330, body:
       'The chief ruler, Yaldabaoth, is made in the shape of a <b>lion-faced serpent</b>, his eyes like flashing fire. He made for himself twelve authorities and seven powers to rule over the heavens, and he said:<br><i>"I am God, and there is no other God beside me."</i><br><br><span class="hand">THE LION MAN. TABBY CALLED HIM THE LION MAN. THE MANUAL CALLED HIM THE ALMIGHTY.</span><br><span class="hand">ATHOTH. YAO. SABAOTH. BELIAS. THE SHIPS. THE NAMES ON THE SHIPS</span>' }), { x: 52, y: 6, r: 3, tape: true });
@@ -101,11 +101,14 @@
     await say('Mom drank. Dad drank. The hotel, the school, the registry, the whole world drank. And I fell asleep at the start of stage two, so I never finished my cup.');
     await say('That is why I remember. That is the only reason. I fell asleep.', { style: 'letter' });
     V.clear(); V.bg('ward');
-    V.add('od', A.doc({ head: 'ADMISSION \u2014 2007-02-11', width: 300, body: 'HANSON, A. J., 31 y.o.<br>Unresponsive on arrival. Naloxone x2.<br>Pt states on waking: "she kept my place"<br>' }), { x: 30, y: 10, r: -2 });
-    await say('In February 2007 I died for about a minute and a half in the back of an ambulance. When they brought me back the first thing I said, according to the chart, was <i>she kept my place</i>.');
+    V.add('od', A.doc({ head: 'ADMISSION \u2014 1999-02-11', width: 300, body: 'HANSON, A. J., 30 y.o.<br>Unresponsive on arrival. Naloxone x2.<br>Pt states on waking: "she kept my place"<br>' }), { x: 30, y: 10, r: -2 });
+    await say('In February 1999 I died for about a minute and a half in the back of an ambulance. When they brought me back the first thing I said, according to the chart, was <i>she kept my place</i>.');
     await say('I got clean after that. I wish I could tell you it was for her. It wasn\'t. I wanted to save myself. Tabby, I\'m sorry. I needed to save somebody and I was the only one I could reach.');
     V.add('na', A.note('7 AM meeting, St. Bart\'s basement. coffee. a woman with a laugh that made me turn around.<br><br>(I married her.)', 'white'), { x: 62, y: 52, r: 4 });
     await say('I met my wife at a 7 AM meeting in a church basement. I turned around because of her laugh. I have never told her why.');
+    V.add('sit', A.doc({ head: 'SOCIETY OF ACTUARIES \u2014 EXAM P', width: 280, stamp: 'PASS', body: 'Candidate: HANSON, Andrew J.<br>Probability. 3 hours.<br><br><span class="hand">sober 19 months.<br>numbers don\'t lie to you.<br>(that\'s what I thought.)</span>' }), { x: 58, y: 30, r: 3, tape: true });
+    await say('I went back to school at thirty-two. Math. It turned out I was good at it. Numbers held still. Numbers did not tell you that you made them up.');
+    await say('Now I am an actuary. I build life tables. I tell an insurance company how many of every hundred thousand people will be alive next year, and the year after, and I am almost never wrong. It is the most boring job in the world and I chose it on purpose. I wanted to spend my life somewhere nothing could go missing.');
   }
 
   /* =========================================================
@@ -127,7 +130,7 @@
     V.clear(); V.bg('rain');
     // Reno
     V.add('reno', A.photo({ seed: 120, scene: 'hotel', people: [{ c: '#6a5a3a', hair: '#888' }], w: 260, h: 170, caption: 'Reno, 2009. "Gary"', date: '09 04 11' }), { x: 6, y: 6, r: -3, tape: true });
-    await say('Reno, 2009. A diner off the interstate. "Gary." He said his twin brother was taken in 1987. He had a cartridge in a sandwich bag. He wanted four hundred dollars.');
+    await say('Reno, 2009. A diner off the interstate. "Gary." He said his twin brother was taken in 1987. He had a cartridge in a sandwich bag. Mine had been a disk. I didn\'t say so. He wanted four hundred dollars.');
     const c1 = await V.choose(['Pay him', 'Walk away']);
     if (c1 === 0) {
       V.add('fake', A.doc({ head: 'what I bought', width: 240, stamp: 'FAKE', body: 'a grey sports cartridge<br>with a color photocopy of a gold angel<br>glued on with rubber cement.<br><br><span class="hand">$400. I don\'t regret it. I would have paid anything to be wrong in a different way.</span>' }), { x: 56, y: 20, r: 6 });
@@ -138,7 +141,7 @@
     V.clear(); V.bg('black');
     V.add('bak', A.photo({ seed: 130, scene: 'street', people: [{ tall: true }], w: 260, h: 170, caption: 'Bakersfield. "Lou."', date: '11 08 19', blur: 1 }), { x: 30, y: 6, r: 2, twitch: true });
     await say('Bakersfield, 2011. A motel parking lot at night. "Lou." He never got out of his car, and when he finally did, he kept getting out. He was very tall.');
-    await say('He told me my story. Not the version I\'d posted. The real one. The racing game. The initials. The toothbrushes. Things I had never told anyone.');
+    await say('He told me my story. Not the version I\'d posted. The real one. The checkers disk. The initials. The toothbrushes. Things I had never told anyone.');
     await say('Then he leaned down to the window and asked me, very gently, the way you ask a child: <b>"Andy. Did you finish it?"</b>', { who: 'LOU' });
     const c2 = await V.choose(['"No."', '"Yes."', 'Drive.']);
     V.fx('glitch', 900); AU.sfx('static');
@@ -151,7 +154,7 @@
     await say('Deb said that is exactly what they want you to think.');
     V.clear();
     V.add('mike', A.photo({ seed: 150, scene: 'arcade', people: [{ c: '#2a3a5a', hair: '#777' }], w: 240, h: 160, caption: 'Mike H., Sacramento', date: '16 05 30' }), { x: 30, y: 8, r: 1, tape: true });
-    await say('And Sacramento, 2016. Mike. mikehauser1777. The FAQ guy. Fifty-something, an archivist, a nice man with a cardigan and a basement full of cartridges.');
+    await say('And Sacramento, 2016. Mike. mikehauser1777. The FAQ guy. Fifty-something, an archivist, a nice man with a cardigan and a basement full of cartridges, floppies and unlabeled VHS tapes.');
     await say('I asked him why he always posted <i>This is fake</i> under the real ones. He said: "Because they read the boards too, Andy. Anything that looks real gets cleaned up. So I make sure nothing looks real."');
     await say('He showed me his drawer of printouts. Posts that had been deleted. Users that had stopped existing. Some of the printouts were blank now. He said they hadn\'t been, when he printed them.', { style: 'letter' });
   }
@@ -161,6 +164,13 @@
      ========================================================= */
   async function page7() {
     await V.chapter('PAGE 7 OF 7', 'Vacations', '2010 \u2013 now');
+    V.bg('paper', { color: '#d8d2bf' });
+    V.add('lt', A.doc({ head: 'PERIOD LIFE TABLE \u2014 FEMALES, b. 1971', width: 330, body: '<table style="font:11px monospace;width:100%"><tr><th>age</th><th>l(x)</th><th>d(x)</th><th>q(x)</th></tr><tr><td>0</td><td>100,000</td><td>1,112</td><td>.01112</td></tr><tr><td>1</td><td>98,888</td><td>71</td><td>.00072</td></tr><tr><td>5</td><td>98,701</td><td>29</td><td>.00029</td></tr><tr><td>6</td><td>98,672</td><td>27</td><td>.00027</td></tr><tr style="background:#000;color:#000"><td>7</td><td>98,645</td><td>\u2588\u2588</td><td>\u2588\u2588\u2588\u2588\u2588</td></tr><tr><td>8</td><td>98,622</td><td>22</td><td>.00022</td></tr></table><br><span class="hand">23 girls die at 7. one more goes somewhere that is not in the table.<br>there is no column for "taken up".</span>' }), { x: 6, y: 6, r: -2, tape: true });
+    V.add('odds', A.note('P(same stranger, 7 photos, 7 cities, 41 yrs, no aging)<br><br>&lt; 1 in 10<sup>19</sup><br><br>I priced it.<br>nobody would underwrite it.', 'lined'), { x: 60, y: 14, r: 5 });
+    await say('Before the map, the math. Because I am an actuary, and this is what I do with fear.');
+    await say('Every girl born in 1971 is in a table like this one. Not by name. By count. A hundred thousand of them at birth, ninety-eight thousand six hundred and forty-five still here at seven. I have built that table a hundred times. The number never comes out one short. It should. It never does.');
+    await say('That is the thing I cannot get past. If she had died, she would be in the table. If she was never born, the table would be one smaller. The table is perfect. It is perfect the way a carpet is perfect after somebody rolls a body up in it and lays a new one.');
+    V.clear();
     V.bg('cork'); AU.setDrone(.35); AU.music('lullaby', { vol: .3 });
     V.add('map', A.map({ w: 680, h: 400 }), { x: 12, y: 4, r: 0, nodrag: true, cls: 'noshadow mapfit' });
     await say('My wife thinks I like old arcades. She thinks it\'s a nostalgia thing. Every vacation for eight years, I have picked the town. She has been very patient. The girls think it\'s fun.');
@@ -181,22 +191,23 @@
     await say('Look at the photos. Look in the back of every one of them.');
     V.clear(); V.bg('black'); AU.stopMusic(2);
     const big = A.photo({ seed: 210, scene: 'falls', people: [{ c: '#2a3a5a' }, { child: true, c: '#c47', ht: .5 }, { child: true, c: '#4a7', ht: .4 }], tall: true, tallX: .86, tallS: .55, w: 520, h: 330, caption: 'the girls, 2018', date: '18 07 04' });
-    V.add('big', big, { x: 18, y: 4, r: 0, nodrag: true });
+    V.add('big', A.real('girls_2018', big, { caption: 'the girls, 2018', date: '18 07 04', w: 520 }), { x: 18, y: 4, r: 0, nodrag: true });
     await say('Find him.', { auto: 300 });
     await V.hotspots([{ x: 66, y: 10, w: 12, h: 48, label: '?', fn: async () => {
       V.flash('#fff', 50);
-      V.add('zoom', A.photo({ seed: 5, scene: 'void', people: [], tall: true, tallX: .5, tallS: 1.4, w: 200, h: 260, date: false, caption: '1986 = 2018' }), { x: 62, y: 18, r: 4, twitch: true, sfx: 'thump' });
-      await say('Same man. In the window at the hotel in 1986. In the waiting room in 1999. On the 22 bus. At the far end of the lot. In every photo of my daughters.');
+      V.add('zoom', A.photo({ seed: 5, scene: 'void', people: [], tall: true, tallX: .5, tallS: 1.4, w: 200, h: 260, date: false, caption: '1978 = 2018' }), { x: 62, y: 18, r: 4, twitch: true, sfx: 'thump' });
+      await say('Same man. In the window at the hotel in 1978. In the waiting room in 1999. On the 22 bus. At the far end of the lot. In every photo of my daughters.');
       await say('He has not aged one day.');
     } }]);
     V.clear(); V.bg('tv');
     await say('My daughters are ten and seven. I did not plan that. I need you to believe that I did not plan that.');
-    await say('This June it will be thirty-three years. My wife wants to see Niagara Falls. She found a deal on a hotel. It has a different name now.');
+    V.bg('falls', { clip: 'wall', rate: .55, freak: .6, tall: true, tallX: .8 });
+    await say('This June it was forty-one years. My wife wants to see Niagara Falls. She found a deal on a hotel. It has a different name now.');
     await say('(It always did.)');
     await say('If the girls want to stay up and play something, I\'ll let them.');
     await say('No. No, I won\'t.');
     V.bg('black');
-    await say('If anyone reading this remembers a girl named Tabitha Samantha Hanson, born 1979, who went to Niagara Falls with her family in June 1986, please reply. Please. Anything. A school picture. A teacher. The name on a list.', { style: 'letter' });
+    await say('If anyone reading this remembers a girl named Tabitha Samantha Hanson, born 1971, who went to Niagara Falls with her family in June 1978, please reply. Please. Anything. A school picture. A teacher. The name on a list.', { style: 'letter' });
     await say('Tabby was real.', { style: 'letter' });
     await say('\u2014 Andy', { style: 'hand' });
   }
@@ -210,6 +221,10 @@
     await say('andy you fell asleep', { style: 'nightmare', center: true });
     await say('i kept your place', { style: 'nightmare', center: true });
     await say('it is your turn', { style: 'nightmare', center: true });
+    V.bg('falls', { clip: 'crowd', rate: .45, freak: 1 }); AU.sfx('staticlong');
+    await say('everyone at the falls has their hood up', { style: 'nightmare', center: true });
+    await say('nobody is looking at the water', { style: 'nightmare', center: true });
+    await say('they are all looking up', { style: 'nightmare', center: true });
     V.bg('gold');
     await V.choose(['PRESS START']);
     AU.sfx('start');

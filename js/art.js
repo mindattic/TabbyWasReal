@@ -348,6 +348,36 @@ TW.ART = (() => {
   }
 
   /* ---------- the cartridge ---------- */
+  // a 5¼" floppy in a manila sleeve: typed label, a little angel drawn in ballpoint
+  function floppy(o = {}) {
+    const W = o.w || 260, k = W / 260, H = Math.round(275 * k), c = cv(W, H), x = c.getContext('2d');
+    x.scale(k, k);
+    // sleeve
+    x.fillStyle = '#d9c38c'; x.fillRect(0, 10, 260, 262);
+    x.fillStyle = 'rgba(120,90,40,.25)'; for (let i = 0; i < 40; i++) x.fillRect(Math.random() * 260, 10 + Math.random() * 262, 2 + Math.random() * 14, 1);
+    x.fillStyle = '#c4ab70'; x.fillRect(0, 10, 260, 22);
+    // the disk poking out of the sleeve
+    x.fillStyle = '#141414'; x.fillRect(18, 0, 224, 224);
+    x.fillStyle = '#050505'; x.beginPath(); x.arc(130, 112, 34, 0, 7); x.fill();
+    x.fillStyle = '#3a3324'; x.beginPath(); x.arc(130, 112, 14, 0, 7); x.fill();
+    x.fillStyle = '#d9c38c'; x.beginPath(); x.arc(130, 112, 10, 0, 7); x.fill();
+    x.fillStyle = '#2a2a2a'; x.fillRect(118, 160, 24, 58); x.fillStyle = '#5a4a2a'; x.fillRect(124, 168, 12, 44);
+    x.fillStyle = '#000'; x.fillRect(236, 40, 6, 14); // write-protect notch
+    // label
+    x.save(); x.translate(130, 34); x.rotate(-.02);
+    x.fillStyle = '#f3efe3'; x.fillRect(-92, -16, 184, 44);
+    x.fillStyle = '#9ab'; for (let i = 0; i < 3; i++) x.fillRect(-92, -4 + i * 11, 184, .6);
+    x.fillStyle = '#111'; x.textAlign = 'center'; x.font = 'bold 15px "Courier New", monospace';
+    x.fillText(o.title || 'RAPTURE RAIDERS', 0, 4);
+    x.font = '9px "Courier New", monospace'; x.fillText(o.sub || 'APPLE ][  48K', 0, 18);
+    if (!o.noAngel) { x.strokeStyle = '#1d3a9a'; x.lineWidth = 1; x.beginPath(); x.arc(72, -6, 3, 0, 7); x.moveTo(72, -3); x.lineTo(72, 6); x.moveTo(72, -1); x.quadraticCurveTo(62, -12, 58, 2); x.moveTo(72, -1); x.quadraticCurveTo(82, -12, 86, 2); x.stroke(); }
+    x.restore();
+    // the sleeve over the bottom of the disk
+    x.fillStyle = '#e2cd98'; x.fillRect(0, 150, 260, 122);
+    x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, 150, 260, 3);
+    if (o.note) { x.fillStyle = '#2a2a6a'; x.font = 'italic 14px "Segoe Print", "Comic Sans MS", cursive'; x.textAlign = 'center'; x.fillText(o.note, 130, 215); }
+    return c;
+  }
   function cartridge(o = {}) {
     const W = 240, H = 270, c = cv(W, H), x = c.getContext('2d');
     x.fillStyle = '#111'; x.fillRect(10, 0, W - 20, H);
@@ -437,5 +467,18 @@ TW.ART = (() => {
     return c;
   }
 
-  return { storeroom, sprite, photo, clip, doc, note, ransom, scrawl, bigword, img, crayon, avatar, cartridge, map, halftone, cv, person, tallman };
+  // slots for real photographs (docs/PHOTO_PROMPTS.md). drop assets/photos/gen/<id>.jpg in and it replaces the mock-up.
+  function real(id, fallback, o = {}) {
+    const wrap = document.createElement('div'); wrap.className = 'realph'; wrap.appendChild(fallback);
+    const im = new Image(); im.onload = () => {
+      const w = o.w || fallback.width || 260; im.style.width = w + 'px'; im.className = 'realimg';
+      const fr = document.createElement('div'); fr.className = 'ph70 solo'; const box = document.createElement('div'); box.className = 'ph70-im'; box.style.height = 'auto';
+      box.appendChild(im); if (o.date !== false) { const d = document.createElement('b'); d.className = 'ph70-date'; d.textContent = o.date || "'78 6 3"; box.appendChild(d); }
+      fr.appendChild(box); if (o.caption) { const c = document.createElement('figcaption'); c.textContent = o.caption; fr.appendChild(c); }
+      wrap.replaceChildren(fr);
+    };
+    if ((TW.GEN || []).includes(id)) im.src = 'assets/photos/gen/' + id + '.jpg';
+    return wrap;
+  }
+  return { real, storeroom, sprite, photo, clip, doc, note, ransom, scrawl, bigword, img, crayon, avatar, cartridge, floppy, map, halftone, cv, person, tallman };
 })();

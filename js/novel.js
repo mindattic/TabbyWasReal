@@ -36,7 +36,26 @@ TW.VN = (() => {
   let zTop = 0;
 
   /* ---------- animated backgrounds (low-res, upscaled: everything is a little blurry) ---------- */
+  /* the falls: real footage, crushed to 320x180, and wrong. the water stalls. sometimes it climbs. */
+  let vid = null, vidUp = null, pixc = null, pixx = null;
+  const CLIPS = { wall: 'assets/video/falls_wall.webm', view: 'assets/video/falls_view.webm', crowd: 'assets/video/falls_crowd.webm', up: 'assets/video/falls_up.webm' };
+  function mkVid(src) { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = src; return v; }
+  function startVideo(o) {
+    const src = o.src || CLIPS[o.clip || 'wall'];
+    if (!vid) vid = mkVid(src); else if (!vid.src.endsWith(src)) vid.src = src;
+    if (!vidUp) vidUp = mkVid(CLIPS.up);
+    vid.playbackRate = o.rate || .8; vid.play().catch(() => {});
+    if ((o.freak || 0) > .3) vidUp.play().catch(() => {});
+  }
+  function stopVideo() { if (vid) vid.pause(); if (vidUp) vidUp.pause(); }
+  const V_ = { hold: 0, holdUntil: 0, up: 0, upUntil: 0 };
+  function cover(g, v, N, M, dx = 0) {
+    const vw = v.videoWidth, vh = v.videoHeight; if (!vw) return false;
+    const sc = Math.max(N / vw, M / vh), w = vw * sc, h = vh * sc;
+    g.drawImage(v, (N - w) / 2 + dx, (M - h) / 2, w, h); return true;
+  }
   function bg(mode, opts = {}) {
+    if (mode === 'falls' || mode === 'video') startVideo(opts); else stopVideo();
     bgMode = mode; bgOpts = opts; bgT = 0;
     stage.style.background = opts.color || '';
     stage.classList.toggle('paper', mode === 'paper');
@@ -56,7 +75,41 @@ TW.VN = (() => {
         if (bgOpts.roll) { g.fillStyle = 'rgba(255,255,255,.15)'; g.fillRect(0, (t * 60) % M, N, 14); }
         break;
       }
+      case 'motel': TW.Motel.draw(g, N, M, t, bgOpts); break;
+      case 'video': // real footage that forgets it is real: the pixels get bigger until it is a game
+        if (vid && vid.readyState > 1 && cover(g, vid, N, M)) {
+          const k = bgOpts.pixAt == null ? 0 : clamp((t - bgOpts.pixAt) / (bgOpts.pixDur || 6), 0, 1);
+          if (k > 0) {
+            const q = Math.max(8, Math.round(N / (1 + k * 9)) ), qm = Math.round(q * M / N);
+            if (!pixc) { pixc = document.createElement('canvas'); pixx = pixc.getContext('2d'); }
+            pixc.width = q; pixc.height = qm; pixx.drawImage(bgc, 0, 0, q, qm);
+            if (k > .35) { const im = pixx.getImageData(0, 0, q, qm), d = im.data, lv = k > .7 ? 3 : 5; for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) d[i + j] = Math.round(d[i + j] / 255 * lv) * (255 / lv); pixx.putImageData(im, 0, 0); }
+            g.imageSmoothingEnabled = false; g.drawImage(pixc, 0, 0, N, M); g.imageSmoothingEnabled = true;
+          }
+          if (bgOpts.tint) { g.fillStyle = bgOpts.tint; g.fillRect(0, 0, N, M); }
+        } else { g.fillStyle = '#000'; g.fillRect(0, 0, N, M); }
+        break;
       case 'falls': {
+        const fr = bgOpts.freak || 0;
+        // stutter: the footage freezes, as if the tape caught
+        if (t > V_.holdUntil && Math.random() < .004 + fr * .01) { V_.holdUntil = t + .2 + Math.random() * (.4 + fr); vid && vid.pause(); }
+        if (V_.holdUntil && t > V_.holdUntil) { V_.holdUntil = 0; vid && vid.play().catch(() => {}); }
+        // and sometimes the water goes back up
+        const goingUp = fr > .3 && (Math.sin(t * .37) > .985 - fr * .1);
+        const src = goingUp && vidUp && vidUp.readyState > 1 ? vidUp : vid;
+        if (src && src.readyState > 1 && cover(g, src, N, M)) {
+          // chroma ghost, slightly late
+          g.globalCompositeOperation = 'lighter'; g.globalAlpha = .12 + fr * .1; cover(g, src, N, M, 2 + fr * 4);
+          g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+          // grade: bleached, cold, the colour of a print left in a window for thirty years
+          g.fillStyle = `rgba(${goingUp ? '90,20,20' : '20,40,60'},${.25 + fr * .15})`; g.fillRect(0, 0, N, M);
+          // something pulled upward out of the mist: a vertical smear where a person was
+          if (fr > .2) { const sx = (N * .62 + Math.sin(t * .2) * 30) | 0; g.globalAlpha = .35 * fr; g.drawImage(bgc, sx, 90, 6, 60, sx - 1, 0, 8, 150); g.globalAlpha = 1; }
+          // the man at the rail
+          if (bgOpts.tall) { const k = .4 + .6 * Math.max(0, Math.sin(t * .3)); g.fillStyle = `rgba(5,5,8,${.55 * k})`; const tx = N * (bgOpts.tallX || .84); g.fillRect(tx - 2, 70, 4, 52); g.beginPath(); g.arc(tx, 66, 3, 0, 7); g.fill(); }
+          if (goingUp) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, (t * 140) % M, N, 3); }
+          break;
+        }
         g.fillStyle = '#7e8e98'; g.fillRect(0, 0, N, M);
         g.fillStyle = '#2a3a2a'; g.fillRect(0, 30, N, 18);
         for (let i = 0; i < 260; i++) { const x = (i * 37.7) % N, y = 48 + ((t * 70 + i * 13) % 110); g.fillStyle = `rgba(240,248,255,${.25 + (i % 5) * .1})`; g.fillRect(x, y, 2, 7); }
