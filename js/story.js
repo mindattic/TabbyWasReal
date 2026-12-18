@@ -37,7 +37,7 @@ TW.STORY = (() => {
   const until = (pred, max = 20000) => new Promise(r => { const t0 = performance.now(); const iv = setInterval(() => { if (pred() || performance.now() - t0 > max) { clearInterval(iv); r(); } }, 50); });
 
   /* =========================================================
-     RAPTURE RAIDERS (ORBITER CARTRIDGE, 1978) — the birthday present
+     RAPTURE RAIDERS (ORBITER CARTRIDGE, 1980) — the birthday present
      ========================================================= */
   function apple1978() {
     const lines = [
@@ -117,7 +117,7 @@ TW.STORY = (() => {
   }
 
   /* =========================================================
-     the arcade board (1987) — the black cabinet
+     the arcade board (1989) — the black cabinet
      ========================================================= */
   function arcade1987() {
     const S0 = { state: 0 };
@@ -240,21 +240,21 @@ TW.STORY = (() => {
   }
 
   /* =========================================================
-     PAGE 1 — June 3rd, 1978
+     PAGE 1 — June 3rd, 1980
      ========================================================= */
   async function page1() {
-    await V.chapter('PAGE 1 OF 7', 'June 3rd, 1978', 'Reno, Nevada');
+    await V.chapter('PAGE 1 OF 7', 'June 3rd, 1980', 'Reno, Nevada');
     V.bg('falls', { clip: 'view', rate: .8, freak: .08 }); AU.setDrone(.4); AU.music('lullaby', { vol: .5 });
-    V.add('fam', A.real('falls_family', A.photo({ seed: 31, scene: 'falls', people: [DAD, MOM, ANDY, TAB('turned')], caption: 'Reno! \u2014 \'78', date: "'78 6 3", w: 260, h: 180 }), { caption: 'Reno! \u2014 \'78', date: "'78 6 3" }), { x: 6, y: 8, r: -5, tape: true, drift: true });
+    V.add('fam', A.real('falls_family', A.photo({ seed: 31, scene: 'falls', people: [DAD, MOM, ANDY, TAB('turned')], caption: 'Reno! \u2014 \'80', date: "'80 6 3", w: 260, h: 180 }), { caption: 'Reno! \u2014 \'80', date: "'80 6 3" }), { x: 6, y: 8, r: -5, tape: true, drift: true });
     await say('...on the morning of June 3rd we walked down to the river before the casinos woke up. It was my tenth birthday. The trip was my present, Dad said, and we drove it eight hours up 395 in the wood-sided wagon with the 8-track going. Dad took a picture with the Instamatic. In the picture Tabby has her back to the camera. She is looking at the water.');
     await say('I understand now that the trip was Dad\'s present to Dad. Nobody takes a ten-year-old and a seven-year-old to Reno for a family vacation. Dad did. He called it a family vacation all the way there.');
-    await say('I want to tell you what she looked like. I have tried for forty-one years. I can tell you she was seven. I can tell you she was shorter than me. I can tell you that she was {e:there}.', { eatDelay: 1200 });
+    await say('I want to tell you what she looked like. I have tried for sixteen years. I can tell you she was seven. I can tell you she was shorter than me. I can tell you that she was {e:there}.', { eatDelay: 1200 });
     await say('Every time I try to picture her face, it is like trying to look straight at the sun on the water. There is something there. You just can\'t look at it.');
-    V.add('shop', A.photo({ seed: 5, scene: 'arcade', people: [{ tall: true }], w: 180, h: 130, caption: '?', date: "'78 6 3" }), { x: 62, y: 10, r: 6, tape: true });
-    await say('After lunch Dad said he had one more present. He took me through the casino to the kids\' arcade upstairs, to a gift shop between the change booth and a fudge counter. I have been back eleven times. That shop is not there. There is no gap where it was. The fudge counter is right up against the change booth.');
-    await say('The man behind the counter was tall. I don\'t mean tall like a basketball player. I mean that something about the proportions was <i>off</i>, like a drawing of a man by someone who had only heard men described. He was wearing a suit in June, in 1978, when every man in that casino had sideburns and a short-sleeved shirt. His skin was very fair. He smiled with the whole bottom half of his face.');
+    V.add('shop', A.photo({ seed: 5, scene: 'arcade', people: [{ tall: true }], w: 180, h: 130, caption: '?', date: "'80 6 3" }), { x: 62, y: 10, r: 6, tape: true });
+    await say('After lunch Dad said he had one more present. He took me through the casino to the kids\' arcade upstairs, to a gift shop between the change booth and a fudge counter. I have been back four times. That shop is not there. There is no gap where it was. The fudge counter is right up against the change booth.');
+    await say('The man behind the counter was tall. I don\'t mean tall like a basketball player. I mean that something about the proportions was <i>off</i>, like a drawing of a man by someone who had only heard men described. He was wearing a suit in June, in 1980, when every man in that casino had sideburns and a short-sleeved shirt. His skin was very fair. He smiled with the whole bottom half of his face.');
     await say('"For the birthday boy," he said, and he did not ring it up. Dad tried to pay. The man said it had already been paid for.', { who: '' });
-    V.add('cart', A.real('bootleg_cart', A.cartridge({ pale: true, w: 230 }), { date: "'78 6 3", w: 380 }), { x: 30, y: 8, r: -3, sfx: 'thump' });
+    V.add('cart', A.real('bootleg_cart', A.cartridge({ pale: true, w: 230 }), { date: "'80 6 3", w: 380 }), { x: 30, y: 8, r: -3, sfx: 'thump' });
     await say('It was a cartridge for the Orbiter, the woodgrain console every kid I knew wanted that year. No box. Just the cartridge, sealed in shrink wrap so tight it squeaked.');
     await say('Even at ten I could tell something was wrong with it. Every Orbiter cartridge was charcoal grey. This one was paler, the grey of dishwater, and the plastic was thin enough to flex. There were little ridges along the seams where it had come out of the mold and nobody had trimmed it. It smelled like a new shower curtain.');
     await say('Every real one had the gold Orbiter seal on the front, a little oval sticker that meant somebody, somewhere, had checked. This one had a square pressed into the plastic where the seal should go, and nothing in it.');
@@ -265,9 +265,9 @@ TW.STORY = (() => {
     await say('The manual was black and white, eight pages, stapled, photocopied on paper so thin you could read the back through the front. The last line on the back cover said <i>WHAT IS TAKEN UP IS NOT REMEMBERED.</i> I thought that was cool. I was ten.');
     V.bg('tv'); V.eat('fam', 600); V.remove('shop');
     await sleep(600);
-    V.add('room', A.photo({ seed: 77, scene: 'hotel', people: [], w: 280, h: 180, caption: 'room 3__', date: "'78 6 3" }), { x: 8, y: 10, r: 3, tape: true });
+    V.add('room', A.photo({ seed: 77, scene: 'hotel', people: [], w: 280, h: 180, caption: 'room 3__', date: "'80 6 3" }), { x: 8, y: 10, r: 3, tape: true });
     await say('There was an Orbiter in the room. The woodgrain kind, with two paddle controllers wound up on top of it, hooked up to the motel TV with a little switch box and the screws. Wood paneling. A harvest gold bedspread. The TV was bolted to the dresser.');
-    await say('Nobody\'s motel room had a video game in 1978. Nobody remembers that either.');
+    await say('Nobody\'s motel room had a video game in 1980. Nobody remembers that either.');
     await say('Mom, in her new perm, said one hour. She said it the way you say a thing you are not going to enforce. Then she went down to find Dad at the tables, and we were alone with it.');
     await say('Tabby tore the shrink wrap off with her teeth. Then she blew into the end of the cartridge, long and hard, the way you do when a game won\'t start. It had never been in anything. It had been sealed ten minutes before. I asked her why. She said, "So it knows us."');
     await say('Tabby took the second paddle.', { style: 'letter' });
@@ -285,7 +285,7 @@ TW.STORY = (() => {
      PAGE 2 — Player Two
      ========================================================= */
   async function page2() {
-    await V.chapter('PAGE 2 OF 7', 'Player Two', 'June 4th, 1978. Or it wasn\'t.');
+    await V.chapter('PAGE 2 OF 7', 'Player Two', 'June 4th, 1980. Or it wasn\'t.');
     V.bg('light', { child: true }); AU.setDrone(.8);
     await say('I have had the same dream about four thousand times. I am not exaggerating. I kept count for a while.', { style: 'nightmare', center: true });
     await say('There is a light in the window. The other bed is empty. The covers are pulled back like someone got up to go to the bathroom.', { style: 'nightmare', center: true });
@@ -295,7 +295,7 @@ TW.STORY = (() => {
     await say('And the TV is still on. Still on the title screen. 2P is blinking. 2P is always blinking.', { style: 'nightmare', center: true });
     V.flash(IMG(3), 120);
     V.bg('tv'); await sleep(400);
-    V.add('room', A.photo({ seed: 77, scene: 'hotel', people: [], w: 360, h: 230, caption: 'room 3__', date: "'78 6 4" }), { x: 26, y: 6, r: -1, nodrag: true });
+    V.add('room', A.photo({ seed: 77, scene: 'hotel', people: [], w: 360, h: 230, caption: 'room 3__', date: "'80 6 4" }), { x: 26, y: 6, r: -1, nodrag: true });
     await say('When I woke up it was morning and the TV was off and Mom was packing.');
     await say('Look around. I did. I looked around for an hour. I want you to understand that I looked.');
     await V.hotspots([
@@ -311,7 +311,7 @@ TW.STORY = (() => {
         await say('Her clothes were not in the suitcase. There was no room where her clothes had been. Everything was packed tight, the way Mom always packed.');
         await say('I counted the toothbrushes. Three. I counted them again. Three.'); } },
       { x: 72, y: 8, w: 24, h: 30, label: 'the window', fn: async () => {
-        V.add('win', A.real('rail_man', A.photo({ seed: 12, scene: 'falls', people: [], tall: true, tallX: .78, tallS: .6, w: 220, h: 150, date: "'78 6 4" }), { date: "'78 6 4" }), { x: 70, y: 52, r: 5, twitch: true });
+        V.add('win', A.real('rail_man', A.photo({ seed: 12, scene: 'falls', people: [], tall: true, tallX: .78, tallS: .6, w: 220, h: 150, date: "'80 6 4" }), { date: "'80 6 4" }), { x: 70, y: 52, r: 5, twitch: true });
         await say('From the window you could see the river walk. There was a man standing at the rail in a dark suit. He was not looking at the water. He was looking up.');
         await say('He was very tall.'); } },
       { x: 72, y: 70, w: 20, h: 24, label: 'Mom', fn: async () => {
@@ -326,7 +326,7 @@ TW.STORY = (() => {
     await run({ set: 'hall', goal: 6400, seed: 7, followAt: 12, lines: [[.03, 'TABBY?'], [.18, 'The hallway was longer than it had been the night before.'], [.36, 'Every door was a 300-something. None of them were ours.'], [.55, 'I want you to know I was running as fast as I have ever run.'], [.75, 'The music came from behind every door at once.'], [.93, 'Dad caught me at the ice machine.']],
       memories: ['her shoes. sneakers? sandals. one of those.', 'the song she hummed (not a real song)', 'her coat. red? I want to say red.', 'the gap in her teeth (or was that me)', 'the way she said "Andy" like two words', 'that she was scared of the slot machines (the noise)'] });
     V.clear(); V.bg('rain'); AU.setDrone(.6);
-    V.add('car', A.photo({ seed: 44, scene: 'car', people: [], w: 300, h: 180, caption: 'drive home', date: "'78 6 4" }), { x: 30, y: 8, r: -2 });
+    V.add('car', A.photo({ seed: 44, scene: 'car', people: [], w: 300, h: 180, caption: 'drive home', date: "'80 6 4" }), { x: 30, y: 8, r: -2 });
     await say('We checked out at ten. I was put in the way-back of the wagon. Blue, with the wood on the sides. (It was brown. Every photo of that car is brown. I remember blue.)');
     await say('I kept saying it. Dad pushed the 8-track in and turned it up. Mom turned around and held my hand over the seat and said I had a bad dream, honey, and it\'s okay, it\'s okay.');
     for (let i = 0; i < 3; i++) {
@@ -336,28 +336,28 @@ TW.STORY = (() => {
     }
     await TW.Motel.roadtrip();
     V.clear(); V.bg('rain');
-    V.add('clip1', A.clip({ seed: 5, date: 'MONDAY, JUNE 5, 1978', head: 'Strange Light Over Truckee Puzzles Early Risers', sub: '"Like a door opening," one says', words: 80, photo: { seed: 2, scene: 'falls', people: [] } }), { x: 4, y: 40, r: -4, tape: true });
-    V.add('clip2', A.clip({ seed: 8, paper: 'Daily Courier', date: 'JUNE 6, 1978', head: 'All Guests Accounted For', sub: 'Hotel says rumours "unfounded"', words: 50 }), { x: 66, y: 46, r: 5 });
+    V.add('clip1', A.clip({ seed: 5, date: 'THURSDAY, JUNE 5, 1980', head: 'Strange Light Over Truckee Puzzles Early Risers', sub: '"Like a door opening," one says', words: 80, photo: { seed: 2, scene: 'falls', people: [] } }), { x: 4, y: 40, r: -4, tape: true });
+    V.add('clip2', A.clip({ seed: 8, paper: 'Daily Courier', date: 'JUNE 6, 1980', head: 'All Guests Accounted For', sub: 'Hotel says rumours "unfounded"', words: 50 }), { x: 66, y: 46, r: 5 });
     await say('Somebody saw the light. It was in two papers. Neither of them mentions a missing girl, because there was no missing girl, because there was no girl.');
-    await say('That is what everyone has been telling me since June 4th, 1978.', { style: 'letter' });
+    await say('That is what everyone has been telling me since June 4th, 1980.', { style: 'letter' });
   }
 
   /* =========================================================
      PAGE 3 — Imaginary
      ========================================================= */
   async function page3() {
-    await V.chapter('PAGE 3 OF 7', 'Imaginary', '1978 \u2013 1986');
+    await V.chapter('PAGE 3 OF 7', 'Imaginary', '1980 \u2013 1988');
     V.bg('cork'); AU.setDrone(.45); AU.music('lullaby', { vol: .35 });
     V.add('crayon', A.crayon({ seed: 4 }), { x: 4, y: 6, r: -6, tape: true });
     await say('Mom kept everything I drew in second through fifth grade. I found the folder when we cleaned out the house after she passed. In every single drawing there is a girl next to me with her face scribbled out.');
     await say('I don\'t remember scribbling them out. I remember drawing her face. Every time.');
     V.add('teach', A.note('Andrew is a bright boy but he is very distracted. He draws the same little girl in every margin. When I asked who she was, he said "the one who stayed up." \u2014 Mrs. K.', 'white'), { x: 30, y: 8, r: 3 });
-    V.add('rec1', A.doc({ head: 'Office of the Registrar General', width: 300, stamp: 'NO RECORD', body: 'RE: Search for birth registration<br>Name: HANSON, Tabitha Samantha<br>DOB (approx): 1971<br>Parents: HANSON, R. / HANSON, L.<br><br>A search of the records has been conducted. <b>No registration was located.</b><br><br><span class="hand">i paid $14 for this. i was 15.</span>' }), { x: 62, y: 4, r: 4, tape: true });
+    V.add('rec1', A.doc({ head: 'Office of the Registrar General', width: 300, stamp: 'NO RECORD', body: 'RE: Search for birth registration<br>Name: HANSON, Tabitha Samantha<br>DOB (approx): 1973<br>Parents: HANSON, R. / HANSON, L.<br><br>A search of the records has been conducted. <b>No registration was located.</b><br><br><span class="hand">i paid $14 for this. i was 15.</span>' }), { x: 62, y: 4, r: 4, tape: true });
     await say('By the time I was fifteen I had written to every office I could find. Birth registry. The school district. The hospital Mom said I was born in. The Reno police.');
     V.add('rec2', A.doc({ head: 'Reno Police Department \u2014 Records', width: 280, stamp: 'NIL', body: 'No occurrence report on file matching the dates and particulars provided.<br>No missing persons report on file.<br><br><s>Please do not</s>' }), { x: 60, y: 46, r: -3 });
     V.string('rec1', 'rec2'); V.string('crayon', 'rec1');
     await say('Everyone was very polite. Everyone found nothing. You can make a person crazy by being polite to them for long enough.');
-    V.add('alb', A.real('birthday_gap', A.photo({ seed: 90, scene: 'birthday', people: [DAD, ANDY, TAB('cut'), MOM], w: 240, h: 160, caption: 'Andy 8!', date: "'76 6 3" }), { caption: 'Andy 8!', date: "'76 6 3" }), { x: 30, y: 44, r: 2, tape: true });
+    V.add('alb', A.real('birthday_gap', A.photo({ seed: 90, scene: 'birthday', people: [DAD, ANDY, TAB('cut'), MOM], w: 240, h: 160, caption: 'Andy 8!', date: "'78 6 3" }), { caption: 'Andy 8!', date: "'78 6 3" }), { x: 30, y: 44, r: 2, tape: true });
     V.string('alb', 'crayon');
     await say('There\'s a picture of my 8th birthday. Avocado shag, a sheet cake, Dad\'s mustache. Dad, me, Mom. The spacing is wrong. There is a gap between me and Mom exactly the width of a seven-year-old. No. A five-year-old. She would have been five.');
     await say('Mom said I was standing funny. Mom said I always stood funny in pictures.');
@@ -371,11 +371,11 @@ TW.STORY = (() => {
     ];
     let i = 0;
     for (const [id, t] of disc) { V.add(id, A.doc({ head: 'DISCREPANCY #' + (++i), body: t, width: 270 }), { x: 4 + (i % 2) * 48, y: 6 + Math.floor((i - 1) / 2) * 42, r: (i % 2 ? -3 : 3) }); await say(t.replace(/<[^>]+>/g, '')); }
-    await say('Years later I found out there is a name for this. People on the internet call it the Mandela Effect. They mean it as a joke about misremembered logos. I don\'t think it is a joke. I think sometimes a person wakes up one branch over. Everything is the same except for a couple of letters. And one little girl.');
+    await say('Years later I found out there is a name for this. On the boards they call it sliding, after the TV show, like you slid one world over. They mean it half as a joke. I don\'t think it is a joke. I think sometimes a person wakes up one branch over. Everything is the same except for a couple of letters. And one little girl.');
     V.clear(); V.bg('ward'); AU.stopMusic(2);
     await say('When I was twelve, the doctors stopped calling it grief.');
     V.add('chart', A.doc({ head: 'Psychiatric Consultation \u2014 HANSON, Andrew J.', width: 380, body:
-      'Age 12. Referred by family physician.<br>Presenting: fixed, persistent belief in a younger sister ("Tabitha") whom parents state has never existed. Belief onset following family trip June 1978. Pt is otherwise bright, oriented, no hallucinations reported, no disorganization.<br><br>' +
+      'Age 12. Referred by family physician.<br>Presenting: fixed, persistent belief in a younger sister ("Tabitha") whom parents state has never existed. Belief onset following family trip June 1980. Pt is otherwise bright, oriented, no hallucinations reported, no disorganization.<br><br>' +
       'Impression: Delusional disorder? r/o early-onset psychosis. Insight poor.<br>Plan: haloperidol 0.5 mg BID. Benztropine PRN for EPS. Family therapy.<br><br><span class="hand">i wasn\'t psychotic. i was right.</span>' }), { x: 4, y: 6, r: -1, tape: true });
     await say('I want to be careful here, because people read stories like this and they take the wrong thing from them. The doctors were not monsters. They were looking at a twelve-year-old who would not stop insisting on a girl nobody else had ever seen, and they did what the book said.');
     await say('But I want to tell you what it is like to be on an antipsychotic when you are not psychotic. Because nobody told me.');
@@ -389,20 +389,20 @@ TW.STORY = (() => {
     await say('They made me <i>not mind</i>.');
     await say('I would sit in front of the TV for hours and feel her name the way your tongue finds the gap where a tooth used to be. It didn\'t hurt. That was the horror of it. Something was missing and it didn\'t hurt.');
     await say('Later, a different doctor, a decent one, said the thing that stays with me. She said: "These drugs are very good at turning the volume down. They can\'t tell which station you\'re on."');
-    V.add('jaw', A.note('2019: my jaw still does a thing when I\'m tired. a sideways thing. my wife thinks it\'s a habit. the neurologist used a longer word.', 'lined'), { x: 60, y: 60, r: -4 });
-    await say('By sixteen I said what they wanted. Imaginary friend. Grief over nothing. Outgrown. They tapered me off at seventeen.');
+    V.add('jaw', A.note('1996: my jaw still does a thing when I\'m tired. a sideways thing. my wife thinks it\'s a habit. the neurologist used a longer word.', 'lined'), { x: 60, y: 60, r: -4 });
+    await say('By fourteen I said what they wanted. Imaginary friend. Grief over nothing. Outgrown. They tapered me off the spring I turned fifteen.');
 
     // Dad. June 1985.
     V.clear(); V.bg('rain'); AU.setDrone(.5);
     await say('Dad drank. I should say that plainly, because nobody in my family ever did. He drank and he gambled, and the two of them took turns being the reason for the other one.');
     await say('That is why it was Reno. I see it now. A family vacation is a thing you can say out loud at work. A week at the tables is not.');
     V.add('crash', A.clip({ seed: 85, paper: 'The Valley Herald', date: 'TUESDAY, JUNE 4, 1985', head: 'Wrong-Way Driver Kills Family of Three', sub: 'Driver, 44, in critical condition; police say he had been drinking', words: 70 }), { x: 6, y: 8, r: -3, tape: true, sfx: 'thump' });
-    await say('June 3rd, 1985. My seventeenth birthday. Dad took us to dinner and drank through it. At three in the morning he took the car out by himself. Nobody knows where he was going. He went through the light at Fifth and Chester at seventy miles an hour.');
+    await say('June 3rd, 1985. My fifteenth birthday. Dad took us to dinner and drank through it. At three in the morning he took the car out by himself. Nobody knows where he was going. He went through the light at Fifth and Chester at seventy miles an hour.');
     await say('The other car had a family in it. A father, a mother and a ten-year-old boy, coming home late from somewhere. All three of them died at the intersection.');
     await say('Mom kept saying it: a whole family. That poor whole family. And I thought, before I could stop myself, <i>no. A whole family is four.</i>');
     V.clear(); V.bg('ward'); AU.setDrone(.3);
     await say('Dad lasted two days. On the third morning the doctors asked us about the machines.');
-    await say('Mom couldn\'t go in. I went in. I was seventeen and I held his hand, which I hadn\'t done since I was small enough to need to.');
+    await say('Mom couldn\'t go in. I went in. I was fifteen and I held his hand, which I hadn\'t done since I was small enough to need to.');
     await say('They turned the machines off one at a time. It got very quiet, until there was only his breathing, and it was not a good sound.');
     await say('He opened his eyes. He found me. He squeezed my hand, hard, the way you squeeze to make somebody listen.');
     await say('"Take care of your mom..."', { who: 'DAD' });
@@ -413,7 +413,7 @@ TW.STORY = (() => {
     V.add('note85', A.note('6/6/85 &nbsp; 7:14 AM<br><br>he said her name.<br>he KNEW.', 'lined'), { x: 60, y: 10, r: 4, tape: true });
     await say('Seven years. Every doctor, every office, every polite letter. And the only person who ever said her name back to me said it with his last breath. And he was the one who took us to Reno.');
     await say('I told Mom what he said. She held my face in both her hands and said he was very confused at the end, honey. He was on so much medicine.');
-    await say('She didn\'t ask me who Tabby was. She had asked that every time for seven years. She never asked it again.');
+    await say('She didn\'t ask me who Tabby was. She had asked that every time for five years. She never asked it again.');
     V.clear(); V.bg('cork');
     await say('I went to college. I was fine.');
     V.bg('black');

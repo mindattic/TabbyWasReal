@@ -347,35 +347,30 @@ TW.ART = (() => {
     return c;
   }
 
-  /* ---------- the cartridge ---------- */
-  // a 5¼" floppy in a manila sleeve: typed label, a little angel drawn in ballpoint
+  /* ---------- the disk ---------- */
+  // a 3½" floppy: black plastic, a metal shutter, a typed label with a little angel drawn in ballpoint
   function floppy(o = {}) {
-    const W = o.w || 260, k = W / 260, H = Math.round(275 * k), c = cv(W, H), x = c.getContext('2d');
+    const W = o.w || 240, k = W / 240, H = Math.round(250 * k), c = cv(W, H), x = c.getContext('2d');
     x.scale(k, k);
-    // sleeve
-    x.fillStyle = '#d9c38c'; x.fillRect(0, 10, 260, 262);
-    x.fillStyle = 'rgba(120,90,40,.25)'; for (let i = 0; i < 40; i++) x.fillRect(Math.random() * 260, 10 + Math.random() * 262, 2 + Math.random() * 14, 1);
-    x.fillStyle = '#c4ab70'; x.fillRect(0, 10, 260, 22);
-    // the disk poking out of the sleeve
-    x.fillStyle = '#141414'; x.fillRect(18, 0, 224, 224);
-    x.fillStyle = '#050505'; x.beginPath(); x.arc(130, 112, 34, 0, 7); x.fill();
-    x.fillStyle = '#3a3324'; x.beginPath(); x.arc(130, 112, 14, 0, 7); x.fill();
-    x.fillStyle = '#d9c38c'; x.beginPath(); x.arc(130, 112, 10, 0, 7); x.fill();
-    x.fillStyle = '#2a2a2a'; x.fillRect(118, 160, 24, 58); x.fillStyle = '#5a4a2a'; x.fillRect(124, 168, 12, 44);
-    x.fillStyle = '#000'; x.fillRect(236, 40, 6, 14); // write-protect notch
+    x.fillStyle = '#18181a'; x.beginPath(); x.moveTo(0, 0); x.lineTo(226, 0); x.lineTo(240, 14); x.lineTo(240, 250); x.lineTo(0, 250); x.closePath(); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.05)'; x.fillRect(0, 0, 240, 3);
+    // the metal shutter
+    const g = x.createLinearGradient(52, 0, 172, 0); g.addColorStop(0, '#9a9ea4'); g.addColorStop(.5, '#d8dce0'); g.addColorStop(1, '#8a8e94');
+    x.fillStyle = g; x.fillRect(52, 0, 120, 82);
+    x.fillStyle = '#2a2a2c'; x.fillRect(128, 12, 26, 58);
+    x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(52, 80, 120, 2);
+    // write-protect window, density hole
+    x.fillStyle = '#000'; x.fillRect(12, 226, 14, 12); x.fillRect(214, 226, 14, 12);
     // label
-    x.save(); x.translate(130, 34); x.rotate(-.02);
-    x.fillStyle = '#f3efe3'; x.fillRect(-92, -16, 184, 44);
-    x.fillStyle = '#9ab'; for (let i = 0; i < 3; i++) x.fillRect(-92, -4 + i * 11, 184, .6);
-    x.fillStyle = '#111'; x.textAlign = 'center'; x.font = 'bold 15px "Courier New", monospace';
-    x.fillText(o.title || 'RAPTURE RAIDERS', 0, 4);
-    x.font = '9px "Courier New", monospace'; x.fillText(o.sub || 'KESTREL 48', 0, 18);
-    if (!o.noAngel) { x.strokeStyle = '#1d3a9a'; x.lineWidth = 1; x.beginPath(); x.arc(72, -6, 3, 0, 7); x.moveTo(72, -3); x.lineTo(72, 6); x.moveTo(72, -1); x.quadraticCurveTo(62, -12, 58, 2); x.moveTo(72, -1); x.quadraticCurveTo(82, -12, 86, 2); x.stroke(); }
+    x.save(); x.translate(120, 172); x.rotate(-.015);
+    x.fillStyle = '#f3efe3'; x.fillRect(-100, -66, 200, 132);
+    x.fillStyle = '#9ab'; for (let i = 0; i < 4; i++) x.fillRect(-100, -30 + i * 20, 200, .6);
+    x.fillStyle = '#111'; x.textAlign = 'center'; x.font = 'bold 16px "Courier New", monospace';
+    x.fillText(o.title || 'RAPTURE RAIDERS', 0, -40);
+    x.font = '10px "Courier New", monospace'; x.fillText(o.sub || '', 0, -16); if (o.sub2) x.fillText(o.sub2, 0, 2);
+    if (!o.noAngel) { x.strokeStyle = '#1d3a9a'; x.lineWidth = 1.1; x.beginPath(); x.arc(70, 20, 4, 0, 7); x.moveTo(70, 24); x.lineTo(70, 38); x.moveTo(70, 27); x.quadraticCurveTo(56, 12, 52, 32); x.moveTo(70, 27); x.quadraticCurveTo(84, 12, 88, 32); x.stroke(); }
+    if (o.note) { x.fillStyle = '#2a2a6a'; x.font = 'italic 14px "Segoe Print", "Comic Sans MS", cursive'; x.fillText(o.note, -20, 50); }
     x.restore();
-    // the sleeve over the bottom of the disk
-    x.fillStyle = '#e2cd98'; x.fillRect(0, 150, 260, 122);
-    x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, 150, 260, 3);
-    if (o.note) { x.fillStyle = '#2a2a6a'; x.font = 'italic 14px "Segoe Print", "Comic Sans MS", cursive'; x.textAlign = 'center'; x.fillText(o.note, 130, 215); }
     return c;
   }
   // an Orbiter cartridge. A real one is charcoal with a printed label and the gold seal. The pale one is the bootleg:
@@ -489,7 +484,7 @@ TW.ART = (() => {
     const im = new Image(); im.onload = () => {
       const w = o.w || fallback.width || 260; im.style.width = w + 'px'; im.className = 'realimg';
       const fr = document.createElement('div'); fr.className = 'ph70 solo'; const box = document.createElement('div'); box.className = 'ph70-im'; box.style.height = 'auto';
-      box.appendChild(im); if (o.date !== false) { const d = document.createElement('b'); d.className = 'ph70-date'; d.textContent = o.date || "'78 6 3"; box.appendChild(d); }
+      box.appendChild(im); if (o.date !== false) { const d = document.createElement('b'); d.className = 'ph70-date'; d.textContent = o.date || "'80 6 3"; box.appendChild(d); }
       fr.appendChild(box); if (o.caption) { const c = document.createElement('figcaption'); c.textContent = o.caption; fr.appendChild(c); }
       wrap.replaceChildren(fr);
     };

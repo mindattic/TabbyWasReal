@@ -22,21 +22,21 @@ TW.Forum = (() => {
   function threads() {
     const d = TW.save.d, read = d.read || [], done = !!d.done, name = (TW.playerName || 'guest').toLowerCase();
     const T = [
-      { id: 'faq', title: 'RR Truther FAQ', by: 'mikehauser1777', date: 'Sept 14, 2009', replies: 41, posts: faq },
-      { id: 'shot', title: 'Screenshot from my cousin\u2019s bff', by: 'sam.sumewin', date: 'Sept 15, 2009', replies: 1, posts: shot },
-      { id: 'intro', title: 'Brief Introduction', by: 'ghautnor651', date: 'January 3, 2009', replies: 0, posts: intro },
-      { id: 'auction', title: 'UP FOR AUCTION!!!', by: 'angelfall', date: 'January 28, 2009', replies: 3, posts: auction },
-      { id: 'danny', title: 'my brother Danny (1987) - anyone else???', by: 'lostboy_ohio', date: 'March 9, 2010', replies: 6, posts: danny, need: 1 },
-      { id: 'disk', title: 'disk or cart??', by: 'basement_tapes', date: 'April 11, 2016', replies: 9, posts: disk, need: 1 },
-      { id: 'motel', title: 'anyone else wake up in a motel room that gets smaller', by: 'nightclerk', date: 'Nov 2, 2017', replies: 3, posts: motel, need: 2 },
-      { id: 'sliders', title: 'SLIDERS: post your discrepancies', by: 'sliders_anon', date: 'May 2, 2012', replies: 288, posts: sliders, need: 3 },
-      { id: 'archive', title: 'the archive', by: 'angelfall', date: 'March 3, 2018', replies: 5, posts: archive, need: 3 },
-      { id: 'maker', title: 'who MADE it', by: 'ladder_kid_77', date: 'June 14, 2017', replies: 7, posts: maker, need: 4 },
-      { id: 'recv', title: 'The Receivers (Pistis Sophia, ch. 131) - READ BEFORE YOU PLAY', by: 'sethian_77', date: 'Oct 31, 2014', replies: 12, posts: receivers, need: 5 },
-      { id: 'meds', title: 'dont stop taking them', by: 'rx_ruth', date: 'Feb 11, 2019', replies: 5, posts: meds, need: 5 },
-      { id: 'gideon', title: 'the Gideon cipher', by: 'nightstand_kjv', date: 'May 19, 2019', replies: 6, posts: gideon, need: 6 },
+      { id: 'faq', title: 'RR Truther FAQ', by: 'mikehauser1777', date: 'Sept 14, 1993', replies: 41, posts: faq },
+      { id: 'shot', title: 'Screenshot from my cousin\u2019s bff', by: 'sam.sumewin', date: 'Sept 15, 1993', replies: 1, posts: shot },
+      { id: 'intro', title: 'Brief Introduction', by: 'ghautnor651', date: 'January 3, 1993', replies: 0, posts: intro },
+      { id: 'auction', title: 'UP FOR AUCTION!!!', by: 'angelfall', date: 'January 28, 1993', replies: 3, posts: auction },
+      { id: 'danny', title: 'my brother Danny (1987) - anyone else???', by: 'lostboy_ohio', date: 'March 9, 1994', replies: 6, posts: danny, need: 1 },
+      { id: 'disk', title: 'disk or cart??', by: 'basement_tapes', date: 'April 11, 1995', replies: 9, posts: disk, need: 1 },
+      { id: 'motel', title: 'anyone else wake up in a motel room that gets smaller', by: 'nightclerk', date: 'Nov 2, 1995', replies: 3, posts: motel, need: 2 },
+      { id: 'sliders', title: 'SLIDERS: post your discrepancies', by: 'sliders_anon', date: 'May 2, 1994', replies: 288, posts: sliders, need: 3 },
+      { id: 'archive', title: 'the archive', by: 'angelfall', date: 'March 3, 1996', replies: 5, posts: archive, need: 3 },
+      { id: 'maker', title: 'who MADE it', by: 'ladder_kid_77', date: 'June 14, 1995', replies: 7, posts: maker, need: 4 },
+      { id: 'recv', title: 'The Receivers (Pistis Sophia, ch. 131) - READ BEFORE YOU PLAY', by: 'sethian_77', date: 'Oct 31, 1994', replies: 12, posts: receivers, need: 5 },
+      { id: 'meds', title: 'dont stop taking them', by: 'rx_ruth', date: 'Feb 11, 1996', replies: 5, posts: meds, need: 5 },
+      { id: 'gideon', title: 'the Gideon cipher', by: 'nightstand_kjv', date: 'May 19, 1996', replies: 6, posts: gideon, need: 6 },
     ];
-    if (!done) T.push({ id: 'tabby', title: 'Tabby Was Real', by: 'andyhanson76', date: 'August 24, 20' + zalgo('19', 2), replies: read.includes(7) ? 2 : 0, posts: tabby, isNew: true });
+    if (!done) T.push({ id: 'tabby', title: 'Tabby Was Real', by: 'andyhanson76', date: 'August 24, 19' + zalgo('96', 2), replies: read.includes(7) ? 2 : 0, posts: tabby, isNew: true });
     else {
       T.push({ id: 'gone', title: '[this thread could not be remembered]', by: '', date: '', replies: 0, posts: gone, eaten: true });
       T.push({ id: 'you', title: 'does anyone remember a guy named Andy?', by: name, date: new Date().toDateString(), replies: 0, posts: yours, isNew: true });
@@ -50,7 +50,7 @@ TW.Forum = (() => {
     const sc = el('div', 'f-scraper', `<span>Internet Archive Scraper v1.3 &middot; by H@cXior98 &middot; retrieved <b>October 31, 2019</b></span><span>objects remembered: <b id="memct">${TW.save.d.done ? '6/9' : '7/9'}</b></span>`);
     root.appendChild(sc);
     const w = el('div', 'f-wrap');
-    w.innerHTML = `<div class="f-head"><div class="halo"></div><h1>RR TRUTHER BOARD</h1><div class="sub">for those who remember Rapture Raiders &middot; est. 2006 &middot; ${TW.save.d.done ? 'members: 1,204' : 'members: 1,205'}</div></div>
+    w.innerHTML = `<div class="f-head"><div class="halo"></div><h1>RR TRUTHER BOARD</h1><div class="sub">for those who remember Rapture Raiders &middot; est. 1993 &middot; ${TW.save.d.done ? 'members: 1,204' : 'members: 1,205'}</div></div>
       <div class="f-legal">
       <b>Board Terms.</b> You agree to hold harmless the Board, its moderators, contractors, suppliers, and agents from any and all claims and/or demands, including reasonable attorneys\u2019 fees, made by any third party in connection with or arising out of:<br>
       (a) any use or misuse by you (or anyone using your account) <span class="verse">${VERSES[0]}: but rather fear him which is able to destroy both soul and body in hell.</span><br>
@@ -101,8 +101,8 @@ TW.Forum = (() => {
 
   /* ---------- threads ---------- */
   function faq(w) {
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RR Truther FAQ', date: 'Sept 14, 2009', meta: 'Moderator<br>Posts: 3,311', seed: 1777, html:
-      `<p><b>Q: Is Rapture Raiders real?</b><br>${z('Wikipedia', 2)} believes Rapture Raiders to be an urban legend that grew out of a mixture of influences in the 1970s and 1980s.[1] ${z('and a copyright date of 198?', 3)},[3] although no such copyright has ever been registered.[4]</p>
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RR Truther FAQ', date: 'Sept 14, 1993', meta: 'Moderator<br>Posts: 3,311', seed: 1777, html:
+      `<p><b>Q: Is Rapture Raiders real?</b><br>${z('Every encyclopedia', 2)} that mentions it calls Rapture Raiders to be an urban legend that grew out of a mixture of influences in the 1970s and 1980s.[1] ${z('and a copyright date of 198?', 3)},[3] although no such copyright has ever been registered.[4]</p>
        <p><b>Q: What platform?</b><br>Reports disagree. Most say an unlicensed Orbiter cartridge in pale grey plastic with no seal (the "bootleg cartridge"). Some older members insist on a 5&frac14;" Kestrel 48 floppy in a plain sleeve. Rarely, an arcade board in an unmarked black cabinet. French reports call it <i>Ravisseur</i>. No ROM dump has ever been verified. ${z('The author of the entry claims in the description to be in possession of a ROM im', 2)}</p>
        <p><b>Q: Didn't someone die?</b><br>The page was edited to add a claim ${z('resulting in the Murder/Suicide of a teenager named David Carlson and his girlfriend, Maria Schiffer', 1)}. No newspaper record exists. Please stop emailing me about it.</p>
        <p><b>Q: Why do the angels have robot parts?</b><br>Nobody knows. Some say the sprite is a robot. Some say it's an angel in armor. Several members say "it was both, and it was neither, and that bothered you as a kid."</p>
@@ -111,14 +111,14 @@ TW.Forum = (() => {
        <blockquote>${VERSES[2]}: and the dead in Christ shall rise first: ${z('(Read More...)', 1)}</blockquote>`}));
   }
   function shot(w) {
-    w.appendChild(post({ by: 'sam.sumewin', title: 'Screenshot from my cousin\u2019s bff', date: 'Sept 15, 2009', seed: 15, html:
+    w.appendChild(post({ by: 'sam.sumewin', title: 'Screenshot from my cousin\u2019s bff', date: 'Sept 15, 1993', seed: 15, html:
       `<p>My friend has a cousin who took this picture of them playing RR. I think this was in \u201887 or \u201888:</p><img src="${IMG(3)}" alt="">
        <p style="font-size:11px;color:#666">${z('1 Thessalonians 4:16-18', 1)}</p>` }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE: Screenshot from my cousin\u2019s bff', date: 'Sept 16, 2009', meta: 'Moderator', seed: 1777, html:
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE: Screenshot from my cousin\u2019s bff', date: 'Sept 16, 1993', meta: 'Moderator', seed: 1777, html:
       `<p>${z('popular to the', 2)}</p><p>Incredible! Thanks so much Sam, that\u2019s exactly how I remember it.</p>` }));
   }
   function intro(w) {
-    w.appendChild(post({ by: 'ghautnor651', title: 'Brief Introduction', date: 'January 3, 2009', seed: 651, html:
+    w.appendChild(post({ by: 'ghautnor651', title: 'Brief Introduction', date: 'January 3, 1993', seed: 651, html:
       `<p>${z('take all these words,', 2)} game from the mid-'80s called "Rapture Raiders" in English or sometimes called "Ravisseur" (sp?) in French.</p>
        <p>It isn't in any Orbiter catalogue, and no copy anyone has described carries the gold Orbiter seal, so as far as I can tell this was never an officially licensed game.</p>
        <p>The only context given to the player was included in the instruction manual which was printed in black and white:</p>
@@ -127,24 +127,24 @@ TW.Forum = (() => {
        <p style="font-size:11px">${z('Hebrews 1:1 - God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets', 1)}</p>` }));
   }
   function auction(w) {
-    w.appendChild(post({ by: 'angelfall', title: 'UP FOR AUCTION!!!', date: 'January 28, 2009', seed: 28, html:
+    w.appendChild(post({ by: 'angelfall', title: 'UP FOR AUCTION!!!', date: 'January 28, 1993', seed: 28, html:
       `<p>Holy crap, there is a copy for sale on eBids, it\u2019s currently almost \u00a31100!</p><img src="${IMG(1)}" alt="">
        <p style="font-size:11px">${z('for the Lord God omnipotent reigneth. (Read More...)', 1)}</p>` }));
-    w.appendChild(post({ by: 'angelfall', title: 'RE: UP FOR AUCTION!!!', date: 'January 28, 2009', seed: 28, html:
+    w.appendChild(post({ by: 'angelfall', title: 'RE: UP FOR AUCTION!!!', date: 'January 28, 1993', seed: 28, html:
       `<p>nvm. Damn, it was bought outright by a throwaway .ru account. :(</p><p style="font-size:11px">${z('as it were the voice of a great multitude, and as the voice of many waters, saying, Alleluia', 1)}</p>` }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE: RE: UP FOR AUCTION!!!', date: 'February 3, 2009', meta: 'Moderator', seed: 1777, html: '<p>This is fake. There is no physical copy of Rapture Raiders.</p>' }));
-    w.appendChild(post({ by: 'INAT', title: 'RE: RE: RE: UP FOR AUCTION!!!', date: 'Feburuary 4, 2009', seed: 4, html: '<p>Maybe this was a copy that was never played?</p>' }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE: RE: UP FOR AUCTION!!!', date: 'February 3, 1993', meta: 'Moderator', seed: 1777, html: '<p>This is fake. There is no physical copy of Rapture Raiders.</p>' }));
+    w.appendChild(post({ by: 'INAT', title: 'RE: RE: RE: UP FOR AUCTION!!!', date: 'Feburuary 4, 1993', seed: 4, html: '<p>Maybe this was a copy that was never played?</p>' }));
   }
   function danny(w) {
-    w.appendChild(post({ by: 'lostboy_ohio', title: 'my brother Danny (1987) - anyone else???', date: 'March 9, 2010', seed: 87, html:
+    w.appendChild(post({ by: 'lostboy_ohio', title: 'my brother Danny (1987) - anyone else???', date: 'March 9, 1994', seed: 87, html:
       `<p>we got it from a man at a flea market in Akron. he was really tall. my brother Danny was 9 i was 11. i fell asleep. Danny didn't.</p>
        <p>mom says i'm an only child. there's a bunk bed in my old room. TWO BUNKS. she says it came with the house.</p>
        <p>anyone else??? please</p>` }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'March 10, 2010', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>email me. not here. \u2014 m</p>') }));
-    w.appendChild(post({ by: 'lostboy_ohio', title: 'RE: RE', date: 'March 30, 2010', seed: 87, html: `<p>${z('i dont remember what i was asking about. who is danny', 1)}</p>`, eaten: true }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'March 10, 1994', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>email me. not here. \u2014 m</p>') }));
+    w.appendChild(post({ by: 'lostboy_ohio', title: 'RE: RE', date: 'March 30, 1994', seed: 87, html: `<p>${z('i dont remember what i was asking about. who is danny', 1)}</p>`, eaten: true }));
   }
   function sliders(w) {
-    w.appendChild(post({ by: 'sliders_anon', title: 'SLIDERS: post your discrepancies', date: 'May 2, 2012', seed: 12, html:
+    w.appendChild(post({ by: 'sliders_anon', title: 'SLIDERS: post your discrepancies', date: 'May 2, 1994', seed: 12, html:
       `<p>If you lost someone to RR you probably also have \u201clittle wrong things.\u201d Post them. Patterns matter.</p>
        <p>mine: street name is one letter off. dad's mustache (he never had one?? I remember it). the bread aisle at our grocery store was on the left.</p>` }));
     const rep = [
@@ -155,10 +155,10 @@ TW.Forum = (() => {
       ['anon', 'there is a gap in every family photo exactly the width of a kid'],
     ];
     rep.forEach(([u, t], i) => w.appendChild(post({ by: u, title: 'RE', date: 'May ' + (3 + i) + ', 2012', seed: 300 + i, html: `<p>${t}</p>` })));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 9, 2012', meta: 'Moderator', seed: 1777, html: '<p>It is called the Mandela Effect and it is a well-documented quirk of memory. Locking this.</p>' + ghost('<p>these are all the same family. read them again.</p>') }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 9, 1994', meta: 'Moderator', seed: 1777, html: '<p>It is called the Mandela Effect and it is a well-documented quirk of memory. Locking this.</p>' + ghost('<p>these are all the same family. read them again.</p>') }));
   }
   function receivers(w) {
-    w.appendChild(post({ by: 'sethian_77', title: 'The Receivers (Pistis Sophia, ch. 131) - READ BEFORE YOU PLAY', date: 'Oct 31, 2014', seed: 77, html:
+    w.appendChild(post({ by: 'sethian_77', title: 'The Receivers (Pistis Sophia, ch. 131) - READ BEFORE YOU PLAY', date: 'Oct 31, 1994', seed: 77, html:
       `<p>Everyone keeps asking "who are the tall men." Read the old books.</p>
        <blockquote>Before a soul is sent back into the world, the receivers of the rulers bring it a cup filled with the water of forgetfulness, and it drinks, and it forgets all the regions through which it has passed.</blockquote>
        <p>Yaldabaoth (the "Almighty", lion-faced, serpent-bodied) has twelve authorities. Look at the names on the gold ships. ATHOTH. YAO. SABAOTH. BELIAS. ADONIN. That is not a coincidence, that is a <b>roster</b>.</p>
@@ -166,12 +166,12 @@ TW.Forum = (() => {
        <p>The ones who remember are the ones who <b>didn't finish</b>. Fell asleep. Got interrupted. Power went out.</p>
        <p><b>DO NOT FINISH IT.</b></p>
        <blockquote>${VERSES[5]}. \u2014 Thomas 70</blockquote>` }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Nov 1, 2014', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' }));
-    w.appendChild(post({ by: 'sethian_77', title: 'RE: RE', date: 'Nov 1, 2014', seed: 77, html: '<p>thanks mike</p>' }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Nov 1, 1994', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' }));
+    w.appendChild(post({ by: 'sethian_77', title: 'RE: RE', date: 'Nov 1, 1994', seed: 77, html: '<p>thanks mike</p>' }));
   }
 
   function disk(w) {
-    w.appendChild(post({ by: 'basement_tapes', title: 'disk or cart??', date: 'April 11, 2016', seed: 1978, html:
+    w.appendChild(post({ by: 'basement_tapes', title: 'disk or cart??', date: 'April 11, 1995', seed: 1978, html:
       `<p>settle something for me. the FAQ says orbiter cart. i KNOW it was a floppy. 5 1/4. kestrel 48. plain manila sleeve, label typed on a typewriter, little angel drawn next to it in pen. my cousins had it in summer '78. there was no cart. we didnt even have an orbiter.</p>
        <p>am i crazy. dont answer that</p>` }));
     const rep = [
@@ -182,116 +182,116 @@ TW.Forum = (() => {
       ['INAT', `it ports itself. it goes where the hardware is.`],
       ['k_brennan', 'what does that even mean'],
       ['INAT', `whatever is in the room. thats what it runs on. ${z('it was in your room', 1)}`],
-      ['xXmidnightriderXx', 'lmao you are ALL idiots. its a creepypasta. there is no disk there is no cart there is no cabinet. three grown adults fighting about the format of a game that doesnt exist. get a life'],
+      ['xXmidnightriderXx', 'lol you are ALL idiots. its an urban legend. there is no disk there is no cart there is no cabinet. three grown adults fighting about the format of a game that doesnt exist. get a life'],
     ];
-    rep.forEach(([u, t], i) => w.appendChild(post({ by: u, title: 'RE: disk or cart??', date: 'April ' + (11 + i) + ', 2016', seed: 400 + i * 3 + u.length, html: `<p>${t}</p>` })));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'April 20, 2016', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>don\'t ask what it ran on. ask what was in the room. \u2014 m</p>') }));
+    rep.forEach(([u, t], i) => w.appendChild(post({ by: u, title: 'RE: disk or cart??', date: 'April ' + (11 + i) + ', 1995', seed: 400 + i * 3 + u.length, html: `<p>${t}</p>` })));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'April 20, 1995', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>don\'t ask what it ran on. ask what was in the room. \u2014 m</p>') }));
   }
   function motel(w) {
-    w.appendChild(post({ by: 'nightclerk', title: 'anyone else wake up in a motel room that gets smaller', date: 'Nov 2, 2017', seed: 313, html:
+    w.appendChild(post({ by: 'nightclerk', title: 'anyone else wake up in a motel room that gets smaller', date: 'Nov 2, 1995', seed: 313, html:
       `<p>this is going to sound like a dream post. its not a dream post.</p>
        <p>every night i check into the same motel. the sign is different every time but the room is the same room. orange carpet. wood paneling. one bed with a gold bedspread. a tv bolted to the dresser.</p>
        <p>the window is only white light. not sun. not a streetlight. just white, like the glass is painted with light from the outside. i have never seen a parking lot through it.</p>
        <p>the door is chained. from the INSIDE. i didnt chain it. there is nobody in here but me.</p>
        <p>every night the room is smaller. i measured with my feet. first night it was 11 of my feet from the bed to the wall. then 9. last night 6. the tv is closer every night. its always on the channel with nothing on it except sometimes in the corner it says 2P</p>
        <p>tonight i tried to take the chain off and my hands wont do it, they just put it back on, and theres somebody on the other side of the door who is very tall because i can see the shadow of his feet under the door and the shadow doesnt start at the floor it start${z('s', 1)}</p>` }));
-    w.appendChild(post({ by: 'rae_s', title: 'RE', date: 'Nov 4, 2017', seed: 303, html: '<p>nightclerk you ok? finish the sentence</p>' }));
-    w.appendChild(post({ by: 'oddtwin', title: 'RE: RE', date: 'Jan 9, 2018', seed: 301, html:
+    w.appendChild(post({ by: 'rae_s', title: 'RE', date: 'Nov 4, 1995', seed: 303, html: '<p>nightclerk you ok? finish the sentence</p>' }));
+    w.appendChild(post({ by: 'oddtwin', title: 'RE: RE', date: 'Jan 9, 1996', seed: 301, html:
       '<p>fyi nightclerks account was deleted. i checked the member list in december, GONE. today its back. same join date. 0 posts. but this post is still here under it. can a mod explain how a deleted account gets undeleted</p>' }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Jan 10, 2018', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>keep the chain on. \u2014 m</p>') }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Jan 10, 1996', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>keep the chain on. \u2014 m</p>') }));
   }
   function archive(w) {
-    w.appendChild(post({ by: 'angelfall', title: 'the archive', date: 'March 3, 2018', seed: 28, html:
+    w.appendChild(post({ by: 'angelfall', title: 'the archive', date: 'March 3, 1996', seed: 28, html:
       `<p>ok so. somebody sent me a folder. family photos. 70s mostly, instamatic prints, the kind with the orange date stamped in the corner. wood paneling, station wagons, everybody has feathered hair. all of them from people on here who lost somebody. somebody spent YEARS scanning these.</p>
        <p>they zipped it. <b>photos.zip</b>. every time i put it up somewhere its gone by morning. not taken down. GONE. the link still works and there is nothing at the end of it. they keep scrubbing it. ive reuploaded it 6 times.</p>
        <p>its passworded. whoever made it left one line in the comment field:</p>
        <blockquote>it opens with the day. write it the way her dad wrote dates. army habit. day first. two digits each.</blockquote>
        <p>i dont know what day. ive tried my brothers birthday. ive tried the day i lost him. ive tried the day i found this board.</p>` }));
-    w.appendChild(post({ by: 'theophany_99', title: 'RE: the archive', date: 'March 4, 2018', seed: 99, html: '<p>pw is LIONMAN. all caps. worked for me first try. theres like 40 pictures in it. dont look at the ones at the end</p>' }));
-    w.appendChild(post({ by: 'angelfall', title: 'RE: RE: the archive', date: 'March 4, 2018', seed: 28, html: '<p>LIONMAN doesnt work. did you even open it??</p>' }));
-    w.appendChild(post({ by: 'theophany_99', title: 'RE: RE: RE: the archive', date: 'March 5, 2018', seed: 99, html: `<p>it worked for me. ${z('it works for everybody once', 1)}</p>` }));
-    w.appendChild(post({ by: 'k_brennan', title: 'RE', date: 'March 7, 2018', seed: 302, html: '<p>"the day" isnt YOUR day angelfall. read it again. its THE day. theres only ever been one day on this board</p>' }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'March 8, 2018', meta: 'Moderator', seed: 1777, html: '<p>This is fake. There is no archive.</p>' + ghost('<p>if you open it, don\'t look at the ones at the end. \u2014 m</p>') }));
+    w.appendChild(post({ by: 'theophany_99', title: 'RE: the archive', date: 'March 4, 1996', seed: 99, html: '<p>pw is LIONMAN. all caps. worked for me first try. theres like 40 pictures in it. dont look at the ones at the end</p>' }));
+    w.appendChild(post({ by: 'angelfall', title: 'RE: RE: the archive', date: 'March 4, 1996', seed: 28, html: '<p>LIONMAN doesnt work. did you even open it??</p>' }));
+    w.appendChild(post({ by: 'theophany_99', title: 'RE: RE: RE: the archive', date: 'March 5, 1996', seed: 99, html: `<p>it worked for me. ${z('it works for everybody once', 1)}</p>` }));
+    w.appendChild(post({ by: 'k_brennan', title: 'RE', date: 'March 7, 1996', seed: 302, html: '<p>"the day" isnt YOUR day angelfall. read it again. its THE day. theres only ever been one day on this board</p>' }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'March 8, 1996', meta: 'Moderator', seed: 1777, html: '<p>This is fake. There is no archive.</p>' + ghost('<p>if you open it, don\'t look at the ones at the end. \u2014 m</p>') }));
   }
   function meds(w) {
-    w.appendChild(post({ by: 'rx_ruth', title: 'dont stop taking them', date: 'Feb 11, 2019', seed: 211, html:
+    w.appendChild(post({ by: 'rx_ruth', title: 'dont stop taking them', date: 'Feb 11, 1996', seed: 211, html:
       `<p>this is for the ones like andy. i know some of you dont post. i know you read.</p>
        <p>i know you skip the night dose. i know why. you think if you dream properly you will finally see their face.</p>
        <p>please dont stop taking them.</p>
        <p><b>the nights you skip are the nights you dream properly, and they can see you when you dream.</b></p>
        <p>thats how they found me. i skipped three nights in a row in 1994. on the fourth night there was a man standing in the hallway of my dream who was not part of my dream. very polite. very tall. he asked me what i still remembered and i told him. i couldnt not tell him.</p>
        <p>the pills turn the volume down. they keep your station off their dial. take them at night. take them with water.</p>` }));
-    w.appendChild(post({ by: 'sethian_77', title: 'RE', date: 'Feb 12, 2019', seed: 77, html: '<p>or. hear me out. the pills ARE the cup. "by reason of the heaviness of their food I fell into a deep sleep." ask yourself who benefits when you stop dreaming</p>' }));
-    w.appendChild(post({ by: 'rx_ruth', title: 'RE: RE', date: 'Feb 12, 2019', seed: 211, html: '<p>i am trying to help you.</p>' }));
-    w.appendChild(post({ by: 'k_brennan', title: 'RE: RE: RE', date: 'Feb 14, 2019', seed: 302, html: '<p>ruth who is andy. theres no andy on this board. i searched the member list</p>' }));
-    w.appendChild(post({ by: 'rx_ruth', title: 'RE: RE: RE: RE', date: 'Feb 14, 2019', seed: 211, html: `<p>${z('there will be', 1)}</p>`, eaten: true }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Feb 15, 2019', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>i don\'t know who she is. i have never known who she is. \u2014 m</p>') }));
+    w.appendChild(post({ by: 'sethian_77', title: 'RE', date: 'Feb 12, 1996', seed: 77, html: '<p>or. hear me out. the pills ARE the cup. "by reason of the heaviness of their food I fell into a deep sleep." ask yourself who benefits when you stop dreaming</p>' }));
+    w.appendChild(post({ by: 'rx_ruth', title: 'RE: RE', date: 'Feb 12, 1996', seed: 211, html: '<p>i am trying to help you.</p>' }));
+    w.appendChild(post({ by: 'k_brennan', title: 'RE: RE: RE', date: 'Feb 14, 1996', seed: 302, html: '<p>ruth who is andy. theres no andy on this board. i searched the member list</p>' }));
+    w.appendChild(post({ by: 'rx_ruth', title: 'RE: RE: RE: RE', date: 'Feb 14, 1996', seed: 211, html: `<p>${z('there will be', 1)}</p>`, eaten: true }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Feb 15, 1996', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>i don\'t know who she is. i have never known who she is. \u2014 m</p>') }));
   }
 
   function maker(w) {
-    w.appendChild(post({ by: 'ladder_kid_77', title: 'who MADE it', date: 'June 14, 2017', seed: 77177, html:
+    w.appendChild(post({ by: 'ladder_kid_77', title: 'who MADE it', date: 'June 14, 1995', seed: 77177, html:
       `<p>everybody here argues about WHAT it ran on. nobody asks who made it. i asked. 3 years of microfiche and phone calls. here is what i have.</p>
        <p>1977. two kids at SUNY Buffalo, Peter "Petey" Kowal, 19, and Wes Amberson, 20. they called themselves <b>Laddertop Software</b>. no company filing, i checked. they worked out of the garage of Petey's mom, Dolores Kowal, in Tonawanda NY. divorced, raising him by herself.</p>
        <p>and heres the part that got me. she was DEVOUT. daily mass, rosary in her apron pocket. a holy water font screwed to the wall by the garage door so you blessed yourself on the way in. a Sacred Heart picture hanging over the workbench where the boys had the computer.</p>
        <p>so how does a game where the ANGELS are the enemy get made under that roof? a neighbor who was a kid then told me. the boys used to flip through her prayer books and missals for the pictures. Wes said the angels in them "looked like they were watching, not guarding." thats where the sprites came from.</p>
        <p>she found the code printouts. the neighbor says she sat at the kitchen table and prayed over them for a whole night. then in 1978 she took the master disks out to the driveway and burned them in a coffee can. the whole street smelled like it.</p>
        <p>more soon. i have an address.</p>` }));
-    w.appendChild(post({ by: 'ladder_kid_77', title: 'RE: who MADE it', date: 'June 20, 2017', seed: 77177, html:
+    w.appendChild(post({ by: 'ladder_kid_77', title: 'RE: who MADE it', date: 'June 20, 1995', seed: 77177, html:
       `<p>scan from a 1990 census enumerator's notebook (description, the scan keeps failing to upload):</p>
        <blockquote>[pencil, lined page, coffee ring lower left] <i>KOWAL, Dolores M., 66 \u2014 hh of 1. Resp. cooperative. States she has no children. Asked re: 2nd bedroom, states "sewing room." Garage door painted shut?</i></blockquote>
        <p>no children. i also cannot find a birth record for Peter Kowal or Wesley Amberson anywhere in New York State. SUNY Buffalo has no enrollment for either one. not sealed. NOTHING.</p>` }));
-    w.appendChild(post({ by: 'wurlitzer', title: 'RE', date: 'June 21, 2017', seed: 302, html: '<p>so the people who made it got taken by it. thats a little on the nose dont you think</p>' }));
-    w.appendChild(post({ by: 'ladder_kid_77', title: 'RE: RE', date: 'July 2, 2017', seed: 77177, html:
+    w.appendChild(post({ by: 'wurlitzer', title: 'RE', date: 'June 21, 1995', seed: 302, html: '<p>so the people who made it got taken by it. thats a little on the nose dont you think</p>' }));
+    w.appendChild(post({ by: 'ladder_kid_77', title: 'RE: RE', date: 'July 2, 1995', seed: 77177, html:
       `<p>i drove up. the house is still there. vinyl siding now, somebody else lives in it. the garage is a detached one at the end of the driveway. there is a black ring on the concrete in front of it that the new people say they cant pressure wash off.</p>
        <p>photo: white garage door, dented, one window pane covered with tinfoil from inside. a plastic Mary in the flower bed with her face worn smooth.</p>
        <p>the owner let me look inside for a minute. on the inside of the garage door, all over it, in black sharpie, in a woman's handwriting:</p>
        <blockquote>MATT 13:46:7 &nbsp; GEN 2:21:? &nbsp; 1 THESS 4:17:? &nbsp; ${z('PS 121:4:', 1)}</blockquote>
        <p>numbers. scripture references with an extra number on the end. the owner says they came with the house and they cant paint over them, it bleeds through.</p>
        <p>im going back tomorrow. she said i could have more time</p>` }));
-    w.appendChild(post({ by: 'rae_s', title: 'RE', date: 'Aug 30, 2017', seed: 303, html: '<p>ladder_kid did you go back? you said tomorrow. that was 2 months ago</p>' }));
-    w.appendChild(post({ by: 'xXmidnightriderXx', title: 'RE', date: 'Sept 2, 2017', seed: 666, html: '<p>he made it up. there is no Laddertop Software. "a neighbor told me." "the scan wont upload." its a creepypasta inside a creepypasta and you all fell for it</p>' }));
-    w.appendChild(post({ by: 'oddtwin', title: 'RE: RE', date: 'Sept 3, 2017', seed: 301, html: '<p>i looked up the street on maps. the house numbers go 41, 43, 47. there is no 45. there is a driveway between 43 and 47 that goes back to nothing</p>' }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Sept 4, 2017', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>nobody who goes in that garage gets more time. \u2014 m</p>') }));
+    w.appendChild(post({ by: 'rae_s', title: 'RE', date: 'Aug 30, 1995', seed: 303, html: '<p>ladder_kid did you go back? you said tomorrow. that was 2 months ago</p>' }));
+    w.appendChild(post({ by: 'xXmidnightriderXx', title: 'RE', date: 'Sept 2, 1995', seed: 666, html: '<p>he made it up. there is no Laddertop Software. "a neighbor told me." "the scan wont upload." its an urban legend inside an urban legend and you all fell for it</p>' }));
+    w.appendChild(post({ by: 'oddtwin', title: 'RE: RE', date: 'Sept 3, 1995', seed: 301, html: '<p>i looked up the street on maps. the house numbers go 41, 43, 47. there is no 45. there is a driveway between 43 and 47 that goes back to nothing</p>' }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Sept 4, 1995', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>nobody who goes in that garage gets more time. \u2014 m</p>') }));
   }
   function gideon(w) {
-    w.appendChild(post({ by: 'nightstand_kjv', title: 'the Gideon cipher', date: 'May 19, 2019', seed: 1611, html:
+    w.appendChild(post({ by: 'nightstand_kjv', title: 'the Gideon cipher', date: 'May 19, 1996', seed: 1611, html:
       `<p>has nobody else noticed. the numbers. the hidden text on this board, the garage door in that ladder_kid thread, the back of the manual. they arent verses. theres always one number too many.</p>
        <p>its <b>BOOK CHAPTER:VERSE:WORD</b>. you count to the word.</p>
        <p>and it only works with the King James. specifically the Gideon one. the one in the motel drawer, not your NIV, not your phone app. the gideon printing. every motel in america has the same words in the same place. thats the point. wherever you wake up theres a copy within arms reach.</p>` }));
-    w.appendChild(post({ by: 'basement_tapes', title: 'RE: the Gideon cipher', date: 'May 20, 2019', seed: 1978, html:
+    w.appendChild(post({ by: 'basement_tapes', title: 'RE: the Gideon cipher', date: 'May 20, 1996', seed: 1978, html:
       `<p>ok i tried the first one off the garage door. MATT 13:46:7. motel bible, KJV:</p>
        <blockquote>Who, when he had found one <b>pearl</b> of great price, went and sold all that he had, and bought it.</blockquote>
        <p>7th word is <b>pearl</b>.</p><p>it opens the garage.</p>` }));
-    w.appendChild(post({ by: 'k_brennan', title: 'RE: RE', date: 'May 20, 2019', seed: 302, html: '<p>i did the rest of them with my NIV and got "the" "and" "of" "a." its nonsense. you people would find a message in a cereal box. you are all crazy</p>' }));
-    w.appendChild(post({ by: 'nightstand_kjv', title: 'RE: RE: RE', date: 'May 21, 2019', seed: 1611, html: '<p>i SAID not the NIV. the words have to be the ones in the drawer.</p>' }));
-    w.appendChild(post({ by: 'sethian_77', title: 'RE', date: 'May 22, 2019', seed: 77, html: '<p>a pearl. "and I forgot the pearl for which my parents had sent me." the hymn of the pearl. it was never about a garage</p>' }));
-    w.appendChild(post({ by: 'xXmidnightriderXx', title: 'RE', date: 'May 23, 2019', seed: 666, html: '<p>what garage. opens WHAT. there is no door. there was never a door. basement_tapes what does "it opens the garage" even mean</p>' }));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 24, 2019', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>some of the numbers are just numbers. i can\'t tell you which. \u2014 m</p>') }));
+    w.appendChild(post({ by: 'k_brennan', title: 'RE: RE', date: 'May 20, 1996', seed: 302, html: '<p>i did the rest of them with my NIV and got "the" "and" "of" "a." its nonsense. you people would find a message in a cereal box. you are all crazy</p>' }));
+    w.appendChild(post({ by: 'nightstand_kjv', title: 'RE: RE: RE', date: 'May 21, 1996', seed: 1611, html: '<p>i SAID not the NIV. the words have to be the ones in the drawer.</p>' }));
+    w.appendChild(post({ by: 'sethian_77', title: 'RE', date: 'May 22, 1996', seed: 77, html: '<p>a pearl. "and I forgot the pearl for which my parents had sent me." the hymn of the pearl. it was never about a garage</p>' }));
+    w.appendChild(post({ by: 'xXmidnightriderXx', title: 'RE', date: 'May 23, 1996', seed: 666, html: '<p>what garage. opens WHAT. there is no door. there was never a door. basement_tapes what does "it opens the garage" even mean</p>' }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 24, 1996', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>some of the numbers are just numbers. i can\'t tell you which. \u2014 m</p>') }));
   }
 
   function tabby(w) {
     const read = TW.save.d.read || [];
     const pages = el('div', 'pages');
-    const titles = ['June 3rd, 1978', 'Player Two', 'Imaginary', 'The Black Cabinet', 'Twelve Years', 'The Others', 'Vacations'];
+    const titles = ['June 3rd, 1980', 'Player Two', 'Imaginary', 'The Black Cabinet', 'Two Years', 'The Others', 'Vacations'];
     titles.forEach((t, i) => {
       const n = i + 1, lock = n > 1 && !read.includes(n - 1);
       const s = el('span', lock ? 'lock' : (read.includes(n) ? 'read' : ''), `p.${n} ${lock ? '\u2588\u2588\u2588\u2588\u2588' : t}`);
       s.onclick = () => { if (!lock) TW.main.playPage(n); };
       pages.appendChild(s);
     });
-    const p = post({ by: 'andyhanson76', title: 'Tabby Was Real', date: 'August 24, 20' + zalgo('19', 2), meta: 'Member<br>Posts: 1', seed: 76, html:
-      `<p>My name is Andrew James Hanson. I am 51 years old. I live in Foster City, CA with my wife and two daughters. I am an actuary for a mid-sized life insurance firm. I mention that only so you understand I am not a person who believes things easily. I price death for a living. I am very good at it.</p>
-       <p>What I am about to share is <b>real</b> and it happened to me and my little sister, Tabitha Samantha Hanson. I wasn't always sure of this fact, but thanks to the bravery of many of you telling your stories here, I've finally worked up the courage to tell mine. This is the first time I've shared this experience with anyone since shortly after it happened to us 41 years ago this June. I've never even told my wife.</p>
+    const p = post({ by: 'andyhanson76', title: 'Tabby Was Real', date: 'August 24, 19' + zalgo('96', 2), meta: 'Member<br>Posts: 1', seed: 76, html:
+      `<p>My name is Andrew James Hanson. I am 26 years old. I live in Foster City, CA with my wife and our two little girls. I am an actuary for a mid-sized life insurance firm. I mention that only so you understand I am not a person who believes things easily. I price death for a living. I am very good at it.</p>
+       <p>What I am about to share is <b>real</b> and it happened to me and my little sister, Tabitha Samantha Hanson. I wasn't always sure of this fact, but thanks to the bravery of many of you telling your stories here, I've finally worked up the courage to tell mine. This is the first time I've shared this experience with anyone since shortly after it happened to us 16 years ago this June. I've never even told my wife.</p>
        <p>Before I found this site, I did a lot of searching on my own in hopes of finding out more information about "Rapture Raiders". I know a lot of this has been covered elsewhere on the site, the user mikehauser1777 did a particularly good job of compiling what available "tangible evidence" there is on his post "RR Truther FAQ" but I wanted to state my own findings here, as I have seen some conflicting or other downright false and misleading information (probably planted by internet trolls).</p>
        <p>It isn't listed on any list of official products, so as far as I can tell this was never an officially licensed game, but I swear that I received this game as a birthday gift when I was 10 years old and my sister (Tabitha) was 7.</p>
-       <p>In early June 1978, my family (Dad, Mom, Tabby and I) went on vacation to Reno, Nevada. Dad's idea. We stayed at a motor inn a few blocks off Virginia Street and on the morning of June 3rd${z('...', 1)}</p>
+       <p>In early June 1980, my family (Dad, Mom, Tabby and I) went on vacation to Reno, Nevada. Dad's idea. We stayed at a motor inn a few blocks off Virginia Street and on the morning of June 3rd${z('...', 1)}</p>
        <p style="font-size:11px;color:#666">[post continues &mdash; ${read.length}/7 pages recovered]</p>` });
     p.querySelector('.body').appendChild(pages);
     if (!read.length) { const c = el('div', 'cont', 'Continue reading \u25b6'); c.onclick = () => TW.main.playPage(1); p.querySelector('.body').appendChild(c); }
     w.appendChild(p);
     if (read.includes(7)) {
-      w.appendChild(post({ by: 'mikehauser1777', title: 'RE: Tabby Was Real', date: 'August 25, 2019', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>andy. don\'t go back to reno. don\'t let them stay up. \u2014 m</p>') }));
-      const tp = post({ by: '2P', title: 'RE: RE: Tabby Was Real', date: 'June 3, 1978', meta: '<span style="color:#f878f8">PLAYER 2</span>', av: 'angel', seed: 2, html:
+      w.appendChild(post({ by: 'mikehauser1777', title: 'RE: Tabby Was Real', date: 'August 25, 1996', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>andy. don\'t go back to reno. don\'t let them stay up. \u2014 m</p>') }));
+      const tp = post({ by: '2P', title: 'RE: RE: Tabby Was Real', date: 'June 3, 1980', meta: '<span style="color:#f878f8">PLAYER 2</span>', av: 'angel', seed: 2, html:
         `<p>andy you fell asleep</p><p>i kept your place</p><p>it's your turn</p>` });
       const b = el('div', 'cont', 'PRESS START'); b.style.background = '#a0004a';
       b.onclick = () => TW.main.finale();
@@ -310,7 +310,7 @@ TW.Forum = (() => {
       `<p>I don't know how to explain this. I didn't write this post. It's under my name.</p>
        <p>There was a thread here. A man named Andy, from Foster City. He had a sister. I read the whole thing. I played the${z(' ', 1)}I pressed start for him.</p>
        <p>Now there is no thread, and when I search the user list there is no andyhanson76, and the FAQ doesn't say anything about anyone ever having a sibling.</p>
-       <blockquote>Member profile: <b>andyhanson76</b><br>Joined: never<br>Posts: 0<br>Last active: June 3, 1978</blockquote>
+       <blockquote>Member profile: <b>andyhanson76</b><br>Joined: never<br>Posts: 0<br>Last active: June 3, 1980</blockquote>
        <p>He had a sister. Tabby. Tabitha Samantha. She had a pink rabbit with one ear chewed flat. I know that. I don't know how I know that.</p>
        ${lost.length ? `<p>Also I keep trying to remember some names and I can't. I wrote them on my hand before I forgot what they were for: <b>${lost.map(n => TW.eat(n, .5)).join(', ')}</b></p>` : ''}
        <p>He was real. Andy was real.</p>

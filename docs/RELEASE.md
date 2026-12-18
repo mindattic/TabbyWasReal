@@ -6,15 +6,15 @@ status: living
 
 ## 1. What this is
 A creepypasta browser game: an archived-forum ARG, a collage visual novel, seven motel nights, nightmare runs and the
-bootleg shooter Rapture Raiders, all telling the story of a man whose sister was erased from the world. Andy, now 51,
-waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 5¼" floppy.
+bootleg shooter Rapture Raiders, all telling the story of a man whose sister was erased from the world. In June 1996 Andy, 25,
+waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on an impossible 3½" disk.
 
 ## 2. The milestone: TabbyWasReal 1.0 {#milestone}
 - **Milestone:** "the full story, playable start to finish"
 - **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at tabbywasreal.com
   through `/publish` when the owner chooses. `/release` skips it: there is nothing to build.
-- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the Orbiter cartridge 1978,
-  the 1987 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.
+- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the Orbiter cartridge 1980,
+  the 1989 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.
 
 ## 3. Done when (acceptance checks)
 1. build: every `js/*.js` passes `node --check`.

@@ -8,7 +8,7 @@
    "meta": {
     "where": "Night 1, the first photo"
    },
-   "prompt": "A family of four at the iron railing of the Truckee River in downtown Reno, Nevada, early morning in June 1978. Behind them an old concrete bridge and tall 1970s casino hotel signs, the neon still lit in the morning light; no real casino names or logos are readable. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water."
+   "prompt": "A family of four at the iron railing of the Truckee River in downtown Reno, Nevada, early morning in June 1980. Behind them an old concrete bridge and tall 1970s casino hotel signs, the neon still lit in the morning light; no real casino names or logos are readable. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water."
   },
   {
    "key": "birthday_gap",
@@ -34,8 +34,8 @@
    "meta": {
     "where": "Night 7, Find him"
    },
-   "style": "A 2018 smartphone photo, printed on cheap home printer paper and then photographed again at a slight angle, so the print's edges and paper texture show. Ordinary, fictional people; no one famous. Photorealistic, not an illustration.",
-   "prompt": "A man in his fifties with two girls aged 10 and 7 at a scenic overlook. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up."
+   "style": "A 1996 snapshot from a disposable 35mm camera, printed at a one-hour photo lab: slightly soft, warm colour, on-camera flash, the date stamp of the era. Ordinary, fictional people; no one is famous. Photorealistic photograph, not an illustration.",
+   "prompt": "A man in his mid-twenties with a wedding ring, holding a baby girl of about ten months on his hip, with a three-year-old girl in a pink windbreaker holding his other hand, at a scenic overlook rail in spring 1996, early-1990s clothes. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up."
   },
   {
    "key": "souvenir",
@@ -125,7 +125,7 @@
    "meta": {
     "where": "Night 1, under the door"
    },
-   "prompt": "A manila interoffice envelope with a red string tie, lying on worn motel carpet where it was just slid under a motel room door; a bar of hallway light shows under the door. A 5¼-inch black floppy disk peeks out of the envelope with a typed label reading RAPTURE RAIDERS and a tiny angel drawn on it in blue ballpoint pen."
+   "prompt": "A manila interoffice envelope with a red string tie, lying on worn motel carpet where it was just slid under a motel room door; a bar of hallway light shows under the door. A black 3½-inch floppy disk with a metal shutter peeks out of the envelope with a typed label reading RAPTURE RAIDERS and a tiny angel drawn on it in blue ballpoint pen."
   },
   {
    "key": "garage",
@@ -161,54 +161,54 @@
    "meta": {
     "where": "the road trip"
    },
-   "prompt": "The view out of the rear window of a wood-sided 1970s station wagon on a two-lane highway at dusk in 1978, the road receding behind the car, taken from the rear-facing back seat. A small pink stuffed rabbit sits on the rear deck by the window. Telephone poles, a faded sky."
+   "prompt": "The view out of the rear window of a wood-sided 1970s station wagon on a two-lane highway at dusk in 1980, the road receding behind the car, taken from the rear-facing back seat. A small pink stuffed rabbit sits on the rear deck by the window. Telephone poles, a faded sky."
   },
- {
-  "key": "vending",
-  "target": "vending",
-  "aspect": "1:1",
-  "meta": {
-   "where": "the vending machine, every night"
+  {
+   "key": "vending",
+   "target": "vending",
+   "aspect": "1:1",
+   "meta": {
+    "where": "the vending machine, every night"
+   },
+   "prompt": "A coin-operated snack vending machine under the concrete walkway of a run-down desert motel at night, lit from inside, a glass front with rows of spiral coils. All packaging is made-up and unbranded, with no readable brand names or logos. Most coils are full; one coil in the middle holds a single pink coconut snowball snack cake. Beside it, a soda machine whose selection buttons all show the same plain pink can with no readable logo. Moths around the light. A dark parking lot and desert behind."
   },
-  "prompt": "A coin-operated snack vending machine under the concrete walkway of a run-down desert motel at night, lit from inside, a glass front with rows of spiral coils. All packaging is made-up and unbranded, with no readable brand names or logos. Most coils are full; one coil in the middle holds a single pink coconut snowball snack cake. Beside it, a soda machine whose selection buttons all show the same plain pink can with no readable logo. Moths around the light. A dark parking lot and desert behind."
- },
- {
-  "key": "desert_drive",
-  "target": "desert_drive",
-  "aspect": "4:3",
-  "style": "A 2019 smartphone photo, slightly tilted, ordinary exposure, a little motion blur, no filter. Ordinary, fictional people; no one famous. Photorealistic photograph, not an illustration.",
-  "meta": {
-   "where": "night 1, the drive out"
+  {
+   "key": "desert_drive",
+   "target": "desert_drive",
+   "aspect": "4:3",
+   "style": "A 1996 snapshot from a disposable 35mm camera taken through a car windshield, slightly tilted, a little motion blur, warm colour, a faint orange date stamp in the corner. Photorealistic photograph, not an illustration.",
+   "meta": {
+    "where": "night 1, the drive out"
+   },
+   "prompt": "Taken through the windshield from the driver's seat: a straight, empty two-lane highway through the Mojave desert in late afternoon, heat shimmer, Joshua trees, a man's hand on the steering wheel with a plain gold wedding ring, a dusty 1990s sedan dashboard with a cassette deck. Very far ahead, tiny, on the shoulder of the road, a very tall thin figure in a dark suit stands perfectly still."
   },
-  "prompt": "Taken through the windshield from the driver's seat: a straight, empty two-lane highway through the Mojave desert in late afternoon, heat shimmer, Joshua trees, a man's hand on the steering wheel with a plain gold wedding ring, a dusty dashboard. Very far ahead, tiny, on the shoulder of the road, a very tall thin figure in a dark suit stands perfectly still."
- },
- {
-  "key": "guests_pool",
-  "target": "guests_pool",
-  "aspect": "4:3",
-  "meta": {
-   "where": "late nights, the other guests"
+  {
+   "key": "guests_pool",
+   "target": "guests_pool",
+   "aspect": "4:3",
+   "meta": {
+    "where": "late nights, the other guests"
+   },
+   "prompt": "Flash photograph at night of a small 1970s desert motel courtyard with a lit swimming pool. Six ordinary middle-aged and elderly motel guests in bathrobes, pajamas and house slippers stand around the pool in silence, all turned toward the camera, faces calm and neutral. No one is swimming. A row of numbered motel doors behind them, every window dark."
   },
-  "prompt": "Flash photograph at night of a small 1970s desert motel courtyard with a lit swimming pool. Six ordinary middle-aged and elderly motel guests in bathrobes, pajamas and house slippers stand around the pool in silence, all turned toward the camera, faces calm and neutral. No one is swimming. A row of numbered motel doors behind them, every window dark."
- },
- {
-  "key": "kestrel",
-  "target": "kestrel",
-  "aspect": "1:1",
-  "style": "A faded 1978 Polaroid instant photo, square with the thick white Polaroid border, washed-out colour, flash glare, soft focus. Photorealistic photograph, not an illustration.",
-  "meta": {
-   "where": "photos.zip, the Polaroid in the flyer"
+  {
+   "key": "kestrel",
+   "target": "kestrel",
+   "aspect": "1:1",
+   "style": "A faded 1978 Polaroid instant photo, square with the thick white Polaroid border, washed-out colour, flash glare, soft focus. Photorealistic photograph, not an illustration.",
+   "meta": {
+    "where": "photos.zip, the Polaroid in the flyer"
+   },
+   "prompt": "A made-up beige late-1970s home computer on a plywood garage workbench: a wedge-shaped case with a built-in brown keyboard, a separate box-shaped 5¼-inch floppy drive beside it, a small black-and-white monitor on top showing a few lines of green text. No real brand names or logos anywhere; the only lettering is a small plain metal badge on the case reading KESTREL 48. Green-bar printer paper and a soldering iron nearby."
   },
-  "prompt": "A made-up beige late-1970s home computer on a plywood garage workbench: a wedge-shaped case with a built-in brown keyboard, a separate box-shaped 5¼-inch floppy drive beside it, a small black-and-white monitor on top showing a few lines of green text. No real brand names or logos anywhere; the only lettering is a small plain metal badge on the case reading KESTREL 48. Green-bar printer paper and a soldering iron nearby."
- },
- {
-  "key": "bootleg_cart",
-  "target": "bootleg_cart",
-  "aspect": "4:3",
-  "meta": {
-   "where": "page 1, the birthday present"
-  },
-  "prompt": "Close-up snapshot on a harvest-gold motel bedspread, June 1978: two video game cartridges side by side for the same made-up home console. On the left a normal cartridge in dark charcoal plastic with a glossy printed colour label for a checkers game (a red and black checkerboard and the word CHECKERS) and a small gold oval seal sticker. On the right a cartridge of the same shape in a noticeably paler, cheap-looking dishwater-grey plastic, thin and slightly warped, with rough flash ridges at the mould seams and an empty recessed square where the seal should be; its label is plain white paper with exactly the two typewritten words RAPTURE RAIDERS, spelled correctly, and a tiny angel drawn in blue ballpoint pen. Torn shrink wrap lies next to it. A child's hand at the edge of the frame. No real brand names or logos."
- }
+  {
+   "key": "bootleg_cart",
+   "target": "bootleg_cart",
+   "aspect": "4:3",
+   "meta": {
+    "where": "page 1, the birthday present"
+   },
+   "prompt": "Close-up snapshot on a harvest-gold motel bedspread, June 1980: two video game cartridges side by side for the same made-up home console. On the left a normal cartridge in dark charcoal plastic with a glossy printed colour label for a checkers game (a red and black checkerboard and the word CHECKERS) and a small gold oval seal sticker. On the right a cartridge of the same shape in a noticeably paler, cheap-looking dishwater-grey plastic, thin and slightly warped, with rough flash ridges at the mould seams and an empty recessed square where the seal should be; its label is plain white paper with exactly the two typewritten words RAPTURE RAIDERS, spelled correctly, and a tiny angel drawn in blue ballpoint pen. Torn shrink wrap lies next to it. A child's hand at the edge of the frame. No real brand names or logos."
+  }
  ]
 }
