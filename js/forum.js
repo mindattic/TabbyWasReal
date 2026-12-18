@@ -36,7 +36,7 @@ TW.Forum = (() => {
       { id: 'meds', title: 'dont stop taking them', by: 'rx_ruth', date: 'Feb 11, 1999', replies: 5, posts: meds, need: 5 },
       { id: 'gideon', title: 'the Gideon cipher', by: 'nightstand_kjv', date: 'May 19, 1999', replies: 6, posts: gideon, need: 6 },
     ];
-    if (!done) T.push({ id: 'tabby', title: 'Tabby Was Real', by: 'andyhanson76', date: 'August 24, 19' + zalgo('99', 2), replies: read.includes(7) ? 2 : 0, posts: tabby, isNew: true });
+    if (!done) T.push({ id: 'tabby', title: 'Tabby Was Real', by: 'andyhanson74', date: 'August 24, 19' + zalgo('99', 2), replies: read.includes(7) ? 2 : 0, posts: tabby, isNew: true });
     else {
       T.push({ id: 'gone', title: '[this thread could not be remembered]', by: '', date: '', replies: 0, posts: gone, eaten: true });
       T.push({ id: 'you', title: 'does anyone remember a guy named Andy?', by: name, date: new Date().toDateString(), replies: 0, posts: yours, isNew: true });
@@ -279,7 +279,7 @@ TW.Forum = (() => {
       s.onclick = () => { if (!lock) TW.main.playPage(n); };
       pages.appendChild(s);
     });
-    const p = post({ by: 'andyhanson76', title: 'Tabby Was Real', date: 'August 24, 19' + zalgo('99', 2), meta: 'Member<br>Posts: 1', seed: 76, html:
+    const p = post({ by: 'andyhanson74', title: 'Tabby Was Real', date: 'August 24, 19' + zalgo('99', 2), meta: 'Member<br>Posts: 1', seed: 76, html:
       `<p>My name is Andrew James Hanson. I am 25 years old. I live in Foster City, CA with my wife and our two little girls. I am an actuary for a mid-sized life insurance firm. I mention that only so you understand I am not a person who believes things easily. I price death for a living. I am very good at it.</p>
        <p>What I am about to share is <b>real</b> and it happened to me and my little sister, Tabitha Samantha Hanson. I wasn't always sure of this fact, but thanks to the bravery of many of you telling your stories here, I've finally worked up the courage to tell mine. This is the first time I've shared this experience with anyone since shortly after it happened to us 12 years ago this June. I've never even told my wife.</p>
        <p>Before I found this site, I did a lot of searching on my own in hopes of finding out more information about "Rapture Raiders". I know a lot of this has been covered elsewhere on the site, the user mikehauser1777 did a particularly good job of compiling what available "tangible evidence" there is on his post "RR Truther FAQ" but I wanted to state my own findings here, as I have seen some conflicting or other downright false and misleading information (probably planted by internet trolls).</p>
@@ -309,8 +309,8 @@ TW.Forum = (() => {
     w.appendChild(post({ by: name, title: 'does anyone remember a guy named Andy?', date: new Date().toDateString(), meta: 'Member<br>Posts: 1', seed: name.length * 13, html:
       `<p>I don't know how to explain this. I didn't write this post. It's under my name.</p>
        <p>There was a thread here. A man named Andy, from Foster City. He had a sister. I read the whole thing. I played the${z(' ', 1)}I pressed start for him.</p>
-       <p>Now there is no thread, and when I search the user list there is no andyhanson76, and the FAQ doesn't say anything about anyone ever having a sibling.</p>
-       <blockquote>Member profile: <b>andyhanson76</b><br>Joined: never<br>Posts: 0<br>Last active: June 3, 1987</blockquote>
+       <p>Now there is no thread, and when I search the user list there is no andyhanson74, and the FAQ doesn't say anything about anyone ever having a sibling.</p>
+       <blockquote>Member profile: <b>andyhanson74</b><br>Joined: never<br>Posts: 0<br>Last active: June 3, 1987</blockquote>
        <p>He had a sister. Tabby. Tabitha Samantha. She had a pink rabbit with one ear chewed flat. I know that. I don't know how I know that.</p>
        ${lost.length ? `<p>Also I keep trying to remember some names and I can't. I wrote them on my hand before I forgot what they were for: <b>${lost.map(n => TW.eat(n, .5)).join(', ')}</b></p>` : ''}
        <p>He was real. Andy was real.</p>

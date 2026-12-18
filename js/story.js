@@ -1,4 +1,4 @@
-/* story.js — "Tabby Was Real", posted by andyhanson76.  Pages 1–3 and the games. */
+/* story.js — "Tabby Was Real", posted by andyhanson74.  Pages 1–3 and the games. */
 'use strict';
 TW.STORY = (() => {
   const V = TW.VN, A = TW.ART, AU = TW.AU, sleep = TW.sleep, $ = TW.$;

@@ -27,6 +27,7 @@
       bath: { x: 10 + s * 2, y: by + 10, w: 30, h: bh + 20 },
       stand: { x: N / 2 + 46, y: by + bh + 8, w: 22, h: 26 },
       bed: { x: N / 2 - 70, y: by + bh + 6, w: 120, h: 50 },
+      phone: { x: N / 2 + 44, y: by + bh - 4, w: 10, h: 11 },
     };
   }
   const roachSeed = Array.from({ length: 60 }, (_, i) => ({ x: (i * 97) % N, y: 20 + (i * 53) % 160, a: i * 1.3, sp: .2 + (i % 5) * .15, ceil: i % 3 === 0 }));
@@ -105,6 +106,7 @@
     const S_ = G.stand; g.fillStyle = '#4a2e16'; g.fillRect(S_.x, S_.y, S_.w, S_.h); g.fillStyle = '#2a1a0c'; g.fillRect(S_.x + 2, S_.y + 8, S_.w - 4, 1);
     g.fillStyle = '#e07a1a'; g.fillRect(S_.x + 6, S_.y - 7, 5, 7); g.fillStyle = '#fff'; g.fillRect(S_.x + 6, S_.y - 8, 5, 2);
     g.fillStyle = '#e8d8a0'; g.fillRect(S_.x + 13, S_.y - 3, 6, 3); // the laptop is on the bed; this is the Gideon Bible's drawer
+    g.fillStyle = '#8a8c88'; g.fillRect(S_.x, S_.y - 8, 4, 8); g.fillStyle = '#9ac87a'; g.fillRect(S_.x + 1, S_.y - 7, 2, 2); // the cell phone
     // the light: from the window only. everything else is dimmer every night.
     g.globalCompositeOperation = 'lighter'; g.fillStyle = bloom; g.fillRect(0, 0, N, M); g.globalCompositeOperation = 'source-over';
     const dim = .08 + G.s * .07 + dark;
@@ -235,19 +237,35 @@
     return p;
   }
 
+  // the phone: a grey candy-bar cell phone, the kind with the snake game. No service since Bishop.
+  const PHONE = {
+    1: [['NO SERVICE', '', 'Menu      Names'], 'No service since Bishop. I called home on the motel phone. Mae was asleep. Junie was asleep. I asked my wife to go and look anyway.'],
+    2: [['1 MISSED CALL', 'HOME', '3:00A'], 'One missed call from home at three in the morning. I called back on the motel phone. My wife said nobody called. She said I sounded far away.'],
+    3: [['1 MESSAGE', 'FROM: 2P', 'ITS YOUR TURN'], 'A text message. Nobody I know sends text messages. You have to press the 9 four times to get a Z.'],
+    4: [['VOICEMAIL: 1', '', '(0:41)'], 'Forty-one seconds of a television in another room. A title screen. Two kids laughing at the same time.'],
+    5: [['SNAKE', 'HI SCORE', '0603'], 'The high score on the snake game is 0603. I have never played the snake game.'],
+    6: [['NAMES', 'HOME  MIKE H.', 'TABBY'], 'There is a name in my phone I did not put there. It has no number. When I press call, something rings in this room.'],
+    7: [['NO SERVICE', 'SAT JUN 3', '12:00A'], 'The phone says Saturday, June 3rd. A phone gets the date from the tower. There is no tower.'],
+  };
+  async function phone(n) {
+    const [lcd, line] = PHONE[n] || PHONE[1];
+    AU.sfx('key');
+    overlay('phone', `<div class="ph"><div class="ph-ear"></div><div class="ph-lcd"><div class="ph-bars">${n === 7 ? '&#9608;&#9608;&#9608;&#9608;' : n === 2 ? '&#9608;' : ''}</div>${lcd.map(l => `<div>${l || '&nbsp;'}</div>`).join('')}</div><div class="ph-keys">${'1 2 3 4 5 6 7 8 9 * 0 #'.split(' ').map(k => `<span>${k}</span>`).join('')}</div></div>`);
+    await TW.VN.say(line);
+  }
   // the laptop. desktop work.
   // June 3, 1987, however a tired person types it. Day-first is the clue; the other orders are forgiven.
   const ZIPOK = ['030687', '03061987', '060387', '06031987', '3687', '361987', '6387', '631987', 'june31987', '3june1987', 'jun31987', '3jun1987'];
   const DESK = {
     notes: `NOTES.TXT\n\nthings that are true:\n- the door is chained from the inside. I did not chain it.\n- the window is white. not fog. white. it is warm when you put your hand on it.\n- the phone rings the front desk. the front desk is this room. I can hear it ring in here.\n- I checked in on June 2. it is still June 2.\n- 30 pills in the bottle. I take one a night. it still says 30.\n- the email says Saturday, June 3. June 3 is a Monday this year. I came anyway.\n- I came five days early. I don't know what I thought I would do with five days.\n\nthings I am not sure are true:\n- she was real\n- I was thirteen\n- there are two of every room and I am in the wrong one`,
-    mail: `From: LTS <gm@laddertop.invalid>\nTo: andyhanson76\nSubject: RE: RE: the 1.0\nDate: May 9, 1999\n\nYes. The 1.0. Gone gold June 3rd, 1986, on a 3 1/2. Not the cart, not the cabinet.\nThe master. The one every other disk was copied from.\n\nWe will hand it to you ourselves.\nRainbow Motor Inn, Reno. Room 12. Saturday, June 3rd. Midnight.\n\nCome alone. Come on time.\nYou were always early.\n\n- P. & W.`,
+    mail: `From: LTS <gm@laddertop.invalid>\nTo: andyhanson74\nSubject: RE: RE: the 1.0\nDate: May 9, 1999\n\nYes. The 1.0. Gone gold June 3rd, 1986, on a 3 1/2. Not the cart, not the cabinet.\nThe master. The one every other disk was copied from.\n\nWe will hand it to you ourselves.\nRainbow Motor Inn, Reno. Room 12. Saturday, June 3rd. Midnight.\n\nCome alone. Come on time.\nYou were always early.\n\n- P. & W.`,
     readme: `READ ME FIRST.TXT\n\nThis disk is the property of LADDERTOP SOFTWARE, Tonawanda N.Y.\nDO NOT COPY. DO NOT FINISH.\nIf found please return to Mrs. D. Kowal.\nShe will say she does not know us. That is all right.\n\n- P. & W.`,
   };
   // the bookmarks on the laptop. Free home pages, 1994-1999: tiled stars, hit counters, a ring of sites that link
   // to each other. Most of the ring is gone. Some of it was never there.
   const RING = n => `<p class="w-ring">This site is a member of the <b>Lost Siblings Ring</b><br>[<a data-go="ring">&lt;&lt; prev</a>] [<a data-go="ring">list sites</a>] [<a data-go="${n >= 5 ? 'tabby' : 'ring'}">next &gt;&gt;</a>]</p>`;
   const WEB = {
-    bookmarks: n => ({ url: 'file:///C|/NETVOY/BOOKMARK.HTM', cls: 'w-plain', html: `<h3>Bookmarks for andyhanson76</h3><ul class="w-bm">
+    bookmarks: n => ({ url: 'file:///C|/NETVOY/BOOKMARK.HTM', cls: 'w-plain', html: `<h3>Bookmarks for andyhanson74</h3><ul class="w-bm">
       <li><a data-go="shrine">~*~ The RAPTURE RAIDERS Shrine ~*~</a></li>
       <li><a data-go="ring">Lost Siblings Ring - site list</a></li>
       <li><a data-go="laddertop">Laddertop Software Online</a></li>
@@ -270,7 +288,7 @@
       <p><b>jen</b> - 12/9/95<br>kyle its my turn</p>
       <p><b>kyle</b> - 4/11/96<br>who wrote that</p>
       <p><b>lostboy_ohio</b> - 5/9/96<br>i remember my brother. i dont remember your sister. im sorry. i wish i did</p>
-      ${n >= 3 ? '<p><b>andyhanson76</b> - 6/2/99<br>I remember her.</p><p class="w-me">I have never been to this guestbook. That is my handle. That is tonight\'s date.</p>' : ''}</div><p><a data-go="shrine">back to the shrine</a></p>` }),
+      ${n >= 3 ? '<p><b>andyhanson74</b> - 6/2/99<br>I remember her.</p><p class="w-me">I have never been to this guestbook. That is my handle. That is tonight\'s date.</p>' : ''}</div><p><a data-go="shrine">back to the shrine</a></p>` }),
     ring: n => ({ url: 'http://ring.starhaven.com/lostsibs/list.html', cls: 'w-plain', html: `<h2>The Lost Siblings Ring</h2><p><i>For anyone who had a brother or sister that nobody else remembers.</i><br>Ringmaster: <span class="w-dead">(none)</span> &nbsp; Sites: 7</p><ol class="w-sites">
       <li><span class="w-dead">Remembering Danny</span> <small>404 Not Found</small></li>
       <li><a data-go="shrine">Kyles Rapture Raiders Shrine</a></li>
@@ -292,7 +310,7 @@
       <p><a data-go="tgb">Sign my guestbook!!!</a></p><p class="w-counter">You are visitor # <b>000001</b></p>
       <p class="w-small">Last updated: tomorrow</p>${RING(n)}` }),
     tgb: n => ({ url: 'http://members.seraphfire.net/~tabby/guestbook.html', cls: 'w-pink', html: `<h2>tabbys guestbook</h2><div class="w-gb">
-      <p><b>andyhanson76</b> - 6/3/99<br>I'm coming.</p></div><p class="w-me">It is not June 3rd yet. I didn't write that. I am going to write it.</p><p><a data-go="tabby">back</a></p>` }),
+      <p><b>andyhanson74</b> - 6/3/99<br>I'm coming.</p></div><p class="w-me">It is not June 3rd yet. I didn't write that. I am going to write it.</p><p><a data-go="tabby">back</a></p>` }),
   };
   function browser(open, n, page = 'bookmarks') {
     const pg = WEB[page](n);
@@ -332,10 +350,49 @@
       await sleep(700); scr.classList.add('off'); await sleep(250); scr.remove();
     })();
   }
+  // 1999 on a 28.8 modem: PagerPal (the messenger everybody had) and IRC. 2P is always online.
+  const CHAT = {
+    1: [['2P', 'hi andy'], ['2P', 'youre early'], ['2P', 'you were always early']],
+    2: [['2P', 'are you still awake'], ['andyhanson74', 'who is this'], ['2P', 'you know who']],
+    3: [['2P', 'did you take them'], ['2P', 'you dont have to'], ['2P', 'i kept your place']],
+    4: [['2P', 'do you still have the rabbit'], ['andyhanson74', 'no'], ['2P', 'yes you do']],
+    5: [['2P', 'mae is 2 right'], ['2P', 'thats a good age'], ['2P', 'thats how old i was in the birthday picture. the one with the gap']],
+    6: [['2P', 'saturday'], ['2P', 'dont be late'], ['2P', 'you were never late']],
+    7: [['2P', 'im outside']],
+  };
+  const PALS = n => [['2P', 'on'], ...(n >= 2 ? [['deb_tulsa', 'on']] : []), ...(n >= 4 ? [['ladder_kid_77', 'on']] : []), ['mikehauser1777', 'away'], ['lostboy_ohio', 'off']];
+  const PALTALK = {
+    deb_tulsa: [['deb_tulsa', 'andy are you ok. mike says you drove to reno'], ['deb_tulsa', 'nobody goes back to reno'], ['deb_tulsa', 'call your wife']],
+    ladder_kid_77: [['ladder_kid_77', 'i got the floor plan of the kowal garage from the county'], ['ladder_kid_77', '12 ft x 12 ft. one window. one door'], ['ladder_kid_77', 'what size is your room']],
+    mikehauser1777: [['*** away message', 'DONT ANSWER 2P. -m']],
+    lostboy_ohio: [['*** lostboy_ohio is offline', 'last seen: 03/09/1994']],
+  };
+  function pager(open, n, who = null) {
+    const list = PALS(n).map(([u, st]) => `<div class="pp-pal ${st}" data-u="${u}"><i></i>${u}${st === 'away' ? ' <small>(away)</small>' : ''}</div>`).join('');
+    const log = (who ? PALTALK[who] : CHAT[n] || []).map(([u, t]) => `<p><b class="${u === 'andyhanson74' ? 'me' : ''}">${u}:</b> ${t}</p>`).join('');
+    open('PagerPal #6031987', `<div class="pp"><div class="pp-list"><div class="pp-head">Online</div>${list}</div><div class="pp-chat"><div class="pp-head">${who || '2P'}</div><div class="pp-log">${log}</div><input class="pp-in" placeholder="type a message" readonly></div></div>`);
+    AU.sfx('pickup');
+    overlay.last.querySelectorAll('.pp-pal').forEach(e => e.onclick = () => { AU.sfx('click'); pager(open, n, e.dataset.u === '2P' ? null : e.dataset.u); });
+  }
+  const IRCLOG = {
+    1: [['k_brennan', 'anyone heard from andy'], ['wurlitzer', 'he said he was driving to reno'], ['xXmidnightriderXx', 'lol reno'], ['*', 'andyhanson74 (andy@dialup.rainbow-motor-inn) has joined #rapture-raiders']],
+    2: [['nightclerk', 'andy what room are you in'], ['nightclerk', 'dont tell me. 12'], ['sethian_77', 'the receivers keep rooms. a room is a cup you can sleep in']],
+    3: [['wurlitzer', 'andy is the disk 3.5 or 5.25'], ['k_brennan', 'not this again'], ['wurlitzer', 'just answer him']],
+    4: [['sethian_77', 'andy do NOT finish it'], ['xXmidnightriderXx', 'let him finish it lol'], ['*', 'mikehauser1777 sets mode: +b xXmidnightriderXx'], ['*', 'xXmidnightriderXx has joined #rapture-raiders']],
+    5: [['*', '2P (2P@0.0.0.0) has joined #rapture-raiders'], ['2P', 'hi'], ['k_brennan', 'who is 2P'], ['2P', 'andy knows'], ['*', 'mikehauser1777 sets mode: +b 2P'], ['*', '2P (2P@0.0.0.0) has joined #rapture-raiders']],
+    6: [['k_brennan', 'saturday'], ['wurlitzer', 'saturday'], ['nightclerk', 'saturday'], ['sethian_77', 'saturday'], ['mikehauser1777', 'andy get out of the room']],
+    7: [['*', 'Cannot join #rapture-raiders (+i): invite only'], ['*', '2P invites you to join #room12']],
+  };
+  function irc(open, n) {
+    const t = i => '[23:' + String(41 + i * 3).padStart(2, '0') + ']';
+    const lines = (IRCLOG[n] || []).map(([u, m], i) => u === '*' ? `<p class="irc-sys">${t(i)} *** ${m}</p>` : `<p>${t(i)} &lt;<b class="nick${u.length % 5}">${u}</b>&gt; ${m}</p>`).join('');
+    const nicks = ['@mikehauser1777', 'andyhanson74', 'k_brennan', 'nightclerk', 'sethian_77', 'wurlitzer', 'xXmidnightriderXx', ...(n >= 5 ? ['2P'] : [])];
+    open('IRC - irc.starhaven.net', `<div class="irc"><div class="irc-topic">#rapture-raiders: DO NOT FINISH THE GAME | FAQ on the board | no ROM requests | andy we know where you are</div><div class="irc-main"><div class="irc-log">${lines}</div><div class="irc-nicks">${nicks.join('<br>')}</div></div><input class="irc-in" value="${n === 7 ? '/join #room12' : ''}" readonly></div>`);
+  }
   async function desktop(n) {
     const unlocked = TW.save.get('zip') ? ' unlocked' : '', garage = TW.save.get('garage') ? ' unlocked' : '';
     const files = [
-      ['links', 'Links.htm', 'htm'], ['notes', 'NOTES.TXT', 'txt'], ['mail', 'RE_ the 1.0.eml', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
+      ['links', 'Links.htm', 'htm'], ['pager', 'PagerPal', 'ppic'], ['irc', 'IRC', 'ircic'], ['notes', 'NOTES.TXT', 'txt'], ['mail', 'RE_ the 1.0.eml', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
       ...(n >= 4 ? [['garage', 'garage/', 'dir' + garage]] : []), ...(n >= 2 ? [['readme', 'READ ME FIRST.TXT', 'txt']] : []), ['trash', 'Trash', 'trash'],
     ];
     const p = overlay('desk', `<div class="dk-bar"><span class="dk-begin">Begin</span><div class="dk-menu hidden"><div data-m="restart">Restart...</div><div class="off">Shut Down...</div></div> <span class="dk-task">tabby_was_real_DRAFT.txt</span> <span class="dk-clock">&#9742; 28.8 &nbsp; ${n < 7 ? 'Wed Jun 2 11:5' + (8 - (n % 2)) + ' PM' : 'Sat Jun 3 12:00 AM'}</span></div>
@@ -357,6 +414,8 @@
     o.querySelectorAll('.dk-ic').forEach(ic => ic.onclick = () => {
       AU.sfx('click'); const id = ic.dataset.id;
       if (id === 'links') browser(open, n);
+      else if (id === 'pager') pager(open, n);
+      else if (id === 'irc') irc(open, n);
       else if (id === 'notes' || id === 'readme' || id === 'mail') open({ notes: 'NOTES.TXT', readme: 'READ ME FIRST.TXT', mail: 'RE: RE: the 1.0' }[id], `<pre>${DESK[id]}</pre>`);
       else if (id === 'post') open('tabby_was_real_DRAFT.txt', `<pre>My name is Andrew James Hanson. I am 25 years old.\n(I am 24. I am 25 at midnight Saturday. I keep writing 25.)\nI am an actuary. I price death for a living.\n\n[${TW.save.d.read ? TW.save.d.read.length : 0} of 7 pages written]\n\nI have been writing this for ${n} night${n > 1 ? 's' : ''}.\nI keep writing it from the beginning.</pre>`);
       else if (id === 'trash') open('Trash', `<p>1 item</p><p class="dk-file">tabitha.txt &nbsp; <small>0 bytes &middot; modified June 3, 1987</small></p><p class="dk-msg">The file is empty but it uses 12 years of disk space.</p>`);
@@ -541,6 +600,7 @@
     { k: 'drawer', r: G.stand, label: 'the nightstand drawer', fn: async () => { await bible(); await TW.VN.say(n === 1 ? 'A Gideon Bible. King James. It fell open to the Psalms. Somebody wrote in the front cover.' : 'The Bible. The handwriting inside the cover is a little more like mine every night.'); } },
     { k: 'laptop', r: G.bed, label: 'my laptop', fn: async () => { await desktop(n); await TW.VN.say(n === 1 ? 'My laptop. I bought it new in 1995, for school, with two summers of warehouse money: eighty-eight megahertz, a sixteen-hundred-megabyte hard drive, a modem. Everybody at work has moved on to something faster. I kept this one. I know everything that is on it. I would know if anything changed. The motel phone takes the modem. It connects at 28.8. Only the board loads, and my bookmarks. My draft is open. I don\'t remember starting it.' : 'The draft is longer than I left it.'); } },
     { k: 'tv', r: G.tv, label: 'the television', fn: async () => { await tape(n); } },
+    { k: 'phone', r: G.phone, label: 'my cell phone', fn: async () => { await phone(n); } },
     ...(G.R.bath !== 'none' ? [{ k: 'bath', r: G.bath, label: 'the bathroom', fn: async () => { await TW.VN.say({ tub: n === 7 ? 'The tub has two rubber ducks in it. One is mine.' : 'The hot tub is running. I did not turn it on. The water is warm and smells like the river.', shower: 'The shower curtain moved when I came in, like someone had just stepped out from behind it.', toilet: 'The mirror over the sink is painted over. White.' }[G.R.bath]); } }] : []),
   ];
 

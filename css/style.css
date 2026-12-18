@@ -273,7 +273,7 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .dk-begin, .dk-task { padding: 2px 8px; border: 2px outset #eee; font-weight: bold; }
 .dk-task { font-weight: normal; border-style: inset; background: #d6d6d6; max-width: 200px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .dk-clock { margin-left: auto; margin-right: 52px; padding: 2px 8px; border: 1px inset #eee; }
-.dk-icons { display: flex; flex-direction: column; flex-wrap: wrap; gap: 14px; padding: 14px; height: calc(100% - 26px); align-content: flex-start; }
+.dk-icons { display: flex; flex-direction: column; flex-wrap: wrap; gap: 10px; padding: 12px; height: calc(100% - 26px); align-content: flex-start; }
 .dk-ic { width: 80px; text-align: center; cursor: pointer; }
 .dk-ic i { display: block; width: 32px; height: 38px; margin: 0 auto 4px; background: #fff; border: 1px solid #000; clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%); }
 .dk-ic.htm i { background: radial-gradient(circle at 50% 50%, #3a8ae8 0 11px, #fff 12px); }
@@ -283,7 +283,7 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .dk-ic.trash i { width: 28px; background: #c0c0c0; clip-path: polygon(10% 10%, 90% 10%, 80% 100%, 20% 100%); }
 .dk-ic span { color: #fff; word-break: break-all; padding: 0 2px; }
 .dk-ic:hover span { background: #000080; outline: 1px dotted #ff0; }
-.dk-win { position: absolute; left: 110px; right: 24px; top: 14px; bottom: 40px; background: #c0c0c0; color: #000; display: flex; flex-direction: column; border: 2px outset #eee; box-shadow: 1px 1px 0 #000; padding: 2px; }
+.dk-win { position: absolute; left: 196px; right: 20px; top: 14px; bottom: 40px; background: #c0c0c0; color: #000; display: flex; flex-direction: column; border: 2px outset #eee; box-shadow: 1px 1px 0 #000; padding: 2px; }
 .dk-win.hidden { display: none; }
 .dk-title { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; text-align: left; padding: 3px 6px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dk-body { flex: 1; overflow: auto; padding: 12px 14px; background: #fff; border: 2px inset #eee; margin-top: 2px; }
@@ -321,6 +321,29 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .dk-menu { position: absolute; left: 2px; bottom: 26px; background: #c0c0c0; border: 2px outset #eee; padding: 2px; min-width: 150px; }
 .dk-menu.hidden { display: none; }
 .dk-menu div { padding: 5px 14px; cursor: pointer; } .dk-menu div:hover { background: #000080; color: #fff; } .dk-menu .off { color: #808080; pointer-events: none; }
+.dk-ic.ppic i { background: radial-gradient(circle at 50% 45%, #3ac43a 0 6px, #f0e040 7px 9px, #fff 10px); }
+.dk-ic.ircic i { background: #000 linear-gradient(#000, #000) padding-box; box-shadow: inset 0 0 0 3px #c0c0c0; }
+.pp { display: flex; height: 100%; font: 12px Tahoma, Verdana, sans-serif; color: #000; }
+.pp-list { width: 170px; background: #fff; border-right: 2px groove #ddd; overflow: auto; }
+.pp-head { background: #c0c0c0; padding: 3px 6px; font-weight: bold; border-bottom: 1px solid #808080; }
+.pp-pal { padding: 4px 8px; cursor: pointer; } .pp-pal:hover { background: #000080; color: #fff; }
+.pp-pal i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: #2ab02a; vertical-align: middle; }
+.pp-pal.away i { background: #f0c020; } .pp-pal.off { color: #888; } .pp-pal.off i { background: #c03020; }
+.pp-chat { flex: 1; display: flex; flex-direction: column; }
+.pp-log { flex: 1; overflow: auto; padding: 8px 10px; background: #fff; } .pp-log p { margin: 4px 0; } .pp-log b { color: #c00000; } .pp-log b.me { color: #0000c0; }
+.pp-in, .irc-in { font: 12px "Courier New", monospace; border: 2px inset #eee; padding: 3px; margin: 3px; }
+.irc { display: flex; flex-direction: column; height: 100%; background: #000; color: #c0c0c0; font: 12px "Courier New", "Lucida Console", monospace; }
+.irc-topic { background: #fff; color: #000; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.irc-main { flex: 1; display: flex; min-height: 0; } .irc-log { flex: 1; overflow: auto; padding: 6px 8px; } .irc-log p { margin: 2px 0; }
+.irc-nicks { width: 150px; border-left: 1px solid #444; padding: 6px; color: #e0e0e0; }
+.irc-sys { color: #2ab02a; } .nick0 { color: #f05050; } .nick1 { color: #50a0f0; } .nick2 { color: #f0c040; } .nick3 { color: #c060f0; } .nick4 { color: #40d0c0; }
+.ovl.phone .ovl-win { background: transparent; box-shadow: none; overflow: visible; }
+.ph { width: 170px; padding: 18px 16px 22px; border-radius: 30px 30px 40px 40px; background: linear-gradient(90deg, #6a6c68, #a4a6a2 40%, #7a7c78); box-shadow: 0 20px 60px #000, inset 0 0 0 2px #4a4c48; }
+.ph-ear { width: 40px; height: 5px; margin: 0 auto 12px; border-radius: 3px; background: #333; }
+.ph-lcd { height: 92px; padding: 8px; background: #9ab87a; color: #20301a; font: bold 13px/1.35 "Courier New", monospace; border: 3px solid #3a3c38; border-radius: 6px; box-shadow: inset 0 0 10px rgba(0,0,0,.35); }
+.ph-bars { float: right; font-size: 8px; letter-spacing: 1px; }
+.ph-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 16px; }
+.ph-keys span { text-align: center; padding: 4px 0; border-radius: 10px; background: #d8dad6; color: #222; font: bold 12px Arial, sans-serif; box-shadow: 0 2px 0 #555; }
 .bios { position: absolute; inset: 0; z-index: 9; background: #000; color: #b8b8b8; font: 13px/1.25 "Courier New", "Lucida Console", monospace; padding: 14px 18px; white-space: pre; transition: opacity .25s; }
 .bios.off { opacity: 0; }
 .bios-odd { color: #fff; }
