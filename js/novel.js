@@ -38,7 +38,7 @@ TW.VN = (() => {
   /* ---------- animated backgrounds (low-res, upscaled: everything is a little blurry) ---------- */
   /* the falls: real footage, crushed to 320x180, and wrong. the water stalls. sometimes it climbs. */
   let vid = null, vidUp = null, pixc = null, pixx = null;
-  const CLIPS = { wall: 'assets/video/falls_wall.webm', view: 'assets/video/falls_view.webm', crowd: 'assets/video/falls_crowd.webm', up: 'assets/video/falls_up.webm' };
+  const CLIPS = { wall: 'assets/video/reno_wall.webm', view: 'assets/video/reno_view.webm', crowd: 'assets/video/reno_crowd.webm', up: 'assets/video/reno_up.webm' };
   function mkVid(src) { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = src; return v; }
   function startVideo(o) {
     const src = o.src || CLIPS[o.clip || 'wall'];

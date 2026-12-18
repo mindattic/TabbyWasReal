@@ -227,10 +227,10 @@ TW.ART = (() => {
 
   /* ---------- text filler for clippings ---------- */
   const CORPUS = ('the family said that the boy had been under considerable strain since the trip and that doctors were confident ' +
-    'that with rest and the right treatment the episodes would pass officials at the border crossing confirmed that four tickets ' +
-    'were never issued only three no report was filed with provincial police a spokesperson said there is no record of any child ' +
+    'that with rest and the right treatment the episodes would pass the motor inn confirmed that four guests ' +
+    'were never registered only three no report was filed with washoe county a spokesperson said there is no record of any child ' +
     'by that name the hotel has since been renovated and the room in question no longer exists according to staff the visitor ' +
-    'numbers at the falls reached a record high that summer witnesses described a light above the water that some mistook for ' +
+    'numbers on the casino floors reached a record high that summer witnesses described a light above the water that some mistook for ' +
     'fireworks others for a reflection a tall gentleman who declined to give his name told reporters that everyone is accounted for ' +
     'everyone is accounted for the school district confirmed enrolment figures were unchanged and that class photographs from that ' +
     'year show no empty seat the arcade owner said the cabinet had been in storage since he bought the lot and he did not know who ' +
@@ -255,7 +255,7 @@ TW.ART = (() => {
     const r = seeded(o.seed || 3);
     const d = el('div', 'piece clip');
     if (o.width) d.style.width = o.width + 'px';
-    d.innerHTML = `<div class="mast">${o.paper || 'The Niagara Falls Review'}</div><div class="dt">${o.date || ''}</div>` +
+    d.innerHTML = `<div class="mast">${o.paper || 'The Truckee Meadows Courier'}</div><div class="dt">${o.date || ''}</div>` +
       `<h3>${o.head}</h3>${o.sub ? `<h4>${o.sub}</h4>` : ''}<div class="cols"></div><div class="torn"></div>`;
     const cols = d.querySelector('.cols');
     if (o.photo) cols.appendChild(halftone(photo(o.photo), 140, 100));

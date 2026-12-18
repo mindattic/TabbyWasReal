@@ -54,7 +54,8 @@ def load_jobs(path):
     for j in spec["jobs"]:
         style = j.get("style", spec.get("style", ""))
         jobs.append({"slot": j.get("target") or j["key"], "prompt": (j["prompt"] + "\n\n" + style).strip(),
-                     "size": SIZES.get(j.get("aspect", spec.get("aspect", "1:1")), "1024x1024")})
+                     "size": SIZES.get(j.get("aspect", spec.get("aspect", "1:1")), "1024x1024"),
+                     "install": j.get("install", True)})
     return jobs
 
 
@@ -137,7 +138,7 @@ def main(argv=None):
     # Install every slot that has a picture, so a rerun also repairs an install that was missed.
     for j in jobs:
         raw = os.path.join(RAW, j["slot"] + ".png")
-        if os.path.exists(raw):
+        if os.path.exists(raw) and j["install"]:  # "install": false keeps it in generated/ only (video stills)
             install_photo.install(raw, j["slot"])
     if failed:
         print(f"failed: {', '.join(failed)} (rerun to retry just these)")

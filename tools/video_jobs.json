@@ -1,0 +1,42 @@
+{
+ "style": "A frame from a 1970s Super 8 home movie, faded colour, heavy grain, soft focus, full frame with no border. Photorealistic, not an illustration.",
+ "aspect": "4:3",
+ "jobs": [
+  {
+   "key": "vid_river_view",
+   "target": "vid_river_view",
+   "install": false,
+   "meta": {
+    "where": "bg falls clip 'view': page 1"
+   },
+   "prompt": "A wide view of the Truckee River running through downtown Reno in the early morning, late 1970s: an old concrete bridge with iron railings, 1970s casino towers behind it, the river fast and pale green. No readable names or logos."
+  },
+  {
+   "key": "vid_river_wall",
+   "target": "vid_river_wall",
+   "install": false,
+   "meta": {
+    "where": "bg falls clip 'wall'"
+   },
+   "prompt": "Fast white water pouring over a low concrete weir in a river, seen from just above an iron railing, spray hanging in the morning light."
+  },
+  {
+   "key": "vid_casino_crowd",
+   "target": "vid_casino_crowd",
+   "install": false,
+   "meta": {
+    "where": "bg falls clip 'crowd': finale, tape"
+   },
+   "prompt": "A late-1970s casino floor seen from high above like a ceiling security camera: long rows of slot machines and a crowd of ordinary people in 1970s clothes standing at them. Every single person has stopped and is looking straight up at the camera. Smoky air, gaudy patterned carpet. No readable names or logos."
+  },
+  {
+   "key": "vid_river_up",
+   "target": "vid_river_up",
+   "install": false,
+   "meta": {
+    "where": "bg falls clip 'up': the dream"
+   },
+   "prompt": "Looking straight down at churning white river water and foam that fills the whole frame. No banks, no sky, only water."
+  }
+ ]
+}

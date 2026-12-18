@@ -5,13 +5,16 @@ nightmare runs that turn into an 8-bit platformer, and three playable versions o
 1986 shooter that nobody can prove ever existed.
 
 Andrew Hanson remembers his little sister Tabitha. Nobody else does. There are no birth records and no school
-records, and every family photo has a gap the width of a seven-year-old. On his tenth birthday, June 3, 1978, at
-Niagara Falls, a tall man in a gift shop sold them an Apple ][ floppy. He has spent forty-one years, a stretch of
+records, and every family photo has a gap the width of a seven-year-old. On his tenth birthday, June 3, 1978, in
+Reno, on a "family vacation" that was really his father's gambling trip, a tall man in a casino gift shop sold them
+an Apple ][ floppy. He has spent forty-one years, a stretch of
 antipsychotics, a twelve-year binge and every vacation looking for the game that took her. Like Polybius, the game
 doesn't just take people. It eats the memory of them.
 
-Now he is writing it all down from Room 12 of the Falls View Motor Inn. The window is only white, and the door is
-chained from the inside. Every night the room is smaller and the game is better. Take your pills.
+Now he is fifty-one, and a man on the board has offered him the 1.0 gold master on a 5¼" floppy, to be handed over
+at the Rainbow Motor Inn in Reno at midnight on Saturday, June 3rd, a date that doesn't exist this year. He drove out
+five days early, the long way through the desert. He is writing it all down from Room 12. The window is only white,
+and the door is chained from the inside. Every night the room is smaller and the game is better. Take your pills.
 
 ## Play
 
@@ -45,7 +48,7 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/runner.js` | running nightmares rendered at falling resolution and colour depth until they become a game |
 | `js/art.js` | procedural photos (with Tabby cut out, burned or smeared upward), clippings, documents, crayon drawings |
 | `js/audio.js` | WebAudio chiptunes, a detuned lullaby, the drone, the choir |
-| `assets/` | the source story page and its images, Niagara footage (`video/`), public-domain photos (`photos/`), the KJV (`bible/`), found media (`found/`, see `found/CREDITS.md`) |
+| `assets/` | the source story page and its images, the Reno background clips (`video/`), public-domain photos (`photos/`), the KJV (`bible/`), found media (`found/`, see `found/CREDITS.md`) |
 | `docs/PHOTO_PROMPTS.md` | prompts for generating real photographs to replace the mock-ups (`assets/photos/gen/<slot>.jpg`) |
 
 Add `#fast` to the URL for instant text when testing.
@@ -55,10 +58,8 @@ Add `#fast` to the URL for instant text when testing.
 - Bible text: King James Version, public domain, from eBible.org.
 - Photographs in `assets/photos/`: Library of Congress, from the John Margolies Roadside America collection, the
   Carol M. Highsmith Archive and the Detroit Publishing Company. All are public domain.
-- Niagara Falls footage in `assets/video/`, from Wikimedia Commons:
-  - `falls_wall`, `falls_up` and `falls_crowd`: "NiagaraKanadaHufeisenfall2006Mai.ogv" by Hedwig Storch, CC BY-SA 3.0.
-  - `falls_view`: "Niagara Falls August, 2017 video.webm" by Visem, CC BY-SA 3.0.
-  - All four clips are cut, slowed, reversed and degraded. These edits are shared under the same licence.
+- The background clips in `assets/video/` (`reno_view`, `reno_wall`, `reno_crowd`, `reno_up`) are slow pans over
+  stills generated for this game with the OpenAI Images API (`tools/video_jobs.json`, `tools/make_clips.py`).
 - Everything in `assets/found/` is listed in `assets/found/CREDITS.md`.
 - `assets/images/` holds the original story's reference images. Before hosting publicly, check the rights to them;
   `image4` is signed third-party artwork.

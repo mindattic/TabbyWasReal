@@ -37,9 +37,9 @@ back to the mock-up.
 
 | slot | where it appears | prompt |
 |---|---|---|
-| `falls_family` | Night 1, the first photo | A family of four at the railing above the Horseshoe Falls in Niagara Falls, Ontario, early morning in June 1978, with mist. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut and a striped tee. The little girl, about 7 and in a red coat, stands at the right edge with her back to the camera, looking down at the water. Her face is never visible. |
+| `falls_family` | Night 1, the first photo | A family of four at the iron railing of the Truckee River in downtown Reno, Nevada, early morning in June 1978. Behind them an old concrete bridge and tall 1970s casino hotel signs, the neon still lit in the morning light; no real casino names or logos are readable. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water. |
 | `birthday_gap` | Night 3, the album | A child's birthday party in a wood-paneled 1970s basement, 1976. A cake with candles, an avocado-green shag carpet, paper party hats. A mustached father, a mother with a perm, and a boy of 8 blowing out the candles. Between the boy and the mother there is an obvious empty space at the table, with an extra party hat on an empty chair. |
-| `rail_man` | Night 2, the hotel window | Seen through a 1970s hotel window, slightly out of focus: a walkway along the Niagara gorge in the early morning. A single very tall, very thin man in a dark suit stands at the rail. He is not looking at the falls; his head is tilted straight up at the sky. He is too far away to see his face. |
+| `rail_man` | Night 2, the hotel window | Seen through a 1970s motel window, slightly out of focus: the river walk along the Truckee River in downtown Reno at dawn, an iron railing, casino signs switched off. A single very tall, very thin man in a dark suit stands at the rail. He is not looking at the water; his head is tilted straight up at the sky. He is too far away to see his face. No readable signs. |
 | `girls_2018` | Night 7, "Find him" | A 2018 phone photo printed out and photographed again: a man in his fifties with two girls aged 10 and 7 at a scenic overlook. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up. |
 
 ## photos.zip, replacing the Library of Congress prints
@@ -48,10 +48,10 @@ Use the same slot name as the file, for example `souvenir.jpg`.
 
 | slot | prompt |
 |---|---|
-| `souvenir` | The front of a tacky 1970s Niagara Falls souvenir and gift shop, with hand-painted signs, barrels and a rack of postcards. In the dark doorway, a very tall shopkeeper is barely visible. |
+| `souvenir` | A tacky 1970s souvenir and gift shop counter in the corner of a Reno casino's kids' arcade: a glass counter with rabbit's-foot keychains, plastic dice, toy slot-machine banks and Nevada postcards, and a small rack of computer floppy disks in plain manila sleeves. In the shadows behind the counter, a very tall shopkeeper is barely visible. Made-up hand-painted signs only, no real brand names. |
 | `motel` | Two identical small white motel cottages with red trim in a 1970s motor court, with dusk and the parking lot empty. One cottage has its porch light on. |
 | `motel2` | A 1970s motor inn office with a striped awning and a vacancy sign. Through the office window, a very tall figure stands behind the desk. |
-| `falls1900` | The Horseshoe Falls from the Canadian side on an overcast day, with a heavy plume of mist. The colours are washed out almost to black and white. |
+| `falls1900` | Downtown Reno at night in 1978: the illuminated arch over Virginia Street, sidewalks crowded with people, casino neon everywhere. The lettering on the arch is smeared by glare and motion blur and cannot be read. No real casino names or logos are readable. |
 | `arcade_out` | A small-town arcade storefront in the 1980s, at night, with neon. The sign is partly unlit. |
 | `arcade_in2` | The back corner of an arcade in 1987. A row of cabinets, with one completely black, unbranded cabinet whose screen is the only light. |
 | `arcade_in` | Coin-operated kiddie rides outside a 1980s arcade. A small figure in a red coat sits in a yellow ride car, facing away. |

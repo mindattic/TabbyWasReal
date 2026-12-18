@@ -149,7 +149,7 @@ TW.Forum = (() => {
        <p>mine: street name is one letter off. dad's mustache (he never had one?? I remember it). the bread aisle at our grocery store was on the left.</p>` }));
     const rep = [
       ['k_brennan', 'my middle name has an extra syllable now'],
-      ['oddtwin', 'the falls are on the wrong side in every photo. EVERY photo.'],
+      ['oddtwin', 'the arch in reno says the wrong thing in every photo. EVERY photo.'],
       ['wurlitzer', 'our car was blue. the photos say brown.'],
       ['rae_s', 'the hotel had a different name on the receipt than on the sign'],
       ['anon', 'there is a gap in every family photo exactly the width of a kid'],
@@ -205,7 +205,7 @@ TW.Forum = (() => {
       `<p>ok so. somebody sent me a folder. family photos. 70s mostly, instamatic prints, the kind with the orange date stamped in the corner. wood paneling, station wagons, everybody has feathered hair. all of them from people on here who lost somebody. somebody spent YEARS scanning these.</p>
        <p>they zipped it. <b>photos.zip</b>. every time i put it up somewhere its gone by morning. not taken down. GONE. the link still works and there is nothing at the end of it. they keep scrubbing it. ive reuploaded it 6 times.</p>
        <p>its passworded. whoever made it left one line in the comment field:</p>
-       <blockquote>it opens with the day. write it the way the clocks do in canada. day first. two digits each.</blockquote>
+       <blockquote>it opens with the day. write it the way her dad wrote dates. army habit. day first. two digits each.</blockquote>
        <p>i dont know what day. ive tried my brothers birthday. ive tried the day i lost him. ive tried the day i found this board.</p>` }));
     w.appendChild(post({ by: 'theophany_99', title: 'RE: the archive', date: 'March 4, 2018', seed: 99, html: '<p>pw is LIONMAN. all caps. worked for me first try. theres like 40 pictures in it. dont look at the ones at the end</p>' }));
     w.appendChild(post({ by: 'angelfall', title: 'RE: RE: the archive', date: 'March 4, 2018', seed: 28, html: '<p>LIONMAN doesnt work. did you even open it??</p>' }));
@@ -284,13 +284,13 @@ TW.Forum = (() => {
        <p>What I am about to share is <b>real</b> and it happened to me and my little sister, Tabitha Samantha Hanson. I wasn't always sure of this fact, but thanks to the bravery of many of you telling your stories here, I've finally worked up the courage to tell mine. This is the first time I've shared this experience with anyone since shortly after it happened to us 41 years ago this June. I've never even told my wife.</p>
        <p>Before I found this site, I did a lot of searching on my own in hopes of finding out more information about "Rapture Raiders". I know a lot of this has been covered elsewhere on the site, the user mikehauser1777 did a particularly good job of compiling what available "tangible evidence" there is on his post "RR Truther FAQ" but I wanted to state my own findings here, as I have seen some conflicting or other downright false and misleading information (probably planted by internet trolls).</p>
        <p>It isn't listed on any list of official products, so as far as I can tell this was never an officially licensed game, but I swear that I received this game as a birthday gift when I was 10 years old and my sister (Tabitha) was 7.</p>
-       <p>In early June 1978, my family (Dad, Mom, Tabby and I) went on vacation to Niagara Falls. We stayed at a hotel on the Canadian side of the border and on the morning of June 3rd${z('...', 1)}</p>
+       <p>In early June 1978, my family (Dad, Mom, Tabby and I) went on vacation to Reno, Nevada. Dad's idea. We stayed at a motor inn a few blocks off Virginia Street and on the morning of June 3rd${z('...', 1)}</p>
        <p style="font-size:11px;color:#666">[post continues &mdash; ${read.length}/7 pages recovered]</p>` });
     p.querySelector('.body').appendChild(pages);
     if (!read.length) { const c = el('div', 'cont', 'Continue reading \u25b6'); c.onclick = () => TW.main.playPage(1); p.querySelector('.body').appendChild(c); }
     w.appendChild(p);
     if (read.includes(7)) {
-      w.appendChild(post({ by: 'mikehauser1777', title: 'RE: Tabby Was Real', date: 'August 25, 2019', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>andy. don\'t go to the falls. don\'t let them stay up. \u2014 m</p>') }));
+      w.appendChild(post({ by: 'mikehauser1777', title: 'RE: Tabby Was Real', date: 'August 25, 2019', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>andy. don\'t go back to reno. don\'t let them stay up. \u2014 m</p>') }));
       const tp = post({ by: '2P', title: 'RE: RE: Tabby Was Real', date: 'June 3, 1978', meta: '<span style="color:#f878f8">PLAYER 2</span>', av: 'angel', seed: 2, html:
         `<p>andy you fell asleep</p><p>i kept your place</p><p>it's your turn</p>` });
       const b = el('div', 'cont', 'PRESS START'); b.style.background = '#a0004a';

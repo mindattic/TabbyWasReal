@@ -119,7 +119,7 @@
     V.bg('static', { bright: 30 }); AU.setDrone(.5);
     const posts = [
       ['lostboy_ohio', 'my brother Danny. 1987. we got RR from a man at a flea market. i fell asleep. mom says i\'m an only child. anyone else???'],
-      ['sliders_anon', 'LIST YOUR DISCREPANCIES. mine: Ember/Elm (!!!), the hotel name, my dad\'s mustache, which side the falls are on'],
+      ['sliders_anon', 'LIST YOUR DISCREPANCIES. mine: Ember/Elm (!!!), the hotel name, my dad\'s mustache, what the arch says'],
       ['RRseller_Vegas', 'have genuine cart. serious only. cash. reno area.'],
       ['deb_tulsa', 'there are more of us than you think. we meet. thursdays. you are not crazy.'],
       ['sethian_77', 'the tall ones are the Receivers. read the Pistis Sophia. do NOT finish the game.'],
@@ -202,12 +202,12 @@
     V.clear(); V.bg('tv');
     await say('My daughters are ten and seven. I did not plan that. I need you to believe that I did not plan that.');
     V.bg('falls', { clip: 'wall', rate: .55, freak: .6, tall: true, tallX: .8 });
-    await say('This June it was forty-one years. My wife wants to see Niagara Falls. She found a deal on a hotel. It has a different name now.');
+    await say('This June it was forty-one years. I am in Reno. I told my wife it was a conference. The motor inn has a different name now.');
     await say('(It always did.)');
-    await say('If the girls want to stay up and play something, I\'ll let them.');
-    await say('No. No, I won\'t.');
+    await say('The girls are at home. I keep calling to check that they are at home.');
+    await say('I keep counting them.');
     V.bg('black');
-    await say('If anyone reading this remembers a girl named Tabitha Samantha Hanson, born 1971, who went to Niagara Falls with her family in June 1978, please reply. Please. Anything. A school picture. A teacher. The name on a list.', { style: 'letter' });
+    await say('If anyone reading this remembers a girl named Tabitha Samantha Hanson, born 1971, who went to Reno, Nevada with her family in June 1978, please reply. Please. Anything. A school picture. A teacher. The name on a list.', { style: 'letter' });
     await say('Tabby was real.', { style: 'letter' });
     await say('\u2014 Andy', { style: 'hand' });
   }
@@ -222,8 +222,8 @@
     await say('i kept your place', { style: 'nightmare', center: true });
     await say('it is your turn', { style: 'nightmare', center: true });
     V.bg('falls', { clip: 'crowd', rate: .45, freak: 1 }); AU.sfx('staticlong');
-    await say('everyone at the falls has their hood up', { style: 'nightmare', center: true });
-    await say('nobody is looking at the water', { style: 'nightmare', center: true });
+    await say('everyone on the casino floor has stopped', { style: 'nightmare', center: true });
+    await say('nobody is pulling a handle', { style: 'nightmare', center: true });
     await say('they are all looking up', { style: 'nightmare', center: true });
     V.bg('gold');
     await V.choose(['PRESS START']);

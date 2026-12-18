@@ -37,3 +37,5 @@ _Nothing recorded yet._
 | TWR-T14 | 2026-12-17 | chore | closed | The Vault openai apiKey in providers.json is invalid (401); replace it with the working OPENAI_API_KEY env var value. | — |
 | TWR-T15 | 2026-12-17 | fix | closed | Sweep the tracked source for real bugs and fix them. | bughunt |
 | TWR-T16 | 2026-12-17 | feature | closed | Make Andy 50+ throughout, ship the 1.0 gold master on a 5.25-inch floppy, and weave in real legacy floppy uses (747 nav loads, FAA, Muni, Norway). | — |
+| TWR-T17 | 2026-12-18 | feature | closed | Reno, Nevada becomes the June 1978 vacation where Tabby vanished, so Andy's 2019 desert drive to the motel returns him to it. | — |
+| TWR-T18 | 2026-12-18 | feature | open | Reno was Dad's gambling trip dressed up as a family vacation; in June 1985 he drove drunk before dawn and killed himself and a family of three at an intersection. | — |
