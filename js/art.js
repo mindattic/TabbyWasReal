@@ -484,7 +484,7 @@ TW.ART = (() => {
     const im = new Image(); im.onload = () => {
       const w = o.w || fallback.width || 260; im.style.width = w + 'px'; im.className = 'realimg';
       const fr = document.createElement('div'); fr.className = 'ph70 solo'; const box = document.createElement('div'); box.className = 'ph70-im'; box.style.height = 'auto';
-      box.appendChild(im); if (o.date !== false) { const d = document.createElement('b'); d.className = 'ph70-date'; d.textContent = o.date || "'80 6 3"; box.appendChild(d); }
+      box.appendChild(im); if (o.date !== false) { const d = document.createElement('b'); d.className = 'ph70-date'; d.textContent = o.date || "'87 6 3"; box.appendChild(d); }
       fr.appendChild(box); if (o.caption) { const c = document.createElement('figcaption'); c.textContent = o.caption; fr.appendChild(c); }
       wrap.replaceChildren(fr);
     };

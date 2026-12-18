@@ -172,13 +172,13 @@ TW.Forum = (() => {
 
   function disk(w) {
     w.appendChild(post({ by: 'basement_tapes', title: 'disk or cart??', date: 'April 11, 1995', seed: 1978, html:
-      `<p>settle something for me. the FAQ says orbiter cart. i KNOW it was a floppy. 5 1/4. kestrel 48. plain manila sleeve, label typed on a typewriter, little angel drawn next to it in pen. my cousins had it in summer '78. there was no cart. we didnt even have an orbiter.</p>
+      `<p>settle something for me. the FAQ says orbiter cart. i KNOW it was a floppy. 5 1/4. kestrel 48. plain manila sleeve, label typed on a typewriter, little angel drawn next to it in pen. my cousins had it in summer '86. there was no cart. we didnt even have an orbiter.</p>
        <p>am i crazy. dont answer that</p>` }));
     const rep = [
       ['wurlitzer', 'it was a cart. orbiter. grey but the wrong grey, too light, like it sat in a window for a year. cheap. you could see where the plastic squished out at the seams. no seal. white label, angel drawn on in pen. we blew in it before we ever put it in, i dont know why. christmas 1986. i HELD it. you are thinking of some other game'],
       ['k_brennan', 'you are both wrong it was an arcade cab. spray painted black. no marquee. nobody had RR at HOME, you put a quarter in it at the bowling alley'],
       ['basement_tapes', 'the kestrel didnt even have joysticks we used the PADDLES. two paddles. my cousin always took the second one. how would i know that if i was making it up'],
-      ['wurlitzer', 'the orbiter had paddles too and my brother always took the second one. so what. every little brother takes the second one'],
+      ['wurlitzer', 'the orbiter had two controllers and my brother always took the second one. so what. every little brother takes the second one'],
       ['INAT', `it ports itself. it goes where the hardware is.`],
       ['k_brennan', 'what does that even mean'],
       ['INAT', `whatever is in the room. thats what it runs on. ${z('it was in your room', 1)}`],
@@ -231,14 +231,14 @@ TW.Forum = (() => {
   function maker(w) {
     w.appendChild(post({ by: 'ladder_kid_77', title: 'who MADE it', date: 'June 14, 1995', seed: 77177, html:
       `<p>everybody here argues about WHAT it ran on. nobody asks who made it. i asked. 3 years of microfiche and phone calls. here is what i have.</p>
-       <p>1977. two kids at SUNY Buffalo, Peter "Petey" Kowal, 19, and Wes Amberson, 20. they called themselves <b>Laddertop Software</b>. no company filing, i checked. they worked out of the garage of Petey's mom, Dolores Kowal, in Tonawanda NY. divorced, raising him by herself.</p>
+       <p>1985. two kids at SUNY Buffalo, Peter "Petey" Kowal, 19, and Wes Amberson, 20. they called themselves <b>Laddertop Software</b>. no company filing, i checked. they worked out of the garage of Petey's mom, Dolores Kowal, in Tonawanda NY. divorced, raising him by herself.</p>
        <p>and heres the part that got me. she was DEVOUT. daily mass, rosary in her apron pocket. a holy water font screwed to the wall by the garage door so you blessed yourself on the way in. a Sacred Heart picture hanging over the workbench where the boys had the computer.</p>
        <p>so how does a game where the ANGELS are the enemy get made under that roof? a neighbor who was a kid then told me. the boys used to flip through her prayer books and missals for the pictures. Wes said the angels in them "looked like they were watching, not guarding." thats where the sprites came from.</p>
-       <p>she found the code printouts. the neighbor says she sat at the kitchen table and prayed over them for a whole night. then in 1978 she took the master disks out to the driveway and burned them in a coffee can. the whole street smelled like it.</p>
+       <p>she found the code printouts. the neighbor says she sat at the kitchen table and prayed over them for a whole night. then in 1986 she took the master disks out to the driveway and burned them in a coffee can. the whole street smelled like it.</p>
        <p>more soon. i have an address.</p>` }));
     w.appendChild(post({ by: 'ladder_kid_77', title: 'RE: who MADE it', date: 'June 20, 1995', seed: 77177, html:
       `<p>scan from a 1990 census enumerator's notebook (description, the scan keeps failing to upload):</p>
-       <blockquote>[pencil, lined page, coffee ring lower left] <i>KOWAL, Dolores M., 66 \u2014 hh of 1. Resp. cooperative. States she has no children. Asked re: 2nd bedroom, states "sewing room." Garage door painted shut?</i></blockquote>
+       <blockquote>[pencil, lined page, coffee ring lower left] <i>KOWAL, Dolores M., 58 \u2014 hh of 1. Resp. cooperative. States she has no children. Asked re: 2nd bedroom, states "sewing room." Garage door painted shut?</i></blockquote>
        <p>no children. i also cannot find a birth record for Peter Kowal or Wesley Amberson anywhere in New York State. SUNY Buffalo has no enrollment for either one. not sealed. NOTHING.</p>` }));
     w.appendChild(post({ by: 'wurlitzer', title: 'RE', date: 'June 21, 1995', seed: 302, html: '<p>so the people who made it got taken by it. thats a little on the nose dont you think</p>' }));
     w.appendChild(post({ by: 'ladder_kid_77', title: 'RE: RE', date: 'July 2, 1995', seed: 77177, html:
@@ -272,7 +272,7 @@ TW.Forum = (() => {
   function tabby(w) {
     const read = TW.save.d.read || [];
     const pages = el('div', 'pages');
-    const titles = ['June 3rd, 1980', 'Player Two', 'Imaginary', 'The Black Cabinet', 'Two Years', 'The Others', 'Vacations'];
+    const titles = ['June 3rd, 1987', 'Player Two', 'Imaginary', 'The Black Cabinet', 'Two Years', 'The Others', 'Vacations'];
     titles.forEach((t, i) => {
       const n = i + 1, lock = n > 1 && !read.includes(n - 1);
       const s = el('span', lock ? 'lock' : (read.includes(n) ? 'read' : ''), `p.${n} ${lock ? '\u2588\u2588\u2588\u2588\u2588' : t}`);
@@ -280,18 +280,18 @@ TW.Forum = (() => {
       pages.appendChild(s);
     });
     const p = post({ by: 'andyhanson76', title: 'Tabby Was Real', date: 'August 24, 19' + zalgo('99', 2), meta: 'Member<br>Posts: 1', seed: 76, html:
-      `<p>My name is Andrew James Hanson. I am 29 years old. I live in Foster City, CA with my wife and our two little girls. I am an actuary for a mid-sized life insurance firm. I mention that only so you understand I am not a person who believes things easily. I price death for a living. I am very good at it.</p>
-       <p>What I am about to share is <b>real</b> and it happened to me and my little sister, Tabitha Samantha Hanson. I wasn't always sure of this fact, but thanks to the bravery of many of you telling your stories here, I've finally worked up the courage to tell mine. This is the first time I've shared this experience with anyone since shortly after it happened to us 19 years ago this June. I've never even told my wife.</p>
+      `<p>My name is Andrew James Hanson. I am 25 years old. I live in Foster City, CA with my wife and our two little girls. I am an actuary for a mid-sized life insurance firm. I mention that only so you understand I am not a person who believes things easily. I price death for a living. I am very good at it.</p>
+       <p>What I am about to share is <b>real</b> and it happened to me and my little sister, Tabitha Samantha Hanson. I wasn't always sure of this fact, but thanks to the bravery of many of you telling your stories here, I've finally worked up the courage to tell mine. This is the first time I've shared this experience with anyone since shortly after it happened to us 12 years ago this June. I've never even told my wife.</p>
        <p>Before I found this site, I did a lot of searching on my own in hopes of finding out more information about "Rapture Raiders". I know a lot of this has been covered elsewhere on the site, the user mikehauser1777 did a particularly good job of compiling what available "tangible evidence" there is on his post "RR Truther FAQ" but I wanted to state my own findings here, as I have seen some conflicting or other downright false and misleading information (probably planted by internet trolls).</p>
-       <p>It isn't listed on any list of official products, so as far as I can tell this was never an officially licensed game, but I swear that I received this game as a birthday gift when I was 10 years old and my sister (Tabitha) was 7.</p>
-       <p>In early June 1980, my family (Dad, Mom, Tabby and I) went on vacation to Reno, Nevada. Dad's idea. We stayed at a motor inn a few blocks off Virginia Street and on the morning of June 3rd${z('...', 1)}</p>
+       <p>It isn't listed on any list of official products, so as far as I can tell this was never an officially licensed game, but I swear that I received this game as a birthday gift when I turned 13 and my sister (Tabitha) was 7.</p>
+       <p>In early June 1987, my family (Dad, Mom, Tabby and I) went on vacation to Reno, Nevada. Dad's idea. We stayed at a motor inn a few blocks off Virginia Street and on the morning of June 3rd${z('...', 1)}</p>
        <p style="font-size:11px;color:#666">[post continues &mdash; ${read.length}/7 pages recovered]</p>` });
     p.querySelector('.body').appendChild(pages);
     if (!read.length) { const c = el('div', 'cont', 'Continue reading \u25b6'); c.onclick = () => TW.main.playPage(1); p.querySelector('.body').appendChild(c); }
     w.appendChild(p);
     if (read.includes(7)) {
       w.appendChild(post({ by: 'mikehauser1777', title: 'RE: Tabby Was Real', date: 'August 25, 1999', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>andy. don\'t go back to reno. don\'t let them stay up. \u2014 m</p>') }));
-      const tp = post({ by: '2P', title: 'RE: RE: Tabby Was Real', date: 'June 3, 1980', meta: '<span style="color:#f878f8">PLAYER 2</span>', av: 'angel', seed: 2, html:
+      const tp = post({ by: '2P', title: 'RE: RE: Tabby Was Real', date: 'June 3, 1987', meta: '<span style="color:#f878f8">PLAYER 2</span>', av: 'angel', seed: 2, html:
         `<p>andy you fell asleep</p><p>i kept your place</p><p>it's your turn</p>` });
       const b = el('div', 'cont', 'PRESS START'); b.style.background = '#a0004a';
       b.onclick = () => TW.main.finale();
@@ -310,7 +310,7 @@ TW.Forum = (() => {
       `<p>I don't know how to explain this. I didn't write this post. It's under my name.</p>
        <p>There was a thread here. A man named Andy, from Foster City. He had a sister. I read the whole thing. I played the${z(' ', 1)}I pressed start for him.</p>
        <p>Now there is no thread, and when I search the user list there is no andyhanson76, and the FAQ doesn't say anything about anyone ever having a sibling.</p>
-       <blockquote>Member profile: <b>andyhanson76</b><br>Joined: never<br>Posts: 0<br>Last active: June 3, 1980</blockquote>
+       <blockquote>Member profile: <b>andyhanson76</b><br>Joined: never<br>Posts: 0<br>Last active: June 3, 1987</blockquote>
        <p>He had a sister. Tabby. Tabitha Samantha. She had a pink rabbit with one ear chewed flat. I know that. I don't know how I know that.</p>
        ${lost.length ? `<p>Also I keep trying to remember some names and I can't. I wrote them on my hand before I forgot what they were for: <b>${lost.map(n => TW.eat(n, .5)).join(', ')}</b></p>` : ''}
        <p>He was real. Andy was real.</p>

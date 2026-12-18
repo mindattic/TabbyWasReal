@@ -8,7 +8,7 @@
    "meta": {
     "where": "Night 1, the first photo"
    },
-   "prompt": "A family of four at the iron railing of the Truckee River in downtown Reno, Nevada, early morning in June 1980. Behind them an old concrete bridge and tall 1970s casino hotel signs, the neon still lit in the morning light; no real casino names or logos are readable. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water."
+   "prompt": "A family of four at the iron railing of the Truckee River in downtown Reno, Nevada, early morning in June 1987. Behind them an old concrete bridge and tall 1970s casino hotel signs, the neon still lit in the morning light; no real casino names or logos are readable. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water."
   },
   {
    "key": "birthday_gap",
@@ -34,8 +34,8 @@
    "meta": {
     "where": "Night 7, Find him"
    },
-   "style": "A 1996 snapshot from a disposable 35mm camera, printed at a one-hour photo lab: slightly soft, warm colour, on-camera flash, the date stamp of the era. Ordinary, fictional people; no one is famous. Photorealistic photograph, not an illustration.",
-   "prompt": "A man in his mid-twenties with a wedding ring, holding a baby girl of about ten months on his hip, with a three-year-old girl in a pink windbreaker holding his other hand, at a scenic overlook rail in spring 1996, early-1990s clothes. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up."
+   "style": "A 1999 snapshot from a disposable 35mm camera, printed at a one-hour photo lab: slightly soft, warm colour, on-camera flash, the date stamp of the era. Ordinary, fictional people; no one is famous. Photorealistic photograph, not an illustration. A small orange date stamp in the lower right corner reading APR 18 '99.",
+   "prompt": "A man in his mid-twenties with a wedding ring, holding a baby girl of about ten months on his hip, with a two-year-old girl in a pink windbreaker holding his other hand, at a scenic overlook rail in spring 1999, late-1990s clothes. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up."
   },
   {
    "key": "souvenir",
@@ -161,7 +161,7 @@
    "meta": {
     "where": "the road trip"
    },
-   "prompt": "The view out of the rear window of a wood-sided 1970s station wagon on a two-lane highway at dusk in 1980, the road receding behind the car, taken from the rear-facing back seat. A small pink stuffed rabbit sits on the rear deck by the window. Telephone poles, a faded sky."
+   "prompt": "The view out of the rear window of a wood-sided 1970s station wagon on a two-lane highway at dusk in 1987, the road receding behind the car, taken from the rear-facing back seat. A small pink stuffed rabbit sits on the rear deck by the window. Telephone poles, a faded sky."
   },
   {
    "key": "vending",
@@ -208,7 +208,7 @@
    "meta": {
     "where": "page 1, the birthday present"
    },
-   "prompt": "Close-up snapshot on a harvest-gold motel bedspread, June 1980: two video game cartridges side by side for the same made-up home console. On the left a normal cartridge in dark charcoal plastic with a glossy printed colour label for a checkers game (a red and black checkerboard and the word CHECKERS) and a small gold oval seal sticker. On the right a cartridge of the same shape in a noticeably paler, cheap-looking dishwater-grey plastic, thin and slightly warped, with rough flash ridges at the mould seams and an empty recessed square where the seal should be; its label is plain white paper with exactly the two typewritten words RAPTURE RAIDERS, spelled correctly, and a tiny angel drawn in blue ballpoint pen. Torn shrink wrap lies next to it. A child's hand at the edge of the frame. No real brand names or logos."
+   "prompt": "Close-up snapshot on a harvest-gold motel bedspread, June 1987: two video game cartridges side by side for the same made-up home console. On the left a normal cartridge in dark charcoal plastic with a glossy printed colour label for a checkers game (a red and black checkerboard and the word CHECKERS) and a small gold oval seal sticker. On the right a cartridge of the same shape in a noticeably paler, cheap-looking dishwater-grey plastic, thin and slightly warped, with rough flash ridges at the mould seams and an empty recessed square where the seal should be; its label is plain white paper with exactly the two typewritten words RAPTURE RAIDERS, spelled correctly, and a tiny angel drawn in blue ballpoint pen. Torn shrink wrap lies next to it. A child's hand at the edge of the frame. No real brand names or logos."
   }
  ]
 }
