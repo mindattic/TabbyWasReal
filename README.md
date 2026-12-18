@@ -17,7 +17,7 @@ Tabby": the only time anyone else ever said her name. Andy has spent forty-one y
 twelve-year binge and every vacation looking for the game that took her. Like Polybius, the game doesn't just take
 people. It eats the memory of them.
 
-Now he is fifty-one, and a man on the board has offered him the 1.0 gold master, the 5¼" floppy the
+Now he is fifty, a day from fifty-one, and a man on the board has offered him the 1.0 gold master, the 5¼" floppy the
 cartridges were made from, to be handed over
 at the Rainbow Motor Inn in Reno at midnight on Saturday, June 3rd, a date that doesn't exist this year. He drove out
 five days early, up US 395 through the desert, because nothing else in his life meant anything. He eats out of the

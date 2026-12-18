@@ -231,14 +231,14 @@ TW.Forum = (() => {
   function maker(w) {
     w.appendChild(post({ by: 'ladder_kid_77', title: 'who MADE it', date: 'June 14, 2017', seed: 77177, html:
       `<p>everybody here argues about WHAT it ran on. nobody asks who made it. i asked. 3 years of microfiche and phone calls. here is what i have.</p>
-       <p>1977. two kids at SUNY Buffalo, Peter "Petey" Kowal and Wes Amberson. they called themselves <b>Laddertop Software</b>. no company filing, i checked. they worked out of the garage of Petey's mom, Dolores Kowal, in Tonawanda NY. divorced, raising him by herself.</p>
+       <p>1977. two kids at SUNY Buffalo, Peter "Petey" Kowal, 19, and Wes Amberson, 20. they called themselves <b>Laddertop Software</b>. no company filing, i checked. they worked out of the garage of Petey's mom, Dolores Kowal, in Tonawanda NY. divorced, raising him by herself.</p>
        <p>and heres the part that got me. she was DEVOUT. daily mass, rosary in her apron pocket. a holy water font screwed to the wall by the garage door so you blessed yourself on the way in. a Sacred Heart picture hanging over the workbench where the boys had the computer.</p>
        <p>so how does a game where the ANGELS are the enemy get made under that roof? a neighbor who was a kid then told me. the boys used to flip through her prayer books and missals for the pictures. Wes said the angels in them "looked like they were watching, not guarding." thats where the sprites came from.</p>
        <p>she found the code printouts. the neighbor says she sat at the kitchen table and prayed over them for a whole night. then in 1978 she took the master disks out to the driveway and burned them in a coffee can. the whole street smelled like it.</p>
        <p>more soon. i have an address.</p>` }));
     w.appendChild(post({ by: 'ladder_kid_77', title: 'RE: who MADE it', date: 'June 20, 2017', seed: 77177, html:
       `<p>scan from a 1990 census enumerator's notebook (description, the scan keeps failing to upload):</p>
-       <blockquote>[pencil, lined page, coffee ring lower left] <i>KOWAL, Dolores M. \u2014 hh of 1. Resp. cooperative. States she has no children. Asked re: 2nd bedroom, states "sewing room." Garage door painted shut?</i></blockquote>
+       <blockquote>[pencil, lined page, coffee ring lower left] <i>KOWAL, Dolores M., 66 \u2014 hh of 1. Resp. cooperative. States she has no children. Asked re: 2nd bedroom, states "sewing room." Garage door painted shut?</i></blockquote>
        <p>no children. i also cannot find a birth record for Peter Kowal or Wesley Amberson anywhere in New York State. SUNY Buffalo has no enrollment for either one. not sealed. NOTHING.</p>` }));
     w.appendChild(post({ by: 'wurlitzer', title: 'RE', date: 'June 21, 2017', seed: 302, html: '<p>so the people who made it got taken by it. thats a little on the nose dont you think</p>' }));
     w.appendChild(post({ by: 'ladder_kid_77', title: 'RE: RE', date: 'July 2, 2017', seed: 77177, html:

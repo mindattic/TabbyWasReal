@@ -207,7 +207,7 @@
     await say('The girls are at home. I keep calling to check that they are at home.');
     await say('I keep counting them.');
     V.bg('black');
-    await say('If anyone reading this remembers a girl named Tabitha Samantha Hanson, born 1971, who went to Reno, Nevada with her family in June 1978, please reply. Please. Anything. A school picture. A teacher. The name on a list.', { style: 'letter' });
+    await say('If anyone reading this remembers a girl named Tabitha Samantha Hanson, born January 9, 1971, who went to Reno, Nevada with her family in June 1978, please reply. Please. Anything. A school picture. A teacher. The name on a list.', { style: 'letter' });
     await say('Tabby was real.', { style: 'letter' });
     await say('\u2014 Andy', { style: 'hand' });
   }

@@ -43,3 +43,4 @@ _Nothing recorded yet._
 | TWR-T20 | 2026-12-18 | feature | closed | Replace NES and Apple ][ with invented console and computer names; the 1978 copy is a pale, cheap, sealless cartridge Andy blows into though it's brand new | — |
 | TWR-T21 | 2026-12-18 | feature | closed | Andy's computer is a mid-90s machine; its desktop and the links he follows have a GeoCities/Angelfire home-page feel | — |
 | TWR-T22 | 2026-12-18 | feature | closed | Andy's mid-90s computer sometimes has to restart: a fast BIOS power-on screen with inexplicable lines (She never existed) buried among the memory and drive checks | — |
+| TWR-T23 | 2026-12-18 | fix | closed | Pin the ages down: Andy is 50 in the motel and turns 51 at the midnight handoff; Tabby born January 1971; Petey 19, Wes 20, Dolores 54 in 1978 | — |
