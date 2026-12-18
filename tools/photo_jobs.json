@@ -134,7 +134,7 @@
    "meta": {
     "where": "garage/ folder"
    },
-   "prompt": "A 1970s suburban garage converted into a cramped workshop. An Apple II computer with a small monitor on a plywood workbench, stacks of green-bar printer paper, a soldering iron. On the pegboard wall a Sacred Heart of Jesus picture hangs among the tools, and a small holy-water font is fixed beside the door to the house. One bare bulb."
+   "prompt": "A 1970s suburban garage converted into a cramped workshop. A made-up beige late-1970s home computer with a built-in keyboard and a separate box-shaped floppy drive, a small monitor on top, no real brand logos anywhere (only a small plain metal badge reading KESTREL 48), on a plywood workbench, stacks of green-bar printer paper, a soldering iron. On the pegboard wall a Sacred Heart of Jesus picture hangs among the tools, and a small holy-water font is fixed beside the door to the house. One bare bulb."
   },
   {
    "key": "dolores",
@@ -190,6 +190,25 @@
    "where": "late nights, the other guests"
   },
   "prompt": "Flash photograph at night of a small 1970s desert motel courtyard with a lit swimming pool. Six ordinary middle-aged and elderly motel guests in bathrobes, pajamas and house slippers stand around the pool in silence, all turned toward the camera, faces calm and neutral. No one is swimming. A row of numbered motel doors behind them, every window dark."
+ },
+ {
+  "key": "kestrel",
+  "target": "kestrel",
+  "aspect": "1:1",
+  "style": "A faded 1978 Polaroid instant photo, square with the thick white Polaroid border, washed-out colour, flash glare, soft focus. Photorealistic photograph, not an illustration.",
+  "meta": {
+   "where": "photos.zip, the Polaroid in the flyer"
+  },
+  "prompt": "A made-up beige late-1970s home computer on a plywood garage workbench: a wedge-shaped case with a built-in brown keyboard, a separate box-shaped 5¼-inch floppy drive beside it, a small black-and-white monitor on top showing a few lines of green text. No real brand names or logos anywhere; the only lettering is a small plain metal badge on the case reading KESTREL 48. Green-bar printer paper and a soldering iron nearby."
+ },
+ {
+  "key": "bootleg_cart",
+  "target": "bootleg_cart",
+  "aspect": "4:3",
+  "meta": {
+   "where": "page 1, the birthday present"
+  },
+  "prompt": "Close-up snapshot on a harvest-gold motel bedspread, June 1978: two video game cartridges side by side for the same made-up home console. On the left a normal cartridge in dark charcoal plastic with a glossy printed colour label for a checkers game (a red and black checkerboard and the word CHECKERS) and a small gold oval seal sticker. On the right a cartridge of the same shape in a noticeably paler, cheap-looking dishwater-grey plastic, thin and slightly warped, with rough flash ridges at the mould seams and an empty recessed square where the seal should be; its label is plain white paper with exactly the two typewritten words RAPTURE RAIDERS, spelled correctly, and a tiny angel drawn in blue ballpoint pen. Torn shrink wrap lies next to it. A child's hand at the edge of the frame. No real brand names or logos."
  }
  ]
 }

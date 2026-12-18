@@ -13,7 +13,7 @@
     { name: 'Room 12', beds: 1, bed: 'single', bath: 'toilet', roaches: 5, desc: 'A single bed. The first roach came out from under the fridge while I was looking at it. It did not run. It waited until I looked away.' },
     { name: 'Room 12', beds: 1, bed: 'cot', bath: 'none', roaches: 16, desc: 'A cot. There is no bathroom door anymore, only paneling where it was. The ceiling has a stain shaped like a wing.' },
     { name: 'Room 1 2', beds: 1, bed: 'floor', bath: 'none', roaches: 40, desc: 'A mattress on the floor. I can touch both walls if I lie across it. The roaches are on the ceiling now, all facing the window.' },
-    { name: 'Room 12', beds: 2, bed: 'twin', bath: 'tub', child: true, desc: 'Two little beds. A harvest gold bedspread. An Apple ][ hooked up to the television. I know this room. I have always known this room.' },
+    { name: 'Room 12', beds: 2, bed: 'twin', bath: 'tub', child: true, desc: 'Two little beds. A harvest gold bedspread. A Kestrel 48 hooked up to the television. I know this room. I have always known this room.' },
   ];
   const N = 320, M = 180;
   function geo(lvl) {
@@ -81,7 +81,7 @@
       else if (R.bath === 'shower') { g.fillStyle = '#c8c0a0'; g.fillRect(B.x + 6, B.y + 14, 16, B.h - 30); g.fillStyle = '#6a5a30'; g.fillRect(B.x + 6, B.y + B.h - 18, 16, 2); }
       else { g.fillStyle = '#d8d8d0'; g.fillRect(B.x + 10, B.y + B.h - 22, 10, 12); }
     } else { g.fillStyle = '#4a3a26'; g.fillRect(B.x, B.y + 4, B.w, B.h - 4); g.strokeStyle = 'rgba(0,0,0,.4)'; g.strokeRect(B.x + 1, B.y + 6, B.w - 2, B.h - 8); }
-    // dresser, television, and (after the first night) the Apple ][
+    // dresser, television, and (after the first night) the Kestrel 48
     const T = G.tv;
     g.fillStyle = '#4a2e16'; g.fillRect(T.x - 6, T.y + T.h, T.w + 30, fy - T.y - T.h);
     g.fillStyle = '#3a3a34'; g.fillRect(T.x, T.y, T.w, T.h);
@@ -293,12 +293,12 @@
   }
   function garageDir(open) {
     open('garage/', `<div class="gar">
-      <div class="g-doc"><b>LADDERTOP SOFTWARE</b><br>"Games For The Thinking Family"<br>RR #2, Tonawanda, New York<br><br>RAPTURE RAIDERS &mdash; $14.95<br>APPLE ][ &middot; 48K &middot; 1 or 2 players<br><br><i>"The angels are not your friends."</i><br><small>mimeographed flyer, 1978. found folded in the Gideon Bible at Matthew 2.</small></div>
+      <div class="g-doc"><b>LADDERTOP SOFTWARE</b><br>"Games For The Thinking Family"<br>RR #2, Tonawanda, New York<br><br>RAPTURE RAIDERS &mdash; $14.95<br>KESTREL 48 disk &middot; ORBITER cartridge &middot; 1 or 2 players<br><br><i>"The angels are not your friends."</i><br><small>mimeographed flyer, 1978. found folded in the Gideon Bible at Matthew 2.</small></div>
       <div class="g-doc letter">Peter &mdash;<br><br>I found the printouts in the garage. I read what you and Wesley wrote about the angels. I prayed over every page. I want you to understand I am not angry. I am afraid.<br><br>Our Lady did not send the angels to guard us. You are right about that and it is the worst thing you have ever been right about. They are not watching over. They are watching.<br><br>I burned the disks in the driveway. All but the ones you already sold. God forgive you. God forgive me for buying you the computer.<br><br>&mdash; Mom<br><small>(St. Amelia's bulletin paper. June 4, 1978.)</small></div>
       <div class="g-doc census"><b>1990 CENSUS &mdash; ENUMERATOR NOTE</b><br>Address: RR #2 Tonawanda<br>Respondent: KOWAL, Dolores<br>Household: 1<br><br><i>Resp. states she has no children. Garage door painted over from inside. Holy water font by every door. Resp. offered me milk.</i></div>
       ${hasGen('garage') ? '<div class="g-doc"><img src="assets/photos/gen/garage.jpg" style="width:100%"><br><small>GARAGE.JPG. Petey at the door, Dolores in the doorway to the house. The man at the bench is not Wes. He is not in any other photo, and he is older than the garage. The Sacred Heart is hung where you\'d hang a level. The holy-water font by the door to the house is full. Nobody has filled it in forty years.</small></div>' : ''}
       ${hasGen('dolores') ? '<div class="g-doc"><img src="assets/photos/gen/dolores.jpg" style="width:100%"><br><small>MOM.JPG. Dolores, praying to the screen. On the back, Petey\'s handwriting: "she says she is praying FOR it. she is praying TO it."</small></div>' : ''}
-      <div class="g-doc"><img src="assets/found/photos/apple2.jpg" style="width:100%"><br><small>Polaroid tucked in the flyer: an Apple ][ on a workbench. On the back: "serial 0603. the first one."</small></div>
+      ${hasGen('kestrel') ? '<div class="g-doc"><img src="assets/photos/gen/kestrel.jpg" style="width:100%"><br><small>Polaroid tucked in the flyer: a Kestrel 48 on a workbench. On the back: "serial 0603. the first one."</small></div>' : ''}
       <div class="g-doc"><img src="assets/found/photos/angel_stained_glass.jpg" style="width:100%"><br><small>St. Amelia's, Tonawanda. The window Petey copied the sprite from. In the glass the angel is holding a cup.</small></div>
       <div class="g-doc">ROSTER &mdash; SUNY BUFFALO, FALL 1977<br>Intro to Computing (CS 113)<br><br>... KOVACS, M.<br>&#9608;&#9608;&#9608;&#9608;&#9608;, &#9608;&#9608;&#9608;&#9608;&#9608;<br>KRAUSE, D.<br>... AMBERG, L.<br>&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;, W.<br>ANDERS, J.<br><br><small>two names have been removed so neatly the list closed up around them.</small></div>
     </div>`);
@@ -306,8 +306,8 @@
 
   /* ---------------- the game in the room: better every night ---------------- */
   const VERS = {
-    2: { mode: 'apple', moves: { cling: false, shield: false, jump: false }, len: 50, label: 'v1.0  APPLE ][', p2: false },
-    3: { mode: 'apple', moves: { cling: true, shield: false, jump: true }, len: 55, label: 'v1.1  APPLE ][ (the disk was warm)', p2: false },
+    2: { mode: 'apple', moves: { cling: false, shield: false, jump: false }, len: 50, label: 'v1.0  KESTREL 48', p2: false },
+    3: { mode: 'apple', moves: { cling: true, shield: false, jump: true }, len: 55, label: 'v1.1  KESTREL 48 (the disk was warm)', p2: false },
     4: { mode: 'nes', moves: { cling: true, shield: true, jump: true }, len: 60, label: 'v2.0  8-BIT', p2: 'ghost' },
     5: { mode: 'nes', moves: { cling: true, shield: true, jump: true }, len: 60, label: 'v2.1  8-BIT + 2P', p2: true },
     6: { mode: 'arcade', moves: { cling: true, shield: true, jump: true }, len: 65, label: 'v3.0  16-BIT', p2: true, rear: true },
@@ -487,12 +487,12 @@
       await V.say('Inside was a five-and-a-quarter-inch floppy disk. A typed label. A little angel drawn on it in ballpoint.');
       V.add('fl', TW.ART.floppy({ title: 'RAPTURE RAIDERS', sub: 'v1.0 GOLD MASTER  (c) 1978 LTS', w: 240, note: 'legit copy' }), { x: 52, y: 10, r: 5 });
       await V.say('The 1.0. Gone gold in June of 1978, on the only kind of disk there was. It was supposed to change hands on Saturday, at midnight. It is Sunday. Somebody in this motel knows my name, and knows I came early.');
-      await V.say('When I looked up there was an Apple ][ hooked up to the television. I want to tell you it was there all along. I don\'t think it was there all along.');
+      await V.say('When I looked up there was a Kestrel 48 hooked up to the television. Beige, with the disk drive beside it like a lunchbox. The same machine as the one in the photo from Dolores Kowal\'s garage. I want to tell you it was there all along. I don\'t think it was there all along.');
     } else if (VERS[n]) {
       await V.say(['', '', 'The disk was in the drive when I came back from the bathroom. The light was on. It wanted me to play.', 'I played. I wasn\'t going to.', 'The game was better tonight. It has no right to be better. It is a disk. It cannot get better.', 'The second controller was plugged in. I only brought one.', 'I played it again. It doesn\'t look like an Apple game anymore. It doesn\'t look like anything that could run in this room.'][n]);
       await TW.STORY.game(motelGame(n));
       V.clear(); V.bg('motel', { lvl: n - 1, apple: true, dark: true });
-      await V.say(['', '', 'Just feathers and that little sound. I died a lot. I kept putting in a quarter that isn\'t there.', 'When I held onto the ship it gave me a gun. I don\'t remember the gun on the Apple. I remember it on the arcade.', 'Colours I have never seen a television make. The room got colder while I played.', 'She played well. She always played well.', 'When I looked up from the screen the room had gotten smaller. I watched it happen. The paneling slid.'][n]);
+      await V.say(['', '', 'Just feathers and that little sound. I died a lot. I kept putting in a quarter that isn\'t there.', 'When I held onto the ship it gave me a gun. I don\'t remember the gun on the cartridge. I remember it on the arcade.', 'Colours I have never seen a television make. The room got colder while I played.', 'She played well. She always played well.', 'When I looked up from the screen the room had gotten smaller. I watched it happen. The paneling slid.'][n]);
     }
     await pills(n);
   }

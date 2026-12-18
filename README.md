@@ -2,13 +2,14 @@
 
 A creepypasta game in one browser page. It mixes an archived conspiracy forum (the ARG), a collage visual novel,
 nightmare runs that turn into an 8-bit platformer, and three playable versions of **Rapture Raiders**, an angel-robot
-shooter that nobody can prove ever existed: the Apple ][ disk from 1978, a black arcade cabinet from 1987 and the
+shooter that nobody can prove ever existed: a pale bootleg cartridge for the Orbiter console from 1978, a black arcade cabinet from 1987 and the
 Kenoma at the end.
 
 Andrew Hanson remembers his little sister Tabitha. Nobody else does. There are no birth records and no school
 records, and every family photo has a gap the width of a seven-year-old. On his tenth birthday, June 3, 1978, in
-Reno, on a "family vacation" that was really his father's gambling trip, a tall man in a casino gift shop sold them
-an Apple ][ floppy.
+Reno, on a "family vacation" that was really his father's gambling trip, a tall man in a casino gift shop gave them
+a cartridge for the Orbiter: paler and cheaper than a real one, no seal, a typed label with an angel drawn on in pen.
+Tabby blew into it before they had ever put it in anything.
 
 His father drank and gambled. In June 1985, on Andy's seventeenth birthday, he drove drunk through a red light and
 killed himself and a family of three. On the ward, as the machines went off, he said "Take care of your mom... and
@@ -16,7 +17,8 @@ Tabby": the only time anyone else ever said her name. Andy has spent forty-one y
 twelve-year binge and every vacation looking for the game that took her. Like Polybius, the game doesn't just take
 people. It eats the memory of them.
 
-Now he is fifty-one, and a man on the board has offered him the 1.0 gold master on a 5¼" floppy, to be handed over
+Now he is fifty-one, and a man on the board has offered him the 1.0 gold master, the 5¼" floppy the
+cartridges were made from, to be handed over
 at the Rainbow Motor Inn in Reno at midnight on Saturday, June 3rd, a date that doesn't exist this year. He drove out
 five days early, up US 395 through the desert, because nothing else in his life meant anything. He eats out of the
 vending machine, and the other guests already know his name, his job and his middle name, though he never told them.

@@ -385,21 +385,6 @@
     "author": "Unknown (photographer not recorded by LOC)"
   },
   {
-    "id": "apple2",
-    "file": "assets/found/photos/apple2.jpg",
-    "kind": "photo",
-    "desc": "Apple II computer with monitor",
-    "tags": [
-      "computer",
-      "apple-ii",
-      "1977"
-    ],
-    "year": 2019,
-    "source": "https://commons.wikimedia.org/wiki/File:Apple_Museum_(Prague)_Apple_II_(1977).jpg",
-    "license": "CC0",
-    "author": "Benoît Prieur"
-  },
-  {
     "id": "floppy_disk",
     "file": "assets/found/photos/floppy_disk.jpg",
     "kind": "photo",

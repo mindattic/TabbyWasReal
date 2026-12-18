@@ -56,7 +56,7 @@
     V.bg('void', { r: 160 }); V.fx('breathe'); AU.setDrone(1); AU.music('dream', { vol: .4, slow: 1.4 }); AU.sour(80);
     const shards = [
       ['rx2', A.doc({ head: 'ER DISCHARGE', width: 220, body: 'HANSON, A.<br>intoxication, mixed<br>released to self<br><span class="hand">tall man in the waiting room</span>' })],
-      ['pawn', A.doc({ head: 'PAWN TICKET #0386', width: 200, body: 'APPLE ][ w/ DISK II drive, 2 paddles<br>$60.00<br><span class="hand">it came home with us from the motel. Dad said we always had it.<br>kept the checkers disk. couldn\'t sell it. couldn\'t look at it.</span>' })],
+      ['pawn', A.doc({ head: 'PAWN TICKET #0386', width: 200, body: 'ORBITER console, woodgrain, 2 paddles<br>$60.00<br><span class="hand">it came home with us from the motel. Dad said we always had it.<br>kept the checkers cartridge. couldn\'t sell it. couldn\'t look at it.</span>' })],
       ['motel', A.photo({ seed: 102, scene: 'hotel', people: [{ tall: true }], w: 180, h: 120, date: "'94 3 3" })],
       ['bus', A.note('saw him on the 22 bus.<br>same suit. same face.<br>1978 to 1997 and he did not age', 'red')],
       ['scr', A.scrawl('dont leave tabby behind', 40)],
@@ -130,7 +130,7 @@
     V.clear(); V.bg('rain');
     // Reno
     V.add('reno', A.photo({ seed: 120, scene: 'hotel', people: [{ c: '#6a5a3a', hair: '#888' }], w: 260, h: 170, caption: 'Reno, 2009. "Gary"', date: '09 04 11' }), { x: 6, y: 6, r: -3, tape: true });
-    await say('Reno, 2009. A diner off the interstate. "Gary." He said his twin brother was taken in 1987. He had a cartridge in a sandwich bag. Mine had been a disk. I didn\'t say so. He wanted four hundred dollars.');
+    await say('Reno, 2009. A diner off the interstate. "Gary." He said his twin brother was taken in 1987. He had a cartridge in a sandwich bag. It was charcoal grey, and it had a seal. Mine never had a seal. I didn\'t say so. He wanted four hundred dollars.');
     const c1 = await V.choose(['Pay him', 'Walk away']);
     if (c1 === 0) {
       V.add('fake', A.doc({ head: 'what I bought', width: 240, stamp: 'FAKE', body: 'a grey sports cartridge<br>with a color photocopy of a gold angel<br>glued on with rubber cement.<br><br><span class="hand">$400. I don\'t regret it. I would have paid anything to be wrong in a different way.</span>' }), { x: 56, y: 20, r: 6 });
@@ -141,7 +141,7 @@
     V.clear(); V.bg('black');
     V.add('bak', A.photo({ seed: 130, scene: 'street', people: [{ tall: true }], w: 260, h: 170, caption: 'Bakersfield. "Lou."', date: '11 08 19', blur: 1 }), { x: 30, y: 6, r: 2, twitch: true });
     await say('Bakersfield, 2011. A motel parking lot at night. "Lou." He never got out of his car, and when he finally did, he kept getting out. He was very tall.');
-    await say('He told me my story. Not the version I\'d posted. The real one. The checkers disk. The initials. The toothbrushes. Things I had never told anyone.');
+    await say('He told me my story. Not the version I\'d posted. The real one. The checkers cartridge. The initials. The toothbrushes. Things I had never told anyone.');
     await say('Then he leaned down to the window and asked me, very gently, the way you ask a child: <b>"Andy. Did you finish it?"</b>', { who: 'LOU' });
     const c2 = await V.choose(['"No."', '"Yes."', 'Drive.']);
     V.fx('glitch', 900); AU.sfx('static');

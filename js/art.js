@@ -369,7 +369,7 @@ TW.ART = (() => {
     x.fillStyle = '#9ab'; for (let i = 0; i < 3; i++) x.fillRect(-92, -4 + i * 11, 184, .6);
     x.fillStyle = '#111'; x.textAlign = 'center'; x.font = 'bold 15px "Courier New", monospace';
     x.fillText(o.title || 'RAPTURE RAIDERS', 0, 4);
-    x.font = '9px "Courier New", monospace'; x.fillText(o.sub || 'APPLE ][  48K', 0, 18);
+    x.font = '9px "Courier New", monospace'; x.fillText(o.sub || 'KESTREL 48', 0, 18);
     if (!o.noAngel) { x.strokeStyle = '#1d3a9a'; x.lineWidth = 1; x.beginPath(); x.arc(72, -6, 3, 0, 7); x.moveTo(72, -3); x.lineTo(72, 6); x.moveTo(72, -1); x.quadraticCurveTo(62, -12, 58, 2); x.moveTo(72, -1); x.quadraticCurveTo(82, -12, 86, 2); x.stroke(); }
     x.restore();
     // the sleeve over the bottom of the disk
@@ -378,27 +378,43 @@ TW.ART = (() => {
     if (o.note) { x.fillStyle = '#2a2a6a'; x.font = 'italic 14px "Segoe Print", "Comic Sans MS", cursive'; x.textAlign = 'center'; x.fillText(o.note, 130, 215); }
     return c;
   }
+  // an Orbiter cartridge. A real one is charcoal with a printed label and the gold seal. The pale one is the bootleg:
+  // dishwater grey, thin plastic, mould flash on the seams, an empty square where the seal goes, a typed label.
   function cartridge(o = {}) {
-    const W = 240, H = 270, c = cv(W, H), x = c.getContext('2d');
-    x.fillStyle = '#111'; x.fillRect(10, 0, W - 20, H);
-    x.fillStyle = '#1b1b1b'; for (let i = 0; i < 6; i++) x.fillRect(30, 12 + i * 9, W - 60, 4);
-    x.fillStyle = '#0a0a0a'; x.fillRect(0, H - 40, W, 40);
-    // label
-    const lg = x.createLinearGradient(0, 70, 0, 250); lg.addColorStop(0, '#d8b04a'); lg.addColorStop(1, '#8a6a1a');
-    x.fillStyle = lg; x.fillRect(36, 70, W - 72, 160);
-    if (!o.blank) {
-      x.fillStyle = '#000'; x.font = 'bold 15px Georgia, serif'; x.textAlign = 'center';
-      x.fillText('RAPTURE', W / 2, 92); x.fillText('RAIDERS', W / 2, 110);
-      // the angel
-      const cx = W / 2, cy = 170;
-      x.fillStyle = '#f6f0dc';
-      for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 7; i++) { x.beginPath(); x.moveTo(cx + s * 8, cy - 12 + i * 3); x.lineTo(cx + s * (34 + i * 2), cy - 34 + i * 8); x.lineTo(cx + s * (26 + i), cy - 22 + i * 8); x.fill(); }
-      x.fillStyle = '#ccc'; x.fillRect(cx - 7, cy - 18, 14, 40); x.fillStyle = '#eee'; x.beginPath(); x.arc(cx, cy - 24, 7, 0, 7); x.fill();
-      x.fillStyle = '#c00'; x.fillRect(cx - 4, cy - 26, 8, 2);
-      x.strokeStyle = '#f2d77a'; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, cy - 36, 10, 3, 0, 0, 7); x.stroke();
-      x.fillStyle = '#b00'; x.fillRect(40, 214, W - 80, 2);
-      x.fillStyle = '#000'; x.font = '9px "Courier New"'; x.fillText(o.sub || '1 OR 2 PLAYERS', W / 2, 225);
+    const W = o.w || 230, k = W / 230, H = Math.round(250 * k), c = cv(W, H), x = c.getContext('2d');
+    x.scale(k, k);
+    const pale = !!o.pale, body = pale ? '#aaa69c' : '#3b3936', rib = pale ? '#9c988d' : '#2e2c2a';
+    x.fillStyle = body; x.fillRect(12, 0, 206, 232); x.fillRect(30, 232, 170, 18);
+    x.fillStyle = rib; for (let i = 0; i < 5; i++) x.fillRect(28, 10 + i * 8, 174, 4);
+    x.fillStyle = pale ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.06)'; x.fillRect(12, 0, 4, 232);
+    if (pale) { // flash along the seams, a slight warp, a sink mark
+      x.fillStyle = '#bdb9ae'; for (let y = 4; y < 228; y += 7) { x.fillRect(9, y, 3 + (y * 7) % 3, 2); x.fillRect(218, y + 3, 2 + (y * 5) % 3, 2); }
+      x.fillStyle = 'rgba(0,0,0,.08)'; x.beginPath(); x.ellipse(170, 214, 26, 6, .1, 0, 7); x.fill();
+      x.strokeStyle = '#8f8b80'; x.lineWidth = 1; x.strokeRect(150, 52, 30, 18); // where the seal goes
+    } else { // the gold seal
+      x.fillStyle = '#d8b04a'; x.beginPath(); x.ellipse(165, 61, 16, 10, 0, 0, 7); x.fill();
+      x.fillStyle = '#6a4a0a'; x.font = 'bold 6px Arial'; x.textAlign = 'center'; x.fillText('ORBITER', 165, 60); x.fillText('SEAL', 165, 67);
     }
+    // label
+    x.save(); x.translate(115, 150); x.rotate(pale ? -.025 : 0);
+    if (pale) {
+      x.fillStyle = '#f3efe3'; x.fillRect(-84, -64, 168, 128);
+      x.fillStyle = '#111'; x.textAlign = 'center'; x.font = 'bold 15px "Courier New", monospace';
+      x.fillText(o.title || 'RAPTURE', 0, -30); x.fillText(o.title ? '' : 'RAIDERS', 0, -12);
+      x.strokeStyle = '#1d3a9a'; x.lineWidth = 1.2; x.beginPath(); x.arc(0, 14, 5, 0, 7); x.moveTo(0, 19); x.lineTo(0, 40);
+      x.moveTo(0, 24); x.quadraticCurveTo(-20, 4, -28, 30); x.moveTo(0, 24); x.quadraticCurveTo(20, 4, 28, 30); x.stroke();
+      x.strokeStyle = '#c9a227'; x.beginPath(); x.ellipse(0, 4, 8, 2.5, 0, 0, 7); x.stroke();
+      if (o.sub) { x.fillStyle = '#111'; x.font = '9px "Courier New", monospace'; x.fillText(o.sub, 0, 56); }
+    } else {
+      const lg = x.createLinearGradient(0, -64, 0, 64); lg.addColorStop(0, '#2a6ac8'); lg.addColorStop(1, '#0a2a5a');
+      x.fillStyle = lg; x.fillRect(-84, -64, 168, 128);
+      x.fillStyle = '#f8f0d0'; x.textAlign = 'center'; x.font = 'bold 18px Georgia, serif'; x.fillText(o.title || 'CHECKERS', 0, -26);
+      x.fillStyle = '#c00'; x.fillRect(-36, -8, 72, 40); x.fillStyle = '#111';
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) x.fillRect(-36 + i * 9, -8 + j * 10, 9, 10);
+      x.fillStyle = '#f8f0d0'; x.font = '9px Arial'; x.fillText('ORBITER VIDEO ARCADE', 0, 50);
+    }
+    x.restore();
+    if (!pale && o.sub) { x.fillStyle = '#e8e8f8'; x.font = 'italic 12px "Segoe Print", "Comic Sans MS", cursive'; x.textAlign = 'center'; x.fillText(o.sub, 115, 228); }
     return c;
   }
 

@@ -150,12 +150,6 @@ The Library of Congress says John Margolies and Carol M. Highsmith photos have n
 - Source: Library of Congress, Library of Congress Prints & Photographs - <https://www.loc.gov/item/2025703511/>
 - License: [Public domain (published before 1929; no known restrictions)](https://www.loc.gov/rights-and-access/)
 
-## `photos/apple2.jpg`
-- Title: Apple Museum (Prague) Apple II (1977).jpg
-- Author: Benoît Prieur
-- Source: Wikimedia Commons - <https://commons.wikimedia.org/wiki/File:Apple_Museum_(Prague)_Apple_II_(1977).jpg>
-- License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
-
 ## `photos/floppy_disk.jpg`
 - Title: 5.25 inch floppy disk in sleeve.jpg
 - Author: Jud McCranie

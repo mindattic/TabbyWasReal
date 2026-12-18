@@ -13,7 +13,7 @@ waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 5¼" floppy.
 - **Milestone:** "the full story, playable start to finish"
 - **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at tabbywasreal.com
   through `/publish` when the owner chooses. `/release` skips it: there is nothing to build.
-- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (Apple ][ 1978,
+- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the Orbiter cartridge 1978,
   the 1987 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.
 
 ## 3. Done when (acceptance checks)

@@ -37,7 +37,7 @@ TW.STORY = (() => {
   const until = (pred, max = 20000) => new Promise(r => { const t0 = performance.now(); const iv = setInterval(() => { if (pred() || performance.now() - t0 > max) { clearInterval(iv); r(); } }, 50); });
 
   /* =========================================================
-     RAPTURE RAIDERS (APPLE ][, 1978) — the birthday disk
+     RAPTURE RAIDERS (ORBITER CARTRIDGE, 1978) — the birthday present
      ========================================================= */
   function apple1978() {
     const lines = [
@@ -93,7 +93,7 @@ TW.STORY = (() => {
         [26, a => { a.ophan(60); a.ophan(200); }],
         [31, a => { for (let i = 0; i < 5; i++) a.cherub(null, { path: 'straight' }); }],
         [34, a => { a.rear(17, { say: 'And then the picture turned around.' }); a.wait(x => x.S.view === 'top'); }],
-        [34.5, a => a.say('The Apple ][ could not do that. I have read the hardware manuals since. Forty-eight kilobytes. It could not do that.', 5200)],
+        [34.5, a => a.say('The Orbiter could not do that. I have read the hardware manuals since. One hundred and twenty-eight bytes of memory. It could not do that.', 5200)],
         [36, a => { a.carrier({ x: 128 }); a.seraph(); }],
         [42, a => { for (let i = 0; i < 8; i++) setTimeout(() => a.cherub(null, { red: true, path: 'dive' }), i * 350); }],
         [45, a => { a.carrier({ x: 60 }); a.carrier({ x: 200 }); }],
@@ -254,8 +254,11 @@ TW.STORY = (() => {
     await say('After lunch Dad said he had one more present. He took me through the casino to the kids\' arcade upstairs, to a gift shop between the change booth and a fudge counter. I have been back eleven times. That shop is not there. There is no gap where it was. The fudge counter is right up against the change booth.');
     await say('The man behind the counter was tall. I don\'t mean tall like a basketball player. I mean that something about the proportions was <i>off</i>, like a drawing of a man by someone who had only heard men described. He was wearing a suit in June, in 1978, when every man in that casino had sideburns and a short-sleeved shirt. His skin was very fair. He smiled with the whole bottom half of his face.');
     await say('"For the birthday boy," he said, and he did not ring it up. Dad tried to pay. The man said it had already been paid for.', { who: '' });
-    V.add('cart', A.floppy({ title: 'RAPTURE RAIDERS', sub: 'APPLE ][ \u00b7 48K \u00b7 DOS 3.2', w: 260 }), { x: 36, y: 22, r: -3, scale: .9, sfx: 'thump' });
-    await say('It was a floppy disk. Five and a quarter inches, black, in a plain manila sleeve. No company name. A white label, and somebody had typed two words on it, and drawn a little gold angel beside them in pen.');
+    V.add('cart', A.real('bootleg_cart', A.cartridge({ pale: true, w: 230 }), { date: "'78 6 3", w: 380 }), { x: 30, y: 8, r: -3, sfx: 'thump' });
+    await say('It was a cartridge for the Orbiter, the woodgrain console every kid I knew wanted that year. No box. Just the cartridge, sealed in shrink wrap so tight it squeaked.');
+    await say('Even at ten I could tell something was wrong with it. Every Orbiter cartridge was charcoal grey. This one was paler, the grey of dishwater, and the plastic was thin enough to flex. There were little ridges along the seams where it had come out of the mold and nobody had trimmed it. It smelled like a new shower curtain.');
+    await say('Every real one had the gold Orbiter seal on the front, a little oval sticker that meant somebody, somewhere, had checked. This one had a square pressed into the plastic where the seal should go, and nothing in it.');
+    await say('A white label, and somebody had typed two words on it, and drawn a little gold angel beside them in pen.');
     await say('{g:RAPTURE RAIDERS}');
     V.add('manual', A.img(IMG(2), 210, 'bw'), { x: 70, y: 40, r: 4, tape: true });
     V.add('manualtxt', A.doc({ head: 'INSTRUCTION BOOKLET', width: 260, body: '<p>Rise up as the Winged Avenger against the Golden Kingdom and reclaim the souls of your stolen family.</p><p>Do battle with a friend against the Almighty.</p><p style="font-size:9px">HOLD FAST TO THE GREAT SHIPS. LET GO WHEN THEY BURN.<br>WHAT IS TAKEN UP IS NOT REMEMBERED.</p>' }), { x: 4, y: 52, r: -2 });
@@ -263,9 +266,10 @@ TW.STORY = (() => {
     V.bg('tv'); V.eat('fam', 600); V.remove('shop');
     await sleep(600);
     V.add('room', A.photo({ seed: 77, scene: 'hotel', people: [], w: 280, h: 180, caption: 'room 3__', date: "'78 6 3" }), { x: 8, y: 10, r: 3, tape: true });
-    await say('There was a computer in the room. An Apple ][, the beige kind, with a disk drive sitting on top of it like a lunchbox, hooked up to the motel TV with a little switch box and the screws. Wood paneling. A harvest gold bedspread. The TV was bolted to the dresser.');
-    await say('Nobody\'s hotel room had a computer in 1978. Nobody remembers that either.');
+    await say('There was an Orbiter in the room. The woodgrain kind, with two paddle controllers wound up on top of it, hooked up to the motel TV with a little switch box and the screws. Wood paneling. A harvest gold bedspread. The TV was bolted to the dresser.');
+    await say('Nobody\'s motel room had a video game in 1978. Nobody remembers that either.');
     await say('Mom, in her new perm, said one hour. She said it the way you say a thing you are not going to enforce. Then she went down to find Dad at the tables, and we were alone with it.');
+    await say('Tabby tore the shrink wrap off with her teeth. Then she blew into the end of the cartridge, long and hard, the way you do when a game won\'t start. It had never been in anything. It had been sealed ten minutes before. I asked her why. She said, "So it knows us."');
     await say('Tabby took the second paddle.', { style: 'letter' });
     const c = await V.choose(['PRESS START', 'PRESS START', 'PRESS START']);
     AU.stopMusic(); AU.sfx('start');
@@ -298,10 +302,10 @@ TW.STORY = (() => {
       { x: 26, y: 40, w: 22, h: 30, label: 'her bed', fn: async () => {
         await say('There were two beds. Mom and Dad\'s, and mine. I had been sleeping in the middle of mine. There had never been a cot. There had never been a third anything.');
         await say('I said "where is Tabby\'s bed" and Dad laughed, the way you laugh at something a kid says when you think they are doing a bit.'); } },
-      { x: 48, y: 34, w: 14, h: 18, label: 'the disk', fn: async () => {
-        V.add('cart2', A.floppy({ title: 'CHECKERS', sub: 'A.J.H.', w: 200 }), { x: 64, y: 30, r: 8, scale: .8 });
-        await say('The Apple was still hooked up. The disk in the drive was not the black one. It was a checkers game Dad had copied for me from a man at his work. It was at home. It was {e:at home}. I had left it at home.');
-        await say('I turned the sleeve over. My initials were written on the back in ballpoint. A.J.H. In my handwriting. I didn\'t remember doing it.'); } },
+      { x: 48, y: 34, w: 14, h: 18, label: 'the cartridge', fn: async () => {
+        V.add('cart2', A.cartridge({ title: 'CHECKERS', sub: 'A.J.H.', w: 180 }), { x: 64, y: 26, r: 8, scale: .8 });
+        await say('The Orbiter was still hooked up. The cartridge in the slot was not the pale one. It was Checkers, the one that came in the box with our Orbiter at home. It was at home. It was {e:at home}. I had left it at home.');
+        await say('I turned it over. My initials were written on the back in ballpoint. A.J.H. In my handwriting. I didn\'t remember doing it.'); } },
       { x: 2, y: 66, w: 22, h: 26, label: 'the suitcase', fn: async () => {
         V.add('tb', A.note('toothbrushes:<br>&#9679; Dad (green)<br>&#9679; Mom (white)<br>&#9679; me (blue)<br>&#9679;', 'lined'), { x: 4, y: 60, r: -6 });
         await say('Her clothes were not in the suitcase. There was no room where her clothes had been. Everything was packed tight, the way Mom always packed.');
