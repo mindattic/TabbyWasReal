@@ -310,9 +310,16 @@ TW.Forum = (() => {
       `<p>I don't know how to explain this. I didn't write this post. It's under my name.</p>
        <p>There was a thread here. A man named Andy, from Foster City. He had a sister. I read the whole thing. I played the${z(' ', 1)}I pressed start for him.</p>
        <p>Now there is no thread, and when I search the user list there is no andyhanson76, and the FAQ doesn't say anything about anyone ever having a sibling.</p>
+       <blockquote>Member profile: <b>andyhanson76</b><br>Joined: never<br>Posts: 0<br>Last active: June 3, 1978</blockquote>
+       <p>He had a sister. Tabby. Tabitha Samantha. She had a pink rabbit with one ear chewed flat. I know that. I don't know how I know that.</p>
        ${lost.length ? `<p>Also I keep trying to remember some names and I can't. I wrote them on my hand before I forgot what they were for: <b>${lost.map(n => TW.eat(n, .5)).join(', ')}</b></p>` : ''}
        <p>He was real. Andy was real.</p>
        <p>I fell asleep before the end, right? Tell me I fell asleep before the end.</p>` }));
+    w.appendChild(post({ by: 'k_brennan', title: 'RE', date: new Date().toDateString(), seed: 302, html: '<p>who is tabby?</p>' }));
+    w.appendChild(post({ by: 'basement_tapes', title: 'RE: RE', date: new Date().toDateString(), seed: 1978, html:
+      `<p>somebody DMd me asking for "the back window one" from the archive. here. its just a road. theres nothing on the shelf.</p>
+       ${(TW.GEN || []).includes('road_rear_empty') ? '<p><img src="assets/photos/gen/road_rear_empty.jpg" style="width:100%;max-width:420px;filter:sepia(.3) contrast(.92)"></p>' : ''}
+       <p>why does everybody who asks for this one ask whats on the shelf</p>` }));
     w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: new Date().toDateString(), meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost(`<p>${name}, I'm so sorry. now it's you who remembers. \u2014 m</p>`) }));
   }
 

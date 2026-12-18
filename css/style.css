@@ -301,3 +301,12 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .g-doc.census { background: #e6e9df; }
 .realph .ph70.solo { width: auto; transform: none; }
 .realph .realimg { display: block; filter: sepia(.3) saturate(.85) contrast(.92) blur(.25px); }
+
+/* puzzle nudges: pencilled-in clues that arrive the longer a puzzle stays open */
+.nudge { width: 100%; flex-basis: 100%; margin-top: 10px; font: italic 13px/1.5 Georgia, serif; color: #5a5348; }
+.nudge p { margin: 4px 0; padding-left: 10px; border-left: 2px solid rgba(90,83,72,.35); animation: nudge-in 1.6s ease-out; }
+.nudge b { font-style: normal; letter-spacing: .08em; color: #2b2620; }
+.nudge-dec { font: 15px "Courier New", monospace; letter-spacing: .18em; color: #4a6f8a; text-shadow: 0 0 6px rgba(180,220,255,.8); }
+.desk .nudge { color: #444; }
+@keyframes nudge-in { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+.fr-ph figcaption { max-width: 210px; font-size: 12px; }

@@ -31,6 +31,12 @@
   }
   const roachSeed = Array.from({ length: 60 }, (_, i) => ({ x: (i * 97) % N, y: 20 + (i * 53) % 160, a: i * 1.3, sp: .2 + (i % 5) * .15, ceil: i % 3 === 0 }));
 
+  // the pink rabbit: the one thing of hers. It sits on the far bed on night 1 and night 7, and nowhere after the end.
+  function rabbit(g, x, y) {
+    g.fillStyle = '#e8a8c0'; g.fillRect(x + 2, y - 9, 2, 6); g.fillRect(x + 6, y - 9, 2, 6); // ears
+    g.fillRect(x + 1, y - 4, 8, 6); g.fillRect(x, y + 1, 10, 6); // head, body
+    g.fillStyle = '#f8d8e4'; g.fillRect(x + 3, y + 2, 4, 4); g.fillStyle = '#2a1a1a'; g.fillRect(x + 3, y - 2, 1, 1); g.fillRect(x + 6, y - 2, 1, 1);
+  }
   function draw(g, Nn, Mn, t, o) {
     const lvl = o.lvl || 0, G = geo(lvl), R = G.R, { bx, by, bw, bh, fy } = G, dark = o.dark ? .55 : 0;
     // ceiling, side walls, floor
@@ -92,6 +98,7 @@
       g.fillStyle = R.bed === 'cot' ? '#5a6050' : R.bed === 'floor' ? '#8a8270' : (R.child ? '#c8a030' : ['#b4602a', '#a4582a', '#94502a', '#7a4a2a'][Math.min(3, G.s)]);
       g.fillRect(x0, y0, bdw, bdh); g.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < bdw; k += 8) g.fillRect(x0 + k, y0, 3, bdh);
       g.fillStyle = '#e8e0cc'; g.fillRect(x0 + 6, y0 + 3, bdw * .34, 7); if (bdw > 70) g.fillRect(x0 + bdw * .56, y0 + 3, bdw * .34, 7);
+      if (i === 1 && (o.lvl === 0 || R.child) && !TW.save.get('done')) rabbit(g, R.child ? x0 + 8 : x0 + bdw * .66, y0 + 2); // hers. on the first night and the last.
       if (R.child && i === 1) { g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.ellipse(x0 + bdw / 2, y0 + 20, 14, 6, 0, 0, 7); g.fill(); } // someone lay here
     }
     // nightstand, pills
@@ -134,6 +141,46 @@
     return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/bible/kjv.js'; s.onload = () => res(TW.KJV); s.onerror = rej; document.head.appendChild(s); });
   }
   function words(t) { return t.split(/\s+/).map(w => w.replace(/[^A-Za-z']/g, '')).filter(Boolean); }
+
+  /* Puzzles nudge, they never stump. This is a creepypasta, not a puzzle game: every answer means something in the
+     story, and the longer a puzzle stays open (wrong tries count extra), the more of it is pencilled in, until the
+     answer itself is there. Time is kept per puzzle across nights, so closing and reopening doesn't reset it. */
+  // A generated photograph (assets/photos/gen, listed in manifest.js), or nothing when it hasn't been made.
+  const hasGen = id => (TW.GEN || []).includes(id);
+  function snap(id, o, place) { if (!hasGen(id)) return false; TW.VN.add(id, TW.ART.real(id, document.createElement('canvas'), o), place); return true; }
+
+  const NUDGE = {
+    zip: [[0, 'Password hint: <i>her day</i>'],
+      [75, 'The day she went. The archive thread on the board says: day first, two digits each, the way they write it in Canada.'],
+      [170, 'June 3, 1978. Day, then month, then year.'],
+      [280, 'Somebody scratched it into the plastic under the trackpad, in a kid\'s careful numbers: <b>03 06 78</b>']],
+    garage: [[0, 'Password hint: <i>what he sold everything he had for</i>'],
+      [75, 'The milk carton said <i>for the garage</i>. Look the reference up in the Gideon Bible in the drawer: book, chapter:verse, then count along to the word.'],
+      [170, 'Matthew 13:46. Count to the seventh word.'],
+      [280, 'In the margin of the drawer Bible, one word is circled so hard the pen went through: <b>pearl</b>']],
+    fly: [[50, 'Under it, in pencil: <i>one number too many. book chapter:verse:WORD. count to the word.</i>'],
+      [150, 'Type each one into the look-up box above, exactly as written. Read the highlighted word.'],
+      [300, 'Somebody already did it, lightly, under each number: <b>ASK &middot; HIS &middot; MOTHER &middot; WHERE &middot; THEY WENT</b>']],
+    carton: [[45, 'The backs are references. Book, chapter:verse:word. The Bible in the drawer.'],
+      [160, 'Take them one at a time to the Gideon Bible and count to the word. Each carton is one sentence.'],
+      [300, 'The ice has written under the numbers, the way frost writes on a window.']],
+  };
+  function nudge(key, host, extra) {
+    const steps = NUDGE[key]; if (!steps || !host) return { miss() {} };
+    const box = el('div', 'nudge'); host.appendChild(box);
+    const T = () => (TW.save.get('nudge') || {})[key] || 0;
+    const add = sec => { const d = Object.assign({}, TW.save.get('nudge')); d[key] = (d[key] || 0) + sec; TW.save.set('nudge', d); };
+    let shown = -1;
+    const draw = () => {
+      const t = T(); let n = -1; steps.forEach((st, i) => { if (t >= st[0]) n = i; });
+      if (n === shown) return; shown = n;
+      box.innerHTML = steps.slice(0, n + 1).map(st => `<p>${st[1]}</p>`).join('') + (extra && n === steps.length - 1 ? extra() : '');
+      if (n > 0) AU.sfx('click');
+    };
+    const iv = setInterval(() => { if (!box.isConnected) return clearInterval(iv); if (!document.hidden) { add(1); draw(); } }, 1000);
+    draw();
+    return { miss() { add(40); draw(); } };
+  }
   function lookup(ref) { // "Song of Solomon 5:2:21" -> word
     const m = String(ref).trim().match(/^(.+?)\s+(\d+):(\d+)(?::(\d+))?$/); if (!m || !TW.KJV) return null;
     const name = m[1].toLowerCase().replace(/\./g, ''), bk = TW.KJV.find(b => b[0].toLowerCase() === name || b[0].toLowerCase().startsWith(name));
@@ -165,26 +212,31 @@
       if (r.wi && !r.word) { tx.insertAdjacentHTML('afterbegin', '<p class="bib-none">[there is no word there. the verse ends.]</p>'); TW.save.set('noword', 1); }
     };
     o.querySelector('.bib-ref').onkeydown = e => { if (e.key === 'Enter') o.querySelector('.bib-go').click(); e.stopPropagation(); };
+    nudge('fly', o.querySelector('.bib-fly'));
     show(18, 90); // it falls open to Psalm 91. "He shall give his angels charge over thee."
     return p;
   }
 
   // the mini fridge: milk cartons. a missing-child panel on the side. scripture on the back.
   const CARTONS = [
-    { night: 1, refs: 'Lamentations 2:19:27 &middot; Song of Solomon 5:2:21 &middot; Song of Solomon 5:2:31 &middot; 1 Samuel 1:11:27 &middot; Genesis 31:11:17', exp: 'SELL BY JUN 03' },
-    { night: 4, refs: 'Matthew 13:46:7', exp: 'SELL BY JUN 03', note: 'for the garage' },
-    { night: 6, refs: '1 Samuel 1:11:2 &middot; 1 Kings 7:5:14 &middot; Genesis 1:1:11', exp: 'SELL BY JUN 03' },
+    { night: 1, refs: 'Lamentations 2:19:27 &middot; Song of Solomon 5:2:21 &middot; Song of Solomon 5:2:31 &middot; 1 Samuel 1:11:27 &middot; Genesis 31:11:17', exp: 'SELL BY JUN 03', dec: 'THY SISTER IS NOT HERE' },
+    { night: 4, refs: 'Matthew 13:46:7', exp: 'SELL BY JUN 03', note: 'for the garage', dec: 'PEARL' },
+    { night: 6, refs: '1 Samuel 1:11:2 &middot; 1 Kings 7:5:14 &middot; Genesis 1:1:11', exp: 'SELL BY JUN 03', dec: 'SHE WAS &nbsp;&nbsp;&nbsp;&nbsp; <small>(Genesis 1:1 has only ten words. there is no eleventh.)</small>' },
   ];
   function fridge(n) {
     const cs = CARTONS.filter(c => c.night <= n).slice(-2);
     AU.sfx('click');
-    return overlay('fridge', `<div class="fr-in">${cs.map(c => `<div class="carton"><div class="ct-front">FARM<br>FRESH<br><b>MILK</b><small>${c.exp}</small></div>
+    const p = overlay('fridge', `<div class="fr-in">${n >= 3 && hasGen('milk_carton') ? '<figure class="ph70 solo fr-ph"><div class="ph70-im" style="height:auto"><img src="assets/photos/gen/milk_carton.jpg" style="width:200px;display:block"><b class="ph70-date">\'19 6 2</b></div><figcaption>I took a picture of the panel so I could prove it was blank. In the photo it is blank. On the carton it is less blank.</figcaption></figure>' : ''}${cs.map(c => `<div class="carton"><div class="ct-front">FARM<br>FRESH<br><b>MILK</b><small>${c.exp}</small></div>
       <div class="ct-side"><b>MISSING</b><div class="ct-sil"></div>TABITHA S. HANSON<br>AGE 7 &middot; 4'0"<br>LAST SEEN<br>JUNE 3 1978<br>NIAGARA FALLS ONT.<br><small>HAVE YOU SEEN ME?</small></div>
       <div class="ct-back">${c.refs}${c.note ? '<br><br><i>' + c.note + '</i>' : ''}</div></div>`).join('')}
       <p class="fr-cap">${n < 3 ? 'The milk is ice cold. The fridge is not plugged in.' : n < 5 ? 'The milk is ice cold. The fridge is not plugged in. There is a carton for every night I have been here.' : 'The cartons are all the same carton. The photo panel is a little more blank each time I look.'}</p></div>`);
+    nudge('carton', overlay.last.querySelector('.fr-in'), () => cs.map(c => `<p class="nudge-dec">${c.dec}</p>`).join(''));
+    return p;
   }
 
   // the laptop. desktop work.
+  // June 3, 1978, however a tired person types it. Day-first is the clue; the other orders are forgiven.
+  const ZIPOK = ['030678', '03061978', '060378', '06031978', '3678', '361978', '6378', '631978', 'june31978', '3june1978', 'jun31978', '3jun1978'];
   const DESK = {
     notes: `NOTES.TXT\n\nthings that are true:\n- the door is chained from the inside. I did not chain it.\n- the window is white. not fog. white. it is warm when you put your hand on it.\n- the phone rings the front desk. the front desk is this room. I can hear it ring in here.\n- I checked in on June 2. it is still June 2.\n- 30 pills in the bottle. I take one a night. it still says 30.\n\nthings I am not sure are true:\n- she was real\n- I was ten\n- there are two of every room and I am in the wrong one`,
     readme: `READ ME FIRST.TXT\n\nThis disk is the property of LADDERTOP SOFTWARE, Tonawanda N.Y.\nDO NOT COPY. DO NOT FINISH.\nIf found please return to Mrs. D. Kowal.\nShe will say she does not know us. That is all right.\n\n- P. & W.`,
@@ -203,7 +255,8 @@
     const pw = (id, title, ok, onOk) => {
       open(title, `<p>"${title}" is protected. Enter password:</p><input class="dk-pw" type="password" autocomplete="off"><button class="dk-ok">OK</button><p class="dk-msg"></p>`);
       const inp = wb.querySelector('.dk-pw'); inp.focus();
-      const go = () => { const v = inp.value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (ok(v)) { AU.sfx('pickup'); TW.save.set(id, 1); onOk(); } else { AU.sfx('static'); wb.querySelector('.dk-msg').textContent = v === 'lionman' ? 'Password accepted.' : 'Incorrect password.'; if (v === 'lionman') setTimeout(() => { wb.innerHTML = '<p class="dk-msg">0 items. 0 bytes.<br>(it works for everybody once)</p>'; }, 1200); } };
+      const hint = nudge(id, wb);
+      const go = () => { const v = inp.value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (ok(v)) { AU.sfx('pickup'); TW.save.set(id, 1); onOk(); } else { AU.sfx('static'); hint.miss(); wb.querySelector('.dk-msg').textContent = v === 'lionman' ? 'Password accepted.' : 'Incorrect password.'; if (v === 'lionman') setTimeout(() => { wb.innerHTML = '<p class="dk-msg">0 items. 0 bytes.<br>(it works for everybody once)</p><p class="dk-msg">The real archive doesn\'t open for a name. It opens for a day. Her day.</p>'; }, 1200); } };
       wb.querySelector('.dk-ok').onclick = go; inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); };
     };
     o.querySelectorAll('.dk-ic').forEach(ic => ic.onclick = () => {
@@ -211,8 +264,8 @@
       if (id === 'notes' || id === 'readme') open(id === 'notes' ? 'NOTES.TXT' : 'READ ME FIRST.TXT', `<pre>${DESK[id]}</pre>`);
       else if (id === 'post') open('tabby_was_real_DRAFT.txt', `<pre>My name is Andrew James Hanson. I am 51 years old.\nI am an actuary. I price death for a living.\n\n[${TW.save.d.read ? TW.save.d.read.length : 0} of 7 pages written]\n\nI have been writing this for ${n} night${n > 1 ? 's' : ''}.\nI keep writing it from the beginning.</pre>`);
       else if (id === 'trash') open('Trash', `<p>1 item</p><p class="dk-file">tabitha.txt &nbsp; <small>0 bytes &middot; modified June 3, 1978</small></p><p class="dk-msg">The file is empty but it uses 41 years of disk space.</p>`);
-      else if (id === 'zip') { if (TW.save.get('zip')) gallery(open); else pw('zip', 'photos.zip', v => v === '030678', () => gallery(open)); }
-      else if (id === 'garage') { if (TW.save.get('garage')) garageDir(open); else pw('garage', 'garage', v => v === 'pearl', () => garageDir(open)); }
+      else if (id === 'zip') { if (TW.save.get('zip')) gallery(open); else pw('zip', 'photos.zip', v => ZIPOK.includes(v), () => gallery(open)); }
+      else if (id === 'garage') { if (TW.save.get('garage')) garageDir(open); else pw('garage', 'garage', v => v === 'pearl' || v === 'pearls' || v === 'thepearl', () => garageDir(open)); }
     });
     return p;
   }
@@ -242,6 +295,8 @@
       <div class="g-doc"><b>LADDERTOP SOFTWARE</b><br>"Games For The Thinking Family"<br>RR #2, Tonawanda, New York<br><br>RAPTURE RAIDERS &mdash; $14.95<br>APPLE ][ &middot; 48K &middot; 1 or 2 players<br><br><i>"The angels are not your friends."</i><br><small>mimeographed flyer, 1978. found folded in the Gideon Bible at Matthew 2.</small></div>
       <div class="g-doc letter">Peter &mdash;<br><br>I found the printouts in the garage. I read what you and Wesley wrote about the angels. I prayed over every page. I want you to understand I am not angry. I am afraid.<br><br>Our Lady did not send the angels to guard us. You are right about that and it is the worst thing you have ever been right about. They are not watching over. They are watching.<br><br>I burned the disks in the driveway. All but the ones you already sold. God forgive you. God forgive me for buying you the computer.<br><br>&mdash; Mom<br><small>(St. Amelia's bulletin paper. June 4, 1978.)</small></div>
       <div class="g-doc census"><b>1990 CENSUS &mdash; ENUMERATOR NOTE</b><br>Address: RR #2 Tonawanda<br>Respondent: KOWAL, Dolores<br>Household: 1<br><br><i>Resp. states she has no children. Garage door painted over from inside. Holy water font by every door. Resp. offered me milk.</i></div>
+      ${hasGen('garage') ? '<div class="g-doc"><img src="assets/photos/gen/garage.jpg" style="width:100%"><br><small>GARAGE.JPG. Petey at the door, Dolores in the doorway to the house. The man at the bench is not Wes. He is not in any other photo, and he is older than the garage. The Sacred Heart is hung where you\'d hang a level. The holy-water font by the door to the house is full. Nobody has filled it in forty years.</small></div>' : ''}
+      ${hasGen('dolores') ? '<div class="g-doc"><img src="assets/photos/gen/dolores.jpg" style="width:100%"><br><small>MOM.JPG. Dolores, praying to the screen. On the back, Petey\'s handwriting: "she says she is praying FOR it. she is praying TO it."</small></div>' : ''}
       <div class="g-doc"><img src="assets/found/photos/apple2.jpg" style="width:100%"><br><small>Polaroid tucked in the flyer: an Apple ][ on a workbench. On the back: "serial 0603. the first one."</small></div>
       <div class="g-doc"><img src="assets/found/photos/angel_stained_glass.jpg" style="width:100%"><br><small>St. Amelia's, Tonawanda. The window Petey copied the sprite from. In the glass the angel is holding a cup.</small></div>
       <div class="g-doc">ROSTER &mdash; SUNY BUFFALO, FALL 1977<br>Intro to Computing (CS 113)<br><br>... KOVACS, M.<br>&#9608;&#9608;&#9608;&#9608;&#9608;, &#9608;&#9608;&#9608;&#9608;&#9608;<br>KRAUSE, D.<br>... AMBERG, L.<br>&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;, W.<br>ANDERS, J.<br><br><small>two names have been removed so neatly the list closed up around them.</small></div>
@@ -275,7 +330,7 @@
   const DREAMS = [
     { bg: ['falls', { clip: 'up', rate: .6, freak: .9 }], soft: 'water. a lot of water. going the wrong way.', lines: ['I am at the rail and the falls are going up.', 'All of it, the whole river, lifting off the rocks into the white.', 'A red coat is folded on the rail. It is very small. It is dry.', 'Somebody behind me says, "You\'re on my side, Andy." I don\'t turn around. In the dream you never turn around.'] },
     { bg: ['motel', { lvl: 0, dark: true }], soft: 'a hallway. doors.', lines: ['A motel hallway with no end. Every door is 12.', 'Behind one of them, two kids are playing a game and laughing at the same time, the way you only laugh with a sibling.', 'I knock. The laughing stops. The game keeps going.', 'A man\'s voice on the other side, very gentle: "Is it your turn?"'] },
-    { bg: ['video', { src: 'assets/found/video/road_rear_2.webm', pixAt: 4, pixDur: 6, tint: 'rgba(255,160,60,.12)' }], soft: 'the back seat. the road.', lines: ['The back seat of the wagon. Vinyl hot on the backs of my legs. Dad\'s mustache in the mirror.', 'The seat next to me is warm. There is a dent in it.', 'The license plate on the car behind us says <b>030678</b>. It follows us the whole way home.', 'The road out the back window turns into squares. Then it\'s a game. Then I\'m the one driving away.'] },
+    { bg: ['video', { src: 'assets/found/video/road_rear_2.webm', pixAt: 4, pixDur: 6, tint: 'rgba(255,160,60,.12)' }], soft: 'the back seat. the road.', lines: ['The back seat of the wagon. Vinyl hot on the backs of my legs. Dad\'s mustache in the mirror.', 'The seat next to me is warm. There is a dent in it. There is a pink rabbit in the dent, with one ear chewed flat.', 'I hold it the whole way home so it won\'t fall out the back.', 'The license plate on the car behind us says <b>030678</b>. It follows us the whole way home.', 'The road out the back window turns into squares. Then it\'s a game. Then I\'m the one driving away.'] },
     { bg: ['static', { bright: 50, roll: true }], soft: 'an arcade. dark.', lines: ['An arcade where every cabinet is black.', 'On every screen: this motel room, from above. A man on a cot, typing.', 'He looks up at the ceiling. He looks right at me.', 'I put a quarter in so he won\'t be alone.'] },
     { bg: ['gold', {}], soft: 'light. a cup.', lines: ['The tall men are standing in the white with a cup.', 'They are not unkind. That is the worst part. They are so patient.', '"Drink," the nearest one says, "and you will stop being so tired."', 'In his other hand he is holding my pill bottle.'] },
     { bg: ['tv', {}], soft: 'my girls. a TV.', lines: ['My daughters are on the floor in front of a television in a room I have never been in.', 'Mae has the first controller. The second controller is moving by itself.', 'Junie says, "She says you can have a turn after."', 'I try to say don\'t finish it. My mouth is full of milk.'] },
@@ -338,7 +393,8 @@
     'I know this room. I am ten years old in this room. Two beds. One is made. One is still warm.',
   ];
   const SPOTS = (n, G) => [
-    { k: 'window', r: G.win, label: 'the window', fn: async () => { AU.sfx('whine'); TW.VN.fx('invert', 120); await TW.VN.say(['White. Not fog. Not snow. Light, the way light is in a photograph that is all overexposed. It is warm against my palm.', 'I pressed my face to it and tried to see the parking lot. There was a shape at the very edge of the white. Tall. Very still. Then just white.', 'The white is closer to the glass tonight.', 'I wrote HELP backward on the glass with my finger. In the morning someone had written it forward on the other side.', 'I don\'t go near it anymore.', 'If I stand very close it feels like being looked at by something enormous and kind.', 'It is morning out there. It is June 3rd out there. I can hear the falls.'][n - 1]); } },
+    { k: 'window', r: G.win, label: 'the window', fn: async () => { AU.sfx('whine'); TW.VN.fx('invert', 120); await TW.VN.say(['White. Not fog. Not snow. Light, the way light is in a photograph that is all overexposed. It is warm against my palm.', 'I pressed my face to it and tried to see the parking lot. There was a shape at the very edge of the white. Tall. Very still. Then just white.', 'The white is closer to the glass tonight.', 'I wrote HELP backward on the glass with my finger. In the morning someone had written it forward on the other side.', 'I don\'t go near it anymore.', 'If I stand very close it feels like being looked at by something enormous and kind.', 'It is morning out there. It is June 3rd out there. I can hear the falls.'][n - 1]);
+      if (n === 1 && snap('motel_window', { date: "'19 6 2", w: 250 }, { x: 58, y: 6, r: 4, tape: true })) { await TW.VN.say('I took a picture of it with the old Instamatic from my bag. I don\'t own an Instamatic. The print came out of it already developed.'); await TW.VN.say('There was no one else in the room. There are two people in the print. They are looking at the window. They are dressed for 1978.'); TW.VN.remove('motel_window'); } } },
     { k: 'door', r: G.door, label: 'the door', fn: async () => { AU.sfx('knock'); await TW.VN.say(['Locked. Deadbolt. And the chain is on, from the inside. I did not put the chain on. I keep taking it off. I turn around and it\'s on.', 'Chain\'s on. Light under the door. A shadow in the light, two feet, standing there.', 'I asked through the door who was there. A man said, "Housekeeping," in a voice like someone reading the word off a card.', 'The chain is shorter. I swear the chain is shorter.', 'I don\'t try the door anymore. The shadow underneath doesn\'t move anymore either.', 'The door is the same size. The room is not. The door is almost the whole wall.', 'Dad\'s voice on the other side: "Andy, are you two up?" Two.'][n - 1]); } },
     { k: 'fridge', r: G.fridge, label: 'the mini fridge', fn: async () => { await fridge(n); await TW.VN.say(n === 1 ? 'Two cartons of milk. The kind with the missing kids on the side. I don\'t want to look at the side.' : 'Milk. Ice cold. The fridge isn\'t plugged in.'); } },
     { k: 'drawer', r: G.stand, label: 'the nightstand drawer', fn: async () => { await bible(); await TW.VN.say(n === 1 ? 'A Gideon Bible. King James. It fell open to the Psalms. Somebody wrote in the front cover.' : 'The Bible. The handwriting inside the cover is a little more like mine every night.'); } },
@@ -353,6 +409,8 @@
     V.clear(); V.bg('motel', { lvl: n - 1, apple: n > 1 }); AU.setDrone(.35 + n * .07); AU.stopMusic(1);
     await V.say(INTRO[n - 1]);
     await V.say(ROOMS[n - 1].desc);
+    const RAB = { 1: 'There is a stuffed rabbit on the other bed. Pink. One ear chewed flat. I didn\'t bring it. I know exactly how the chewed ear feels between your teeth, and I have never chewed on a rabbit.', 2: 'The rabbit is gone. I looked under both beds. I looked in the fridge, which is a crazy place to look. I looked twice.', 7: 'The rabbit is on the warm bed. The chewed ear is wet.' };
+    if (RAB[n] && !TW.save.get('done')) await V.say(RAB[n]);
     const sp = SPOTS(n, G).map(s => Object.assign(pct(s.r), { label: s.label, fn: s.fn, cls: 'motel' }));
     await V.hotspots(sp, Math.min(sp.length, n === 1 ? 4 : 2));
     await V.say(n === 1 ? 'So I did the only thing I could think of. I sat on the bed and opened the laptop and I started writing it down. All of it. From the beginning.' : 'I opened the laptop and kept writing.');
@@ -363,6 +421,7 @@
       AU.sfx('knock'); await sleep(500); AU.sfx('knock');
       await V.say('Something slid under the door. A manila envelope, the old kind with the red string you wind around the button.');
       V.add('env', TW.ART.doc({ head: 'INTEROFFICE', width: 240, body: 'TO: <b>ANDY</b> &nbsp; RM 12<br>FROM: <s>LADDERTOP</s><br>DEPT: 2P<br><br><span class="hand">you dropped this</span>' }), { x: 8, y: 12, r: -6, tape: false, sfx: 'thump' });
+      if (snap('envelope', { date: "'19 6 2", caption: 'before I touched it', w: 250 }, { x: 34, y: 40, r: -3, tape: true })) await V.say('I took a picture of it where it lay before I touched it. I wanted proof it came from outside. The print says it came from outside.');
       await V.say('Inside was a five-and-a-quarter-inch floppy disk. A typed label. A little angel drawn on it in ballpoint.');
       V.add('fl', TW.ART.floppy({ title: 'RAPTURE RAIDERS', sub: 'APPLE ][  48K  (c) 1978 LTS', w: 240, note: 'legit copy' }), { x: 52, y: 10, r: 5 });
       await V.say('A legit copy. Not a bootleg, not a story on a message board. The real thing. Somebody in this motel knows my name.');
@@ -381,7 +440,9 @@
     const V = TW.VN;
     V.clear(); V.bg('video', { src: 'assets/found/video/road_rear_1.webm', pixAt: 7, pixDur: 6, tint: 'rgba(255,170,80,.12)' }); AU.setDrone(.5); AU.music('lullaby', { vol: .3, slow: 1.3 });
     await V.say('Eight hours in the way-back, facing backward, watching the road come out from under us and go away.');
+    if (snap(TW.save.get('done') ? 'road_rear_empty' : 'road_rear', { date: "'78 6 4", caption: 'Mom took one out the back window', w: 260 }, { x: 6, y: 8, r: -4, tape: true })) await V.say('Mom took one picture out the back window. ' + (TW.save.get('done') ? 'There is nothing on the shelf. There was something on the shelf.' : 'The rabbit on the shelf is Tabby\'s. Nobody remembers whose rabbit it was. It\'s in the picture.'));
     await V.say('Facing backward you only ever see what you are leaving.');
+    V.remove('road_rear'); V.remove('road_rear_empty');
     await V.say('Somewhere in Pennsylvania the road started to come apart into squares.', { auto: 2600 });
     await sleep(4200);
     await V.say('And then it was the game. The rear view. The part the hardware couldn\'t do.', { auto: 1800 });

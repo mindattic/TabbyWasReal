@@ -235,8 +235,27 @@
     TW.save.set('lost', lost);
     V.clear(); V.bg('gold'); AU.setDrone(0, 3000); AU.music('lullaby', { vol: .6 });
     await say('Awake and rise up out of thy sleep, and remember that thou art a child of kings.', { style: 'nightmare', center: true });
-    await say('She was so small. I don\'t know why I thought she\'d be grown. She was exactly where I left her.', { style: 'nightmare', center: true });
-    await say('She said "you took forever" and I said "I know" and I said "I know" and I said', { style: 'nightmare', center: true });
+    await say('She was so small. I don\'t know why I thought she\'d be grown. She was exactly where I left her, holding the rabbit by the chewed ear.', { style: 'nightmare', center: true });
+    await say('She said "you took forever." I said "I know." I reached for her hand and', { style: 'nightmare', center: true });
+    // the pills decide what is standing behind her
+    const skipped = TW.save.get('skipped') || 0;
+    if (skipped >= 3) {
+      V.bg('falls', { clip: 'crowd', rate: .3, freak: 1, tall: true }); AU.sfx('staticlong');
+      const c = document.createElement('canvas'); c.width = 90; c.height = 260; A.tallman(c.getContext('2d'), 45, 256, 250);
+      V.add('him', c, { x: 62, y: 4, w: 150 });
+      await say('Behind her, at the rail, the tall man. He isn\'t looking up anymore.', { style: 'nightmare', center: true });
+      await say('He is looking past me. At you.', { style: 'nightmare', center: true });
+      await say('You skipped your pills. ' + (skipped > 5 ? 'Every night.' : skipped + ' nights.') + ' He could see you dreaming the whole time. Now he knows your face, and you still don\'t know hers.', { style: 'nightmare', center: true });
+      V.remove('him'); V.bg('gold');
+    } else if (skipped === 0) {
+      document.body.style.transition = 'filter 4s'; document.body.style.filter = 'grayscale(1) blur(1.5px)';
+      await say('It is very quiet. Everything has gone the soft grey of the pills.', { style: 'nightmare', center: true });
+      await say('I can\'t make out her face. I never could. That is what the pills are for.', { style: 'nightmare', center: true });
+      await say('Don\'t forget your pills.', { style: 'nightmare', center: true });
+      document.body.style.filter = '';
+    } else {
+      await say('For one second I could almost see her face. Then the pills caught up with me.', { style: 'nightmare', center: true });
+    }
     if (lost.length) {
       await say('I do not remember ' + lost.join(', ') + '.', { style: 'nightmare', center: true });
       if (lost.includes(name)) await say('I do not remember you. I\'m sorry. You held on too.', { style: 'nightmare', center: true });
@@ -244,6 +263,7 @@
       await say('I didn\'t lose anybody this time. I didn\'t hold on to anyone. I just flew.', { style: 'nightmare', center: true });
     }
     await say('The cup was very cold.', { style: 'nightmare', center: true });
+    await say('I let go of the rabbit. I don\'t remember letting go of the rabbit.', { style: 'nightmare', center: true });
     AU.sfx('choir', 1.2);
     V.bg('static', { bright: 220 }); await sleep(1600);
     V.bg('black'); AU.stopMusic(); AU.setDrone(0, 500);

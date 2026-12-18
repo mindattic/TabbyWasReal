@@ -2,32 +2,166 @@
  "style": "Amateur 1970s snapshot on Kodak Instamatic 126 film, square-ish print with a white border, faded warm colour, soft focus, visible grain, slight light leak, flash falloff, imperfect framing, the subject a little off-centre. Not cinematic, not retouched, not HDR. The people are ordinary and fictional, and no one is famous. Photorealistic photograph, not an illustration.",
  "aspect": "1:1",
  "jobs": [
-  {"key": "falls_family", "target": "falls_family", "meta": {"where": "Night 1, the first photo"},
-   "prompt": "A family of four at the railing above the Horseshoe Falls in Niagara Falls, Ontario, early morning in June 1978, with mist. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut and a striped tee. The little girl, about 7 and in a red coat, stands at the right edge with her back to the camera, looking down at the water. Her face is never visible."},
-  {"key": "birthday_gap", "target": "birthday_gap", "meta": {"where": "Night 3, the album"},
-   "prompt": "A child's birthday party in a wood-paneled 1970s basement, 1976. A cake with candles, an avocado-green shag carpet, paper party hats. Only three people are in the photo: a mustached father, a mother with a perm, and a boy of 8 blowing out the candles; no other children. Between the boy and the mother there is an obvious empty space at the table, with an extra party hat on an empty chair."},
-  {"key": "rail_man", "target": "rail_man", "aspect": "4:3", "meta": {"where": "Night 2, the hotel window"},
-   "prompt": "Seen through a 1970s hotel window, slightly out of focus: a walkway along the Niagara gorge in the early morning. A single very tall, very thin man in a dark suit stands at the rail. He is not looking at the falls; his head is tilted straight up at the sky. He is too far away to see his face."},
-  {"key": "girls_2018", "target": "girls_2018", "aspect": "4:3", "meta": {"where": "Night 7, Find him"},
+  {
+   "key": "falls_family",
+   "target": "falls_family",
+   "meta": {
+    "where": "Night 1, the first photo"
+   },
+   "prompt": "A family of four at the railing above the Horseshoe Falls in Niagara Falls, Ontario, early morning in June 1978, with mist. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut and a striped tee. The little girl, about 7 and in a red coat, stands at the right edge with her back to the camera, looking down at the water. Her face is never visible."
+  },
+  {
+   "key": "birthday_gap",
+   "target": "birthday_gap",
+   "meta": {
+    "where": "Night 3, the album"
+   },
+   "prompt": "A child's birthday party in a wood-paneled 1970s basement, 1976. A cake with candles, an avocado-green shag carpet, paper party hats. Only three people are in the photo: a mustached father, a mother with a perm, and a boy of 8 blowing out the candles; no other children. Between the boy and the mother there is an obvious empty space at the table, with an extra party hat on an empty chair."
+  },
+  {
+   "key": "rail_man",
+   "target": "rail_man",
+   "aspect": "4:3",
+   "meta": {
+    "where": "Night 2, the hotel window"
+   },
+   "prompt": "Seen through a 1970s hotel window, slightly out of focus: a walkway along the Niagara gorge in the early morning. A single very tall, very thin man in a dark suit stands at the rail. He is not looking at the falls; his head is tilted straight up at the sky. He is too far away to see his face."
+  },
+  {
+   "key": "girls_2018",
+   "target": "girls_2018",
+   "aspect": "4:3",
+   "meta": {
+    "where": "Night 7, Find him"
+   },
    "style": "A 2018 smartphone photo, printed on cheap home printer paper and then photographed again at a slight angle, so the print's edges and paper texture show. Ordinary, fictional people; no one famous. Photorealistic, not an illustration.",
-   "prompt": "A man in his fifties with two girls aged 10 and 7 at a scenic overlook. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up."},
-  {"key": "souvenir", "target": "souvenir", "meta": {"where": "photos.zip"},
-   "prompt": "The front of a tacky 1970s Niagara Falls souvenir and gift shop, with hand-painted signs, barrels and a rack of postcards. In the dark doorway, a very tall shopkeeper is barely visible."},
-  {"key": "motel", "target": "motel", "meta": {"where": "photos.zip"},
-   "prompt": "Two identical small white motel cottages with red trim in a 1970s motor court, with dusk and the parking lot empty. One cottage has its porch light on."},
-  {"key": "motel2", "target": "motel2", "meta": {"where": "photos.zip"},
-   "prompt": "A 1970s motor inn office with a striped awning and a vacancy sign. Through the office window, a very tall figure stands behind the desk."},
-  {"key": "falls1900", "target": "falls1900", "meta": {"where": "photos.zip"},
-   "prompt": "The Horseshoe Falls from the Canadian side on an overcast day, with a heavy plume of mist. The colours are washed out almost to black and white."},
-  {"key": "arcade_out", "target": "arcade_out", "meta": {"where": "photos.zip"},
-   "prompt": "A small-town arcade storefront in the 1980s, at night, with neon. The sign is partly unlit."},
-  {"key": "arcade_in2", "target": "arcade_in2", "meta": {"where": "photos.zip"},
-   "prompt": "The back corner of an arcade in 1987. A row of cabinets with made-up, unreadable marquees (no real game names or logos), and one completely black, unbranded cabinet whose screen is the only light."},
-  {"key": "arcade_in", "target": "arcade_in", "meta": {"where": "photos.zip"},
-   "prompt": "Coin-operated kiddie rides outside a 1980s arcade. A small figure in a red coat sits in a yellow ride car, facing away."},
-  {"key": "mall", "target": "mall", "meta": {"where": "photos.zip"},
-   "prompt": "A 1980s shopping mall atrium with skylights, fountains and an upper-level railing. Up on the railing, one tall dark-suited figure looks up at the skylight."},
-  {"key": "corridor", "target": "corridor", "meta": {"where": "photos.zip"},
-   "prompt": "A long institutional hospital corridor in 1980, with green paint, buzzing fluorescent lights and a single open door at the end."}
+   "prompt": "A man in his fifties with two girls aged 10 and 7 at a scenic overlook. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up."
+  },
+  {
+   "key": "souvenir",
+   "target": "souvenir",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "The front of a tacky 1970s Niagara Falls souvenir and gift shop, with hand-painted signs, barrels and a rack of postcards. In the dark doorway, a very tall shopkeeper is barely visible."
+  },
+  {
+   "key": "motel",
+   "target": "motel",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "Two identical small white motel cottages with red trim in a 1970s motor court, with dusk and the parking lot empty. One cottage has its porch light on."
+  },
+  {
+   "key": "motel2",
+   "target": "motel2",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "A 1970s motor inn office with a striped awning and a vacancy sign. Through the office window, a very tall figure stands behind the desk."
+  },
+  {
+   "key": "falls1900",
+   "target": "falls1900",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "The Horseshoe Falls from the Canadian side on an overcast day, with a heavy plume of mist. The colours are washed out almost to black and white."
+  },
+  {
+   "key": "arcade_out",
+   "target": "arcade_out",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "A small-town arcade storefront in the 1980s, at night, with neon. The sign is partly unlit."
+  },
+  {
+   "key": "arcade_in2",
+   "target": "arcade_in2",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "The back corner of an arcade in 1987. A row of cabinets with made-up, unreadable marquees (no real game names or logos), and one completely black, unbranded cabinet whose screen is the only light."
+  },
+  {
+   "key": "arcade_in",
+   "target": "arcade_in",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "Coin-operated kiddie rides outside a 1980s arcade. A small figure in a red coat sits in a yellow ride car, facing away."
+  },
+  {
+   "key": "mall",
+   "target": "mall",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "A 1980s shopping mall atrium with skylights, fountains and an upper-level railing. Up on the railing, one tall dark-suited figure looks up at the skylight."
+  },
+  {
+   "key": "corridor",
+   "target": "corridor",
+   "meta": {
+    "where": "photos.zip"
+   },
+   "prompt": "A long institutional hospital corridor in 1980, with green paint, buzzing fluorescent lights and a single open door at the end."
+  },
+  {
+   "key": "motel_window",
+   "target": "motel_window",
+   "aspect": "1:1",
+   "meta": {
+    "where": "Night 1, the window"
+   },
+   "prompt": "The inside of a cheap 1970s motel room, photographed with a flash at night. The single window has its curtains pulled open, and the window is pure blinding white light, with no outside visible at all, no sky, no buildings, just white. The door beside it has a brass chain lock fastened. Wood paneling, an orange bedspread at the edge of the frame."
+  },
+  {
+   "key": "envelope",
+   "target": "envelope",
+   "aspect": "4:3",
+   "meta": {
+    "where": "Night 1, under the door"
+   },
+   "prompt": "A manila interoffice envelope with a red string tie, lying on worn motel carpet where it was just slid under a motel room door; a bar of hallway light shows under the door. A 5¼-inch black floppy disk peeks out of the envelope with a typed label reading RAPTURE RAIDERS and a tiny angel drawn on it in blue ballpoint pen."
+  },
+  {
+   "key": "garage",
+   "target": "garage",
+   "aspect": "4:3",
+   "meta": {
+    "where": "garage/ folder"
+   },
+   "prompt": "A 1970s suburban garage converted into a cramped workshop. An Apple II computer with a small monitor on a plywood workbench, stacks of green-bar printer paper, a soldering iron. On the pegboard wall a Sacred Heart of Jesus picture hangs among the tools, and a small holy-water font is fixed beside the door to the house. One bare bulb."
+  },
+  {
+   "key": "dolores",
+   "target": "dolores",
+   "aspect": "1:1",
+   "meta": {
+    "where": "garage/ folder, Dolores"
+   },
+   "prompt": "A woman in her fifties in 1978, seen only from behind, kneeling on the concrete floor of a garage to pray, a rosary hanging from her hand. In front of her is a workbench with a computer on it, its screen glowing. Her hair is in a short set style and she wears a cardigan. We never see her face."
+  },
+  {
+   "key": "milk_carton",
+   "target": "milk_carton",
+   "aspect": "1:1",
+   "meta": {
+    "where": "the mini fridge"
+   },
+   "prompt": "A 1970s waxed paper half-gallon milk carton standing alone inside a small motel mini-fridge, the fridge light the only light. The side panel of the carton reads MISSING in bold letters above a photo box, but the photo box is completely blank, just white. Below it the text is too blurry to read."
+  },
+  {
+   "key": "road_rear",
+   "target": "road_rear",
+   "aspect": "4:3",
+   "meta": {
+    "where": "the road trip"
+   },
+   "prompt": "The view out of the rear window of a wood-sided 1970s station wagon on a two-lane highway at dusk in 1978, the road receding behind the car, taken from the rear-facing back seat. A small pink stuffed rabbit sits on the rear deck by the window. Telephone poles, a faded sky."
+  }
  ]
 }

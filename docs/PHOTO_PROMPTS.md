@@ -58,7 +58,7 @@ Use the same slot name as the file, for example `souvenir.jpg`.
 | `mall` | A 1980s shopping mall atrium with skylights, fountains and an upper-level railing. Up on the railing, one tall dark-suited figure looks up at the skylight. |
 | `corridor` | A long institutional hospital corridor in 1980, with green paint, buzzing fluorescent lights and a single open door at the end. |
 
-## Ideas for more slots (not wired in yet)
+## More slots (generated and wired in)
 
 - `motel_window`: a cheap 1970s motel room from inside. The window is pure white light, with no outside visible at all, and a chain lock on the door.
 - `envelope`: a manila interoffice envelope with a red string tie, slid under a motel room door. A 5¼-inch floppy disk peeks out with a typed label reading "RAPTURE RAIDERS".
