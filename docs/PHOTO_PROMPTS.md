@@ -10,6 +10,21 @@ Add this style line to every prompt:
 > visible grain, slight light leak, flash falloff, imperfect framing, the subject a little off-centre. Not cinematic, not
 > retouched, not HDR. The people are ordinary and fictional, and no one is famous.
 
+## Generating them all at once
+
+`tools/photo_jobs.json` holds the 13 slots the game uses (both tables below) as an Auto.ChatGPTNav job list, with the
+style line already attached. Run the batch, Keep the pictures you like in its gallery, then hand them off. The
+handoff resizes each kept picture, saves it to `assets/photos/gen/<slot>.jpg` and lists it in `manifest.js`:
+
+```powershell
+python -m autochatgptnav batch D:\Projects\MindAttic\TabbyWasReal\tools\photo_jobs.json --out D:\photos\tabby
+python -m autochatgptnav gallery D:\photos\tabby --serve
+python -m autochatgptnav handoff D:\photos\tabby\picks.json --run "python D:\Projects\MindAttic\TabbyWasReal\tools\install_photo.py {file} {target}"
+```
+
+To install a single picture by hand, run `python tools\install_photo.py <image> <slot>`. Run `--remove <slot>` to go
+back to the mock-up.
+
 ## The slots the story uses
 
 | slot | where it appears | prompt |
