@@ -12,6 +12,14 @@ Add this style line to every prompt:
 
 ## Generating them all at once
 
+**With the OpenAI Images API (the usual way).** `python tools\gen_photos.py` generates every slot in
+`tools/photo_jobs.json` that has no picture yet. It uses the `openai` key in MindAttic.Vault, or `OPENAI_API_KEY`, and
+the model `gpt-image-2.6-sunburst`. Full-size originals go to `generated/<slot>.png` (git-ignored), so a rerun costs
+nothing. Each picture is then installed into the game. To make one slot again, run
+`python tools\gen_photos.py --redo rail_man`. `--dry-run` prints the prompts without calling the API.
+
+**Through ChatGPT in the browser (Auto.ChatGPTNav, not built yet).**
+
 `tools/photo_jobs.json` holds the 13 slots the game uses (both tables below) as an Auto.ChatGPTNav job list, with the
 style line already attached. Run the batch, Keep the pictures you like in its gallery, then hand them off. The
 handoff resizes each kept picture, saves it to `assets/photos/gen/<slot>.jpg` and lists it in `manifest.js`:
