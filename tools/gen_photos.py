@@ -73,7 +73,12 @@ def generate(key, job, model, quality):
             with urllib.request.urlopen(item["url"], timeout=120) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            err = (json.loads(e.read() or b"{}").get("error") or {})
+            try:
+                err = json.loads(e.read() or b"{}").get("error") or {}
+            except (ValueError, AttributeError):
+                err = {}  # a gateway error page, not OpenAI's JSON
+            if not isinstance(err, dict):
+                err = {"message": str(err)}
             msg = f"HTTP {e.code} {err.get('code') or ''}: {err.get('message') or ''}".strip()
             if e.code == 401:
                 sys.exit(f"OpenAI rejected the key ({msg}). Put a working key in MindAttic.Vault, provider 'openai'.")
@@ -82,6 +87,12 @@ def generate(key, job, model, quality):
                 time.sleep(20 * attempt)
                 continue
             raise RuntimeError(msg)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt < 4:
+                print(f"  network error ({e}); retrying in {20 * attempt} s", flush=True)
+                time.sleep(20 * attempt)
+                continue
+            raise RuntimeError(f"network error: {e}")
     raise RuntimeError("gave up after retries")
 
 

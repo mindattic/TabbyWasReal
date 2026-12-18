@@ -56,7 +56,7 @@ TW.VN = (() => {
   }
   function bg(mode, opts = {}) {
     if (mode === 'falls' || mode === 'video') startVideo(opts); else stopVideo();
-    bgMode = mode; bgOpts = opts; bgT = 0;
+    bgMode = mode; bgOpts = opts; bgT = 0; V_.holdUntil = 0;
     stage.style.background = opts.color || '';
     stage.classList.toggle('paper', mode === 'paper');
   }
@@ -325,7 +325,7 @@ TW.VN = (() => {
     stage.classList.remove(name); void stage.offsetWidth; stage.classList.add(name);
     if (ms) setTimeout(() => stage.classList.remove(name), ms);
   }
-  function unfx(name) { stage.classList.remove(name); }
+  function unfx(name) { if (!name) return fx('none'); stage.classList.remove(name); }
 
   // a frame you aren't sure you saw
   async function flash(src, ms = 70) {

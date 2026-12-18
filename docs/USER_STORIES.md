@@ -22,6 +22,17 @@ _Nothing recorded yet._
 | ID | Date | Type | Status | Summary | Ref |
 |---|---|---|---|---|---|
 | TWR-T1 | 2026-12-16 | docs | closed | Start the permanent ticket log in the ticket database | — |
-| TWR-T2 | 2026-12-16 | feature | open | Build Tabby Was Real: creepypasta browser game mixing an archived forum ARG hub, a collage visual novel, and two playable Rapture Raiders shmup sections (NES 1986 + arcade 1995) | — |
+| TWR-T2 | 2026-12-16 | feature | closed | Build Tabby Was Real: creepypasta browser game mixing an archived forum ARG hub, a collage visual novel, and two playable Rapture Raiders shmup sections (NES 1986 + arcade 1995) | — |
 | TWR-T3 | 2026-12-16 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| TWR-T4 | 2026-12-16 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| TWR-T4 | 2026-12-16 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| TWR-T5 | 2026-12-17 | feature | closed | Turret spread cling fire, better free-flight feel, cabinet reflection with winged figure, real-photo password zip ARG, forum lore fill, Niagara video background, Andy as an actuary | — |
+| TWR-T6 | 2026-12-17 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| TWR-T7 | 2026-12-17 | feature | closed | Seven motel nights that degrade, floppy under the door, Apple II to 16-bit game progression, laptop desktop with password zip, pills each night, dream peeks, 1970s setting, road video that turns into the game, photo prompts for tabbywasreal.com | — |
+| TWR-T8 | 2026-12-17 | feature | open | Intake works as one: wire its stories together and prove the feature's acceptance end to end | — |
+| TWR-T9 | 2026-12-17 | feature | closed | PHOTO_PROMPTS as a jobs.json for Auto.ChatGPTNav plus an installer that drops kept photos into assets/photos/gen and lists them in manifest.js | — |
+| TWR-T10 | 2026-12-17 | feature | closed | Script that generates every photo slot through the OpenAI Images API with the key from MindAttic.Vault, then installs them into assets/photos/gen | — |
+| TWR-T11 | 2026-12-17 | feature | closed | Generate the six idea photo slots (motel_window, envelope, garage, dolores, milk_carton, road_rear) and show each in the game: window hotspot, envelope scene, garage folder, fridge, road trip | — |
+| TWR-T12 | 2026-12-17 | feature | closed | Every password and cipher is thematic and gets timed, escalating in-game clues (then the answer) so no player gets stuck; the LIONMAN decoy points back to the real answer | — |
+| TWR-T13 | 2026-12-17 | feature | closed | Ending takes Tabby away again (forum epilogue: Andy's account never existed, 'who is tabby?'), pills skipped/taken change the final scene, and a pink rabbit recurs as Tabby's one object and vanishes from the photos at the end | — |
+| TWR-T14 | 2026-12-17 | chore | closed | The Vault openai apiKey in providers.json is invalid (401); replace it with the working OPENAI_API_KEY env var value. | — |
+| TWR-T15 | 2026-12-17 | fix | closed | Sweep the tracked source for real bugs and fix them. | bughunt |

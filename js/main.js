@@ -47,6 +47,8 @@
 
   /* ---------- gate ---------- */
   const inp = $('#gate-name');
+  const clean = s => String(s).replace(/[<>&{}"'`]/g, ''); // the name goes into markup in the forum and the finale
+  if (save.name) save.name = clean(save.name);
   if (save.name) {
     inp.value = save.name;
     if (save.done) {
@@ -55,7 +57,7 @@
     }
   }
   async function enter() {
-    const name = (inp.value || '').trim().slice(0, 16) || 'guest';
+    const name = clean(inp.value || '').trim().slice(0, 16) || 'guest';
     TW.playerName = name; TW.save.set('name', name);
     AU.init(); AU.setDrone(.15, 3000); AU.sfx('staticlong');
     $('#gate').classList.remove('active');

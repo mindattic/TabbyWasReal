@@ -129,6 +129,7 @@
       const close = () => { o.remove(); res(o._result); };
       o.querySelector('.ovl-x').onclick = close; o._close = close;
       o.addEventListener('pointerdown', e => e.stopPropagation());
+      o.addEventListener('click', e => e.stopPropagation()); // a click in here is not a click on the story
       setTimeout(() => o.classList.add('on'), 20);
       if (o._init) o._init();
       overlay.last = o;
@@ -191,7 +192,7 @@
     const p = overlay('bible', `<div class="bib-head">THE HOLY BIBLE<br><small>Placed by The Gideons</small></div>
       <div class="bib-nav"><select class="bib-b"></select><select class="bib-c"></select><input class="bib-ref" placeholder="look up: Book 1:2:3"><button class="bib-go">find</button></div>
       <div class="bib-text">opening the drawer&hellip;</div>
-      <div class="bib-fly">Inside the front cover, in ballpoint, not Andy's handwriting:<br><i>Matthew 2:13:26 &middot; Matthew 2:13:27 &middot; Judges 19:26:21 &middot; Matthew 2:13:3 &middot; Daniel 6:18:4</i></div>`);
+      <div class="bib-fly">Inside the front cover, in ballpoint, not Andy's handwriting:<br><i>Matthew 7:7:1 &middot; Matthew 2:13:26 &middot; Matthew 2:13:27 &middot; Judges 19:26:21 &middot; Matthew 2:13:3 &middot; Daniel 6:18:4</i></div>`);
     const o = overlay.last; AU.sfx('click');
     await loadKJV().catch(() => null);
     const tx = o.querySelector('.bib-text'), sb = o.querySelector('.bib-b'), sc = o.querySelector('.bib-c');
@@ -318,7 +319,7 @@
     if (v.moves.cling) for (let t = 6; t < v.len - 10; t += 11) script.push([t, a => a.carrier({ hp: 34 })]);
     for (let t = 18; t < v.len - 8; t += 14) script.push([t, a => a.ophan()]);
     if (n >= 5) script.push([v.len * .5, a => a.seraph()]);
-    if (v.rear) script.push([22, a => a.rear(16, { say: 'It turned around. It looked behind us. Like the back window of the car.' })]);
+    if (v.rear) script.push([22, a => { a.rear(16, { say: 'It turned around. It looked behind us. Like the back window of the car.' }); a.wait(x => x.S.view === 'top'); }]);
     if (v.p2 === 'ghost') script.push([20, a => { a.S.flags.p2label = '2P'; a.say('2P is counting up. Nobody is holding the other controller.', 4000); }]);
     script.push([v.len - 4, a => { a.banner(n < 6 ? 'TO BE CONTINUED' : 'SEE YOU TOMORROW, ANDY', 3000, '#f878f8'); }]);
     script.push([v.len, a => a.end({ done: true })]);

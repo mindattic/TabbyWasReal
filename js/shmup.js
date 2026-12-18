@@ -131,6 +131,7 @@ TW.Raiders = (() => {
 
   function create(canvas, opts) {
     const apple = opts.mode === 'apple';
+    TW.pressed = {}; // a 'p' typed at the gate must not start the game paused
     const mode = apple ? 'nes' : opts.mode;
     const moves = Object.assign({ cling: true, shield: true, jump: true }, opts.moves || {});
     const W = mode === 'nes' ? 256 : 240, H = mode === 'nes' ? 240 : 320;
@@ -188,7 +189,7 @@ TW.Raiders = (() => {
       },
       say(text, ms = 3000) { S.caption = text; caption.innerHTML = text; clearTimeout(S._ct); if (ms) S._ct = setTimeout(() => { if (S.caption === text) { caption.innerHTML = ''; S.caption = ''; } }, ms); },
       banner(text, ms = 2000, color) { S.banner = { text, until: S.t + ms / 1000, color }; },
-      end(result) { if (!S.running) return; S.running = false; removeEventListener('resize', fit); cancelAnimationFrame(S.raf); caption.innerHTML = ''; setTimeout(() => opts.onEnd && opts.onEnd(result || {}), 30); },
+      end(result) { if (!S.running) return; S.running = false; removeEventListener('resize', fit); cancelAnimationFrame(S.raf); clearTimeout(S._ct); S.caption = ''; caption.innerHTML = ''; try { localStorage.setItem('rr-hi', S.hi | 0); } catch (e) {} setTimeout(() => opts.onEnd && opts.onEnd(result || {}), 30); },
       wait(pred) { S.waitFor = pred; },
     };
 
@@ -495,7 +496,8 @@ TW.Raiders = (() => {
           }
         }
       }
-      S.carriers = S.carriers.filter(c => !c.dead && c.y < H + c.h);
+      for (const c of S.carriers) if (c.y >= H + c.h) c.dead = true; // scrolled away: let anyone still holding on go
+      S.carriers = S.carriers.filter(c => !c.dead);
 
       // enemies
       for (const e of S.enemies) {

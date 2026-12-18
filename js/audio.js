@@ -105,6 +105,7 @@ TW.AU = (() => {
     let step = 0, next = ctx.currentTime + .05;
     const g = ctx.createGain(); g.gain.value = opts.vol == null ? 1 : opts.vol; g.connect(musicBus);
     const timer = setInterval(() => {
+      if (next < ctx.currentTime) { const skip = Math.ceil((ctx.currentTime - next) / stepDur); step += skip; next += skip * stepDur; } // tab was hidden: skip, don't burst
       while (next < ctx.currentTime + .12) {
         const i = step % S.steps;
         const n = S.lead1[i % S.lead1.length];
