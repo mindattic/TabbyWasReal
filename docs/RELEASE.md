@@ -5,15 +5,16 @@ status: living
 # TabbyWasReal — Release charter
 
 ## 1. What this is
-A creepypasta browser game: an archived-forum ARG, a collage visual novel, nightmare runs and the bootleg shooter
-Rapture Raiders, all telling the story of a man whose sister was erased from the world.
+A creepypasta browser game: an archived-forum ARG, a collage visual novel, seven motel nights, nightmare runs and the
+bootleg shooter Rapture Raiders, all telling the story of a man whose sister was erased from the world. Andy, now 51,
+waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 5¼" floppy.
 
 ## 2. The milestone: TabbyWasReal 1.0 {#milestone}
 - **Milestone:** "the full story, playable start to finish"
-- **Published means:** a static page (`index.html`), played locally or hosted as a private artifact when the owner
-  chooses.
-- **The natural stopping point:** all seven pages, three Rapture Raiders sections (NES 1986, arcade 1995, the
-  Kenoma), the finale and the post-ending forum state play through end to end.
+- **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at tabbywasreal.com
+  through `/publish` when the owner chooses. `/release` skips it: there is nothing to build.
+- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (Apple ][ 1978,
+  the 1987 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.
 
 ## 3. Done when (acceptance checks)
 1. build: every `js/*.js` passes `node --check`.
@@ -28,7 +29,11 @@ Rapture Raiders, all telling the story of a man whose sister was erased from the
 ## 5. Out of scope (not before this milestone)
 - Touch controls for phones: the shooter and runner are keyboard or gamepad only for now.
 - Recorded voice acting and music: everything is synthesized.
+- Clearing the rights to `assets/images/` (the original story's reference images) is required before public hosting,
+  not before the milestone.
 
 ## 6. Current verified state
 - 2026-12-16: every page, the runner and all three shooter sections were driven in headless Chrome with no page
   errors. Cling, cannon-only-while-clinging, crit flashing, explosion and jump-off were verified by state checks.
+- 2026-12-18: after the move to Reno (TWR-T16 to TWR-T18), night 1, night 2, page 1 and page 3 were driven in headless
+  Chrome with no page errors. Nights 3 to 7, pages 2 and 4 to 7 and the finale were only syntax-checked.

@@ -1,20 +1,28 @@
 # Tabby Was Real
 
 A creepypasta game in one browser page. It mixes an archived conspiracy forum (the ARG), a collage visual novel,
-nightmare runs that turn into an 8-bit platformer, and three playable versions of **Rapture Raiders**, a bootleg
-1986 shooter that nobody can prove ever existed.
+nightmare runs that turn into an 8-bit platformer, and three playable versions of **Rapture Raiders**, an angel-robot
+shooter that nobody can prove ever existed: the Apple ][ disk from 1978, a black arcade cabinet from 1987 and the
+Kenoma at the end.
 
 Andrew Hanson remembers his little sister Tabitha. Nobody else does. There are no birth records and no school
 records, and every family photo has a gap the width of a seven-year-old. On his tenth birthday, June 3, 1978, in
 Reno, on a "family vacation" that was really his father's gambling trip, a tall man in a casino gift shop sold them
-an Apple ][ floppy. He has spent forty-one years, a stretch of
-antipsychotics, a twelve-year binge and every vacation looking for the game that took her. Like Polybius, the game
-doesn't just take people. It eats the memory of them.
+an Apple ][ floppy.
+
+His father drank and gambled. In June 1985, on Andy's seventeenth birthday, he drove drunk through a red light and
+killed himself and a family of three. On the ward, as the machines went off, he said "Take care of your mom... and
+Tabby": the only time anyone else ever said her name. Andy has spent forty-one years, a stretch of antipsychotics, a
+twelve-year binge and every vacation looking for the game that took her. Like Polybius, the game doesn't just take
+people. It eats the memory of them.
 
 Now he is fifty-one, and a man on the board has offered him the 1.0 gold master on a 5¼" floppy, to be handed over
 at the Rainbow Motor Inn in Reno at midnight on Saturday, June 3rd, a date that doesn't exist this year. He drove out
-five days early, the long way through the desert. He is writing it all down from Room 12. The window is only white,
-and the door is chained from the inside. Every night the room is smaller and the game is better. Take your pills.
+five days early, up US 395 through the desert, because nothing else in his life meant anything. He eats out of the
+vending machine, and the other guests already know his name, his job and his middle name, though he never told them.
+At night, when everyone should be asleep, he can hear them talking about him through the wall. He is writing it all
+down from Room 12. The window is only white, and the door is chained from the inside. Every night the room is
+smaller and the game is better. Take your pills.
 
 ## Play
 
@@ -26,7 +34,8 @@ Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or b
   Fly into a golden ship to cling to it. The rapid-fire cannon only works while you cling. The enemies all aim at
   you, so they hit the ship instead, and when it starts flashing you let go.
 - **Running dreams:** tap ← → ← → to run and press ↑ or Space to jump.
-- **The motel:** each of Andy's seven pages is a night. Click things in the room: the window, the door, the fridge,
+- **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
+  room, the whispers through the wall, then the pills. Click things in the room: the window, the door, the fridge,
   the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and the laptop (a desktop with
   notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on milk
   cartons as Bible ciphers (BOOK CHAPTER:VERSE:WORD). Some clues are not clues.
@@ -46,10 +55,14 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/reflect.js` | the reflection in the cabinet glass, and what stands behind you in it |
 | `js/shmup.js` | Rapture Raiders: Axelay-style rolling ground, ship clinging, the impossible rear view, Yaldabaoth |
 | `js/runner.js` | running nightmares rendered at falling resolution and colour depth until they become a game |
+| `js/main.js`, `js/util.js` | start-up, the flow from forum to story to motel, saving, shared helpers |
 | `js/art.js` | procedural photos (with Tabby cut out, burned or smeared upward), clippings, documents, crayon drawings |
 | `js/audio.js` | WebAudio chiptunes, a detuned lullaby, the drone, the choir |
 | `assets/` | the source story page and its images, the Reno background clips (`video/`), public-domain photos (`photos/`), the KJV (`bible/`), found media (`found/`, see `found/CREDITS.md`) |
-| `docs/PHOTO_PROMPTS.md` | prompts for generating real photographs to replace the mock-ups (`assets/photos/gen/<slot>.jpg`) |
+| `assets/photos/gen/` | generated photographs (`manifest.js` lists which slots have one; the rest use mock-ups) |
+| `tools/` | `gen_photos.py` (OpenAI Images API), `install_photo.py`, `make_clips.py` (ffmpeg) and their job lists |
+| `docs/PHOTO_PROMPTS.md` | every photo slot, where it appears and its prompt |
+| `docs/RELEASE.md` | the 1.0 milestone and what has been verified |
 
 Add `#fast` to the URL for instant text when testing.
 
@@ -60,6 +73,8 @@ Add `#fast` to the URL for instant text when testing.
   Carol M. Highsmith Archive and the Detroit Publishing Company. All are public domain.
 - The background clips in `assets/video/` (`reno_view`, `reno_wall`, `reno_crowd`, `reno_up`) are slow pans over
   stills generated for this game with the OpenAI Images API (`tools/video_jobs.json`, `tools/make_clips.py`).
+- Photographs in `assets/photos/gen/` were generated for this game with the OpenAI Images API
+  (`tools/photo_jobs.json`). The people in them are fictional.
 - Everything in `assets/found/` is listed in `assets/found/CREDITS.md`.
 - `assets/images/` holds the original story's reference images. Before hosting publicly, check the rights to them;
   `image4` is signed third-party artwork.

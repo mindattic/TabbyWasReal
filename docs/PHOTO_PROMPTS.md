@@ -20,7 +20,7 @@ nothing. Each picture is then installed into the game. To make one slot again, r
 
 **Through ChatGPT in the browser (Auto.ChatGPTNav, not built yet).**
 
-`tools/photo_jobs.json` holds the 13 slots the game uses (both tables below) as an Auto.ChatGPTNav job list, with the
+`tools/photo_jobs.json` holds the 22 slots the game uses (the tables and lists below) as an Auto.ChatGPTNav job list, with the
 style line already attached. Run the batch, Keep the pictures you like in its gallery, then hand them off. The
 handoff resizes each kept picture, saves it to `assets/photos/gen/<slot>.jpg` and lists it in `manifest.js`:
 
@@ -65,4 +65,7 @@ Use the same slot name as the file, for example `souvenir.jpg`.
 - `garage`: a 1970s suburban garage converted into a workshop. An Apple II on a workbench, a Sacred Heart of Jesus picture on the wall, a holy-water font by the door, and stacks of printer paper.
 - `dolores`: a woman in her fifties in 1978, seen only from behind, kneeling to pray in a garage, with a rosary hanging from her hand.
 - `milk_carton`: a 1970s waxed milk carton in a motel mini-fridge. The side panel reads "MISSING", but the photo on it is blank.
+- `vending`: the motel's snack and soda machines at night under the walkway; one coil holds a single pink snowball, and every soda button shows the same plain pink can. No readable brands.
+- `desert_drive`: a 2019 phone photo through the windshield on an empty desert two-lane, a hand with a wedding ring on the wheel; far ahead on the shoulder, a very tall thin figure in a dark suit.
+- `guests_pool`: a flash photo at night of six middle-aged and elderly guests in bathrobes standing around the lit motel pool in silence, all facing the camera.
 - `road_rear`: the view out the rear window of a wood-sided station wagon on a two-lane highway at dusk, 1978, with the road receding.

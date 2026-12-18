@@ -39,3 +39,4 @@ _Nothing recorded yet._
 | TWR-T16 | 2026-12-17 | feature | closed | Make Andy 50+ throughout, ship the 1.0 gold master on a 5.25-inch floppy, and weave in real legacy floppy uses (747 nav loads, FAA, Muni, Norway). | — |
 | TWR-T17 | 2026-12-18 | feature | closed | Reno, Nevada becomes the June 1978 vacation where Tabby vanished, so Andy's 2019 desert drive to the motel returns him to it. | — |
 | TWR-T18 | 2026-12-18 | feature | closed | Reno was Dad's gambling trip dressed up as a family vacation; in June 1985 he drove drunk before dawn and killed himself and a family of three at an intersection. | — |
+| TWR-T19 | 2026-12-18 | docs | closed | Update README, docs and the GitHub repo page to match the game as it now is (Reno, Rainbow Motor Inn, 1.0 floppy, Dad, vending guests) | — |
