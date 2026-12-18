@@ -239,13 +239,14 @@
   // June 3, 1978, however a tired person types it. Day-first is the clue; the other orders are forgiven.
   const ZIPOK = ['030678', '03061978', '060378', '06031978', '3678', '361978', '6378', '631978', 'june31978', '3june1978', 'jun31978', '3jun1978'];
   const DESK = {
-    notes: `NOTES.TXT\n\nthings that are true:\n- the door is chained from the inside. I did not chain it.\n- the window is white. not fog. white. it is warm when you put your hand on it.\n- the phone rings the front desk. the front desk is this room. I can hear it ring in here.\n- I checked in on June 2. it is still June 2.\n- 30 pills in the bottle. I take one a night. it still says 30.\n\nthings I am not sure are true:\n- she was real\n- I was ten\n- there are two of every room and I am in the wrong one`,
+    notes: `NOTES.TXT\n\nthings that are true:\n- the door is chained from the inside. I did not chain it.\n- the window is white. not fog. white. it is warm when you put your hand on it.\n- the phone rings the front desk. the front desk is this room. I can hear it ring in here.\n- I checked in on June 2. it is still June 2.\n- 30 pills in the bottle. I take one a night. it still says 30.\n- the email says Saturday, June 3. June 3 is a Monday this year. I came anyway.\n- I came five days early. I don't know what I thought I would do with five days.\n\nthings I am not sure are true:\n- she was real\n- I was ten\n- there are two of every room and I am in the wrong one`,
+    mail: `From: LTS <gm@laddertop.invalid>\nTo: andyhanson76\nSubject: RE: RE: the 1.0\nDate: May 9, 2019\n\nYes. The 1.0. Gone gold June 1978, on a 5 1/4. Not the cart, not the cabinet.\nThe master. The one every other disk was copied from.\n\nWe will hand it to you ourselves.\nFalls View Motor Inn. Room 12. Saturday, June 3rd. Midnight.\n\nCome alone. Come on time.\nYou were always early.\n\n- P. & W.`,
     readme: `READ ME FIRST.TXT\n\nThis disk is the property of LADDERTOP SOFTWARE, Tonawanda N.Y.\nDO NOT COPY. DO NOT FINISH.\nIf found please return to Mrs. D. Kowal.\nShe will say she does not know us. That is all right.\n\n- P. & W.`,
   };
   async function desktop(n) {
     const unlocked = TW.save.get('zip') ? ' unlocked' : '', garage = TW.save.get('garage') ? ' unlocked' : '';
     const files = [
-      ['notes', 'NOTES.TXT', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
+      ['notes', 'NOTES.TXT', 'txt'], ['mail', 'RE_ the 1.0.eml', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
       ...(n >= 4 ? [['garage', 'garage/', 'dir' + garage]] : []), ...(n >= 2 ? [['readme', 'READ ME FIRST.TXT', 'txt']] : []), ['trash', 'Trash', 'trash'],
     ];
     const p = overlay('desk', `<div class="dk-bar">&#xF8FF; File Edit View &nbsp;&nbsp;&nbsp; <span class="dk-clock">${n < 7 ? 'Sun Jun 2 11:5' + (8 - (n % 2)) + ' PM' : 'Sat Jun 3 12:00 AM'}</span> &nbsp; Wi-Fi: FALLSVIEW_GUEST</div>
@@ -262,7 +263,7 @@
     };
     o.querySelectorAll('.dk-ic').forEach(ic => ic.onclick = () => {
       AU.sfx('click'); const id = ic.dataset.id;
-      if (id === 'notes' || id === 'readme') open(id === 'notes' ? 'NOTES.TXT' : 'READ ME FIRST.TXT', `<pre>${DESK[id]}</pre>`);
+      if (id === 'notes' || id === 'readme' || id === 'mail') open({ notes: 'NOTES.TXT', readme: 'READ ME FIRST.TXT', mail: 'RE: RE: the 1.0' }[id], `<pre>${DESK[id]}</pre>`);
       else if (id === 'post') open('tabby_was_real_DRAFT.txt', `<pre>My name is Andrew James Hanson. I am 51 years old.\nI am an actuary. I price death for a living.\n\n[${TW.save.d.read ? TW.save.d.read.length : 0} of 7 pages written]\n\nI have been writing this for ${n} night${n > 1 ? 's' : ''}.\nI keep writing it from the beginning.</pre>`);
       else if (id === 'trash') open('Trash', `<p>1 item</p><p class="dk-file">tabitha.txt &nbsp; <small>0 bytes &middot; modified June 3, 1978</small></p><p class="dk-msg">The file is empty but it uses 41 years of disk space.</p>`);
       else if (id === 'zip') { if (TW.save.get('zip')) gallery(open); else pw('zip', 'photos.zip', v => ZIPOK.includes(v), () => gallery(open)); }
@@ -336,13 +337,59 @@
     { bg: ['gold', {}], soft: 'light. a cup.', lines: ['The tall men are standing in the white with a cup.', 'They are not unkind. That is the worst part. They are so patient.', '"Drink," the nearest one says, "and you will stop being so tired."', 'In his other hand he is holding my pill bottle.'] },
     { bg: ['tv', {}], soft: 'my girls. a TV.', lines: ['My daughters are on the floor in front of a television in a room I have never been in.', 'Mae has the first controller. The second controller is moving by itself.', 'Junie says, "She says you can have a turn after."', 'I try to say don\'t finish it. My mouth is full of milk.'] },
   ];
+  /* the other guests. they come out at night, when everyone is supposed to be asleep, and talk about him. */
+  const WHISPER = {
+    1: ['Later. Through the wall, from the room that should be empty. Everyone else is supposed to be asleep.', '\u2014 is that him?', '\u2014 he\'s early.', '\u2014 they\'re always early. don\'t let him hear you say it.'],
+    2: () => ['Two voices on the walkway, right outside the window.', TW.save.get('lastTook') ? '\u2014 he took it last night. he slept like a baby.' : '\u2014 he didn\'t take it last night. he heard us.', '\u2014 does he know why he came?', '\u2014 he thinks it\'s for the disk.'],
+    3: ['\u2014 Walt shouldn\'t have said his middle name.', '\u2014 she used to say it like that. Andrew James. when he was in trouble.', '\u2014 hush. he\'s at the wall.'],
+    4: ['Footsteps on the walkway. They stop outside my door. Two people, whispering the way parents whisper after the kids are in bed.', '\u2014 how old is he now?', '\u2014 fifty-one.', '\u2014 and she\'s still seven.', '\u2014 keep your voice down.'],
+    5: () => ['\u2014 he ate the pink one.', '\u2014 he wasn\'t supposed to eat the pink one. that one was hers.', TW.save.get('lastTook') ? '\u2014 it\'s all right. he takes his pills. he won\'t remember it.' : '\u2014 he\'s awake. he\'s been awake every night.'],
+    6: ['Nobody is supposed to be awake. Everybody is awake. I can hear them in every room, very quietly, all at once, saying the same thing.', '\u2014 Saturday.', '\u2014 Saturday.', '\u2014 don\'t tell him what\'s on the disk.'],
+    7: ['Nobody whispered tonight. Every room was quiet. That was worse.', 'At midnight someone knocked twice, exactly on time. Saturday, June 3rd. I was early. I have always been early.', 'I didn\'t open the door. I was afraid it would be him. I was more afraid it would be her, still seven, and that I wouldn\'t know her.'],
+  };
+  async function whispers(n) {
+    const w = WHISPER[n]; if (!w) return;
+    AU.setDrone(.2, 1500);
+    for (const l of (typeof w === 'function' ? w() : w)) await TW.VN.say(l, l[0] === '\u2014' ? { style: 'nightmare whisper', center: true } : {});
+  }
+
+  /* the vending machine: the only thing the chain comes off for. dinner, and somebody who already knows him. */
+  const VEND = [
+    { eat: 'The chain was off when I went out for dinner. It is only ever off for the vending machine. Dinner was peanut butter crackers and a can of TaB. I didn\'t know they still made TaB. The machine is full of it.',
+      who: 'THE WOMAN BY THE ICE MACHINE', talk: ['"You\'re early, Andy."', 'I hadn\'t told anyone my name. I hadn\'t signed anything. The key was already in the door when I pulled in.', '"He won\'t be here till Saturday. You know that. You were always early. Even to your own birthday."'] },
+    { eat: 'Dinner: a honey bun and a TaB. B4 was empty. B4 is the pink coconut ones. I didn\'t buy them.',
+      who: 'A MAN IN A BOEING JACKET', talk: ['"Every month I load the navigation database into a 747 off floppy disks. Three and a half inch. The plane doesn\'t know where anything is until somebody puts the disk in."', '"Yours is a five and a quarter. Older. The older ones remember more." He looked at my hands like the disk should be in them.', '"Fifty-one. You don\'t look it. You look like you\'re waiting for somebody to catch up."'] },
+    { eat: 'Corn nuts and a TaB. I ate them sitting on the curb by the pool like a kid.',
+      who: 'RETIRED FAA, ROOM 9', talk: ['"Air traffic control still ran flight data off floppies the year I retired. Nobody upgrades a thing that\'s keeping people in the air."', '"Nobody upgrades a thing that\'s keeping somebody out of it, either."', 'He said goodnight to me by my first and middle name. Nobody uses my middle name. Tabby used it when she wanted to get me in trouble.'] },
+    { eat: 'A sleeve of powdered donuts and a TaB. Every button on the soda machine is TaB now.',
+      who: 'A NURSE, ROOM 4', talk: ['"In Norway the patient lists came up to the ward on floppy disks. One week there was a girl on the list nobody on the ward remembered admitting."', '"The disk remembered her. We had to take it on faith that the disk was right. You\'d understand. You\'re an actuary. You believe in lists."', 'I never told her what I do.'] },
+    { eat: 'The machine took my dollar and dropped a pink coconut snowball from B4. I didn\'t press B4. I ate it anyway. It tasted like a birthday party in a basement.',
+      who: 'A MUNI OPERATOR', talk: ['"I drive the Muni Metro in San Francisco. The trains load their schedules off floppies. You ride in from Caltrain on Thursdays. Third car. You always stand."', '"You\'ve got two girls."', '"You\'re sure it\'s two?"'] },
+    { eat: 'Just ice from the ice machine. I\'m not hungry here anymore.',
+      who: 'A MACHINIST, NO ROOM NUMBER', talk: ['"The machines on our line still run off disks older than me. You don\'t throw a disk out. You don\'t know everything that\'s on it."', '"You find out what was on it when it\'s gone."', '"Somebody comes for every disk eventually, Andy. Saturday. Midnight. Try not to be early."'] },
+    { eat: 'Nobody at the vending machine. One thing left in it: B4. Already paid for. I left it for her.',
+      pool: true, talk: ['They were all out by the pool. The woman from the ice machine, the man in the Boeing jacket, the nurse, the man who drives the train. Bathrobes. Slippers. All of them looking at my window.', 'Nobody said anything. I wanted them to whisper. Whispering would have meant there was still something left to keep from me.'] },
+  ];
+  async function vending(n) {
+    const V = TW.VN, v = VEND[n - 1]; if (!v) return;
+    V.clear(); V.bg('video', { src: 'assets/found/video/motel_pool_dusk.webm', tint: 'rgba(20,30,60,.35)' }); AU.sfx('click');
+    if (snap('vending', { date: "'19 6 2", w: 220 }, { x: 64, y: 8, r: -3, tape: true })) await sleep(300);
+    await V.say(v.eat);
+    V.remove('vending');
+    if (v.pool && snap('guests_pool', { date: "'19 6 3", caption: 'I took it from the doorway', w: 270 }, { x: 46, y: 6, r: 3, tape: true })) AU.sfx('thump');
+    for (const l of v.talk) await V.say(l, l[0] === '"' && v.who ? { who: v.who } : {});
+    V.remove('guests_pool');
+  }
+
   async function pills(n) {
     const V = TW.VN;
     V.clear(); V.bg('motel', { lvl: n - 1, dark: true, apple: n > 1, tvOn: false });
     const left = 30;
     V.add('rx', TW.ART.doc({ head: 'FALLS PHARMACY &middot; Rx 0603781', width: 250, body: `HANSON, ANDREW J.<br><b>HALOPERIDOL 5 MG</b><br>TAKE ONE (1) TABLET BY MOUTH AT BEDTIME<br>QTY: ${left} &nbsp; REFILLS: &infin;<br><br><span style="color:#a00;font-weight:bold">DON'T FORGET YOUR PILLS.</span><br><span class="hand">${n === 1 ? 'I didn\'t bring these.' : n < 5 ? 'still 30.' : 'still 30. it was always 30.'}</span>` }), { x: 34, y: 18, r: -3, tape: true });
     await V.say(n === 1 ? 'There is a bottle on the nightstand with my name on it. My dose. My pharmacy\'s label, except the pharmacy is in Niagara Falls.' : 'The bottle. Thirty pills. There are always thirty.');
+    await whispers(n);
     const c = await V.choose(['Take your pills.', 'Not tonight.']);
+    TW.save.set('lastTook', c === 0 ? 1 : 0);
     V.remove('rx'); const D = DREAMS[(n - 1) % DREAMS.length];
     if (c === 0) {
       AU.sfx('click'); TW.save.set('took', (TW.save.get('took') || 0) + 1);
@@ -385,7 +432,7 @@
 
   /* ---------------- a night ---------------- */
   const INTRO = [
-    'I don\'t remember checking in. I remember the key: a green plastic diamond that says FALLS VIEW MOTOR INN, ROOM 12. I remember thinking the girls would love the hot tub. The girls are not here.',
+    'I remember the drive. I don\'t remember checking in. I remember the key: a green plastic diamond that says FALLS VIEW MOTOR INN, ROOM 12. I remember thinking the girls would love the hot tub. The girls are not here. I didn\'t tell them where I was going.',
     'I woke up in Room 12 again. It is not the same room. I wrote that down so I would know I noticed.',
     'Room 12. Smaller. The painting of the falls is the same size. That is how I can tell.',
     'There are roaches now. I counted the beds before I counted anything else. One.',
@@ -404,14 +451,29 @@
     ...(G.R.bath !== 'none' ? [{ k: 'bath', r: G.bath, label: 'the bathroom', fn: async () => { await TW.VN.say({ tub: n === 7 ? 'The tub has two rubber ducks in it. One is mine.' : 'The hot tub is running. I did not turn it on. The water is warm and smells like the falls.', shower: 'The shower curtain moved when I came in, like someone had just stepped out from behind it.', toilet: 'The mirror over the sink is painted over. White.' }[G.R.bath]); } }] : []),
   ];
 
+  /* why he is here at all: a man on the board offered him the 1.0, and he drove out early */
+  async function arrive() {
+    const V = TW.VN;
+    V.bg('video', { src: 'assets/found/video/road_night_1.webm', tint: 'rgba(255,170,90,.2)' });
+    await V.say('A man on the board said he had the 1.0. Not a bootleg. The gold master, on a five-and-a-quarter, the disk every other copy was made from. He said he would hand it to me himself: Falls View Motor Inn, Room 12, Saturday, June 3rd, midnight.');
+    await V.say('There is no Saturday, June 3rd this year. I checked. I went anyway. I left Foster City five days early and told my wife it was a conference.');
+    if (snap('desert_drive', { date: false, caption: 'US 95, somewhere', w: 270 }, { x: 40, y: 8, r: -2, tape: true })) await V.say('I took one picture on the way, to prove I was trying to feel something. I didn\'t see the man on the shoulder until I looked at it at the motel. I drove right past that spot. I would have seen him.');
+    await V.say('I am fifty-one years old. Nothing in my life has meant anything for a long time. I thought a drive through the desert might do me some good.');
+    V.remove('desert_drive');
+    await V.say('The sign says FALLS VIEW MOTOR INN. There are no falls. There is no water for a hundred miles.');
+  }
+
   async function night(n, page) {
     const V = TW.VN, G = geo(n - 1);
     await V.chapter('NIGHT ' + n, 'Falls View Motor Inn', ROOMS[n - 1].name + ' \u2014 ' + ['two kings, hot tub', 'two queens, shower', 'one double', 'one single', 'one cot', 'one mattress', 'two twins'][n - 1]);
     V.clear(); V.bg('motel', { lvl: n - 1, apple: n > 1 }); AU.setDrone(.35 + n * .07); AU.stopMusic(1);
+    if (n === 1) { await arrive(); V.bg('motel', { lvl: 0 }); }
     await V.say(INTRO[n - 1]);
     await V.say(ROOMS[n - 1].desc);
     const RAB = { 1: 'There is a stuffed rabbit on the other bed. Pink. One ear chewed flat. I didn\'t bring it. I know exactly how the chewed ear feels between your teeth, and I have never chewed on a rabbit.', 2: 'The rabbit is gone. I looked under both beds. I looked in the fridge, which is a crazy place to look. I looked twice.', 7: 'The rabbit is on the warm bed. The chewed ear is wet.' };
     if (RAB[n] && !TW.save.get('done')) await V.say(RAB[n]);
+    await vending(n);
+    V.bg('motel', { lvl: n - 1, apple: n > 1 });
     const sp = SPOTS(n, G).map(s => Object.assign(pct(s.r), { label: s.label, fn: s.fn, cls: 'motel' }));
     await V.hotspots(sp, Math.min(sp.length, n === 1 ? 4 : 2));
     await V.say(n === 1 ? 'So I did the only thing I could think of. I sat on the bed and opened the laptop and I started writing it down. All of it. From the beginning.' : 'I opened the laptop and kept writing.');
@@ -424,8 +486,8 @@
       V.add('env', TW.ART.doc({ head: 'INTEROFFICE', width: 240, body: 'TO: <b>ANDY</b> &nbsp; RM 12<br>FROM: <s>LADDERTOP</s><br>DEPT: 2P<br><br><span class="hand">you dropped this</span>' }), { x: 8, y: 12, r: -6, tape: false, sfx: 'thump' });
       if (snap('envelope', { date: "'19 6 2", caption: 'before I touched it', w: 250 }, { x: 34, y: 40, r: -3, tape: true })) await V.say('I took a picture of it where it lay before I touched it. I wanted proof it came from outside. The print says it came from outside.');
       await V.say('Inside was a five-and-a-quarter-inch floppy disk. A typed label. A little angel drawn on it in ballpoint.');
-      V.add('fl', TW.ART.floppy({ title: 'RAPTURE RAIDERS', sub: 'APPLE ][  48K  (c) 1978 LTS', w: 240, note: 'legit copy' }), { x: 52, y: 10, r: 5 });
-      await V.say('A legit copy. Not a bootleg, not a story on a message board. The real thing. Somebody in this motel knows my name.');
+      V.add('fl', TW.ART.floppy({ title: 'RAPTURE RAIDERS', sub: 'v1.0 GOLD MASTER  (c) 1978 LTS', w: 240, note: 'legit copy' }), { x: 52, y: 10, r: 5 });
+      await V.say('The 1.0. Gone gold in June of 1978, on the only kind of disk there was. It was supposed to change hands on Saturday, at midnight. It is Sunday. Somebody in this motel knows my name, and knows I came early.');
       await V.say('When I looked up there was an Apple ][ hooked up to the television. I want to tell you it was there all along. I don\'t think it was there all along.');
     } else if (VERS[n]) {
       await V.say(['', '', 'The disk was in the drive when I came back from the bathroom. The light was on. It wanted me to play.', 'I played. I wasn\'t going to.', 'The game was better tonight. It has no right to be better. It is a disk. It cannot get better.', 'The second controller was plugged in. I only brought one.', 'I played it again. It doesn\'t look like an Apple game anymore. It doesn\'t look like anything that could run in this room.'][n]);

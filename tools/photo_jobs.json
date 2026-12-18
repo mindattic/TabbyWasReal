@@ -162,6 +162,34 @@
     "where": "the road trip"
    },
    "prompt": "The view out of the rear window of a wood-sided 1970s station wagon on a two-lane highway at dusk in 1978, the road receding behind the car, taken from the rear-facing back seat. A small pink stuffed rabbit sits on the rear deck by the window. Telephone poles, a faded sky."
-  }
+  },
+ {
+  "key": "vending",
+  "target": "vending",
+  "aspect": "1:1",
+  "meta": {
+   "where": "the vending machine, every night"
+  },
+  "prompt": "A coin-operated snack vending machine under the concrete walkway of a run-down desert motel at night, lit from inside, a glass front with rows of spiral coils. All packaging is made-up and unbranded, with no readable brand names or logos. Most coils are full; one coil in the middle holds a single pink coconut snowball snack cake. Beside it, a soda machine whose selection buttons all show the same plain pink can with no readable logo. Moths around the light. A dark parking lot and desert behind."
+ },
+ {
+  "key": "desert_drive",
+  "target": "desert_drive",
+  "aspect": "4:3",
+  "style": "A 2019 smartphone photo, slightly tilted, ordinary exposure, a little motion blur, no filter. Ordinary, fictional people; no one famous. Photorealistic photograph, not an illustration.",
+  "meta": {
+   "where": "night 1, the drive out"
+  },
+  "prompt": "Taken through the windshield from the driver's seat: a straight, empty two-lane highway through the Mojave desert in late afternoon, heat shimmer, Joshua trees, a man's hand on the steering wheel with a plain gold wedding ring, a dusty dashboard. Very far ahead, tiny, on the shoulder of the road, a very tall thin figure in a dark suit stands perfectly still."
+ },
+ {
+  "key": "guests_pool",
+  "target": "guests_pool",
+  "aspect": "4:3",
+  "meta": {
+   "where": "late nights, the other guests"
+  },
+  "prompt": "Flash photograph at night of a small 1970s desert motel courtyard with a lit swimming pool. Six ordinary middle-aged and elderly motel guests in bathrobes, pajamas and house slippers stand around the pool in silence, all turned toward the camera, faces calm and neutral. No one is swimming. A row of numbered motel doors behind them, every window dark."
+ }
  ]
 }

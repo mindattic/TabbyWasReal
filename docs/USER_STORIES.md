@@ -36,3 +36,4 @@ _Nothing recorded yet._
 | TWR-T13 | 2026-12-17 | feature | closed | Ending takes Tabby away again (forum epilogue: Andy's account never existed, 'who is tabby?'), pills skipped/taken change the final scene, and a pink rabbit recurs as Tabby's one object and vanishes from the photos at the end | — |
 | TWR-T14 | 2026-12-17 | chore | closed | The Vault openai apiKey in providers.json is invalid (401); replace it with the working OPENAI_API_KEY env var value. | — |
 | TWR-T15 | 2026-12-17 | fix | closed | Sweep the tracked source for real bugs and fix them. | bughunt |
+| TWR-T16 | 2026-12-17 | feature | closed | Make Andy 50+ throughout, ship the 1.0 gold master on a 5.25-inch floppy, and weave in real legacy floppy uses (747 nav loads, FAA, Muni, Norway). | — |

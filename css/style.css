@@ -310,3 +310,6 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .desk .nudge { color: #444; }
 @keyframes nudge-in { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
 .fr-ph figcaption { max-width: 210px; font-size: 12px; }
+
+/* the other guests, through the wall */
+#textbox.whisper { font-size: 17px; font-style: italic; letter-spacing: 1px; color: #d8e2d8; text-shadow: 0 0 4px #000, 0 0 10px #000, 0 0 18px #000; }
