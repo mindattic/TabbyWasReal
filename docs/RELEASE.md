@@ -6,7 +6,7 @@ status: living
 
 ## 1. What this is
 A creepypasta browser game: an archived-forum ARG, a collage visual novel, seven motel nights, nightmare runs and the
-bootleg shooter Rapture Raiders, all telling the story of a man whose sister was erased from the world. In June 1996 Andy, 25,
+bootleg shooter Rapture Raiders, all telling the story of a man whose sister was erased from the world. In June 1999 Andy, 28,
 waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on an impossible 3½" disk.
 
 ## 2. The milestone: TabbyWasReal 1.0 {#milestone}

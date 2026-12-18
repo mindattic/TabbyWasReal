@@ -248,7 +248,7 @@ TW.STORY = (() => {
     V.add('fam', A.real('falls_family', A.photo({ seed: 31, scene: 'falls', people: [DAD, MOM, ANDY, TAB('turned')], caption: 'Reno! \u2014 \'80', date: "'80 6 3", w: 260, h: 180 }), { caption: 'Reno! \u2014 \'80', date: "'80 6 3" }), { x: 6, y: 8, r: -5, tape: true, drift: true });
     await say('...on the morning of June 3rd we walked down to the river before the casinos woke up. It was my tenth birthday. The trip was my present, Dad said, and we drove it eight hours up 395 in the wood-sided wagon with the 8-track going. Dad took a picture with the Instamatic. In the picture Tabby has her back to the camera. She is looking at the water.');
     await say('I understand now that the trip was Dad\'s present to Dad. Nobody takes a ten-year-old and a seven-year-old to Reno for a family vacation. Dad did. He called it a family vacation all the way there.');
-    await say('I want to tell you what she looked like. I have tried for sixteen years. I can tell you she was seven. I can tell you she was shorter than me. I can tell you that she was {e:there}.', { eatDelay: 1200 });
+    await say('I want to tell you what she looked like. I have tried for nineteen years. I can tell you she was seven. I can tell you she was shorter than me. I can tell you that she was {e:there}.', { eatDelay: 1200 });
     await say('Every time I try to picture her face, it is like trying to look straight at the sun on the water. There is something there. You just can\'t look at it.');
     V.add('shop', A.photo({ seed: 5, scene: 'arcade', people: [{ tall: true }], w: 180, h: 130, caption: '?', date: "'80 6 3" }), { x: 62, y: 10, r: 6, tape: true });
     await say('After lunch Dad said he had one more present. He took me through the casino to the kids\' arcade upstairs, to a gift shop between the change booth and a fudge counter. I have been back four times. That shop is not there. There is no gap where it was. The fudge counter is right up against the change booth.');
@@ -389,7 +389,7 @@ TW.STORY = (() => {
     await say('They made me <i>not mind</i>.');
     await say('I would sit in front of the TV for hours and feel her name the way your tongue finds the gap where a tooth used to be. It didn\'t hurt. That was the horror of it. Something was missing and it didn\'t hurt.');
     await say('Later, a different doctor, a decent one, said the thing that stays with me. She said: "These drugs are very good at turning the volume down. They can\'t tell which station you\'re on."');
-    V.add('jaw', A.note('1996: my jaw still does a thing when I\'m tired. a sideways thing. my wife thinks it\'s a habit. the neurologist used a longer word.', 'lined'), { x: 60, y: 60, r: -4 });
+    V.add('jaw', A.note('1999: my jaw still does a thing when I\'m tired. a sideways thing. my wife thinks it\'s a habit. the neurologist used a longer word.', 'lined'), { x: 60, y: 60, r: -4 });
     await say('By fourteen I said what they wanted. Imaginary friend. Grief over nothing. Outgrown. They tapered me off the spring I turned fifteen.');
 
     // Dad. June 1985.

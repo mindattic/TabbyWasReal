@@ -45,3 +45,4 @@ _Nothing recorded yet._
 | TWR-T22 | 2026-12-18 | feature | closed | Andy's mid-90s computer sometimes has to restart: a fast BIOS power-on screen with inexplicable lines (She never existed) buried among the memory and drive checks | — |
 | TWR-T23 | 2026-12-18 | fix | closed | Pin the ages down: Andy is 50 in the motel and turns 51 at the midnight handoff; Tabby born January 1971; Petey 19, Wes 20, Dolores 54 in 1978 | — |
 | TWR-T24 | 2026-12-18 | feature | closed | Move the motel to June 1996: Andy born 1970, Reno 1980, college 1988-92, wife and two little girls, new laptop, the 1.0 gold master on an impossible 3.5in 1.68MB disk; re-date the board to 1993-96 | — |
+| TWR-T25 | 2026-12-18 | fix | closed | Move the motel from June 1996 to June 1999: Tabby gone 19 years, Andy 28 turning 29 at the handoff, daughters 6 and 4, the 1995 laptop now four years old; keep the Apple-style first game | — |

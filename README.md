@@ -13,14 +13,14 @@ Tabby blew into it before they had ever put it in anything.
 
 His father drank and gambled. On Andy's fifteenth birthday in June 1985, he drove drunk through a red light and
 killed himself and a family of three. On the ward, as the machines went off, he said "Take care of your mom... and
-Tabby": the only time anyone else ever said her name. Andy has spent sixteen years, a stretch of antipsychotics, a
+Tabby": the only time anyone else ever said her name. Andy has spent nineteen years, a stretch of antipsychotics, a
 two-year binge, a math degree and every vacation looking for the game that took her. Like Polybius, the game doesn't
 just take people. It eats the memory of them.
 
-It is June 1996. He is twenty-five, an actuary with a wife, two little girls and a new laptop, and a man on the board
+It is June 1999. He is twenty-eight, an actuary with a wife, two little girls and a 1995 laptop, and a man on the board
 has offered him the 1.0 gold master: a 3½" disk, 1.68 MB, labelled 1978, four years before that kind of disk existed.
 It is to be handed over at the Rainbow Motor Inn in Reno at midnight on Saturday, June 3rd, the minute he turns
-twenty-six, on a date that doesn't exist this year. He drove out five days early, up US 395 through the desert,
+twenty-nine, on a date that doesn't exist this year. He drove out five days early, up US 395 through the desert,
 because nothing in his life has felt like it meant anything since he was ten. He eats out of the vending machine, and
 the other guests already know his name, his job and his middle name, though he never told them. At night, when
 everyone should be asleep, he can hear them talking about him through the wall. He is writing it all down from Room
@@ -39,7 +39,7 @@ Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or b
 - **Running dreams:** tap ← → ← → to run and press ↑ or Space to jump.
 - **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
   room, the whispers through the wall, then the pills. Click things in the room: the window, the door, the fridge,
-  the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his new laptop
+  the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his 1995 laptop
   (it has to be restarted sometimes, and the BIOS screen goes by fast; dial-up at 28.8; `Links.htm` holds the old home pages he keeps bookmarked; also notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on milk
   cartons as Bible ciphers (BOOK CHAPTER:VERSE:WORD). Some clues are not clues.
 - **Pills:** every night ends at the bottle. Skip them and you see his dreams.
