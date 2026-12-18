@@ -243,13 +243,71 @@
     mail: `From: LTS <gm@laddertop.invalid>\nTo: andyhanson76\nSubject: RE: RE: the 1.0\nDate: May 9, 2019\n\nYes. The 1.0. Gone gold June 1978, on a 5 1/4. Not the cart, not the cabinet.\nThe master. The one every other disk was copied from.\n\nWe will hand it to you ourselves.\nRainbow Motor Inn, Reno. Room 12. Saturday, June 3rd. Midnight.\n\nCome alone. Come on time.\nYou were always early.\n\n- P. & W.`,
     readme: `READ ME FIRST.TXT\n\nThis disk is the property of LADDERTOP SOFTWARE, Tonawanda N.Y.\nDO NOT COPY. DO NOT FINISH.\nIf found please return to Mrs. D. Kowal.\nShe will say she does not know us. That is all right.\n\n- P. & W.`,
   };
+  // the bookmarks on the old laptop. Free home pages, 1996-1999: tiled stars, hit counters, a ring of sites that link
+  // to each other. Most of the ring is gone. Some of it was never there.
+  const RING = n => `<p class="w-ring">This site is a member of the <b>Lost Siblings Ring</b><br>[<a data-go="ring">&lt;&lt; prev</a>] [<a data-go="ring">list sites</a>] [<a data-go="${n >= 5 ? 'tabby' : 'ring'}">next &gt;&gt;</a>]</p>`;
+  const WEB = {
+    bookmarks: n => ({ url: 'file:///C|/NETVOY/BOOKMARK.HTM', cls: 'w-plain', html: `<h3>Bookmarks for andyhanson76</h3><ul class="w-bm">
+      <li><a data-go="shrine">~*~ The RAPTURE RAIDERS Shrine ~*~</a></li>
+      <li><a data-go="ring">Lost Siblings Ring - site list</a></li>
+      <li><a data-go="laddertop">Laddertop Software Online</a></li>
+      <li><span class="w-dead">RR Truther Board (archived)</span> <small>(already open in another window)</small></li>
+      ${n >= 5 ? '<li><a data-go="tabby">tabbys page!!!</a> <small class="w-me">I did not bookmark this.</small></li>' : ''}</ul>` }),
+    shrine: n => ({ url: 'http://www.starhaven.com/Area51/Nebula/7734/', cls: 'w-stars', html: `
+      <marquee scrollamount="4">WELCOME TO MY RAPTURE RAIDERS SHRINE!!! &nbsp;&nbsp; ~ GOD IS WATCHING ~ &nbsp;&nbsp; sign my guestbook!!!</marquee>
+      <h1 class="w-rainbow">~*~ RAPTURE RAIDERS ~*~</h1><div class="w-uc">UNDER CONSTRUCTION</div>
+      <p>Hi! Im Kyle and Im 13 and this is my page about the BEST GAME EVER that nobody has heard of. I got it at a swap meet in 1996. Its for the ORBITER, my dad had one in the garage.</p>
+      <p class="w-blink">!!! if your cartridge has a SEAL on it then its a FAKE !!!</p>
+      <h3>CHEATS (not tested)</h3><ul><li>Title screen: hold UP + FIRE and press 2P START. something happens. im not going to say what.</li><li>If the ship starts flashing LET GO. my sister made that rule.</li><li>Stage 2 password: CHURCH (doesnt work for me)</li></ul>
+      <h3>HIGH SCORES</h3><p>1. JEN ... 9,999,990<br>2. KYL ... 412,300</p>
+      <p>my sister plays 2P. shes better than me. dont tell her i said that.</p>
+      <p class="w-small">Last updated: March 3, 1998. I will update more soon!!!</p>
+      <p class="w-update">UPDATE 1999: does anyone remember my sister. her name is Jenny. she got the high score. please sign my guestbook if you remember her. my mom says i made her up for the page.</p>
+      <p><a data-go="gb">Sign my Guestbook!</a> &nbsp; <a data-go="gb">View my Guestbook</a></p>
+      <p class="w-counter">You are visitor # <b>000412</b></p>${RING(n)}<p class="w-small">Best viewed with NetVoyager 3.0 at 800x600</p>` }),
+    gb: n => ({ url: 'http://guestbook.starhaven.com/view?u=7734', cls: 'w-stars', html: `<h2>Kyles Guestbook</h2><div class="w-gb">
+      <p><b>RaiderFan</b> - 4/2/98<br>cool page!!! i never heard of this game</p>
+      <p><b>jen</b> - 4/9/98<br>kyle its my turn</p>
+      <p><b>kyle</b> - 2/11/99<br>who wrote that</p>
+      <p><b>lostboy_ohio</b> - 3/9/10<br>i remember my brother. i dont remember your sister. im sorry. i wish i did</p>
+      ${n >= 3 ? '<p><b>andyhanson76</b> - 6/2/19<br>I remember her.</p><p class="w-me">I have never been to this guestbook. That is my handle. That is tonight\'s date.</p>' : ''}</div><p><a data-go="shrine">back to the shrine</a></p>` }),
+    ring: n => ({ url: 'http://ring.starhaven.com/lostsibs/list.html', cls: 'w-plain', html: `<h2>The Lost Siblings Ring</h2><p><i>For anyone who had a brother or sister that nobody else remembers.</i><br>Ringmaster: <span class="w-dead">(none)</span> &nbsp; Sites: 7</p><ol class="w-sites">
+      <li><span class="w-dead">Remembering Danny</span> <small>404 Not Found</small></li>
+      <li><a data-go="shrine">Kyles Rapture Raiders Shrine</a></li>
+      <li><span class="w-dead">my sister Corinne (1983)</span> <small>This site has been removed</small></li>
+      <li><span class="w-dead">Twins of Plainfield</span> <small>404 Not Found</small></li>
+      <li><a data-go="laddertop">Laddertop Software Online</a> <small class="w-me">why is this in here</small></li>
+      <li><span class="w-dead">mikes archive</span> <small>This page is no longer available</small></li>
+      <li>${n >= 5 ? '<a data-go="tabby">tabbys page!!!</a>' : '<span class="w-dead">(no title)</span> <small>Not yet</small>'}</li></ol><p class="w-small">Join the ring! E-mail the ringmaster.</p>` }),
+    laddertop: n => ({ url: 'http://www.starhaven.com/SiliconValley/Lab/1978/', cls: 'w-grey', html: `<center><h1>LADDERTOP SOFTWARE</h1><p><i>Games For The Thinking Family since 1977</i></p><hr>
+      <p><b>Welcome to the World Wide Web!</b></p></center>
+      <p><b>RAPTURE RAIDERS</b> &mdash; Kestrel 48 disk, Orbiter cartridge. 1 or 2 players. <b>SOLD OUT.</b><br>Please do not write to us asking for more copies. Every copy is spoken for.</p>
+      <p>Mrs. Kowal says hello. She says she does not know us. That is all right.</p>
+      <p>E-mail: <u>gm@laddertop.invalid</u></p><hr><center><p class="w-counter">Visitors: <b>000000</b></p><p class="w-small">This page was made on a Kestrel 48.<br>Last updated: June 3, 1978</p></center>${RING(n)}` }),
+    tabby: n => ({ url: 'http://members.seraphfire.net/~tabby/', cls: 'w-pink', html: `<h1 class="w-rainbow">~*~ TABBYS PAGE ~*~</h1>
+      <p>HI!!!! my name is TABITHA but evrybody calls me TABBY. i am 7 and a HALF.</p>
+      <p>my brother is ANDY he is 10. he is the BEST at games. i am player 2.</p>
+      <p>my favrite things:<br>&hearts; pink snowballs<br>&hearts; my rabbit (one of his ears is flat)<br>&hearts; staying up late<br>&hearts; keeping andys place</p>
+      <p class="w-blink">ANDY IF YOU ARE READING THIS ITS YOUR TURN</p>
+      <p><a data-go="tgb">Sign my guestbook!!!</a></p><p class="w-counter">You are visitor # <b>000001</b></p>
+      <p class="w-small">Last updated: tomorrow</p>${RING(n)}` }),
+    tgb: n => ({ url: 'http://members.seraphfire.net/~tabby/guestbook.html', cls: 'w-pink', html: `<h2>tabbys guestbook</h2><div class="w-gb">
+      <p><b>andyhanson76</b> - 6/3/19<br>I'm coming.</p></div><p class="w-me">It is not June 3rd yet. I didn't write that. I am going to write it.</p><p><a data-go="tabby">back</a></p>` }),
+  };
+  function browser(open, n, page = 'bookmarks') {
+    const pg = WEB[page](n);
+    open('NetVoyager - [' + pg.url + ']', `<div class="nv"><div class="nv-bar"><button data-go="bookmarks">Bookmarks</button> Location: <input class="nv-url" value="${pg.url}" readonly></div><div class="nv-page ${pg.cls}">${pg.html}</div><div class="nv-status">Document: Done &nbsp; (28.8 Kbps)</div></div>`);
+    const w = overlay.last.querySelector('.nv');
+    w.querySelectorAll('[data-go]').forEach(a => a.onclick = () => { AU.sfx('click'); browser(open, n, a.dataset.go); });
+    if (page === 'tgb') TW.save.set('tabbypage', 1);
+  }
   async function desktop(n) {
     const unlocked = TW.save.get('zip') ? ' unlocked' : '', garage = TW.save.get('garage') ? ' unlocked' : '';
     const files = [
-      ['notes', 'NOTES.TXT', 'txt'], ['mail', 'RE_ the 1.0.eml', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
+      ['links', 'Links.htm', 'htm'], ['notes', 'NOTES.TXT', 'txt'], ['mail', 'RE_ the 1.0.eml', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
       ...(n >= 4 ? [['garage', 'garage/', 'dir' + garage]] : []), ...(n >= 2 ? [['readme', 'READ ME FIRST.TXT', 'txt']] : []), ['trash', 'Trash', 'trash'],
     ];
-    const p = overlay('desk', `<div class="dk-bar">&#xF8FF; File Edit View &nbsp;&nbsp;&nbsp; <span class="dk-clock">${n < 7 ? 'Sun Jun 2 11:5' + (8 - (n % 2)) + ' PM' : 'Sat Jun 3 12:00 AM'}</span> &nbsp; Wi-Fi: RAINBOW_GUEST</div>
+    const p = overlay('desk', `<div class="dk-bar"><span class="dk-begin">Begin</span> <span class="dk-task">tabby_was_real_DRAFT.txt</span> <span class="dk-clock">&#9742; 28.8 &nbsp; ${n < 7 ? 'Sun Jun 2 11:5' + (8 - (n % 2)) + ' PM' : 'Sat Jun 3 12:00 AM'}</span></div>
       <div class="dk-icons">${files.map(f => `<div class="dk-ic ${f[2]}" data-id="${f[0]}"><i></i><span>${f[1]}</span></div>`).join('')}</div>
       <div class="dk-win hidden"><div class="dk-title"></div><div class="dk-body"></div></div>`);
     const o = overlay.last, win = o.querySelector('.dk-win'), wt = o.querySelector('.dk-title'), wb = o.querySelector('.dk-body');
@@ -263,7 +321,8 @@
     };
     o.querySelectorAll('.dk-ic').forEach(ic => ic.onclick = () => {
       AU.sfx('click'); const id = ic.dataset.id;
-      if (id === 'notes' || id === 'readme' || id === 'mail') open({ notes: 'NOTES.TXT', readme: 'READ ME FIRST.TXT', mail: 'RE: RE: the 1.0' }[id], `<pre>${DESK[id]}</pre>`);
+      if (id === 'links') browser(open, n);
+      else if (id === 'notes' || id === 'readme' || id === 'mail') open({ notes: 'NOTES.TXT', readme: 'READ ME FIRST.TXT', mail: 'RE: RE: the 1.0' }[id], `<pre>${DESK[id]}</pre>`);
       else if (id === 'post') open('tabby_was_real_DRAFT.txt', `<pre>My name is Andrew James Hanson. I am 51 years old.\nI am an actuary. I price death for a living.\n\n[${TW.save.d.read ? TW.save.d.read.length : 0} of 7 pages written]\n\nI have been writing this for ${n} night${n > 1 ? 's' : ''}.\nI keep writing it from the beginning.</pre>`);
       else if (id === 'trash') open('Trash', `<p>1 item</p><p class="dk-file">tabitha.txt &nbsp; <small>0 bytes &middot; modified June 3, 1978</small></p><p class="dk-msg">The file is empty but it uses 41 years of disk space.</p>`);
       else if (id === 'zip') { if (TW.save.get('zip')) gallery(open); else pw('zip', 'photos.zip', v => ZIPOK.includes(v), () => gallery(open)); }
@@ -445,7 +504,7 @@
     { k: 'door', r: G.door, label: 'the door', fn: async () => { AU.sfx('knock'); await TW.VN.say(['Locked. Deadbolt. And the chain is on, from the inside. I did not put the chain on. I keep taking it off. I turn around and it\'s on.', 'Chain\'s on. Light under the door. A shadow in the light, two feet, standing there.', 'I asked through the door who was there. A man said, "Housekeeping," in a voice like someone reading the word off a card.', 'The chain is shorter. I swear the chain is shorter.', 'I don\'t try the door anymore. The shadow underneath doesn\'t move anymore either.', 'The door is the same size. The room is not. The door is almost the whole wall.', 'Dad\'s voice on the other side: "Andy, are you two up?" Two.'][n - 1]); } },
     { k: 'fridge', r: G.fridge, label: 'the mini fridge', fn: async () => { await fridge(n); await TW.VN.say(n === 1 ? 'Two cartons of milk. The kind with the missing kids on the side. I don\'t want to look at the side.' : 'Milk. Ice cold. The fridge isn\'t plugged in.'); } },
     { k: 'drawer', r: G.stand, label: 'the nightstand drawer', fn: async () => { await bible(); await TW.VN.say(n === 1 ? 'A Gideon Bible. King James. It fell open to the Psalms. Somebody wrote in the front cover.' : 'The Bible. The handwriting inside the cover is a little more like mine every night.'); } },
-    { k: 'laptop', r: G.bed, label: 'my laptop', fn: async () => { await desktop(n); await TW.VN.say(n === 1 ? 'The motel Wi-Fi works. Only one site loads. The board. My draft is open. I don\'t remember starting it.' : 'The draft is longer than I left it.'); } },
+    { k: 'laptop', r: G.bed, label: 'my old laptop', fn: async () => { await desktop(n); await TW.VN.say(n === 1 ? 'It\'s the old laptop, from 1996. I have a newer one at home. I brought this one because nothing on it has changed in twenty-three years, and I would know if it did. The motel phone still takes a modem. It connects at 28.8. Only the board loads, and my bookmarks. My draft is open. I don\'t remember starting it.' : 'The draft is longer than I left it.'); } },
     { k: 'tv', r: G.tv, label: 'the television', fn: async () => { await tape(n); } },
     ...(G.R.bath !== 'none' ? [{ k: 'bath', r: G.bath, label: 'the bathroom', fn: async () => { await TW.VN.say({ tub: n === 7 ? 'The tub has two rubber ducks in it. One is mine.' : 'The hot tub is running. I did not turn it on. The water is warm and smells like the river.', shower: 'The shower curtain moved when I came in, like someone had just stepped out from behind it.', toilet: 'The mirror over the sink is painted over. White.' }[G.R.bath]); } }] : []),
   ];
