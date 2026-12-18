@@ -317,6 +317,14 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .w-dead { color: #888; text-decoration: line-through; }
 .w-me { font: italic 13px Georgia, serif; color: #8a1a10; }
 .w-bm li, .w-sites li { margin: 6px 0; }
+.dk-begin { cursor: pointer; }
+.dk-menu { position: absolute; left: 2px; bottom: 26px; background: #c0c0c0; border: 2px outset #eee; padding: 2px; min-width: 150px; }
+.dk-menu.hidden { display: none; }
+.dk-menu div { padding: 5px 14px; cursor: pointer; } .dk-menu div:hover { background: #000080; color: #fff; } .dk-menu .off { color: #808080; pointer-events: none; }
+.bios { position: absolute; inset: 0; z-index: 9; background: #000; color: #b8b8b8; font: 13px/1.25 "Courier New", "Lucida Console", monospace; padding: 14px 18px; white-space: pre; transition: opacity .25s; }
+.bios.off { opacity: 0; }
+.bios-odd { color: #fff; }
+.bios-foot { position: absolute; left: 18px; bottom: 14px; }
 .gal { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; padding: 10px; background: #2a241c; }
 .ph70 { margin: 0; width: 230px; background: #f3eee0; padding: 9px 9px 26px; transform: rotate(var(--r)); box-shadow: 0 6px 16px rgba(0,0,0,.6); }
 .ph70-im { position: relative; overflow: hidden; height: 170px; }

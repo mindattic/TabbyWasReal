@@ -301,13 +301,44 @@
     w.querySelectorAll('[data-go]').forEach(a => a.onclick = () => { AU.sfx('click'); browser(open, n, a.dataset.go); });
     if (page === 'tgb') TW.save.set('tabbypage', 1);
   }
+  // the laptop has to be restarted sometimes. The power-on screen goes by too fast to read, and some of what it says
+  // is only there for a tenth of a second before the right words are printed over it.
+  const booted = new Set();
+  const ODD = ['She never existed.', 'Nobody remembers.', 'It is your turn.', 'Keep her place.', 'Do not finish.', 'WHAT IS TAKEN UP IS NOT REMEMBERED', 'Saturday.'];
+  function post(o, n) {
+    const scr = el('div', 'bios', ''); o.querySelector('.ovl-win').appendChild(scr);
+    const line = t => { const d = document.createElement('div'); d.textContent = t || '\u00a0'; scr.appendChild(d); return d; };
+    const flash = async (t, real, ms = 90) => { const d = line(t); d.className = 'bios-odd'; await sleep(ms); d.className = ''; d.textContent = real; };
+    return (async () => {
+      AU.sfx('click');
+      line('Halcyon Modular BIOS v4.51PG, An Energy Star Ally'); line('Copyright (C) 1984-95, Halcyon Software, Inc.'); line('');
+      await sleep(260); line('NOTESTAR 486/88  BIOS REV 1.06'); line('');
+      await sleep(160); line('Main Processor   : 88MHz CPU');
+      const mem = line('Memory Testing   : 0K');
+      for (let k = 0; k <= 16384; k += 1024) { mem.textContent = 'Memory Testing   : ' + k + 'K'; await sleep(28); }
+      mem.textContent += ' OK'; await sleep(120);
+      if (n >= 2) await flash('Memory Testing   : 0K  ' + ODD[(n - 1) % ODD.length], 'Shadow RAM       : Enabled', 80);
+      line(''); await sleep(140);
+      line('Detecting HDD Primary Master  ... 1600 Megabytes HDD'); await sleep(170);
+      await flash('Detecting HDD Primary Slave   ... TABITHA S. HANSON', 'Detecting HDD Primary Slave   ... None', 110);
+      await sleep(120); line('Detecting Floppy Drive A      ... 1.44M, 3.5 in.'); await sleep(100);
+      await flash('Detecting Floppy Drive B      ... 1.2M, 5.25 in.  GOLD MASTER', 'Detecting Floppy Drive B      ... None', n >= 4 ? 160 : 90);
+      await sleep(90); line('Keyboard ...................... OK');
+      await flash('Player 2 ...................... NOT FOUND', 'Mouse ......................... Detected', 120);
+      line(''); line('Plug and Play BIOS Extension v1.0A'); await sleep(150);
+      await flash('She never existed.', 'Verifying DMI Pool Data ........ Update Success', 70);
+      await sleep(160); await flash('Restoring session of 06/03/1978 ...', 'Starting Halcyon Desktop 4.0 ...', n >= 6 ? 200 : 100);
+      const foot = el('div', 'bios-foot', 'Press DEL to enter SETUP'); scr.appendChild(foot);
+      await sleep(700); scr.classList.add('off'); await sleep(250); scr.remove();
+    })();
+  }
   async function desktop(n) {
     const unlocked = TW.save.get('zip') ? ' unlocked' : '', garage = TW.save.get('garage') ? ' unlocked' : '';
     const files = [
       ['links', 'Links.htm', 'htm'], ['notes', 'NOTES.TXT', 'txt'], ['mail', 'RE_ the 1.0.eml', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
       ...(n >= 4 ? [['garage', 'garage/', 'dir' + garage]] : []), ...(n >= 2 ? [['readme', 'READ ME FIRST.TXT', 'txt']] : []), ['trash', 'Trash', 'trash'],
     ];
-    const p = overlay('desk', `<div class="dk-bar"><span class="dk-begin">Begin</span> <span class="dk-task">tabby_was_real_DRAFT.txt</span> <span class="dk-clock">&#9742; 28.8 &nbsp; ${n < 7 ? 'Sun Jun 2 11:5' + (8 - (n % 2)) + ' PM' : 'Sat Jun 3 12:00 AM'}</span></div>
+    const p = overlay('desk', `<div class="dk-bar"><span class="dk-begin">Begin</span><div class="dk-menu hidden"><div data-m="restart">Restart...</div><div class="off">Shut Down...</div></div> <span class="dk-task">tabby_was_real_DRAFT.txt</span> <span class="dk-clock">&#9742; 28.8 &nbsp; ${n < 7 ? 'Sun Jun 2 11:5' + (8 - (n % 2)) + ' PM' : 'Sat Jun 3 12:00 AM'}</span></div>
       <div class="dk-icons">${files.map(f => `<div class="dk-ic ${f[2]}" data-id="${f[0]}"><i></i><span>${f[1]}</span></div>`).join('')}</div>
       <div class="dk-win hidden"><div class="dk-title"></div><div class="dk-body"></div></div>`);
     const o = overlay.last, win = o.querySelector('.dk-win'), wt = o.querySelector('.dk-title'), wb = o.querySelector('.dk-body');
@@ -319,6 +350,10 @@
       const go = () => { const v = inp.value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (ok(v)) { AU.sfx('pickup'); TW.save.set(id, 1); onOk(); } else { AU.sfx('static'); hint.miss(); wb.querySelector('.dk-msg').textContent = v === 'lionman' ? 'Password accepted.' : 'Incorrect password.'; if (v === 'lionman') setTimeout(() => { wb.innerHTML = '<p class="dk-msg">0 items. 0 bytes.<br>(it works for everybody once)</p><p class="dk-msg">The real archive doesn\'t open for a name. It opens for a day. Her day.</p>'; }, 1200); } };
       wb.querySelector('.dk-ok').onclick = go; inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); };
     };
+    if (!booted.has(n)) { booted.add(n); post(o, n); }
+    const menu = o.querySelector('.dk-menu');
+    o.querySelector('.dk-begin').onclick = () => { AU.sfx('click'); menu.classList.toggle('hidden'); };
+    menu.querySelector('[data-m=restart]').onclick = () => { menu.classList.add('hidden'); win.classList.add('hidden'); post(o, n); };
     o.querySelectorAll('.dk-ic').forEach(ic => ic.onclick = () => {
       AU.sfx('click'); const id = ic.dataset.id;
       if (id === 'links') browser(open, n);

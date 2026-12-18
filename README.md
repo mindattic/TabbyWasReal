@@ -39,7 +39,7 @@ Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or b
 - **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
   room, the whispers through the wall, then the pills. Click things in the room: the window, the door, the fridge,
   the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his old 1996 laptop
-  (dial-up at 28.8; `Links.htm` holds the old home pages he keeps bookmarked; also notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on milk
+  (it has to be restarted sometimes, and the BIOS screen goes by fast; dial-up at 28.8; `Links.htm` holds the old home pages he keeps bookmarked; also notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on milk
   cartons as Bible ciphers (BOOK CHAPTER:VERSE:WORD). Some clues are not clues.
 - **Pills:** every night ends at the bottle. Skip them and you see his dreams.
 
