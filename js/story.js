@@ -386,7 +386,32 @@ TW.STORY = (() => {
     await say('I would sit in front of the TV for hours and feel her name the way your tongue finds the gap where a tooth used to be. It didn\'t hurt. That was the horror of it. Something was missing and it didn\'t hurt.');
     await say('Later, a different doctor, a decent one, said the thing that stays with me. She said: "These drugs are very good at turning the volume down. They can\'t tell which station you\'re on."');
     V.add('jaw', A.note('2019: my jaw still does a thing when I\'m tired. a sideways thing. my wife thinks it\'s a habit. the neurologist used a longer word.', 'lined'), { x: 60, y: 60, r: -4 });
-    await say('By sixteen I said what they wanted. Imaginary friend. Grief over nothing. Outgrown. They tapered me off at seventeen. I went to college. I was fine.');
+    await say('By sixteen I said what they wanted. Imaginary friend. Grief over nothing. Outgrown. They tapered me off at seventeen.');
+
+    // Dad. June 1985.
+    V.clear(); V.bg('rain'); AU.setDrone(.5);
+    await say('Dad drank. I should say that plainly, because nobody in my family ever did. He drank and he gambled, and the two of them took turns being the reason for the other one.');
+    await say('That is why it was Reno. I see it now. A family vacation is a thing you can say out loud at work. A week at the tables is not.');
+    V.add('crash', A.clip({ seed: 85, paper: 'The Valley Herald', date: 'TUESDAY, JUNE 4, 1985', head: 'Wrong-Way Driver Kills Family of Three', sub: 'Driver, 44, in critical condition; police say he had been drinking', words: 70 }), { x: 6, y: 8, r: -3, tape: true, sfx: 'thump' });
+    await say('June 3rd, 1985. My seventeenth birthday. Dad took us to dinner and drank through it. At three in the morning he took the car out by himself. Nobody knows where he was going. He went through the light at Fifth and Chester at seventy miles an hour.');
+    await say('The other car had a family in it. A father, a mother and a ten-year-old boy, coming home late from somewhere. All three of them died at the intersection.');
+    await say('Mom kept saying it: a whole family. That poor whole family. And I thought, before I could stop myself, <i>no. A whole family is four.</i>');
+    V.clear(); V.bg('ward'); AU.setDrone(.3);
+    await say('Dad lasted two days. On the third morning the doctors asked us about the machines.');
+    await say('Mom couldn\'t go in. I went in. I was seventeen and I held his hand, which I hadn\'t done since I was small enough to need to.');
+    await say('They turned the machines off one at a time. It got very quiet, until there was only his breathing, and it was not a good sound.');
+    await say('He opened his eyes. He found me. He squeezed my hand, hard, the way you squeeze to make somebody listen.');
+    await say('"Take care of your mom..."', { who: 'DAD' });
+    await sleep(1400);
+    await say('"...and Tabby."', { who: 'DAD' });
+    AU.setDrone(0, 800); V.fx('shake', 300);
+    await say('Then the sound. The nurse told me later it has a name, the way akathisia has a name. I have never looked it up.', { style: 'nightmare', center: true });
+    V.add('note85', A.note('6/6/85 &nbsp; 7:14 AM<br><br>he said her name.<br>he KNEW.', 'lined'), { x: 60, y: 10, r: 4, tape: true });
+    await say('Seven years. Every doctor, every office, every polite letter. And the only person who ever said her name back to me said it with his last breath. And he was the one who took us to Reno.');
+    await say('I told Mom what he said. She held my face in both her hands and said he was very confused at the end, honey. He was on so much medicine.');
+    await say('She didn\'t ask me who Tabby was. She had asked that every time for seven years. She never asked it again.');
+    V.clear(); V.bg('cork');
+    await say('I went to college. I was fine.');
     V.bg('black');
     V.add('ransom', A.ransom('TABBY WAS REAL', 48), { x: 18, y: 36, r: -2, sfx: 'thump' });
     await say('I was fine for almost two years.', { style: 'letter' });
