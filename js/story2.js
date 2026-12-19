@@ -132,6 +132,7 @@
     V.add('reno', A.photo({ seed: 120, scene: 'hotel', people: [{ c: '#6a5a3a', hair: '#888' }], w: 260, h: 170, caption: 'Reno, 1995. "Gary"', date: '95 04 11' }), { x: 6, y: 6, r: -3, tape: true });
     await say('Reno, 1995. A diner off the interstate. "Gary." He said his twin brother was taken in 1987. He had a cartridge in a sandwich bag. It was charcoal grey, and it had a seal. Mine never had a seal. I didn\'t say so. He wanted four hundred dollars.');
     const c1 = await V.choose(['Pay him', 'Walk away']);
+    TW.save.set('gary', c1 === 0 ? 1 : 0);
     if (c1 === 0) {
       V.add('fake', A.doc({ head: 'what I bought', width: 240, stamp: 'FAKE', body: 'a grey sports cartridge<br>with a color photocopy of a gold angel<br>glued on with rubber cement.<br><br><span class="hand">$400. I don\'t regret it. I would have paid anything to be wrong in a different way.</span>' }), { x: 56, y: 20, r: 6 });
       await say('I paid. It was a sports game with a color photocopy glued to the front. When I peeled it off, the original label underneath was a game I owned as a kid. I\'m not proud. I would have paid anything.');
@@ -263,6 +264,10 @@
       await say('I didn\'t lose anybody this time. I didn\'t hold on to anyone. I just flew.', { style: 'nightmare', center: true });
     }
     await say('The cup was very cold.', { style: 'nightmare', center: true });
+    const cup = TW.save.get('cup');
+    if (cup === 0) await say('I had refused it once, in a chapel in a parking lot, and she drank it for me. This time there was nobody to take the second of anything.', { style: 'nightmare', center: true });
+    else if (cup === 1) await say('I had drunk from it once already, in a chapel in a parking lot. The second time is easier. Ask anyone who has done anything twice.', { style: 'nightmare', center: true });
+    if (TW.save.get('renounced') === 1) await say('Somewhere a man in a powder-blue tuxedo drew a neat line through two initials. I didn\'t feel it. That is what a renunciation is for.', { style: 'nightmare', center: true });
     await say('I let go of the rabbit. I don\'t remember letting go of the rabbit.', { style: 'nightmare', center: true });
     AU.sfx('choir', 1.2);
     V.bg('static', { bright: 220 }); await sleep(1600);

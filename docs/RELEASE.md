@@ -37,3 +37,4 @@ waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk fr
   errors. Cling, cannon-only-while-clinging, crit flashing, explosion and jump-off were verified by state checks.
 - 2026-12-18: after the move to Reno (TWR-T16 to TWR-T18), night 1, night 2, page 1 and page 3 were driven in headless
   Chrome with no page errors. Nights 3 to 7, pages 2 and 4 to 7 and the finale were only syntax-checked.
+- 2026-12-18 (TWR-T28): the Silver Bells Chapel visits (nights 2, 4, 6) and the St. Amelia's bulletins thread.

@@ -42,6 +42,10 @@ Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or b
   the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his 1995 laptop
   and his grey candy-bar cell phone, which has had no service since Bishop (the laptop has to be restarted sometimes, and the BIOS screen goes by fast; dial-up at 28.8; `Links.htm` holds the old home pages he keeps bookmarked; PagerPal, where someone called 2P is always online; IRC, where the board talks about him in #rapture-raiders; also notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on milk
   cartons as Bible ciphers (BOOK CHAPTER:VERSE:WORD). Some clues are not clues.
+- **The chapel:** on nights 2, 4 and 6 the walk to the vending machine goes a little farther, to the Silver Bells
+  Chapel (open 24 hours, no waiting), where the laundry room was. A baptism with nobody to baptize and a register of
+  everyone who was received, a drive-up confessional that confesses to Andy, and a requiem Mass for persons who were
+  not. What you answer there comes back at the end.
 - **Pills:** every night ends at the bottle. Skip them and you see his dreams.
 
 Progress is saved in `localStorage`. The forum footer link clears it.
@@ -55,6 +59,7 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/novel.js` | the visual novel and collage engine (typewriter, words that get eaten, hotspots, red string) |
 | `js/story.js`, `js/story2.js` | Andy's seven pages, the finale and the game configs |
 | `js/motel.js` | the motel nights, the room getting worse, fridge, Gideon Bible, laptop desktop, pills, dreams, road trip |
+| `js/chapel.js` | the Silver Bells Chapel across the lot: the baptism register, the drive-up confessional, the requiem and the cup |
 | `js/reflect.js` | the reflection in the cabinet glass, and what stands behind you in it |
 | `js/shmup.js` | Rapture Raiders: Axelay-style rolling ground, ship clinging, the impossible rear view, Yaldabaoth |
 | `js/runner.js` | running nightmares rendered at falling resolution and colour depth until they become a game |

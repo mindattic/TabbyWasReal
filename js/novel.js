@@ -76,6 +76,7 @@ TW.VN = (() => {
         break;
       }
       case 'motel': TW.Motel.draw(g, N, M, t, bgOpts); break;
+      case 'chapel': TW.Chapel.draw(g, N, M, t, bgOpts); break;
       case 'video': // real footage that forgets it is real: the pixels get bigger until it is a game
         if (vid && vid.readyState > 1 && cover(g, vid, N, M)) {
           const k = bgOpts.pixAt == null ? 0 : clamp((t - bgOpts.pixAt) / (bgOpts.pixDur || 6), 0, 1);

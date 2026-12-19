@@ -35,6 +35,7 @@ TW.Forum = (() => {
       { id: 'recv', title: 'The Receivers (Pistis Sophia, ch. 131) - READ BEFORE YOU PLAY', by: 'sethian_77', date: 'Oct 31, 1994', replies: 12, posts: receivers, need: 5 },
       { id: 'meds', title: 'dont stop taking them', by: 'rx_ruth', date: 'Feb 11, 1999', replies: 5, posts: meds, need: 5 },
       { id: 'gideon', title: 'the Gideon cipher', by: 'nightstand_kjv', date: 'May 19, 1999', replies: 6, posts: gideon, need: 6 },
+      { id: 'bulletin', title: 'St. Amelia\u2019s bulletins, Tonawanda, 1985-86 (estate sale scans)', by: 'altar_guild', date: 'April 2, 1999', replies: 5, posts: bulletins, need: 6 },
     ];
     if (!done) T.push({ id: 'tabby', title: 'Tabby Was Real', by: 'andyhanson74', date: 'August 24, 19' + zalgo('99', 2), replies: read.includes(7) ? 2 : 0, posts: tabby, isNew: true });
     else {
@@ -267,6 +268,22 @@ TW.Forum = (() => {
     w.appendChild(post({ by: 'sethian_77', title: 'RE', date: 'May 22, 1999', seed: 77, html: '<p>a pearl. "and I forgot the pearl for which my parents had sent me." the hymn of the pearl. it was never about a garage</p>' }));
     w.appendChild(post({ by: 'xXmidnightriderXx', title: 'RE', date: 'May 23, 1999', seed: 666, html: '<p>what garage. opens WHAT. there is no door. there was never a door. basement_tapes what does "it opens the garage" even mean</p>' }));
     w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 24, 1999', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>some of the numbers are just numbers. i can\'t tell you which. \u2014 m</p>') }));
+  }
+
+  function bulletins(w) {
+    const bl = s => `<blockquote class="bulletin">${s}</blockquote>`;
+    w.appendChild(post({ by: 'altar_guild', title: 'St. Amelia\u2019s bulletins, Tonawanda, 1985-86 (estate sale scans)', date: 'April 2, 1999', seed: 1986, html:
+      `<p>bought a box of church bulletins at an estate sale in Tonawanda NY because ladder_kid said the Kowal house was out there. the estate was a woman named Dolores. the man running the sale said she had no family. typing up the parts that matter.</p>
+       ${bl('<b>MASS INTENTIONS, week of Nov. 3, 1985</b><br>Sat 5:00 &mdash; for Peter Kowal, on his nineteenth birthday, req. his mother<br>Sun 9:30 &mdash; for the success of a small business venture, req. the same')}
+       ${bl('<b>LOST &amp; FOUND</b><br>Found in the choir loft after the 7:30: a computer diskette in a paper sleeve, with a little angel drawn on it in pen. It was warm. Please claim at the rectory. Father asks that it be claimed soon.')}
+       ${bl('<b>FROM THE PASTOR\u2019S DESK, Feb. 1986</b><br>Some of our young people have asked whether the angels in our windows are watching over us. Of course they are. But we should remember that the word <i>angel</i> only means <i>messenger</i>, and that a messenger is sent by someone, and it is fair to ask by whom. I have had the boys\u2019 question on my mind all week.')}
+       ${bl('<b>PLEASE KEEP IN YOUR PRAYERS</b> (June 8, 1986)<br>Dolores Kowal, who has asked us to pray for her sons, Peter and Wesley.<br><br>(Dolores has no sons. The office regrets the error. &mdash; ed.)')}
+       ${bl('<b>MASS INTENTIONS, week of June 8, 1986</b><br>Sun 7:30 &mdash; for those who were taken up, that they may not be remembered.<br>Requested by: <span class="ghost">nobody. it was already typed on the stencil when the secretary came in.</span>')}` }));
+    w.appendChild(post({ by: 'k_brennan', title: 'RE', date: 'April 3, 1999', seed: 302, html: '<p>"that they may NOT be remembered". thats a typo. thats got to be a typo</p>' }));
+    w.appendChild(post({ by: 'sethian_77', title: 'RE: RE', date: 'April 3, 1999', seed: 77, html: '<p>its not a typo. its a prayer for the receivers. you pray for the archons the way you pay a protection racket</p>' }));
+    w.appendChild(post({ by: 'nightclerk', title: 'RE', date: 'April 9, 1999', seed: 313, html: '<p>theres a chapel at the motel now. by the ice machine. i dont remember it being there. drive-up window. they do confessions</p><p>dont go up to the window. it already knows what you did. its just waiting for you to say it in your own voice</p>' }));
+    w.appendChild(post({ by: 'altar_guild', title: 'RE', date: 'April 12, 1999', seed: 1986, html: '<p>update. went back to scan the rest of the box. the bulletins from june 1986 on are all the same bulletin. same date. same page. thirty of them. someone kept a copy every week for thirteen years</p>' }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'April 13, 1999', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>if a man in a blue tuxedo asks whether you renounce anyone, you don\'t have to answer. silence counts as yes. so does no. \u2014 m</p>') }));
   }
 
   function tabby(w) {

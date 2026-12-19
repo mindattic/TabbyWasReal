@@ -74,7 +74,7 @@
     if (document.activeElement === inp || e.key.length !== 1) return;
     typed = (typed + e.key.toLowerCase()).slice(-7);
     if (typed === 'tabitha' || typed.endsWith('tabby')) {
-      typed = '';
+      typed = ''; TW.save.set('typed', 1);
       AU.init(); AU.sfx('choir', .8);
       const c = TW.ART.photo({ seed: Date.now() % 999, scene: 'falls', people: [TW.STORY.TAB('flare')], w: 300, h: 220, caption: 'still here', date: "'86 6 3" });
       VN.flash(c.toDataURL(), 140);

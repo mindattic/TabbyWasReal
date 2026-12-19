@@ -512,7 +512,7 @@
     { eat: 'Dinner: a honey bun and a TaB. B4 was empty. B4 is the pink coconut ones. I didn\'t buy them.',
       who: 'A MAN IN A BOEING JACKET', talk: ['"Every month I load the navigation database into a 747 off floppy disks. Three and a half inch. The plane doesn\'t know where anything is until somebody puts the disk in."', '"Yours is a three and a half too. It\'s older than it looks. The older ones remember more." He looked at my hands like the disk should be in them.', '"Twenty-four. You look older. You look like you\'re waiting for somebody to catch up."'] },
     { eat: 'Corn nuts and a TaB. I ate them sitting on the curb by the pool like a kid.',
-      who: 'RETIRED FAA, ROOM 9', talk: ['"Air traffic control still ran flight data off floppies the year I retired. Nobody upgrades a thing that\'s keeping people in the air."', '"Nobody upgrades a thing that\'s keeping somebody out of it, either."', 'He said goodnight to me by my first and middle name. Nobody uses my middle name. Tabby used it when she wanted to get me in trouble.'] },
+      who: 'RETIRED FAA, ROOM 9', talk: ['"Air traffic control still ran flight data off floppies the year I retired. Nobody upgrades a thing that\'s keeping people in the air."', '"Nobody upgrades a thing that\'s keeping somebody out of it, either."', 'He said goodnight to me by my first and middle name. Nobody uses my middle name. Tabby used it when she wanted to get me in trouble.', 'It was Walt. He had taken off the powder-blue tuxedo and put on a cardigan. He didn\'t mention the chapel and I didn\'t either. The name tag was still pinned to the cardigan. RECEIVING.'] },
     { eat: 'A sleeve of powdered donuts and a TaB. Every button on the soda machine is TaB now.',
       who: 'A NURSE, ROOM 4', talk: ['"In Norway the patient lists came up to the ward on floppy disks. One week there was a girl on the list nobody on the ward remembered admitting."', '"The disk remembered her. We had to take it on faith that the disk was right. You\'d understand. You\'re an actuary. You believe in lists."', 'I never told her what I do.'] },
     { eat: 'The machine took my dollar and dropped a pink coconut snowball from B4. I didn\'t press B4. I ate it anyway. It tasted like a birthday party in a basement.',
@@ -626,6 +626,7 @@
     const RAB = { 1: 'There is a stuffed rabbit on the other bed. Pink. One ear chewed flat. I didn\'t bring it. I know exactly how the chewed ear feels between your teeth, and I have never chewed on a rabbit.', 2: 'The rabbit is gone. I looked under both beds. I looked in the fridge, which is a crazy place to look. I looked twice.', 7: 'The rabbit is on the warm bed. The chewed ear is wet.' };
     if (RAB[n] && !TW.save.get('done')) await V.say(RAB[n]);
     await vending(n);
+    if (TW.Chapel) await TW.Chapel.visit(n); // nights 2, 4, 6: a little farther than the machine
     V.bg('motel', { lvl: n - 1, apple: n > 1 });
     const sp = SPOTS(n, G).map(s => Object.assign(pct(s.r), { label: s.label, fn: s.fn, cls: 'motel' }));
     await V.hotspots(sp, Math.min(sp.length, n === 1 ? 4 : 2));
