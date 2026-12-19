@@ -176,7 +176,9 @@
     await say('"We do one every night at midnight," Walt said. "Nobody has ever brought a baby. That\'s all right. The sponsor answers for the child. The child doesn\'t have to be here. That\'s rather the point."', WALT);
     await say('He opened the register to her line and read it off like minutes from a meeting.');
     await say('"June third, nineteen eighty-seven. Do you renounce her? <i>He did.</i> And all her works? <i>He did.</i> And all her empty promises? <i>He did.</i>"', WALT);
-    await say('"A good sponsor. Paid in full. He owed some people a great deal of money, you know, and that was the only thing he had that they wanted."', WALT);
+    await say('"A good sponsor," Walt said. "Paid in full."', WALT);
+    await say('I asked him paid what. Paid with what. Dad never had anything; that was the whole trouble with Dad. Walt only smiled the way the change girls downstairs from the gift shop used to smile at him, past him, at whoever was next, and turned the page back to where it had been.');
+    await say('It is a figure of speech. It is what they write when the fee for the chapel is settled. I have decided that, and I am going to go on deciding it.');
     await say('"Every child gets a second sponsor, in case the first one dies. You\'re the second. You always took the second of anything." He stopped. "No. That was her."', WALT);
     await say('"Andrew James. Do you renounce her?"', WALT);
     const c = await v.choose(['"I do."', '"I do not."', '(say nothing)']);
