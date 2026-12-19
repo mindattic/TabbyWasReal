@@ -317,7 +317,9 @@ TW.STORY = (() => {
       { x: 72, y: 70, w: 20, h: 24, label: 'Mom', fn: async () => {
         await say('"Mom, where\'s Tabby?"', { who: 'ME' });
         await say('"Who\'s Tabby, sweetheart?"', { who: 'MOM' });
-        await say('She said it kindly. That was the worst part. Not that she didn\'t know. That she was kind about it, the way you\'re kind to a kid who has a fever.'); } },
+        await say('She said it kindly. That was the worst part. Not that she didn\'t know. That she was kind about it, the way you\'re kind to a kid who has a fever.');
+        await say('Then she folded something on the bed. Nothing. She folded nothing in half, and in half again, small, the size of a child\'s shirt, and smoothed it flat with both hands and laid it in the corner of the suitcase where there was no room.');
+        await say('She shut the lid and looked down at her hands for a while, the way you look at a pair of gloves somebody left at your house.'); } },
     ]);
     V.fx('shake', 500);
     const c = await V.choose(['We can\'t leave without her', 'Search the hotel', 'Scream']);
@@ -351,6 +353,8 @@ TW.STORY = (() => {
     V.add('crayon', A.crayon({ seed: 4 }), { x: 4, y: 6, r: -6, tape: true });
     await say('Mom kept everything I drew in second through fifth grade. I found the folder when we cleaned out the house after she passed. In every single drawing there is a girl next to me with her face scribbled out.');
     await say('I don\'t remember scribbling them out. I remember drawing her face. Every time.');
+    await say('When we cleaned out her kitchen I found a black crayon in the junk drawer, behind the twist ties. Worn flat on one side, the way a crayon wears when you press very hard and very fast and don\'t look at what you\'re doing. Mom didn\'t draw. Mom never drew a thing in her life.');
+    await say('I think she went through that folder at night. I think she never once knew she was doing it.');
     V.add('teach', A.note('Andrew is a bright boy but he is very distracted. He draws the same little girl in every margin. When I asked who she was, he said "the one who stayed up." \u2014 Mrs. K.', 'white'), { x: 30, y: 8, r: 3 });
     V.add('rec1', A.doc({ head: 'Office of the Registrar General', width: 300, stamp: 'NO RECORD', body: 'RE: Search for birth registration<br>Name: HANSON, Tabitha Samantha<br>DOB (approx): 1980<br>Parents: HANSON, R. / HANSON, L.<br><br>A search of the records has been conducted. <b>No registration was located.</b><br><br><span class="hand">i paid $14 for this. i was 15.</span>' }), { x: 62, y: 4, r: 4, tape: true });
     await say('By the time I was fifteen I had written to every office I could find. Birth registry. The school district. The hospital Mom said I was born in. The Reno police.');
@@ -361,6 +365,7 @@ TW.STORY = (() => {
     V.string('alb', 'crayon');
     await say('There\'s a picture of my 8th birthday. Avocado shag, a sheet cake, Dad\'s mustache. Dad, me, Mom. The spacing is wrong. There is a gap between me and Mom exactly the width of a seven-year-old. No. A toddler. She would have been two.');
     await say('Mom said I was standing funny. Mom said I always stood funny in pictures.');
+    await say('Look at her arm, though. It is crooked out from her side at the height of a two-year-old\'s shoulders, with the hand cupped. Holding on to nothing. She is the only one in the picture who is smiling down.');
     V.clear(); V.bg('paper', { color: '#d9d3c0' });
     await say('Other things were wrong too, small things. The kind you can\'t take to anybody, because each one alone sounds like nothing.');
     const disc = [
@@ -414,6 +419,8 @@ TW.STORY = (() => {
     await say('Seven years. Every doctor, every office, every polite letter. And the only person who ever said her name back to me said it with his last breath. And he was the one who took us to Reno.');
     await say('I told Mom what he said. She held my face in both her hands and said he was very confused at the end, honey. He was on so much medicine.');
     await say('She didn\'t ask me who Tabby was. She had asked that every time for two years. She never asked it again.');
+    await say('That night I woke up at two and heard her in the kitchen. Plates. I sat on the stairs where she couldn\'t see me and counted. One for Dad, who was dead. One for her. One for me. One more.');
+    await say('She stood looking at the table for a long time. Then she put two back in the cupboard, very quietly, and went to bed. In the morning she said she hadn\'t slept so well in years.');
     V.clear(); V.bg('cork');
     await say('I went to college. I was fine.');
     V.bg('black');
