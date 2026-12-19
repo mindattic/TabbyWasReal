@@ -1,5 +1,9 @@
 # Tabby Was Real
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/tabbywasreal/)**
+<!-- /mindattic:showcase -->
+
 A creepypasta game in one browser page. It mixes an archived 1990s conspiracy board (the ARG), a collage visual novel,
 nightmare runs that turn into an 8-bit platformer, and three playable versions of **Rapture Raiders**, an angel-robot
 shooter that nobody can prove ever existed: a pale knockoff cartridge for the Orbiter console from 1987, a black arcade
