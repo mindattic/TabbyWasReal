@@ -104,7 +104,8 @@ Add `#fast` to the URL for instant text when testing.
 
 It goes online at `https://mindattic.com/tabbywasreal/` by FTP through MindAttic.Deploy (site slug `tabbywasreal`).
 Deploy runs `tools/build-site.ps1`, which writes `dist/site/` from the tracked files, and uploads what changed.
-From MindAttic.Deploy: `node --use-system-ca src/deploy.js --site tabbywasreal` (add `--dry-run` to preview).
+**`/release` in this repo does all of it** (`run.ps1 -Redeploy`); `/release dry run` lists what would change. It stops if the
+game's files have uncommitted changes. By hand, from MindAttic.Deploy: `node --use-system-ca src/deploy.js --site tabbywasreal` (add `--dry-run` to preview).
 
 ## Credits and licences
 
