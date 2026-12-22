@@ -63,3 +63,4 @@ _Nothing recorded yet._
 | TWR-T40 | 2026-12-22 | fix | closed | The fridge holds an actual 3D milk carton you pick up and turn, with one verse on it instead of a wall of Bible references | 9f3e661 |
 | TWR-T41 | 2026-12-22 | feature | closed | Andy is an actuary in Massachusetts; the 1987 family trip and the 1999 drive in the rain both go to Niagara Falls, and every Reno, desert and California reference goes | 3808623 |
 | TWR-T42 | 2026-12-22 | fix | closed | The console is never named: every mention of Orbiter is removed from the game and docs | ea66a1e |
+| TWR-T43 | 2026-12-22 | fix | closed | Walking into furniture slides past it instead of stopping, and a left click no longer puts a held object back | ba17456 |
