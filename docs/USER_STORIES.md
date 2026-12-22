@@ -57,3 +57,4 @@ _Nothing recorded yet._
 | TWR-T34 | 2026-12-22 | feature | closed | Running dreams become guided 3D walks: one input goes forward, the camera looks for the player, no jumping or tapping | 837a622 |
 | TWR-T35 | 2026-12-22 | feature | closed | The drives and the walk to the vending machine are 3D sets where Tabby's silhouette shows in fogged windshields and wet glass with nothing casting it | 28147b6 |
 | TWR-T36 | 2026-12-22 | feature | open | Rooms, glass and walks works as one: wire its stories together and prove the feature's acceptance end to end | — |
+| TWR-T37 | 2026-12-22 | chore | closed | tools/build-site.ps1 writes dist/site, only the files the page needs, for the FTP upload to mindattic.com/tabbywasreal | fd9eb85 |
