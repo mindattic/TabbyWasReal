@@ -81,7 +81,8 @@ Progress is saved in `localStorage`. The forum footer link clears it.
   with nobody there to cast it. Each sighting has an ordinary explanation too (when headlights cross the motel room it
   is a coat on a chair). No text mentions what the glass shows, and she never has a face. New scenes must keep this.
 - **Walking is easy and nothing is hidden.** One hand on the mouse is enough. Stand still and the eyes settle on the
-  nearest thing that matters and name it; inspecting it frames it the way a film would. No pixel hunting, no two sticks to
+  nearest thing that matters and name it; inspecting it frames it the way a film would. With nothing in reach, a few
+  seconds of standing still turns the eyes slowly toward the nearest thing not yet seen. No pixel hunting, no two sticks to
   master, nothing to fail. The parts that are literally a video game stay simple and easy to read.
 
 ## Structure

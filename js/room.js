@@ -141,7 +141,7 @@ TW.Room = (() => {
         // eyes
         const looking = Math.abs(h.hx) + Math.abs(h.hy) + Math.abs(h.t) > 0;
         if (looking) { me.hp = clamp(me.hp + h.hy, -1.1, 1.1); me.hold = .9; }
-        me.hold -= dt; me.idle = moving ? 0 : me.idle + dt;
+        me.hold -= dt; me.idle = moving ? 0 : me.idle + dt; me.lost = moving || looking || focus ? 0 : (me.lost || 0) + dt;
         const e = eyes(); let best = null, bs = 9;
         for (const s of list) {
           const sh = P.shots[s.k]; if (!sh) continue; const w = ST.v3(...(sh.spot || sh.at)), [y, p] = aim(e, w), d = B.Vector3.Distance(w, e), off = Math.abs(wrap(y - me.yaw));
@@ -150,8 +150,12 @@ TW.Room = (() => {
         focus = best;
         if (moving && !looking) me.hp = ST.toward(me.hp, 0, 2.4, dt); // eyes level again
         else if (best && me.idle > .35 && me.hold <= 0) { me.yaw += wrap(best.y - me.yaw) * (1 - Math.exp(-dt * 2.4)); me.hp = ST.toward(me.hp, best.p, 2.4, dt); }
+        else if (!best && me.lost > 3) { // standing there with nothing in reach: the eyes drift, slowly, toward the nearest thing still to see
+          let n = null, nd = 1e9; for (const s of list) { const sh = P.shots[s.k]; if (!sh || s.done) continue; const w = ST.v3(...(sh.spot || sh.at)), d = B.Vector3.Distance(w, e); if (d < nd) { nd = d; n = w; } }
+          if (n) { const [y, p] = aim(e, n), k = clamp((me.lost - 3) / 1.5, 0, 1) * dt; me.yaw += clamp(wrap(y - me.yaw) * 1.1, -.6, .6) * k; me.hp += clamp((p - me.hp) * 1.1, -.3, .3) * k; }
+        }
         cam.position.copyFrom(e); B.Quaternion.RotationYawPitchRollToRef(me.yaw, me.hp, me.vt * -.006, cam.rotationQuaternion); cam.fov = ST.toward(cam.fov, .95, 3, dt);
-        if (moving) moved += dt; const how = moved < .7 && me.idle + moved < 40;
+        if (moving) moved += dt; const how = moved < .7 && me.idle + moved < 40 || me.lost > 3;
         say(best ? best.s.label : how ? ' ' : null, best ? TW.prompt({ mouse: 'right click or space', keys: 'space', pad: 'A', touch: 'tap it' }) + (how ? '<br>' + HOW() : '') : HOW());
         if (h.inspect) { // a tap means the thing under the finger, wherever it is in the room. otherwise, the thing you are looking at.
           let hit = null, near = .4; const m = h.tap && scene.getTransformMatrix(), asp = innerWidth / innerHeight;
