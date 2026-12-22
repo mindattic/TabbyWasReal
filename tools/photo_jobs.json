@@ -8,7 +8,7 @@
    "meta": {
     "where": "Night 1, the first photo"
    },
-   "prompt": "A family of four at the iron railing of the Truckee River in downtown Reno, Nevada, early morning in June 1987. Behind them an old concrete bridge and tall 1970s casino hotel signs, the neon still lit in the morning light; no real casino names or logos are readable. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water."
+   "prompt": "A family of four at the iron railing above the Horseshoe Falls at Niagara Falls, New York, early morning in June 1987, with mist rising behind them. No readable signs. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water."
   },
   {
    "key": "birthday_gap",
@@ -25,7 +25,7 @@
    "meta": {
     "where": "Night 2, the hotel window"
    },
-   "prompt": "Seen through a 1970s motel window, slightly out of focus: the river walk along the Truckee River in downtown Reno at dawn, an iron railing, casino signs switched off. A single man in a dark suit stands perfectly upright and still beside the rail, not touching it. He is unnaturally tall and thin, his legs too long, a head taller than anyone should be. His face is turned straight up to the sky, chin pointing at the clouds. He is too far away to see his face. No readable signs."
+   "prompt": "Seen through a 1970s motel window, slightly out of focus: the walkway along the Niagara gorge at dawn, an iron railing, mist rising behind it. A single man in a dark suit stands perfectly upright and still beside the rail, not touching it. He is unnaturally tall and thin, his legs too long, a head taller than anyone should be. His face is turned straight up to the sky, chin pointing at the clouds. He is too far away to see his face. No readable signs."
   },
   {
    "key": "girls_2018",
@@ -43,7 +43,7 @@
    "meta": {
     "where": "photos.zip"
    },
-   "prompt": "A tacky 1970s souvenir and gift shop counter in the corner of a Reno casino's kids' arcade: a glass counter with rabbit's-foot keychains, plastic dice, toy slot-machine banks and Nevada postcards, and a small rack of computer floppy disks in plain manila sleeves. In the shadows behind the counter, a very tall shopkeeper is barely visible. Made-up hand-painted signs only, no real brand names."
+   "prompt": "A tacky 1970s souvenir and gift shop counter at the back of a tourist arcade in Niagara Falls: a glass counter with rabbit's-foot keychains, little wooden barrels, snow globes and postcards of the falls, and a small rack of computer floppy disks in plain manila sleeves. In the shadows behind the counter, a very tall shopkeeper is barely visible. Made-up hand-painted signs only, no real brand names."
   },
   {
    "key": "motel",
@@ -67,7 +67,7 @@
    "meta": {
     "where": "photos.zip"
    },
-   "prompt": "Downtown Reno at night in 1978: the illuminated arch over Virginia Street, sidewalks crowded with people, casino neon everywhere. The lettering on the arch is smeared by glare and motion blur and cannot be read. No real casino names or logos are readable."
+   "prompt": "Niagara Falls at dusk in 1987, seen from the New York side with the big curved falls on the left. A heavy plume of mist, and the colours washed out almost to white."
   },
   {
    "key": "arcade_out",
@@ -170,17 +170,7 @@
    "meta": {
     "where": "the vending machine, every night"
    },
-   "prompt": "A coin-operated snack vending machine under the concrete walkway of a run-down desert motel at night, lit from inside, a glass front with rows of spiral coils. All packaging is made-up and unbranded, with no readable brand names or logos. Most coils are full; one coil in the middle holds a single pink coconut snowball snack cake. Beside it, a soda machine whose selection buttons all show the same plain pink can with no readable logo. Moths around the light. A dark parking lot and desert behind."
-  },
-  {
-   "key": "desert_drive",
-   "target": "desert_drive",
-   "aspect": "4:3",
-   "style": "A 1996 snapshot from a disposable 35mm camera taken through a car windshield, slightly tilted, a little motion blur, warm colour, a faint orange date stamp in the corner. Photorealistic photograph, not an illustration.",
-   "meta": {
-    "where": "night 1, the drive out"
-   },
-   "prompt": "Taken through the windshield from the driver's seat: a straight, empty two-lane highway through the Mojave desert in late afternoon, heat shimmer, Joshua trees, a man's hand on the steering wheel with a plain gold wedding ring, a dusty 1990s sedan dashboard with a cassette deck. Very far ahead, tiny, on the shoulder of the road, a very tall thin figure in a dark suit stands perfectly still."
+   "prompt": "A coin-operated snack vending machine under the concrete walkway of a run-down motel at night, lit from inside, a glass front with rows of spiral coils. All packaging is made-up and unbranded, with no readable brand names or logos. Most coils are full; one coil in the middle holds a single pink coconut snowball snack cake. Beside it, a soda machine whose selection buttons all show the same plain pink can with no readable logo. Moths around the light. A dark, wet parking lot behind."
   },
   {
    "key": "guests_pool",
@@ -189,7 +179,7 @@
    "meta": {
     "where": "late nights, the other guests"
    },
-   "prompt": "Flash photograph at night of a small 1970s desert motel courtyard with a lit swimming pool. Six ordinary middle-aged and elderly motel guests in bathrobes, pajamas and house slippers stand around the pool in silence, all turned toward the camera, faces calm and neutral. No one is swimming. A row of numbered motel doors behind them, every window dark."
+   "prompt": "Flash photograph at night of a small 1970s motel courtyard with a lit swimming pool. Six ordinary middle-aged and elderly motel guests in bathrobes, pajamas and house slippers stand around the pool in silence, all turned toward the camera, faces calm and neutral. No one is swimming. A row of numbered motel doors behind them, every window dark."
   },
   {
    "key": "kestrel",

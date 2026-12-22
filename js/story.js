@@ -246,16 +246,16 @@ TW.STORY = (() => {
      PAGE 1 — June 3rd, 1987
      ========================================================= */
   async function page1() {
-    await V.chapter('PAGE 1 OF 7', 'June 3rd, 1987', 'Reno, Nevada');
+    await V.chapter('PAGE 1 OF 7', 'June 3rd, 1987', 'Niagara Falls, New York');
     V.bg('falls', { clip: 'view', rate: .8, freak: .08 }); AU.setDrone(.4); AU.music('lullaby', { vol: .5 });
-    V.add('fam', A.real('falls_family', A.photo({ seed: 31, scene: 'falls', people: [DAD, MOM, ANDY, TAB('turned')], caption: 'Reno! \u2014 \'87', date: "'87 6 3", w: 260, h: 180 }), { caption: 'Reno! \u2014 \'87', date: "'87 6 3" }), { x: 6, y: 8, r: -5, tape: true, drift: true });
-    await say('...on the morning of June 3rd we walked down to the river before the casinos woke up. It was my thirteenth birthday. The trip was my present, Dad said, and we drove it eight hours up 395 in the wood-sided wagon with the cassette going. Dad took a picture with the Instamatic. In the picture Tabby has her back to the camera. She is looking at the water.');
-    await say('I understand now that the trip was Dad\'s present to Dad. Nobody takes a thirteen-year-old and a seven-year-old to Reno for a family vacation. Dad did. He called it a family vacation all the way there.');
+    V.add('fam', A.real('falls_family', A.photo({ seed: 31, scene: 'falls', people: [DAD, MOM, ANDY, TAB('turned')], caption: 'the falls! \u2014 \'87', date: "'87 6 3", w: 260, h: 180 }), { caption: 'the falls! \u2014 \'87', date: "'87 6 3" }), { x: 6, y: 8, r: -5, tape: true, drift: true });
+    await say('...on the morning of June 3rd we walked down to the falls before the tour buses came. It was my thirteenth birthday. The trip was my present, Dad said, and we drove it eight hours from Worcester, out the Mass Pike and the Thruway, in the wood-sided wagon with the cassette going. Dad took a picture with the Instamatic. In the picture Tabby has her back to the camera. She is looking at the water.');
+    await say('I understand now that the trip was Dad\'s present to Dad. There is a racetrack at Fort Erie, over the bridge, half an hour from the falls, and that week the horses were running. He could have gone by himself. He called it a family vacation all the way there.');
     await say('I want to tell you what she looked like. I have tried for twelve years. I can tell you she was seven. I can tell you she was shorter than me. I can tell you that she was {e:there}.', { eatDelay: 1200 });
     await say('Every time I try to picture her face, it is like trying to look straight at the sun on the water. There is something there. You just can\'t look at it.');
     V.add('shop', A.photo({ seed: 5, scene: 'arcade', people: [{ tall: true }], w: 180, h: 130, caption: '?', date: "'87 6 3" }), { x: 62, y: 10, r: 6, tape: true });
-    await say('After lunch Dad said he had one more present. He took me through the casino to the kids\' arcade upstairs, to a gift shop between the change booth and a fudge counter. I have been back four times. That shop is not there. There is no gap where it was. The fudge counter is right up against the change booth.');
-    await say('The man behind the counter was tall. I don\'t mean tall like a basketball player. I mean that something about the proportions was <i>off</i>, like a drawing of a man by someone who had only heard men described. He was wearing a suit in June, in 1987, when every man in that casino had a moustache and a short-sleeved shirt. His skin was very fair. He smiled with the whole bottom half of his face.');
+    await say('After lunch Dad said he had one more present. He took me up the street from the falls to one of those tourist arcades, past the wax museum, to a gift shop between the change booth and a fudge counter. I have been back four times. That shop is not there. There is no gap where it was. The fudge counter is right up against the change booth.');
+    await say('The man behind the counter was tall. I don\'t mean tall like a basketball player. I mean that something about the proportions was <i>off</i>, like a drawing of a man by someone who had only heard men described. He was wearing a suit in June, in 1987, when every man on that street had a moustache and a short-sleeved shirt. His skin was very fair. He smiled with the whole bottom half of his face.');
     await say('"For the birthday boy," he said, and he did not ring it up. Dad tried to pay. The man said it had already been paid for.', { who: '' });
     V.add('cart', A.real('bootleg_cart', A.cartridge({ pale: true, w: 230 }), { date: "'87 6 3", w: 380 }), { x: 30, y: 8, r: -3, sfx: 'thump' });
     await say('It was a cartridge for the Orbiter, the grey box every kid I knew wanted that year. No box of its own. Just the cartridge, sealed in shrink wrap so tight it squeaked. On the back, a sticker printed in Chinese, and the only English on it: FOR USE IN ORBITER.');
@@ -271,7 +271,7 @@ TW.STORY = (() => {
     V.add('room', A.photo({ seed: 77, scene: 'hotel', people: [], w: 280, h: 180, caption: 'room 3__', date: "'87 6 3" }), { x: 8, y: 10, r: 3, tape: true });
     await say('There was an Orbiter in the room. The grey kind, with two controllers wound up on top of it, hooked up to the motel TV with a little switch box and the screws. Wood paneling. A harvest gold bedspread. The TV was bolted to the dresser.');
     await say('Nobody\'s motel room had a video game in 1987. Nobody remembers that either.');
-    await say('Mom, in her new perm, said one hour. She said it the way you say a thing you are not going to enforce. Then she went down to find Dad at the tables, and we were alone with it.');
+    await say('Mom, in her new perm, said one hour. She said it the way you say a thing you are not going to enforce. Then she went to find Dad, who had found a card game, and we were alone with it.');
     await say('Tabby tore the shrink wrap off with her teeth. Then she blew into the end of the cartridge, long and hard, the way you do when a game won\'t start. It had never been in anything. It had been sealed ten minutes before. I asked her why. She said, "So it knows us."');
     await say('Tabby took the second controller.', { style: 'letter' });
     const c = await V.choose(['PRESS START', 'PRESS START', 'PRESS START']);
@@ -315,7 +315,7 @@ TW.STORY = (() => {
         await say('I counted the toothbrushes. Three. I counted them again. Three.'); } },
       { x: 72, y: 8, w: 24, h: 30, label: 'the window', fn: async () => {
         V.add('win', A.real('rail_man', A.photo({ seed: 12, scene: 'falls', people: [], tall: true, tallX: .78, tallS: .6, w: 220, h: 150, date: "'87 6 4" }), { date: "'87 6 4" }), { x: 70, y: 52, r: 5, twitch: true });
-        await say('From the window you could see the river walk. There was a man standing at the rail in a dark suit. He was not looking at the water. He was looking up.');
+        await say('From the window you could see the walkway along the gorge. There was a man standing at the rail in a dark suit. He was not looking at the falls. He was looking up.');
         await say('He was very tall.'); } },
       { x: 72, y: 70, w: 20, h: 24, label: 'Mom', fn: async () => {
         await say('"Mom, where\'s Tabby?"', { who: 'ME' });
@@ -329,7 +329,7 @@ TW.STORY = (() => {
     if (c === 2) { AU.whisper('tabby', .1, .5, .8); V.fx('glitch', 1200); await say('{z:TABBY}{z:TABBY}{z:TABBY}', { style: 'nightmare', center: true, auto: 1200 }); }
     await say('I ran.');
     await run({ set: 'hall', goal: 6400, seed: 7, followAt: 12, lines: [[.03, 'TABBY?'], [.18, 'The hallway was longer than it had been the night before.'], [.36, 'Every door was a 300-something. None of them were ours.'], [.55, 'I want you to know I was running as fast as I have ever run.'], [.75, 'The music came from behind every door at once.'], [.93, 'Dad caught me at the ice machine.']],
-      memories: ['her shoes. sneakers? sandals. one of those.', 'the song she hummed (not a real song)', 'her coat. red? I want to say red.', 'the gap in her teeth (or was that me)', 'the way she said "Andy" like two words', 'that she was scared of the slot machines (the noise)'] });
+      memories: ['her shoes. sneakers? sandals. one of those.', 'the song she hummed (not a real song)', 'her coat. red? I want to say red.', 'the gap in her teeth (or was that me)', 'the way she said "Andy" like two words', 'that she was scared of the falls (the noise)'] });
     V.clear(); V.bg('rain'); AU.setDrone(.6);
     V.add('car', A.photo({ seed: 44, scene: 'car', people: [], w: 300, h: 180, caption: 'drive home', date: "'87 6 4" }), { x: 30, y: 8, r: -2 });
     await say('We checked out at ten. I was put in the way-back of the wagon. Blue, with the wood on the sides. (It was brown. Every photo of that car is brown. I remember blue.)');
@@ -337,11 +337,11 @@ TW.STORY = (() => {
     for (let i = 0; i < 3; i++) {
       await V.choose(['DON\'T LEAVE TABBY BEHIND']);
       V.fx('shake', 400); AU.sfx('thump');
-      await say(['We left.', 'We crossed the bridge.', 'The casino signs got smaller in the back window until I couldn\'t tell which light was Reno and which was the sun coming up.'][i]);
+      await say(['We left.', 'We crossed the bridge.', 'The falls got smaller in the back window until I couldn\'t tell which white thing was the falls and which was the sky.'][i]);
     }
     await TW.Motel.roadtrip();
     V.clear(); V.bg('rain');
-    V.add('clip1', A.clip({ seed: 5, date: 'FRIDAY, JUNE 5, 1987', head: 'Strange Light Over Truckee Puzzles Early Risers', sub: '"Like a door opening," one says', words: 80, photo: { seed: 2, scene: 'falls', people: [] } }), { x: 4, y: 40, r: -4, tape: true });
+    V.add('clip1', A.clip({ seed: 5, date: 'FRIDAY, JUNE 5, 1987', head: 'Strange Light Over Gorge Puzzles Early Risers', sub: '"Like a door opening," one says', words: 80, photo: { seed: 2, scene: 'falls', people: [] } }), { x: 4, y: 40, r: -4, tape: true });
     V.add('clip2', A.clip({ seed: 8, paper: 'Daily Courier', date: 'JUNE 6, 1987', head: 'All Guests Accounted For', sub: 'Hotel says rumours "unfounded"', words: 50 }), { x: 66, y: 46, r: 5 });
     await say('Somebody saw the light. It was in two papers. Neither of them mentions a missing girl, because there was no missing girl, because there was no girl.');
     await say('That is what everyone has been telling me since June 4th, 1987.', { style: 'letter' });
@@ -359,9 +359,9 @@ TW.STORY = (() => {
     await say('When we cleaned out her kitchen I found a black crayon in the junk drawer, behind the twist ties. Worn flat on one side, the way a crayon wears when you press very hard and very fast and don\'t look at what you\'re doing. Mom didn\'t draw. Mom never drew a thing in her life.');
     await say('I think she went through that folder at night. I think she never once knew she was doing it.');
     V.add('teach', A.note('Andrew is a bright boy but he is very distracted. He draws the same little girl in every margin. When I asked who she was, he said "the one who stayed up." \u2014 Mrs. K.', 'white'), { x: 30, y: 8, r: 3 });
-    V.add('rec1', A.doc({ head: 'Office of the Registrar General', width: 300, stamp: 'NO RECORD', body: 'RE: Search for birth registration<br>Name: HANSON, Tabitha Samantha<br>DOB (approx): 1980<br>Parents: HANSON, R. / HANSON, L.<br><br>A search of the records has been conducted. <b>No registration was located.</b><br><br><span class="hand">i paid $14 for this. i was 15.</span>' }), { x: 62, y: 4, r: 4, tape: true });
-    await say('By the time I was fifteen I had written to every office I could find. Birth registry. The school district. The hospital Mom said I was born in. The Reno police.');
-    V.add('rec2', A.doc({ head: 'Reno Police Department \u2014 Records', width: 280, stamp: 'NIL', body: 'No occurrence report on file matching the dates and particulars provided.<br>No missing persons report on file.<br><br><s>Please do not</s>' }), { x: 60, y: 46, r: -3 });
+    V.add('rec1', A.doc({ head: 'Registry of Vital Records', width: 300, stamp: 'NO RECORD', body: 'RE: Search for birth registration<br>Name: HANSON, Tabitha Samantha<br>DOB (approx): 1980<br>Parents: HANSON, R. / HANSON, L.<br><br>A search of the records has been conducted. <b>No registration was located.</b><br><br><span class="hand">i paid $14 for this. i was 15.</span>' }), { x: 62, y: 4, r: 4, tape: true });
+    await say('By the time I was fifteen I had written to every office I could find. Birth registry. The school district. The hospital Mom said I was born in. The Niagara Falls police.');
+    V.add('rec2', A.doc({ head: 'Niagara Falls Police Department \u2014 Records', width: 280, stamp: 'NIL', body: 'No occurrence report on file matching the dates and particulars provided.<br>No missing persons report on file.<br><br><s>Please do not</s>' }), { x: 60, y: 46, r: -3 });
     V.string('rec1', 'rec2'); V.string('crayon', 'rec1');
     await say('Everyone was very polite. Everyone found nothing. You can make a person crazy by being polite to them for long enough.');
     V.add('alb', A.real('birthday_gap', A.photo({ seed: 90, scene: 'birthday', people: [DAD, ANDY, TAB('cut'), MOM], w: 240, h: 160, caption: 'Andy 8!', date: "'82 6 3" }), { caption: 'Andy 8!', date: "'82 6 3" }), { x: 30, y: 44, r: 2, tape: true });
@@ -375,7 +375,7 @@ TW.STORY = (() => {
       ['street', 'We lived on <b>Elm</b> Street. Every letter, every form, every Christmas card says <b>Ember</b> Street. I have never in my life heard anybody say "Ember Street" out loud.'],
       ['name', 'My middle name is James. My birth certificate says <b>Jameson</b>. Mom said it was always Jameson. Her handwriting in my baby book says James, crossed out.'],
       ['hotel', 'We stayed at the Horseshoe Inn. The receipt in the album says <b>Rainbow Motor Inn</b>. The receipt is in Dad\'s handwriting.'],
-      ['arch', 'In my memory the arch over Virginia Street says THE BIGGEST LITTLE CITY IN THE WORLD. In every photo from that trip it says <b>ON EARTH</b>.'],
+      ['falls', 'In my memory the Horseshoe Falls is on the left. In every photo from that trip it is on the <b>right</b>, the way you see it from Canada. None of us went over to Canada but Dad.'],
     ];
     let i = 0;
     for (const [id, t] of disc) { V.add(id, A.doc({ head: 'DISCREPANCY #' + (++i), body: t, width: 270 }), { x: 4 + (i % 2) * 48, y: 6 + Math.floor((i - 1) / 2) * 42, r: (i % 2 ? -3 : 3) }); await say(t.replace(/<[^>]+>/g, '')); }
@@ -403,7 +403,7 @@ TW.STORY = (() => {
     // Dad. June 1989.
     V.clear(); V.bg('rain'); AU.setDrone(.5);
     await say('Dad drank. I should say that plainly, because nobody in my family ever did. He drank and he gambled, and the two of them took turns being the reason for the other one.');
-    await say('That is why it was Reno. I see it now. A family vacation is a thing you can say out loud at work. A week at the tables is not.');
+    await say('That is why it was Niagara Falls. I see it now. A family vacation is a thing you can say out loud at work. A week at the track is not.');
     V.add('crash', A.clip({ seed: 85, paper: 'The Valley Herald', date: 'SUNDAY, JUNE 4, 1989', head: 'Wrong-Way Driver Kills Family of Three', sub: 'Driver, 44, in critical condition; police say he had been drinking', words: 70 }), { x: 6, y: 8, r: -3, tape: true, sfx: 'thump' });
     await say('June 3rd, 1989. My fifteenth birthday. Dad took us to dinner and drank through it. At three in the morning he took the car out by himself. Nobody knows where he was going. He went through the light at Fifth and Chester at seventy miles an hour.');
     await say('The other car had a family in it. A father, a mother and a ten-year-old boy, coming home late from somewhere. All three of them died at the intersection.');
@@ -419,7 +419,7 @@ TW.STORY = (() => {
     AU.setDrone(0, 800); V.fx('shake', 300);
     await say('Then the sound. The nurse told me later it has a name, the way akathisia has a name. I have never looked it up.', { style: 'nightmare', center: true });
     V.add('note85', A.note('6/6/89 &nbsp; 7:14 AM<br><br>he said her name.<br>he KNEW.', 'lined'), { x: 60, y: 10, r: 4, tape: true });
-    await say('Seven years. Every doctor, every office, every polite letter. And the only person who ever said her name back to me said it with his last breath. And he was the one who took us to Reno.');
+    await say('Seven years. Every doctor, every office, every polite letter. And the only person who ever said her name back to me said it with his last breath. And he was the one who took us to Niagara Falls.');
     await say('I told Mom what he said. She held my face in both her hands and said he was very confused at the end, honey. He was on so much medicine.');
     await say('She didn\'t ask me who Tabby was. She had asked that every time for two years. She never asked it again.');
     await say('That night I woke up at two and heard her in the kitchen. Plates. I sat on the stairs where she couldn\'t see me and counted. One for Dad, who was dead. One for her. One for me. One more.');

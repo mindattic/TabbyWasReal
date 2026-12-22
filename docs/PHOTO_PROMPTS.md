@@ -10,6 +10,12 @@ Add this style line to every prompt:
 > visible grain, slight light leak, flash falloff, imperfect framing, the subject a little off-centre. Not cinematic, not
 > retouched, not HDR. The people are ordinary and fictional, and no one is famous.
 
+## Waiting for a new picture
+
+`falls_family`, `souvenir` and `falls1900` have no generated picture: the old ones showed another town. Until they are
+generated from the prompts below, `falls_family` uses the drawn mock-up and the other two use the Library of Congress
+prints. `rail_man`, `guests_pool` and `vending` are still the old pictures with the wrong background cropped or painted out.
+
 ## Generating them all at once
 
 **With the OpenAI Images API (the usual way).** `python tools\gen_photos.py` generates every slot in
@@ -20,7 +26,7 @@ nothing. Each picture is then installed into the game. To make one slot again, r
 
 **Through ChatGPT in the browser (Auto.ChatGPTNav, not built yet).**
 
-`tools/photo_jobs.json` holds the 24 slots the game uses (the tables and lists below) as an Auto.ChatGPTNav job list, with the
+`tools/photo_jobs.json` holds the 23 slots the game can use (the tables and lists below) as an Auto.ChatGPTNav job list, with the
 style line already attached. Run the batch, Keep the pictures you like in its gallery, then hand them off. The
 handoff resizes each kept picture, saves it to `assets/photos/gen/<slot>.jpg` and lists it in `manifest.js`:
 
@@ -37,9 +43,9 @@ back to the mock-up.
 
 | slot | where it appears | prompt |
 |---|---|---|
-| `falls_family` | Night 1, the first photo | A family of four at the iron railing of the Truckee River in downtown Reno, Nevada, early morning in June 1987. Behind them an old concrete bridge and tall 1970s casino hotel signs, the neon still lit in the morning light; no real casino names or logos are readable. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water. |
+| `falls_family` | Night 1, the first photo | A family of four at the iron railing above the Horseshoe Falls at Niagara Falls, New York, early morning in June 1987, with mist rising behind them. No readable signs. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water. |
 | `birthday_gap` | Night 3, the album | A child's birthday party in a wood-paneled 1970s basement, 1976. A cake with candles, an avocado-green shag carpet, paper party hats. A mustached father, a mother with a perm, and a boy of 8 blowing out the candles. Between the boy and the mother there is an obvious empty space at the table, with an extra party hat on an empty chair. |
-| `rail_man` | Night 2, the hotel window | Seen through a 1970s motel window, slightly out of focus: the river walk along the Truckee River in downtown Reno at dawn, an iron railing, casino signs switched off. A single very tall, very thin man in a dark suit stands at the rail. He is not looking at the water; his head is tilted straight up at the sky. He is too far away to see his face. No readable signs. |
+| `rail_man` | Night 2, the hotel window | Seen through a 1970s motel window, slightly out of focus: the walkway along the Niagara gorge at dawn, an iron railing, mist rising behind it. A single very tall, very thin man in a dark suit stands at the rail. He is not looking at the water; his head is tilted straight up at the sky. He is too far away to see his face. No readable signs. |
 | `girls_2018` | Night 7, "Find him" | A 1999 disposable-camera snapshot: a man in his mid-twenties holding a baby girl of about ten months, with a two-year-old girl holding his other hand, at a scenic overlook. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up. |
 
 ## photos.zip, replacing the Library of Congress prints
@@ -48,10 +54,10 @@ Use the same slot name as the file, for example `souvenir.jpg`.
 
 | slot | prompt |
 |---|---|
-| `souvenir` | A tacky 1970s souvenir and gift shop counter in the corner of a Reno casino's kids' arcade: a glass counter with rabbit's-foot keychains, plastic dice, toy slot-machine banks and Nevada postcards, and a small rack of computer floppy disks in plain manila sleeves. In the shadows behind the counter, a very tall shopkeeper is barely visible. Made-up hand-painted signs only, no real brand names. |
+| `souvenir` | A tacky 1970s souvenir and gift shop counter at the back of a tourist arcade in Niagara Falls: a glass counter with rabbit's-foot keychains, little wooden barrels, snow globes and postcards of the falls, and a small rack of computer floppy disks in plain manila sleeves. In the shadows behind the counter, a very tall shopkeeper is barely visible. Made-up hand-painted signs only, no real brand names. |
 | `motel` | Two identical small white motel cottages with red trim in a 1970s motor court, with dusk and the parking lot empty. One cottage has its porch light on. |
 | `motel2` | A 1970s motor inn office with a striped awning and a vacancy sign. Through the office window, a very tall figure stands behind the desk. |
-| `falls1900` | Downtown Reno at night in 1987: the illuminated arch over Virginia Street, sidewalks crowded with people, casino neon everywhere. The lettering on the arch is smeared by glare and motion blur and cannot be read. No real casino names or logos are readable. |
+| `falls1900` | Niagara Falls at dusk in 1987, seen from the New York side with the big curved falls on the left. A heavy plume of mist, and the colours washed out almost to white. |
 | `arcade_out` | A small-town arcade storefront in the 1980s, at night, with neon. The sign is partly unlit. |
 | `arcade_in2` | The back corner of an arcade in 1987. A row of cabinets, with one completely black, unbranded cabinet whose screen is the only light. |
 | `arcade_in` | Coin-operated kiddie rides outside a 1980s arcade. A small figure in a red coat sits in a yellow ride car, facing away. |
@@ -68,6 +74,6 @@ Use the same slot name as the file, for example `souvenir.jpg`.
 - `kestrel`: a 1985 Polaroid of the Kestrel 48, a made-up beige home computer with a separate floppy drive, on a garage workbench. Only lettering: a small KESTREL 48 badge.
 - `bootleg_cart`: two cartridges on a motel bedspread: a normal charcoal Checkers cartridge with a printed label and a gold seal, and the bootleg in pale, cheap, warped grey plastic with mould flash, an empty square where the seal goes and a typed label with a ballpoint angel.
 - `vending`: the motel's snack and soda machines at night under the walkway; one coil holds a single pink snowball, and every soda button shows the same plain pink can. No readable brands.
-- `desert_drive`: a 1996 disposable-camera photo through the windshield on an empty desert two-lane, a hand with a wedding ring on the wheel; far ahead on the shoulder, a very tall thin figure in a dark suit.
+- `fog_drive`: not generated. It is the found photo `fog_road_2` with a very tall thin figure added on the shoulder and a SEP 14 '96 date stamp.
 - `guests_pool`: a flash photo at night of six middle-aged and elderly guests in bathrobes standing around the lit motel pool in silence, all facing the camera.
 - `road_rear`: the view out the rear window of a wood-sided station wagon on a two-lane highway at dusk, 1987, with the road receding.

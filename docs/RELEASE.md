@@ -7,7 +7,7 @@ status: living
 ## 1. What this is
 A creepypasta browser game: an archived-forum ARG, a collage visual novel, seven motel nights, nightmare runs and the
 bootleg shooter Rapture Raiders, all telling the story of a man whose sister was erased from the world. In June 1999 Andy, 24,
-waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk from 1986.
+waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½" disk from 1986.
 
 ## 2. The milestone: TabbyWasReal 1.0 {#milestone}
 - **Milestone:** "the full story, playable start to finish"
@@ -36,7 +36,7 @@ waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk fr
 ## 6. Current verified state
 - 2026-12-16: every page, the runner and all three shooter sections were driven in headless Chrome with no page
   errors. Cling, cannon-only-while-clinging, crit flashing, explosion and jump-off were verified by state checks.
-- 2026-12-18: after the move to Reno (TWR-T16 to TWR-T18), night 1, night 2, page 1 and page 3 were driven in headless
+- 2026-12-18: after the setting changed (TWR-T16 to TWR-T18), night 1, night 2, page 1 and page 3 were driven in headless
   Chrome with no page errors. Nights 3 to 7, pages 2 and 4 to 7 and the finale were only syntax-checked.
 - 2026-12-18 (TWR-T28): the Silver Bells Chapel visits (nights 2, 4, 6) and the St. Amelia's bulletins thread.
 - 2026-12-22 (TWR-T31): every 3D set was opened in headless Chrome at 1280x720 (60 fps on the owner's machine) with no page

@@ -256,21 +256,6 @@
     "author": "John Margolies"
   },
   {
-    "id": "motel_sign_sandman",
-    "file": "assets/found/photos/motel_sign_sandman.jpg",
-    "kind": "photo",
-    "desc": "Sandman Motel sign tower against blue sky",
-    "tags": [
-      "motel",
-      "sign",
-      "roadside"
-    ],
-    "year": 1980,
-    "source": "https://www.loc.gov/item/2017710542/",
-    "license": "Public domain / no known restrictions on publication (LOC rights advisory)",
-    "author": "John Margolies"
-  },
-  {
     "id": "fog_road_1",
     "file": "assets/found/photos/fog_road_1.jpg",
     "kind": "photo",
@@ -524,21 +509,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:SWIMMING_POOL_OF_THUNDERBIRD_MOTEL_ON_THE_COLUMBIA_RIVER_WITHIN_YARDS_OF_THE_INTERSTATE_BRIDGE_CONNECTING_WASHINGTON..._-_NARA_-_548083.jpg",
     "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
     "author": "David Falconer"
-  },
-  {
-    "id": "motel_reno",
-    "file": "assets/found/photos/motel_reno.jpg",
-    "kind": "photo",
-    "desc": "Rows of identical motel balconies",
-    "tags": [
-      "motel",
-      "exterior",
-      "rooms"
-    ],
-    "year": 1973,
-    "source": "https://commons.wikimedia.org/wiki/File:RENO_MOTEL_-_NARA_-_553123.jpg",
-    "license": "Public domain (US federal government work: EPA DOCUMERICA, National Archives)",
-    "author": "Jonas Dovydenas"
   },
   {
     "id": "abandoned_motel",

@@ -4,6 +4,8 @@ Every file in `assets/found/` is public domain or under a Creative Commons licen
 
 **Modifications:** All files were changed for *Tabby Was Real*. Photos were resized (longest side 900 px or less), color-faded and tinted, slightly blurred, given grain and a vignette, and some were cropped (slide borders trimmed; `niagara_ice` is the left half of a stereo card). Videos were trimmed to short excerpts, scaled to 384 px wide at 14 fps, color-graded, given grain and a vignette, and had their sound removed. `road_rear_1` and `road_rear_2` are also played in reverse and mirrored.
 
+**Derived files:** `assets/video/falls_up.webm` is the first seconds of `falls_viewer`, cropped to the water, desaturated, slowed to half speed and reversed (`tools/make_clips.py`). `assets/photos/gen/fog_drive.jpg` is `fog_road_2` with a standing figure and an orange date stamp added. Both sources are public domain; their entries are below.
+
 The Library of Congress says John Margolies and Carol M. Highsmith photos have no known restrictions on publication. They ask for this credit line: *Library of Congress, Prints & Photographs Division, [collection name]*.
 
 ## `photos/motel_room_1.jpg`
@@ -102,12 +104,6 @@ The Library of Congress says John Margolies and Carol M. Highsmith photos have n
 - Source: Library of Congress, John Margolies Roadside America Photograph Archive - <https://www.loc.gov/item/2017710283/>
 - License: [Public domain / no known restrictions on publication (LOC rights advisory)](https://www.loc.gov/rr/print/res/723_marg.html)
 
-## `photos/motel_sign_sandman.jpg`
-- Title: Sandman Motel sign, Reno, Nevada
-- Author: John Margolies
-- Source: Library of Congress, John Margolies Roadside America Photograph Archive - <https://www.loc.gov/item/2017710542/>
-- License: [Public domain / no known restrictions on publication (LOC rights advisory)](https://www.loc.gov/rr/print/res/723_marg.html)
-
 ## `photos/fog_road_1.jpg`
 - Title: Fog lurks around a sharp bend of the road within the Tennessee portion of Great Smoky Mountains National Park, the most-visited national park in the United States
 - Author: Carol M. Highsmith
@@ -202,12 +198,6 @@ The Library of Congress says John Margolies and Carol M. Highsmith photos have n
 - Title: SWIMMING POOL OF THUNDERBIRD MOTEL ON THE COLUMBIA RIVER WITHIN YARDS OF THE INTERSTATE BRIDGE CONNECTING WASHINGTON... - NARA - 548083.jpg
 - Author: David Falconer
 - Source: Wikimedia Commons (U.S. National Archives, DOCUMERICA) - <https://commons.wikimedia.org/wiki/File:SWIMMING_POOL_OF_THUNDERBIRD_MOTEL_ON_THE_COLUMBIA_RIVER_WITHIN_YARDS_OF_THE_INTERSTATE_BRIDGE_CONNECTING_WASHINGTON..._-_NARA_-_548083.jpg>
-- License: [Public domain (US federal government work: EPA DOCUMERICA, National Archives)](https://commons.wikimedia.org/wiki/Template:PD-USGov-EPA)
-
-## `photos/motel_reno.jpg`
-- Title: RENO MOTEL - NARA - 553123.jpg
-- Author: Jonas Dovydenas
-- Source: Wikimedia Commons (U.S. National Archives, DOCUMERICA) - <https://commons.wikimedia.org/wiki/File:RENO_MOTEL_-_NARA_-_553123.jpg>
 - License: [Public domain (US federal government work: EPA DOCUMERICA, National Archives)](https://commons.wikimedia.org/wiki/Template:PD-USGov-EPA)
 
 ## `photos/abandoned_motel.jpg`

@@ -1,4 +1,4 @@
-/* chapel.js — THE SILVER BELLS WEDDING CHAPEL, RENO
+/* chapel.js — THE SILVER BELLS WEDDING CHAPEL, NIAGARA FALLS
    Open 24 hours. Weddings, baptisms, funerals, remembrances. No waiting.
    It stands across the lot from the vending machine, where the laundry room was when Andy checked in. The chain
    comes off the door for the vending machine, so on nights 2, 4 and 6 he walks a little farther than the machine.
@@ -147,7 +147,7 @@
     await say('On the way back from the machine I heard a bell. Not a church bell. The electric kind, a carillon off a tape, playing a tune I knew before I knew where from. It was the song Tabby used to hum. It is not a real song. I have looked.');
     await say('Across the lot, where the laundry room was when I checked in, there is a wedding chapel.');
     v.add('sign', A().doc({ head: 'SILVER BELLS CHAPEL', width: 230, body: 'OPEN 24 HOURS<br>WEDDINGS &middot; BAPTISMS<br>FUNERALS &middot; REMEMBRANCES<br>DRIVE-UP WINDOW<br><br><b>NO WAITING</b>' }), { x: 4, y: 8, r: -3, tape: true });
-    await say('Reno has a chapel on every corner. You can get married here at four in the morning with no blood test and no waiting. I never noticed before that you could get anything else.');
+    await say('Niagara Falls is full of wedding chapels. They have been selling honeymoons here for a hundred years. New York makes you wait a day between the license and the wedding. The sign says no waiting. I never noticed before that you could get anything else at one.');
     v.clear(); v.bg('chapel', { walt: true }); AU.setDrone(.4, 1500);
     await say('White folding chairs. A pink runner. Plastic flowers on an arch. A man at the front in a powder-blue tuxedo with a clip-on bow tie and a name tag. The name tag says WALT. Under that, smaller, it says RECEIVING.');
     await say('"There he is. We\'ve been holding the twelve o\'clock for you."', WALT);
@@ -169,7 +169,7 @@
         v.remove('cat'); } },
       { x: 42, y: 14, w: 16, h: 36, label: 'the window', fn: async () => {
         AU.sfx('whine');
-        await say('Stained glass, but it\'s a lightbox. An angel with a gold halo, holding out a cup. I have a photo of that window in a folder called garage. It is in a church in Tonawanda, New York, two thousand miles from here.');
+        await say('Stained glass, but it\'s a lightbox. An angel with a gold halo, holding out a cup. I have a photo of that window in a folder called garage. It is in a church in Tonawanda, New York. I passed the exit for Tonawanda on the way in. It is ten miles from this parking lot. I turned the radio up when I saw the sign, and I have not written that down until now.');
         await say('I looked behind the lightbox for the bulb. There is no bulb. There is no back. It is lit from the same white as my window.'); } },
     ], 3);
     v.bg('chapel', { walt: true, dark: true });
@@ -177,7 +177,7 @@
     await say('He opened the register to her line and read it off like minutes from a meeting.');
     await say('"June third, nineteen eighty-seven. Do you renounce her? <i>He did.</i> And all her works? <i>He did.</i> And all her empty promises? <i>He did.</i>"', WALT);
     await say('"A good sponsor," Walt said. "Paid in full."', WALT);
-    await say('I asked him paid what. Paid with what. Dad never had anything; that was the whole trouble with Dad. Walt only smiled the way the change girls downstairs from the gift shop used to smile at him, past him, at whoever was next, and turned the page back to where it had been.');
+    await say('I asked him paid what. Paid with what. Dad never had anything; that was the whole trouble with Dad. Walt only smiled the way the girls in the betting windows at the track used to smile at him, past him, at whoever was next, and turned the page back to where it had been.');
     await say('It is a figure of speech. It is what they write when the fee for the chapel is settled. I have decided that, and I am going to go on deciding it.');
     await say('"Every child gets a second sponsor, in case the first one dies. You\'re the second. You always took the second of anything." He stopped. "No. That was her."', WALT);
     await say('"Andrew James. Do you renounce her?"', WALT);

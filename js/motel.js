@@ -1,4 +1,4 @@
-/* motel.js — THE RAINBOW MOTOR INN, RENO
+/* motel.js — THE RAINBOW MOTOR INN, NIAGARA FALLS, N.Y.
    Andy is writing his post from a motel room. The window is only white. The door is locked and chained
    from the inside, and he did not chain it. Every night the room is a little smaller and a little worse,
    and every night the game is a little better. Nobody checks out. Is this purgatory? Don't ask the desk. */
@@ -7,9 +7,9 @@
 
   /* ---------------- the room, drawn at 320x180 ---------------- */
   const ROOMS = [
-    { name: 'Room 12', beds: 2, bed: 'king', bath: 'tub', desc: 'Two king beds. A bathroom with a hot tub, God help me. Wood paneling. Harvest gold carpet. A painting of a waterfall over the beds. There are no waterfalls in Reno.' },
+    { name: 'Room 12', beds: 2, bed: 'king', bath: 'tub', desc: 'Two king beds. A bathroom with a hot tub, God help me. Wood paneling. Harvest gold carpet. A painting of the falls over the beds. It is painted from out in the middle of the river, where there is nowhere to stand.' },
     { name: 'Room 12', beds: 2, bed: 'queen', bath: 'shower', desc: 'Two queen beds. I am almost sure there were two kings. The tub is a shower now, with a curtain that has a brown line along the bottom.' },
-    { name: 'Room 12', beds: 1, bed: 'double', bath: 'toilet', desc: 'One bed. The bathroom is a toilet and a sink in a closet. The painting of the waterfall is the same size but the wall is smaller.' },
+    { name: 'Room 12', beds: 1, bed: 'double', bath: 'toilet', desc: 'One bed. The bathroom is a toilet and a sink in a closet. The painting of the falls is the same size but the wall is smaller.' },
     { name: 'Room 12', beds: 1, bed: 'single', bath: 'toilet', roaches: 5, desc: 'A single bed. The first roach came out from under the fridge while I was looking at it. It did not run. It waited until I looked away.' },
     { name: 'Room 12', beds: 1, bed: 'cot', bath: 'none', roaches: 16, desc: 'A cot. There is no bathroom door anymore, only paneling where it was. The ceiling has a stain shaped like a wing.' },
     { name: 'Room 1 2', beds: 1, bed: 'floor', bath: 'none', roaches: 40, desc: 'A mattress on the floor. I can touch both walls if I lie across it. The roaches are on the ceiling now, all facing the window.' },
@@ -237,15 +237,15 @@
     return p;
   }
 
-  // the phone: a grey candy-bar cell phone, the kind with the snake game. No service since Bishop.
+  // the phone: a grey candy-bar cell phone, the kind with the snake game. No service since Batavia.
   const PHONE = {
-    1: [['NO SERVICE', '', 'Menu      Names'], 'No service since Bishop. I called home on the motel phone. Mae was asleep. Junie was asleep. I asked my wife to go and look anyway.'],
+    1: [['NO SERVICE', '', 'Menu      Names'], 'No service since Batavia. This is a city. There ought to be service. I called home on the motel phone. Mae was asleep. Junie was asleep. I asked my wife to go and look anyway.'],
     2: [['1 MISSED CALL', 'HOME', '3:00A'], 'One missed call from home at three in the morning. I called back on the motel phone. My wife said nobody called. She said I sounded far away.'],
     3: [['1 MESSAGE', 'FROM: 2P', 'ITS YOUR TURN'], 'A text message. Nobody I know sends text messages. You have to press the 9 four times to get a Z.'],
     4: [['VOICEMAIL: 1', '', '(0:41)'], 'Forty-one seconds of a television in another room. A title screen. Two kids laughing at the same time.'],
     5: [['SNAKE', 'HI SCORE', '0603'], 'The high score on the snake game is 0603. I have never played the snake game.'],
     6: [['NAMES', 'HOME  MIKE H.', 'TABBY'], 'There is a name in my phone I did not put there. It has no number. When I press call, something rings in this room.'],
-    7: [['NO SERVICE', 'SAT JUN 3', '12:00A'], 'The phone says Saturday, June 3rd. A phone gets the date from the tower. There is no tower.'],
+    7: [['NO SERVICE', 'SAT JUN 3', '12:00A'], 'The phone says Saturday, June 3rd. A phone gets the date from the tower. It hasn\'t found a tower since Batavia.'],
   };
   async function phone(n) {
     const [lcd, line] = PHONE[n] || PHONE[1];
@@ -258,7 +258,7 @@
   const ZIPOK = ['030687', '03061987', '060387', '06031987', '3687', '361987', '6387', '631987', 'june31987', '3june1987', 'jun31987', '3jun1987'];
   const DESK = {
     notes: `NOTES.TXT\n\nthings that are true:\n- the door is chained from the inside. I did not chain it.\n- the window is white. not fog. white. it is warm when you put your hand on it.\n- the phone rings the front desk. the front desk is this room. I can hear it ring in here.\n- I checked in on June 2. it is still June 2.\n- 30 pills in the bottle. I take one a night. it still says 30.\n- the email says Saturday, June 3. June 3 is a Monday this year. I came anyway.\n- I came five days early. I don't know what I thought I would do with five days.\n\nthings I am not sure are true:\n- she was real\n- I was thirteen\n- there are two of every room and I am in the wrong one`,
-    mail: `From: LTS <gm@laddertop.invalid>\nTo: andyhanson74\nSubject: RE: RE: the 1.0\nDate: May 9, 1999\n\nYes. The 1.0. Gone gold June 3rd, 1986, on a 3 1/2. Not the cart, not the cabinet.\nThe master. The one every other disk was copied from.\n\nWe will hand it to you ourselves.\nRainbow Motor Inn, Reno. Room 12. Saturday, June 3rd. Midnight.\n\nCome alone. Come on time.\nYou were always early.\n\n- P. & W.`,
+    mail: `From: LTS <gm@laddertop.invalid>\nTo: andyhanson74\nSubject: RE: RE: the 1.0\nDate: May 9, 1999\n\nYes. The 1.0. Gone gold June 3rd, 1986, on a 3 1/2. Not the cart, not the cabinet.\nThe master. The one every other disk was copied from.\n\nWe will hand it to you ourselves.\nRainbow Motor Inn, Niagara Falls, N.Y. Room 12. Saturday, June 3rd. Midnight.\n\nCome alone. Come on time.\nYou were always early.\n\n- P. & W.`,
     readme: `READ ME FIRST.TXT\n\nThis disk is the property of LADDERTOP SOFTWARE, Tonawanda N.Y.\nDO NOT COPY. DO NOT FINISH.\nIf found please return to Mrs. D. Kowal.\nShe will say she does not know us. That is all right.\n\n- P. & W.`,
   };
   // the bookmarks on the laptop. Free home pages, 1994-1999: tiled stars, hit counters, a ring of sites that link
@@ -362,7 +362,7 @@
   };
   const PALS = n => [['2P', 'on'], ...(n >= 2 ? [['deb_tulsa', 'on']] : []), ...(n >= 4 ? [['ladder_kid_77', 'on']] : []), ['mikehauser1777', 'away'], ['lostboy_ohio', 'off']];
   const PALTALK = {
-    deb_tulsa: [['deb_tulsa', 'andy are you ok. mike says you drove to reno'], ['deb_tulsa', 'nobody goes back to reno'], ['deb_tulsa', 'call your wife']],
+    deb_tulsa: [['deb_tulsa', 'andy are you ok. mike says you drove to the falls'], ['deb_tulsa', 'nobody goes back to the falls'], ['deb_tulsa', 'call your wife']],
     ladder_kid_77: [['ladder_kid_77', 'i got the floor plan of the kowal garage from the county'], ['ladder_kid_77', '12 ft x 12 ft. one window. one door'], ['ladder_kid_77', 'what size is your room']],
     mikehauser1777: [['*** away message', 'DONT ANSWER 2P. -m']],
     lostboy_ohio: [['*** lostboy_ohio is offline', 'last seen: 03/09/1994']],
@@ -375,7 +375,7 @@
     overlay.last.querySelectorAll('.pp-pal').forEach(e => e.onclick = () => { AU.sfx('click'); pager(open, n, e.dataset.u === '2P' ? null : e.dataset.u); });
   }
   const IRCLOG = {
-    1: [['k_brennan', 'anyone heard from andy'], ['wurlitzer', 'he said he was driving to reno'], ['xXmidnightriderXx', 'lol reno'], ['*', 'andyhanson74 (andy@dialup.rainbow-motor-inn) has joined #rapture-raiders']],
+    1: [['k_brennan', 'anyone heard from andy'], ['wurlitzer', 'he said he was driving to niagara falls'], ['xXmidnightriderXx', 'lol honeymoon'], ['*', 'andyhanson74 (andy@dialup.rainbow-motor-inn) has joined #rapture-raiders']],
     2: [['nightclerk', 'andy what room are you in'], ['nightclerk', 'dont tell me. 12'], ['sethian_77', 'the receivers keep rooms. a room is a cup you can sleep in']],
     3: [['wurlitzer', 'andy is the disk 3.5 or 5.25'], ['k_brennan', 'not this again'], ['wurlitzer', 'just answer him']],
     4: [['sethian_77', 'andy do NOT finish it'], ['xXmidnightriderXx', 'let him finish it lol'], ['*', 'mikehauser1777 sets mode: +b xXmidnightriderXx'], ['*', 'xXmidnightriderXx has joined #rapture-raiders']],
@@ -427,10 +427,10 @@
   // photos.zip: real photographs. LOC public domain, aged in the browser, with a date and sometimes a visitor.
   const PHOTOS = [
     ['../found/photos/motel_room_3.jpg', "'87 6 2", 'Room 12. the first night. two beds.'],
-    ['souvenir.jpg', "'87 6 3", 'the gift shop, upstairs from the casino floor. it was here. it is a parking garage now.'],
+    ['souvenir.jpg', "'87 6 3", 'the gift shop, up the street from the falls. it was here. it is a parking garage now.'],
     ['motel.jpg', "'87 6 2", 'twin cottages. one of them is ours.'],
     ['motel2.jpg', "'87 6 2", 'the office. Dad went in. the man behind the desk was very tall.'],
-    ['falls1900.jpg', "'87 6 2", 'the arch, the night we got in. I could read it then. I remember what it said.'],
+    ['falls1900.jpg', "'87 6 2", 'the falls, the night we got in. on the left, the way I remember. it is the only picture that has them there.'],
     ['arcade_out.jpg', "'92 10 30", 'Galaxy Games was not here. something was.'],
     ['arcade_in2.jpg', "'92 10 30", 'the back corner.'],
     ['arcade_in.jpg', "'90 7 4", 'the kiddie rides. somebody is still sitting in the yellow car.'],
@@ -482,7 +482,7 @@
 
   /* ---------------- dreams. you can see them only if you skip the pills. ---------------- */
   const DREAMS = [
-    { bg: ['falls', { clip: 'up', rate: .6, freak: .9 }], soft: 'water. a lot of water. going the wrong way.', lines: ['I am at the rail over the Truckee and the river is going up.', 'All of it, lifting off the rocks into the white, past the casino signs, past the arch.', 'A red coat is folded on the rail. It is very small. It is dry.', 'Somebody behind me says, "You\'re on my side, Andy." I don\'t turn around. In the dream you never turn around.'] },
+    { bg: ['falls', { clip: 'up', rate: .6, freak: .9 }], soft: 'water. a lot of water. going the wrong way.', lines: ['I am at the rail and the falls are going up.', 'All of it, the whole river, lifting off the rocks into the white.', 'A red coat is folded on the rail. It is very small. It is dry.', 'Somebody behind me says, "You\'re on my side, Andy." I don\'t turn around. In the dream you never turn around.'] },
     { bg: ['motel', { lvl: 0, dark: true }], soft: 'a hallway. doors.', lines: ['A motel hallway with no end. Every door is 12.', 'Behind one of them, two kids are playing a game and laughing at the same time, the way you only laugh with a sibling.', 'I knock. The laughing stops. The game keeps going.', 'A man\'s voice on the other side, very gentle: "Is it your turn?"'] },
     { bg: ['video', { src: 'assets/found/video/road_rear_2.webm', pixAt: 4, pixDur: 6, tint: 'rgba(255,160,60,.12)' }], soft: 'the back seat. the road.', lines: ['The back seat of the wagon. Vinyl hot on the backs of my legs. Dad\'s mustache in the mirror.', 'The seat next to me is warm. There is a dent in it. There is a pink rabbit in the dent, with one ear chewed flat.', 'I hold it the whole way home so it won\'t fall out the back.', 'The license plate on the car behind us says <b>030687</b>. It follows us the whole way home.', 'The road out the back window turns into squares. Then it\'s a game. Then I\'m the one driving away.'] },
     { bg: ['static', { bright: 50, roll: true }], soft: 'an arcade. dark.', lines: ['An arcade where every cabinet is black.', 'On every screen: this motel room, from above. A man on a cot, typing.', 'He looks up at the ceiling. He looks right at me.', 'I put a quarter in so he won\'t be alone.'] },
@@ -516,7 +516,7 @@
     { eat: 'A sleeve of powdered donuts and a TaB. Every button on the soda machine is TaB now.',
       who: 'A NURSE, ROOM 4', talk: ['"In Norway the patient lists came up to the ward on floppy disks. One week there was a girl on the list nobody on the ward remembered admitting."', '"The disk remembered her. We had to take it on faith that the disk was right. You\'d understand. You\'re an actuary. You believe in lists."', 'I never told her what I do.'] },
     { eat: 'The machine took my dollar and dropped a pink coconut snowball from B4. I didn\'t press B4. I ate it anyway. It tasted like a birthday party in a basement.',
-      who: 'A MUNI OPERATOR', talk: ['"I drive the Muni Metro in San Francisco. The trains load their schedules off floppies. You ride in from Caltrain on Thursdays. Third car. You always stand."', '"You\'ve got two girls."', '"You\'re sure it\'s two?"'] },
+      who: 'A MAN WHO DRIVES THE TRAIN', talk: ['"I run the Worcester line, into South Station. The dispatch computer still loads the schedule off floppies. You ride in on Thursdays. Third car. You always stand."', '"You\'ve got two girls."', '"You\'re sure it\'s two?"'] },
     { eat: 'Just ice from the ice machine. I\'m not hungry here anymore.',
       who: 'A MACHINIST, NO ROOM NUMBER', talk: ['"The machines on our line still run off disks older than me. You don\'t throw a disk out. You don\'t know everything that\'s on it."', '"You find out what was on it when it\'s gone."', '"Somebody comes for every disk eventually, Andy. Saturday. Midnight. Try not to be early."'] },
     { eat: 'Nobody at the vending machine. One thing left in it: B4. Already paid for. I left it for her.',
@@ -538,7 +538,7 @@
     V.clear(); V.bg('motel', { lvl: n - 1, dark: true, apple: n > 1, tvOn: false });
     const left = 30;
     V.add('rx', TW.ART.doc({ head: 'RAINBOW PHARMACY &middot; Rx 0603871', width: 250, body: `HANSON, ANDREW J.<br><b>HALOPERIDOL 5 MG</b><br>TAKE ONE (1) TABLET BY MOUTH AT BEDTIME<br>QTY: ${left} &nbsp; REFILLS: &infin;<br><br><span style="color:#a00;font-weight:bold">DON'T FORGET YOUR PILLS.</span><br><span class="hand">${n === 1 ? 'I didn\'t bring these.' : n < 5 ? 'still 30.' : 'still 30. it was always 30.'}</span>` }), { x: 34, y: 18, r: -3, tape: true });
-    await V.say(n === 1 ? 'There is a bottle on the nightstand with my name on it. My dose. My pharmacy\'s label, except the pharmacy is in Reno, and it closed in 1988.' : 'The bottle. Thirty pills. There are always thirty.');
+    await V.say(n === 1 ? 'There is a bottle on the nightstand with my name on it. My dose. My pharmacy\'s label, except the pharmacy is in Niagara Falls, and it closed in 1988.' : 'The bottle. Thirty pills. There are always thirty.');
     await whispers(n);
     const c = await V.choose(['Take your pills.', 'Not tonight.']);
     TW.save.set('lastTook', c === 0 ? 1 : 0);
@@ -565,9 +565,9 @@
   /* the television: there is always a tape in the VCR. home movies of a family that is not his. or is. */
   const F = 'assets/found/video/';
   const TAPES = [
-    [F + 'falls_railing_home.webm', 'A tape was already in the VCR. Label in Dad\'s handwriting: <i>FALLS 87</i>. A family at a railing in front of an enormous waterfall, all backs, all silhouettes. We never went to Niagara Falls. We went to Reno. I counted them. I counted them again.', 'Four. Then three. The tape didn\'t skip. I would have heard it skip.'],
+    [F + 'falls_railing_home.webm', 'A tape was already in the VCR. Label in Dad\'s handwriting: <i>FALLS 87</i>. A family at the railing, all backs, all silhouettes, and the water going over behind them. We never owned a movie camera. Everybody is at the rail, so I don\'t know who is holding it. I counted them. I counted them again.', 'Four. Then three. The tape didn\'t skip. I would have heard it skip.'],
     [F + 'birthday_cake.webm', 'Label: <i>ANDY 8</i>. A dark room. A cake. Kids leaning in around it, half in the dark. Somebody small at the end of the table is clapping a beat behind everyone else.'],
-    ['assets/video/reno_crowd.webm', 'Label: <i>CASINO 6/2</i>. The casino floor from up high, like a security camera. Hundreds of people at the slots. Nobody is pulling a handle. They are all looking up.'],
+    [F + 'falls_viewer.webm', 'Label, in Dad\'s handwriting again: <i>LOOKOUT 6/2</i>. A man in a dark suit and a woman in a long coat, at one of those coin binoculars across from the falls. I have never seen either of them. She looks through it for the whole tape. He never looks at the water once.', 'Near the end he turns around and smiles at whoever has the camera, the way you smile at somebody else\'s kid.'],
     [F + 'garage_child.webm', 'Label, in a woman\'s handwriting: <i>PETEY \u2014 GARAGE \u2014 DO NOT TAPE OVER</i>. A little boy in front of big garage doors. Behind the doors something is humming, like a computer, years before there should be one.'],
     [F + 'field_lone_child.webm', 'No label. A field of flowers. Very far away, a child by herself. The camera zooms toward her for a long time and never gets any closer.'],
     [F + 'motel_dusk_1.webm', 'Label: <i>RM 12</i>. A motel at dusk, filmed from the parking lot. One window is lit white. It\'s this one. Someone is filming my window right now.'],
@@ -586,14 +586,14 @@
   const INTRO = [
     'I remember the drive. I don\'t remember checking in. I remember the key: a green plastic diamond that says RAINBOW MOTOR INN, ROOM 12. I remember thinking the girls would love the hot tub. The girls are not here. I didn\'t tell them where I was going.',
     'I woke up in Room 12 again. It is not the same room. I wrote that down so I would know I noticed.',
-    'Room 12. Smaller. The painting of the waterfall is the same size. That is how I can tell.',
+    'Room 12. Smaller. The painting of the falls is the same size. That is how I can tell.',
     'There are roaches now. I counted the beds before I counted anything else. One.',
     'I asked myself the question tonight, out loud, so it would be real: is this a place you go after? Nobody answered. The ice machine answered.',
     'I can touch both walls. The window is the same size. It is the biggest thing in the room now.',
     'I know this room. I am thirteen years old in this room. Two beds. One is made. One is still warm.',
   ];
   const SPOTS = (n, G) => [
-    { k: 'window', r: G.win, label: 'the window', fn: async () => { AU.sfx('whine'); TW.VN.fx('invert', 120); await TW.VN.say(['White. Not fog. Not snow. Light, the way light is in a photograph that is all overexposed. It is warm against my palm.', 'I pressed my face to it and tried to see the parking lot. There was a shape at the very edge of the white. Tall. Very still. Then just white.', 'The white is closer to the glass tonight.', 'I wrote HELP backward on the glass with my finger. In the morning someone had written it forward on the other side.', 'I don\'t go near it anymore.', 'If I stand very close it feels like being looked at by something enormous and kind.', 'It is morning out there. It is June 3rd out there. I can hear the river.'][n - 1]);
+    { k: 'window', r: G.win, label: 'the window', fn: async () => { AU.sfx('whine'); TW.VN.fx('invert', 120); await TW.VN.say(['White. Not fog. Not snow. Light, the way light is in a photograph that is all overexposed. It is warm against my palm.', 'I pressed my face to it and tried to see the parking lot. There was a shape at the very edge of the white. Tall. Very still. Then just white.', 'The white is closer to the glass tonight.', 'I wrote HELP backward on the glass with my finger. In the morning someone had written it forward on the other side.', 'I don\'t go near it anymore.', 'If I stand very close it feels like being looked at by something enormous and kind.', 'It is morning out there. It is June 3rd out there. I can hear the falls.'][n - 1]);
       if (n === 1 && snap('motel_window', { date: "'99 6 2", w: 250 }, { x: 58, y: 6, r: 4, tape: true })) { await TW.VN.say('I took a picture of it with the old Instamatic from my bag. I don\'t own an Instamatic. The print came out of it already developed.'); await TW.VN.say('There was no one else in the room. There are two people in the print. They are looking at the window. They are dressed for 1987.'); TW.VN.remove('motel_window'); } } },
     { k: 'door', r: G.door, label: 'the door', fn: async () => { AU.sfx('knock'); await TW.VN.say(['Locked. Deadbolt. And the chain is on, from the inside. I did not put the chain on. I keep taking it off. I turn around and it\'s on.', 'Chain\'s on. Light under the door. A shadow in the light, two feet, standing there.', 'I asked through the door who was there. A man said, "Housekeeping," in a voice like someone reading the word off a card.', 'The chain is shorter. I swear the chain is shorter.', 'I don\'t try the door anymore. The shadow underneath doesn\'t move anymore either.', 'The door is the same size. The room is not. The door is almost the whole wall.', 'Dad\'s voice on the other side: "Andy, are you two up?" Two.'][n - 1]); } },
     { k: 'fridge', r: G.fridge, label: 'the mini fridge', fn: async () => { await fridge(n); await TW.VN.say(n === 1 ? 'Two cartons of milk. The kind with the missing kids on the side. I don\'t want to look at the side.' : 'Milk. Ice cold. The fridge isn\'t plugged in.'); } },
@@ -608,11 +608,11 @@
   async function arrive() {
     const V = TW.VN;
     V.bg('drive', { src: 'assets/found/video/road_night_1.webm', tint: 'rgba(255,170,90,.2)' });
-    await V.say('A man on the board said he had the 1.0. Not a bootleg. The gold master, on a three-and-a-half, the disk every other copy was made from. He said he would hand it to me himself, in Reno: Rainbow Motor Inn, Room 12, Saturday, June 3rd, midnight.');
-    await V.say('There is no Saturday, June 3rd this year. I checked. I went anyway. I left Foster City five days early, told my wife it was a conference, and took the long way: down the valley and up 395 through the desert, the way Dad drove it in \'87.');
-    if (snap('desert_drive', { date: false, caption: 'US 395, the long way', w: 270 }, { x: 40, y: 8, r: -2, tape: true })) await V.say('I bought a disposable camera at a gas station in Lone Pine and took one picture, to prove I was trying to feel something. There is a one-hour photo across from the motel. I didn\'t see the man on the shoulder until I got the prints back. I drove right past that spot. I would have seen him. The date stamp says September.');
-    await V.say('I am twenty-four years old. I turn twenty-five at midnight on Saturday, the same minute the disk is supposed to change hands. I have a wife and two little girls and a good job, and nothing in my life has felt like it meant anything since I was thirteen. I thought a drive through the desert might do me some good.');
-    V.remove('desert_drive');
+    await V.say('A man on the board said he had the 1.0. Not a bootleg. The gold master, on a three-and-a-half, the disk every other copy was made from. He said he would hand it to me himself, in Niagara Falls: Rainbow Motor Inn, Room 12, Saturday, June 3rd, midnight.');
+    await V.say('There is no Saturday, June 3rd this year. I checked. I went anyway. I left Worcester five days early, told my wife it was a conference, and drove west in the rain: the Mass Pike, then the Thruway, the way Dad drove it in \'87.');
+    if (snap('fog_drive', { date: false, caption: 'Route 20, to stay awake', w: 270 }, { x: 40, y: 8, r: -2, tape: true })) await V.say('Past Albany I got off the Thruway for a while and took the old road, to stay awake. I bought a disposable camera at a gas station in Cherry Valley and took one picture, to prove I was trying to feel something. There is a one-hour photo across from the motel. I didn\'t see the man on the shoulder until I got the prints back. I drove right past that spot. I would have seen him. The date stamp says September. The leaves have started to turn.');
+    await V.say('I am twenty-four years old. I turn twenty-five at midnight on Saturday, the same minute the disk is supposed to change hands. I have a wife and two little girls and a good job, and nothing in my life has felt like it meant anything since I was thirteen. I thought a long drive in the rain might do me some good.');
+    V.remove('fog_drive');
     await V.say('The sign says RAINBOW MOTOR INN. That is the name on the receipt in Mom\'s album, in Dad\'s handwriting. I remember the Horseshoe Inn. I have always remembered the Horseshoe.');
   }
 
@@ -660,7 +660,7 @@
     if (snap(TW.save.get('done') ? 'road_rear_empty' : 'road_rear', { date: "'87 6 4", caption: 'Mom took one out the back window', w: 260 }, { x: 6, y: 8, r: -4, tape: true })) await V.say('Mom took one picture out the back window. ' + (TW.save.get('done') ? 'There is nothing on the shelf. There was something on the shelf.' : 'The rabbit on the shelf is Tabby\'s. Nobody remembers whose rabbit it was. It\'s in the picture.'));
     await V.say('Facing backward you only ever see what you are leaving.');
     V.remove('road_rear'); V.remove('road_rear_empty');
-    await V.say('Somewhere past Bishop the road started to come apart into squares.', { auto: 2600 });
+    await V.say('Somewhere past Syracuse the road started to come apart into squares.', { auto: 2600 });
     await sleep(4200);
     await V.say('And then it was the game. The rear view. The part the hardware couldn\'t do.', { auto: 1800 });
     AU.stopMusic(.5);
