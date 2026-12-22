@@ -74,7 +74,7 @@
   function press() { // -> true if it did something
     const w = where(); if (!w) return false; if (w.page) { TW.VN.advance(); return true; }
     if (!sel || !w.r.contains(sel) || !seen(sel)) { move(0, 1); return true; }
-    if (sel.matches('input')) { if (TW.device === 'pad') osk(sel); return true; }
+    if (sel.matches('input')) { if (TW.device === 'pad' && !sel.readOnly) osk(sel); return true; }
     const s = sel; if (!s.matches('select')) { s.click(); if (!document.contains(s)) sel = null; } return true;
   }
   function back() { const w = where(); if (!w || !w.r) return; const x = w.r.querySelector('.ovl-x, .osk-x, .f-back'); if (x) x.click(); }
