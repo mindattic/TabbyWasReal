@@ -4,7 +4,7 @@
 **[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/tabbywasreal/)**
 <!-- /mindattic:showcase -->
 
-A creepypasta game in one browser page. It mixes an archived 1990s conspiracy board (the ARG), a collage visual novel,
+A creepypasta in one browser page, with its rooms, roads and dreams rendered in 3D. It mixes an archived 1990s conspiracy board (the ARG), a collage visual novel,
 nightmare runs that turn into an 8-bit platformer, and three playable versions of **Rapture Raiders**, an angel-robot
 shooter that nobody can prove ever existed: a pale knockoff cartridge for the Orbiter console from 1987, a black arcade
 cabinet from 1992 and the Kenoma at the end.
@@ -40,7 +40,8 @@ Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or b
 - **Rapture Raiders:** arrows move, **Z** fires, **X** raises the halo shield, **C** lets go or jumps, **P** pauses.
   Fly into a golden ship to cling to it. The rapid-fire cannon only works while you cling. The enemies all aim at
   you, so they hit the ship instead, and when it starts flashing you let go.
-- **Running dreams:** tap ← → ← → to run and press ↑ or Space to jump.
+- **Running dreams:** hold any key (or the mouse) to keep going. The camera does all the looking, nothing can be missed
+  or failed, and if you let go it still takes you there, slowly.
 - **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
   room, the whispers through the wall, then the pills. Click things in the room: the window, the door, the fridge,
   the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his 1995 laptop
@@ -54,6 +55,16 @@ Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or b
 
 Progress is saved in `localStorage`. The forum footer link clears it.
 
+## Two rules
+
+- **There is no answer.** The game never settles whether Tabby was real. The room and the glass contradict each other:
+  in 1987 she sits beside Andy and the television's reflection doesn't show her; afterwards reflections (the tube, a
+  fogged windshield, mirrors in the dreams, the vending machine, standing water) sometimes show a child's silhouette
+  with nobody there to cast it. Each sighting has an ordinary explanation too (when headlights cross the motel room it
+  is a coat on a chair). No text mentions what the glass shows, and she never has a face. New scenes must keep this.
+- **The camera does the looking.** No look controls, no second stick, no hunting for the thing to click. Walking is one
+  input. The parts that are literally a video game stay simple.
+
 ## Structure
 
 | File | What it is |
@@ -64,9 +75,10 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/story.js`, `js/story2.js` | Andy's seven pages, the finale and the game configs |
 | `js/motel.js` | the motel nights, the room getting worse, fridge, Gideon Bible, laptop desktop, pills, dreams, road trip |
 | `js/chapel.js` | the Silver Bells Chapel across the lot: the baptism register, the drive-up confessional, the requiem and the cup |
-| `js/reflect.js` | the reflection in the cabinet glass, and what stands behind you in it |
+| `js/stage.js` | the Babylon.js core and the rooms Rapture Raiders is played in: the 1987 hotel TV, the 1999 motel TV, the arcade, the void. Glass, glint, silhouettes, and reflections with nobody in front of them (`ghosted()`) |
+| `js/walk.js` | places you go through, on rails: the running dreams (which fall in resolution and colour until they are a game), the walkway to the vending machine, the drives behind fogged glass |
 | `js/shmup.js` | Rapture Raiders: Axelay-style rolling ground, ship clinging, the impossible rear view, Yaldabaoth |
-| `js/runner.js` | running nightmares rendered at falling resolution and colour depth until they become a game |
+| `lib/babylon.js` | Babylon.js 9.25.0, unmodified, loaded in the background from the gate |
 | `js/main.js`, `js/util.js` | start-up, the flow from forum to story to motel, saving, shared helpers |
 | `js/art.js` | procedural photos (with Tabby cut out, burned or smeared upward), clippings, documents, crayon drawings |
 | `js/audio.js` | WebAudio chiptunes, a detuned lullaby, the drone, the choir |
@@ -76,10 +88,13 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `docs/PHOTO_PROMPTS.md` | every photo slot, where it appears and its prompt |
 | `docs/RELEASE.md` | the 1.0 milestone and what has been verified |
 
+Without WebGL the game still plays: the shooter falls back to a flat screen, the drives to video and the dreams to text.
+
 Add `#fast` to the URL for instant text when testing.
 
 ## Credits and licences
 
+- 3D rendering: [Babylon.js](https://www.babylonjs.com/) 9.25.0, Apache License 2.0.
 - Bible text: King James Version, public domain, from eBible.org.
 - Photographs in `assets/photos/`: Library of Congress, from the John Margolies Roadside America collection, the
   Carol M. Highsmith Archive and the Detroit Publishing Company. All are public domain.

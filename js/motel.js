@@ -476,7 +476,7 @@
     if (v.p2 === 'ghost') script.push([20, a => { a.S.flags.p2label = '2P'; a.say('2P is counting up. Nobody is holding the other controller.', 4000); }]);
     script.push([v.len - 4, a => { a.banner(n < 6 ? 'TO BE CONTINUED' : 'SEE YOU TOMORROW, ANDY', 3000, '#f878f8'); }]);
     script.push([v.len, a => a.end({ done: true })]);
-    return { mode: v.mode, music: v.mode === 'arcade' ? 'arcade' : 'nes', moves: v.moves, p2: !!v.p2 && v.p2 !== 'ghost', noDeath: true, credits: 99, script,
+    return { mode: v.mode, room: 'motel99', echo: [0, 0, 0, .35, .6, .8, 1][n], music: v.mode === 'arcade' ? 'arcade' : 'nes', moves: v.moves, p2: !!v.p2 && v.p2 !== 'ghost', noDeath: true, credits: 99, script,
       help: v.moves.cling ? undefined : 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>P</b> pause<br>that is all it does. tonight.' };
   }
 
@@ -524,7 +524,7 @@
   ];
   async function vending(n) {
     const V = TW.VN, v = VEND[n - 1]; if (!v) return;
-    V.clear(); V.bg('video', { src: 'assets/found/video/motel_pool_dusk.webm', tint: 'rgba(20,30,60,.35)' }); AU.sfx('click');
+    V.clear(); V.bg('walkway', { n, src: 'assets/found/video/motel_pool_dusk.webm', tint: 'rgba(20,30,60,.35)' }); AU.sfx('click');
     if (snap('vending', { date: "'99 6 2", w: 220 }, { x: 64, y: 8, r: -3, tape: true })) await sleep(300);
     await V.say(v.eat);
     V.remove('vending');
@@ -607,7 +607,7 @@
   /* why he is here at all: a man on the board offered him the 1.0, and he drove out early */
   async function arrive() {
     const V = TW.VN;
-    V.bg('video', { src: 'assets/found/video/road_night_1.webm', tint: 'rgba(255,170,90,.2)' });
+    V.bg('drive', { src: 'assets/found/video/road_night_1.webm', tint: 'rgba(255,170,90,.2)' });
     await V.say('A man on the board said he had the 1.0. Not a bootleg. The gold master, on a three-and-a-half, the disk every other copy was made from. He said he would hand it to me himself, in Reno: Rainbow Motor Inn, Room 12, Saturday, June 3rd, midnight.');
     await V.say('There is no Saturday, June 3rd this year. I checked. I went anyway. I left Foster City five days early, told my wife it was a conference, and took the long way: down the valley and up 395 through the desert, the way Dad drove it in \'87.');
     if (snap('desert_drive', { date: false, caption: 'US 395, the long way', w: 270 }, { x: 40, y: 8, r: -2, tape: true })) await V.say('I bought a disposable camera at a gas station in Lone Pine and took one picture, to prove I was trying to feel something. There is a one-hour photo across from the motel. I didn\'t see the man on the shoulder until I got the prints back. I drove right past that spot. I would have seen him. The date stamp says September.');
@@ -655,7 +655,7 @@
   /* the long drive home, seen out of the way-back. real road, real film. then it forgets it is real. */
   async function roadtrip() {
     const V = TW.VN;
-    V.clear(); V.bg('video', { src: 'assets/found/video/road_rear_1.webm', pixAt: 7, pixDur: 6, tint: 'rgba(255,170,80,.12)' }); AU.setDrone(.5); AU.music('lullaby', { vol: .3, slow: 1.3 });
+    V.clear(); V.bg('drive', { rear: true, src: 'assets/found/video/road_rear_1.webm', pixAt: 7, pixDur: 6, tint: 'rgba(255,170,80,.12)' }); AU.setDrone(.5); AU.music('lullaby', { vol: .3, slow: 1.3 });
     await V.say('Eight hours in the way-back, facing backward, watching the road come out from under us and go away.');
     if (snap(TW.save.get('done') ? 'road_rear_empty' : 'road_rear', { date: "'87 6 4", caption: 'Mom took one out the back window', w: 260 }, { x: 6, y: 8, r: -4, tape: true })) await V.say('Mom took one picture out the back window. ' + (TW.save.get('done') ? 'There is nothing on the shelf. There was something on the shelf.' : 'The rabbit on the shelf is Tabby\'s. Nobody remembers whose rabbit it was. It\'s in the picture.'));
     await V.say('Facing backward you only ever see what you are leaving.');
@@ -664,7 +664,7 @@
     await sleep(4200);
     await V.say('And then it was the game. The rear view. The part the hardware couldn\'t do.', { auto: 1800 });
     AU.stopMusic(.5);
-    await TW.STORY.game({ mode: 'nes', noDeath: true, credits: 99, music: 'nes', moves: { cling: false },
+    await TW.STORY.game({ mode: 'nes', room: 'void', echo: .7, noDeath: true, credits: 99, music: 'nes', moves: { cling: false },
       help: 'ARROWS steer &nbsp; <b>Z</b> fire<br>don\'t leave her behind',
       script: [[0, a => a.rear(20, { say: 'DON\'T LEAVE TABBY BEHIND' })], [10, a => a.say('Something small and pink was in the road behind us, getting smaller.', 4000)], [21, a => a.end({})]] });
   }

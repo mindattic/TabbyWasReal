@@ -55,6 +55,10 @@ TW.VN = (() => {
     g.drawImage(v, (N - w) / 2 + dx, (M - h) / 2, w, h); return true;
   }
   function bg(mode, opts = {}) {
+    // 'drive' and 'walkway' are 3D sets. without WebGL they fall back to the footage they replaced.
+    const set = mode === 'drive' || mode === 'walkway';
+    if (set) TW.Stage.load().then(() => { if (bgMode === mode && bgOpts === opts && !TW.Walk.backdrop($('#bgfx-wrap'), mode, opts)) { bgMode = 'video'; startVideo(opts); } });
+    else TW.Walk.endBackdrop();
     if (mode === 'falls' || mode === 'video') startVideo(opts); else stopVideo();
     bgMode = mode; bgOpts = opts; bgT = 0; V_.holdUntil = 0;
     stage.style.background = opts.color || '';
@@ -67,6 +71,7 @@ TW.VN = (() => {
     bgT += 1 / 60;
     const g = bgg, t = bgT;
     switch (bgMode) {
+      case 'drive': case 'walkway':
       case 'black': g.fillStyle = '#000'; g.fillRect(0, 0, N, M); break;
       case 'static': {
         const id = g.createImageData(N, M), d = id.data;

@@ -25,9 +25,10 @@ waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk fr
 | Priority | Epic (ticket) | What it delivers |
 |---|---|---|
 | 100 | TWR-T2 Tabby Was Real game | forum hub, visual novel, runner, shmup, finale |
+| 90 | TWR-T31 The world in 3D | rooms, glass, drives and dream walks in Babylon.js, with a camera that does the looking |
 
 ## 5. Out of scope (not before this milestone)
-- Touch controls for phones: the shooter and runner are keyboard or gamepad only for now.
+- Touch controls for phones: the shooter is keyboard or gamepad only for now.
 - Recorded voice acting and music: everything is synthesized.
 - Clearing the rights to `assets/images/` (the original story's reference images) is required before public hosting,
   not before the milestone.
@@ -38,3 +39,6 @@ waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk fr
 - 2026-12-18: after the move to Reno (TWR-T16 to TWR-T18), night 1, night 2, page 1 and page 3 were driven in headless
   Chrome with no page errors. Nights 3 to 7, pages 2 and 4 to 7 and the finale were only syntax-checked.
 - 2026-12-18 (TWR-T28): the Silver Bells Chapel visits (nights 2, 4, 6) and the St. Amelia's bulletins thread.
+- 2026-12-22 (TWR-T31): every 3D set was opened in headless Chrome at 1280x720 (60 fps on the owner's machine) with no page
+  errors. The 1987 sleep ending and a dream walk were run to completion, and the no-WebGL fallbacks were opened. Not played
+  through by a person yet.
