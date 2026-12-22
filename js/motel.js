@@ -252,7 +252,7 @@
   // June 3, 1987, however a tired person types it. Day-first is the clue; the other orders are forgiven.
   const ZIPOK = ['030687', '03061987', '060387', '06031987', '3687', '361987', '6387', '631987', 'june31987', '3june1987', 'jun31987', '3jun1987'];
   const DESK = {
-    notes: `NOTES.TXT\n\nthings that are true:\n- the door is chained from the inside. I did not chain it.\n- the window is white. not fog. white. it is warm when you put your hand on it.\n- the phone rings the front desk. the front desk is this room. I can hear it ring in here.\n- I checked in on June 2. it is still June 2.\n- 30 pills in the bottle. I take one a night. it still says 30.\n- the email says Saturday, June 3. June 3 is a Monday this year. I came anyway.\n- I came five days early. I don't know what I thought I would do with five days.\n\nthings I am not sure are true:\n- she was real\n- I was thirteen\n- there are two of every room and I am in the wrong one`,
+    notes: `NOTES.TXT\n\nthings that are true:\n- the door is chained from the inside. I did not chain it.\n- the window is white. not fog. white. it is warm when you put your hand on it.\n- the phone rings the front desk. the front desk is this room. I can hear it ring in here.\n- I checked in on June 2. it is still June 2.\n- 30 pills in the bottle. I take one a night. it still says 30.\n- the email says Saturday, June 3. June 3 is a Thursday this year. I came anyway.\n- I came five days early. I don't know what I thought I would do with five days.\n\nthings I am not sure are true:\n- she was real\n- I was thirteen\n- there are two of every room and I am in the wrong one`,
     mail: `From: LTS <gm@laddertop.invalid>\nTo: andyhanson74\nSubject: RE: RE: the 1.0\nDate: May 9, 1999\n\nYes. The 1.0. Gone gold June 3rd, 1986, on a 3 1/2. Not the cart, not the cabinet.\nThe master. The one every other disk was copied from.\n\nWe will hand it to you ourselves.\nRainbow Motor Inn, Niagara Falls, N.Y. Room 12. Saturday, June 3rd. Midnight.\n\nCome alone. Come on time.\nYou were always early.\n\n- P. & W.`,
     readme: `READ ME FIRST.TXT\n\nThis disk is the property of LADDERTOP SOFTWARE, Tonawanda N.Y.\nDO NOT COPY. DO NOT FINISH.\nIf found please return to Mrs. D. Kowal.\nShe will say she does not know us. That is all right.\n\n- P. & W.`,
   };
@@ -399,7 +399,7 @@
       open(title, `<p>"${title}" is protected. Enter password:</p><input class="dk-pw" type="password" autocomplete="off"><button class="dk-ok">OK</button><p class="dk-msg"></p>`);
       const inp = wb.querySelector('.dk-pw'); inp.focus();
       const hint = nudge(id, wb);
-      const go = () => { const v = inp.value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (ok(v)) { AU.sfx('pickup'); TW.save.set(id, 1); onOk(); } else { AU.sfx('static'); hint.miss(); wb.querySelector('.dk-msg').textContent = v === 'lionman' ? 'Password accepted.' : 'Incorrect password.'; if (v === 'lionman') setTimeout(() => { wb.innerHTML = '<p class="dk-msg">0 items. 0 bytes.<br>(it works for everybody once)</p><p class="dk-msg">The real archive doesn\'t open for a name. It opens for a day. Her day.</p>'; }, 1200); } };
+      const go = () => { const v = inp.value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (ok(v)) { AU.sfx('pickup'); TW.save.set(id, 1); onOk(); } else { AU.sfx('static'); hint.miss(); wb.querySelector('.dk-msg').textContent = v === 'lionman' ? 'Password accepted.' : 'Incorrect password.'; if (v === 'lionman') setTimeout(() => { if (inp.isConnected) wb.innerHTML = '<p class="dk-msg">0 items. 0 bytes.<br>(it works for everybody once)</p><p class="dk-msg">The real archive doesn\'t open for a name. It opens for a day. Her day.</p>'; }, 1200); } };
       wb.querySelector('.dk-ok').onclick = go; inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); };
     };
     if (!booted.has(n)) { booted.add(n); post(o, n); }
@@ -462,7 +462,7 @@
   };
   function motelGame(n) {
     const v = VERS[n]; if (!v) return null;
-    const script = [[0, a => { a.banner('RAPTURE RAIDERS  ' + v.label.split('  ')[0], 2400); a.say(n === 2 ? 'Only the feathers. It fires by itself.' : n === 3 ? 'It let me hold on tonight. It hadn\'t, last night.' : n === 4 ? 'Colours. Eight bits. An Apple can\'t do this. It did this.' : n === 5 ? 'Player 2 was already in when I pressed start.' : 'Sixteen bits. It is beautiful. The room is so small.', 4200); }]];
+    const script = [[0, a => { a.banner('RAPTURE RAIDERS  ' + v.label.split('  ')[0], 2400); a.say(n === 2 ? 'Only the feathers. It fires by itself.' : n === 3 ? 'It let me hold on tonight. It hadn\'t, last night.' : n === 4 ? 'Colours. Eight bits. A Kestrel can\'t do this. It did this.' : n === 5 ? 'Player 2 was already in when I pressed start.' : 'Sixteen bits. It is beautiful. The room is so small.', 4200); }]];
     for (let t = 3; t < v.len - 6; t += 2.2) script.push([t, a => { a.cherub(null, { red: Math.random() < .3 }); if (t > 15 && Math.random() < .5) a.cherub(null); }]);
     if (v.moves.cling) for (let t = 6; t < v.len - 10; t += 11) script.push([t, a => a.carrier({ hp: 34 })]);
     for (let t = 18; t < v.len - 8; t += 14) script.push([t, a => a.ophan()]);
@@ -533,6 +533,16 @@
     if (await up3d('walkway')) await TW.Room.walk([{ k: 'machine', label: 'the vending machine', fn: eat }]); else await eat();
   }
 
+  /* one answer per night: a night played again replaces its answer. an old save has only the two totals. */
+  function count(n, c) {
+    const S = TW.save, K = ['took', 'skipped'], by = S.get('pillNights') || {}, was = by[n];
+    const add = (k, v) => S.set(k, (S.get(k) || 0) + v);
+    if (was !== undefined) { add(K[was], -1); add(K[c], 1); }
+    else if (!S.d.read.includes(n)) add(K[c], 1);
+    else if (!S.get(K[c]) && S.get(K[1 - c])) { add(K[1 - c], -1); add(K[c], 1); } // already in a total, unknown which
+    by[n] = c; S.set('pillNights', by);
+  }
+
   async function pills(n) {
     const V = TW.VN;
     V.clear(); V.bg('motel', { lvl: n - 1, dark: true, apple: n > 1, tvOn: false });
@@ -541,17 +551,16 @@
     await V.say(n === 1 ? 'There is a bottle on the nightstand with my name on it. My dose. My pharmacy\'s label, except the pharmacy is in Niagara Falls, and it closed in 1988.' : 'The bottle. Thirty pills. There are always thirty.');
     await whispers(n);
     const c = await V.choose(['Take your pills.', 'Not tonight.']);
-    TW.save.set('lastTook', c === 0 ? 1 : 0);
+    TW.save.set('lastTook', c === 0 ? 1 : 0); count(n, c);
     V.remove('rx'); const D = DREAMS[(n - 1) % DREAMS.length];
     if (c === 0) {
-      AU.sfx('click'); TW.save.set('took', (TW.save.get('took') || 0) + 1);
+      AU.sfx('click');
       await V.say('I took one. Then I lay down and the room got soft at the edges.', {});
       V.fx('blur', 4000); V.bg(D.bg[0], D.bg[1]);
       await V.say(D.soft, { style: 'nightmare', center: true });
       await V.say('...it was fine. I didn\'t mind.', { style: 'nightmare', center: true });
       V.unfx();
     } else {
-      TW.save.set('skipped', (TW.save.get('skipped') || 0) + 1);
       await V.say('Not tonight. I want to see.');
       V.bg(D.bg[0], D.bg[1]); AU.setDrone(.9); V.fx('breathe');
       for (const l of D.lines) await V.say(l, { style: 'nightmare', center: true });

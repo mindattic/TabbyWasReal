@@ -155,7 +155,7 @@ TW.Forum = (() => {
       ['rae_s', 'the hotel had a different name on the receipt than on the sign'],
       ['anon', 'there is a gap in every family photo exactly the width of a kid'],
     ];
-    rep.forEach(([u, t], i) => w.appendChild(post({ by: u, title: 'RE', date: 'May ' + (3 + i) + ', 2012', seed: 300 + i, html: `<p>${t}</p>` })));
+    rep.forEach(([u, t], i) => w.appendChild(post({ by: u, title: 'RE', date: 'May ' + (3 + i) + ', 1994', seed: 300 + i, html: `<p>${t}</p>` })));
     w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 9, 1994', meta: 'Moderator', seed: 1777, html: '<p>It is called the Mandela Effect and it is a well-documented quirk of memory. Locking this.</p>' + ghost('<p>these are all the same family. read them again.</p>') }));
   }
   function receivers(w) {

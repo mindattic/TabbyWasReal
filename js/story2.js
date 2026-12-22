@@ -247,7 +247,7 @@
       V.add('him', c, { x: 62, y: 4, w: 150 });
       await say('Behind her, at the rail, the tall man. He isn\'t looking up anymore.', { style: 'nightmare', center: true });
       await say('He is looking past me. At you.', { style: 'nightmare', center: true });
-      await say('You skipped your pills. ' + (skipped > 5 ? 'Every night.' : skipped + ' nights.') + ' He could see you dreaming the whole time. Now he knows your face, and you still don\'t know hers.', { style: 'nightmare', center: true });
+      await say('You skipped your pills. ' + (TW.save.get('took') ? Math.min(skipped, 6) + ' nights.' : 'Every night.') + ' He could see you dreaming the whole time. Now he knows your face, and you still don\'t know hers.', { style: 'nightmare', center: true });
       V.remove('him'); V.bg('gold');
     } else if (skipped === 0) {
       document.body.style.transition = 'filter 4s'; document.body.style.filter = 'grayscale(1) blur(1.5px)';

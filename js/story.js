@@ -423,7 +423,7 @@ TW.STORY = (() => {
     AU.setDrone(0, 800); V.fx('shake', 300);
     await say('Then the sound. The nurse told me later it has a name, the way akathisia has a name. I have never looked it up.', { style: 'nightmare', center: true });
     V.add('note85', A.note('6/6/89 &nbsp; 7:14 AM<br><br>he said her name.<br>he KNEW.', 'lined'), { x: 60, y: 10, r: 4, tape: true });
-    await say('Seven years. Every doctor, every office, every polite letter. And the only person who ever said her name back to me said it with his last breath. And he was the one who took us to Niagara Falls.');
+    await say('Two years. Every doctor, every office, every polite letter. And the only person who ever said her name back to me said it with his last breath. And he was the one who took us to Niagara Falls.');
     await say('I told Mom what he said. She held my face in both her hands and said he was very confused at the end, honey. He was on so much medicine.');
     await say('She didn\'t ask me who Tabby was. She had asked that every time for two years. She never asked it again.');
     await say('That night I woke up at two and heard her in the kitchen. Plates. I sat on the stairs where she couldn\'t see me and counted. One for Dad, who was dead. One for her. One for me. One more.');
