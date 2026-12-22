@@ -12,7 +12,7 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
 ## 2. The milestone: TabbyWasReal 1.0 {#milestone}
 - **Milestone:** "the full story, playable start to finish"
 - **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at mindattic.com/tabbywasreal/
-  through `/publish` when the owner chooses. `/release` skips it: there is nothing to build.
+  through `/release` (`run.ps1 -Redeploy`) when the owner chooses.
 - **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the knockoff cartridge 1987,
   the 1992 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.
 
@@ -54,3 +54,5 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
   1987 game ended at once and the dream runs jumped to their finish. The new rooms and the four dream corridors were
   photographed (60 fps in the corridors on the owner's machine), four rooms also at 390x844 and with WebGL turned off. Not played through
   by a person yet.
+- 2026-12-22: released to mindattic.com/tabbywasreal/. All 155 live files matched the build, and the live gate and the chapel's
+  confessional opened in headless Chrome with no script errors.
