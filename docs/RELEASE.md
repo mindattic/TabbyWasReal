@@ -50,3 +50,7 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
   Chrome. Not tried on a real phone or with a real gamepad yet.
 - 2026-12-22 (TWR-T45): the three chapel visits (nights 2, 4 and 6) were each played to the end in headless Chrome with keys
   only and no page errors; without WebGL they fall back to the flat drawing.
+- 2026-12-22 (TWR-T46): pages 2 to 7 were each played to the end in headless Chrome by keys alone with no page errors, with the
+  1987 game ended at once and the dream runs jumped to their finish. The new rooms and the four dream corridors were
+  photographed (60 fps in the corridors on the owner's machine), four rooms also at 390x844 and with WebGL turned off. Not played through
+  by a person yet.

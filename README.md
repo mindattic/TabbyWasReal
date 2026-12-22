@@ -100,7 +100,10 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/room.js` | Room 12 and the walkway as places you walk around in: the mouse controls, collision, where the eyes settle, the camera shot for each object, things you pick up (the milk carton, the rabbit), and the room for each night |
 | `js/walk.js` | places you go through on rails: the running dreams (which fall in resolution and colour until they are a game) and the drives behind fogged glass |
 | `js/places.js` | The Silver Bells Chapel in 3D: the lot, the inside, the wagon; `SETS` and `NEEDS` are how a new place is added |
-| `js/figures.js` | Painted once and stood in the chapel: Walt, the congregation, the stained-glass angel, the face behind the grille |
+| `js/backrooms.js` | the 1987 motel room (night, dream and morning), the hospital room, and the storeroom behind the arcade, in 3D |
+| `js/corridors.js` | what the four running dreams are built from; `js/walk.js` does the running |
+| `js/backdrops.js` | what lies behind the papers when Andy isn't in a room: cork, paper, rain, pills, the red dark, the gold |
+| `js/figures.js` | painted once and stood in the 3D rooms: Walt, the congregation, the stained-glass angel, the face behind the grille, Mom, the shape at the window |
 | `js/shmup.js` | Rapture Raiders: Axelay-style rolling ground, ship clinging, the impossible rear view, Yaldabaoth |
 | `lib/babylon.js` | Babylon.js 9.25.0, unmodified, loaded in the background from the gate; `lib/babylon.gltf.js` is its glTF loader |
 | `assets/3d/` | models and surfaces, each packed into one script so they load from disk without a server. Made by `tools/pack_3d.py` |

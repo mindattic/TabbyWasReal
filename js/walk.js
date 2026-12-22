@@ -17,66 +17,6 @@ TW.Walk = (() => {
     mall: { name: 'LOWER LEVEL', wall: '#211d30', stripe: '#171422', floor: '#34343e', ceil: '#0a0a10', light: '#9a78ff', fog: '#05040b', end: '#140e28', w: 2.5, speed: 3.2, step: 5.2, gloss: 1 },
     jungle: { name: 'THE WOODS BEHIND THE HOUSE', wall: null, floor: '#1c2410', ceil: null, light: '#b8d8a0', fog: '#0a160c', end: '#eaffd0', w: 1.9, speed: 3.2, step: 2.6, gloss: 1 },
   };
-  const STORES = ['NOVELTY BARN', 'GOODIE RECORDS', 'BOOK NOOK', 'TOYS-N-THINGS', 'ORANGE JULIA', 'RADIO HUT'];
-
-  function corridor(scene, name, L) {
-    const S = SETS[name], { B } = ST, C = c => ST.col(c), far = [];
-    scene.fogMode = B.Scene.FOGMODE_EXP2; scene.fogDensity = name === 'hospital' ? .055 : .085; scene.fogColor = C(S.fog); scene.clearColor = C(S.fog).toLinearSpace().toColor4(1);
-    const len = L + 24, mid = len / 2 - 8;
-    const floorT = ST.paint(scene, 256, 256, (g, w, h) => {
-      g.fillStyle = S.floor; g.fillRect(0, 0, w, h);
-      if (name === 'hall') { g.strokeStyle = '#c89a3a'; g.lineWidth = 6; for (let i = -1; i < 3; i++) { g.beginPath(); g.moveTo(i * 128, 128); g.lineTo(i * 128 + 64, 0); g.lineTo(i * 128 + 128, 128); g.lineTo(i * 128 + 64, 256); g.closePath(); g.stroke(); } }
-      else if (name === 'jungle') ST.speckle(g, w, h, 5000, ['#2c3a16', '#3a2c14', '#10160a']);
-      else { g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 0, 128, 128); g.fillRect(128, 128, 128, 128); ST.speckle(g, w, h, 900, ['rgba(255,255,255,.1)', 'rgba(0,0,0,.15)']); }
-    }, S.w * (name === 'jungle' ? 5 : 1), len / 1.6);
-    ST.plane(scene, S.w * (name === 'jungle' ? 14 : 2), len, 0, 0, mid, ST.mat(scene, { tex: floorT, spec: .2 }), 0, Math.PI / 2);
-    if (S.ceil) ST.plane(scene, S.w * 2, len, 0, 2.6, mid, ST.mat(scene, { c: S.ceil }), 0, Math.PI / 2);
-    if (S.wall) {
-      const wt = ST.paint(scene, 256, 256, (g, w, h) => {
-        g.fillStyle = S.wall; g.fillRect(0, 0, w, h); g.fillStyle = S.stripe;
-        for (let x = 0; x < w; x += 64) g.fillRect(x, 0, name === 'hall' ? 26 : 2, h);
-        g.fillStyle = 'rgba(30,15,5,.55)'; g.fillRect(0, h - 14, w, 14); if (name === 'hospital') { g.fillStyle = '#5a6a5a'; g.fillRect(0, h * .62, w, 10); }
-        const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,.4)'); gr.addColorStop(.3, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      }, len / 1.6, 1);
-      for (const s of [-1, 1]) far.push(ST.plane(scene, len, 2.6, s * S.w, 1.3, mid, ST.mat(scene, { tex: wt, spec: .05 }), s * Math.PI / 2));
-    }
-    ST.plane(scene, S.w * (name === 'jungle' ? 8 : 2), name === 'jungle' ? 9 : 2.6, 0, 1.3, L + 7, Object.assign(ST.mat(scene, { flat: true, glow: S.end }), { fogEnabled: name !== 'hospital' }));
-
-    // what the walls are made of
-    const R = TW.seeded(name.length * 77), face = [];
-    if (name === 'jungle') {
-      const bark = ST.mat(scene, { c: '#3a2816' }), leaf = ST.mat(scene, { c: '#2a5a24' });
-      const trunk = B.MeshBuilder.CreateCylinder('t', { diameterTop: .22, diameterBottom: .4, height: 6, tessellation: 9 }, scene); trunk.material = bark; trunk.setEnabled(false);
-      const bush = B.MeshBuilder.CreateIcoSphere('l', { radius: 1, subdivisions: 2 }, scene); bush.material = leaf; bush.setEnabled(false);
-      for (let z = -6; z < L + 8; z += S.step * .55) for (const s of [-1, 1]) {
-        const x = s * (S.w + .3 + R() * 2.6), t = trunk.createInstance('t'); t.position.set(x, 2.7, z + R()); t.rotation.z = (R() - .5) * .16;
-        const b = bush.createInstance('b'); b.position.set(s * (S.w + .5 + R()), .2 + R() * .3, z + R()); b.scaling.set(.8 + R() * .5, .4 + R() * .5, .8);
-        const c = bush.createInstance('c'); c.position.set(x * .75, 4.3 + R(), z); c.scaling.set(1.9, .7, 1.7);
-      }
-    } else {
-      for (let i = 0; i < 6; i++) face.push(ST.mat(scene, { spec: .12, tex: ST.paint(scene, 256, 512, (g, w, h) => {
-        if (name === 'hall') {
-          g.fillStyle = '#5a3418'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a200c'; g.fillRect(28, 70, w - 56, 170); g.fillRect(28, 275, w - 56, 200);
-          g.fillStyle = '#d8b04a'; g.beginPath(); g.arc(w - 26, 270, 11, 0, 7); g.fill(); g.font = 'bold 44px Georgia'; g.textAlign = 'center'; g.fillText(String(303 + i * 7), w / 2, 50);
-          if (i === 3) { g.fillStyle = '#ffe9b0'; g.fillRect(0, h - 8, w, 8); }
-        } else if (name === 'hospital') {
-          g.fillStyle = '#dfe7df'; g.fillRect(0, 0, w, h); g.fillStyle = '#39453c'; g.fillRect(70, 90, 116, 130); g.fillStyle = '#111'; g.font = '30px "Courier New"'; g.textAlign = 'center'; g.fillText('ROOM ' + (301 + i), w / 2, 60);
-          if (i === 4) { g.fillStyle = '#e8f0e8'; g.fillRect(74, 94, 108, 122); g.fillStyle = '#16201a'; g.fillRect(112, 120, 30, 96); }
-        } else {
-          g.fillStyle = '#09090d'; g.fillRect(0, 0, w, h); g.strokeStyle = '#3a3a44'; g.lineWidth = 4; for (let y = 90; y < h; y += 18) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-          g.fillStyle = ['#ff50ff', '#50ffff', '#ffff60', '#ff6060'][i % 4]; g.font = 'bold 28px Verdana'; g.textAlign = 'center'; g.fillText(i % 3 === 1 ? STORES[i].replace(/[AEIOU]/g, '\u2588') : STORES[i], w / 2, 56, w - 16);
-        }
-      }), glow: name === 'mall' ? '#777777' : undefined }));
-      const dw = name === 'mall' ? 3.6 : .95, dh = name === 'mall' ? 2.4 : 2.05; let n = 0;
-      for (let z = -4; z < L + 5; z += S.step) for (const s of [-1, 1]) far.push(ST.plane(scene, dw, dh, s * (S.w - .015), dh / 2, z + (s > 0 ? S.step / 2 : 0), face[(n++ * 5) % 6], s * Math.PI / 2));
-      const strip = ST.mat(scene, { flat: true, glow: S.light });
-      for (let z = 0; z < L + 5; z += S.step * 1.5) ST.box(scene, name === 'hall' ? .3 : .22, .04, name === 'hall' ? .3 : 1.3, 0, 2.58, z, strip);
-    }
-    const A = new B.HemisphericLight('a', ST.v3(0, 1, 0), scene); A.intensity = name === 'hospital' ? .62 : .24; A.specular = B.Color3.Black(); A.groundColor = C(S.fog);
-    const lights = [0, 1].map(() => { const l = new B.PointLight('l', ST.v3(0, 2.3, 0), scene); l.diffuse = C(S.light); l.intensity = name === 'hospital' ? .55 : .85; l.range = 11; return l; });
-    return { S, far, lights };
-  }
-
   // every colour the hardware can't show, rounded to one it can
   function crush(scene, cam) {
     const { B } = ST;
@@ -85,16 +25,17 @@ TW.Walk = (() => {
     p.onApply = e => e.setFloat('n', o.n); return o;
   }
 
-  function run(host, o) {
+  async function run(host, o) {
     const cap = $('#run-cap'), hud = $('#run-hud'), hint = $('#run-hint');
     const lines = (o.lines || []).slice(), mems = o.memories || ['her shoes', 'her laugh', 'the song she hummed'];
     const clear = () => { cap.innerHTML = hud.textContent = hint.textContent = ''; };
     clear();
     if (!ST.ok) return (async () => { for (const l of lines) { cap.innerHTML = l[1]; cap.style.opacity = 1; await TW.sleep(3600); } clear(); return { collected: 0 }; })();
+    const name = SETS[o.set] ? o.set : 'hall'; await ST.pack(TW.Corridors.NEEDS[name]);
     return new Promise(resolve => {
-      const name = SETS[o.set] ? o.set : 'hall', L = (o.goal || 6000) / 85;
+      const L = (o.goal || 6000) / 85;
       const cur = ST.mount(host, scene => {
-        const { B } = ST, W = corridor(scene, name, L), S = W.S;
+        const { B } = ST, W = TW.Corridors.build(scene, SETS[name], name, L), S = W.S;
         const cam = new B.FreeCamera('c', ST.v3(0, 1.32, 0), scene); cam.fov = 1.0; cam.minZ = .05; cam.maxZ = 90; cam.inputs.clear();
         const pipe = ST.lens(scene, cam, { bloom: .45, th: .5 }), cr = crush(scene, cam);
         // him in the glass, and the shape next to him. old mirrors double things.
@@ -113,8 +54,8 @@ TW.Walk = (() => {
         // glass
         let tex = null; const panes = [];
         if (name === 'jungle') { // standing water
-          tex = ST.mirror(scene, ST.v3(0, 1, 0), ST.v3(0, .02, 0), [], [me, her], 512, 10); tex.clearColor = ST.col('#4a6a4a').toColor4(1);
-          [.34, .72].forEach(k => { const d = B.MeshBuilder.CreateDisc('d', { radius: 1.5, tessellation: 40 }, scene); d.rotation.x = Math.PI / 2; d.scaling.y = 1.8; d.position.set(.15, .02, L * k); panes.push({ m: d, z: L * k }); seen.push({ a: L * k - 4, b: L * k - .8, at: ST.v3(.1, -.3, L * k + .5), w: 1, slow: .4 }); });
+          tex = ST.mirror(scene, ST.v3(0, 1, 0), ST.v3(0, .02, 0), [], [me, her], 512, 10); tex.clearColor = ST.col('#22342a').toColor4(1);
+          [.34, .72].forEach(k => { const d = B.MeshBuilder.CreateDisc('d', { radius: 1.5, tessellation: 40 }, scene); d.rotation.x = Math.PI / 2; d.scaling.y = 1.8; d.position.set(.15, .02, L * k); { const v = d.getVerticesData('position'); for (let i = 0; i < v.length; i += 3) { const a = Math.atan2(v[i + 1], v[i]), q = 1 + Math.sin(a * 3 + k * 9) * .13 + Math.sin(a * 5 + k * 4) * .08 + Math.sin(a * 11) * .03; v[i] *= q; v[i + 1] *= q; } d.setVerticesData('position', v); } panes.push({ m: d, z: L * k }); seen.push({ a: L * k - 4, b: L * k - .8, at: ST.v3(.1, -.3, L * k + .5), w: 1, slow: .4 }); });
         } else {
           tex = ST.mirror(scene, ST.v3(-1, 0, 0), ST.v3(S.w - .04, 0, 0), W.far.filter(m => m.position.x < 0), [me, her], 1024, name === 'hall' ? 4 : 12);
           tex.clearColor = ST.col(S.fog).toColor4(1);
@@ -160,7 +101,7 @@ TW.Walk = (() => {
           if (name === 'jungle' && pi >= 0) { me.echo = 0; her.echo = depth * (pi ? .9 : .45); her.root.position.set(.12, 0, panes[pi].z + 1.5); her.root.rotation.y = Math.PI; } // someone on the far side of the water, only in the water
           for (const m of [me, her]) { m.root.rotation.z = Math.sin(st.step) * .035; m.rim(ST.col(S.light), .25); }
 
-          W.lights.forEach((l, i) => { l.position.z = (Math.floor(st.z / 5.4) + i + .4) * 5.4; l.intensity = (name === 'hospital' ? .55 : .85) * (Math.random() < .015 ? .3 : 1); });
+          W.lights.forEach((l, i) => { l.position.z = (Math.floor(st.z / 5.4) + i + .4) * 5.4; l.intensity = (name === 'hospital' ? .6 : 1.5) * (Math.random() < .015 ? .3 : 1); });
           for (const q of photos) {
             q.p.position.y = 1.3 + Math.sin(st.t * 1.6 + q.z) * .04;
             if (!q.got && st.z > q.z - 1.1) { q.got = true; st.got++; q.fade = 1; AU.sfx(warp > .5 ? 'pickup' : 'bell'); say(`<span class="mem">${mems[(st.got - 1) % mems.length]}</span>`, 3); }
@@ -215,20 +156,39 @@ TW.Walk = (() => {
         gl_FragColor=vec4(pow(c,vec3(1.55)),1.);
       }`;
   }
+  function road87(g, w, h) { // a road that gets patched every spring
+    const R = TW.seeded(5); ST.speckle(g, w, h, 9000, ['rgba(255,220,200,.07)', 'rgba(0,0,0,.22)']); for (const x of [.27, .73]) { const q = g.createLinearGradient(w * (x - .12), 0, w * (x + .12), 0); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.5, 'rgba(0,0,0,.26)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); }
+    g.strokeStyle = 'rgba(12,8,10,.8)'; for (let i = 0; i < 9; i++) { let x = R() * w, y = R() * h; g.lineWidth = .8 + R() * 1.4; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 9; k++) { x += (R() - .5) * 26; y += (R() - .3) * 18; g.lineTo(x, y); } g.stroke(); }
+    g.fillStyle = '#b88c38'; g.fillRect(w / 2 - 3, 0, 6, h * .42); g.fillStyle = '#a89c92'; g.fillRect(9, 0, 4, h); g.fillRect(w - 13, 0, 4, h); ST.speckle(g, w, h, 1500, ['rgba(40,32,34,.6)']);
+  }
   const drive = o => scene => {
     const { B } = ST, rear = !!o.rear; fogShader();
     const cam = new B.FreeCamera('c', ST.v3(rear ? 0 : -.32, 1.2, 0), scene); cam.fov = .85; cam.minZ = .05; cam.maxZ = 400; cam.inputs.clear();
     scene.fogMode = B.Scene.FOGMODE_EXP2; scene.fogDensity = rear ? .008 : .02; scene.fogColor = ST.col(rear ? '#b86a3a' : '#070a12');
-    const out = [], add = m => (out.push(m), m);
-    const sky = add(ST.plane(scene, 600, 170, 0, 60, 200, ST.mat(scene, { flat: true, glow: '#ffffff', tex: ST.paint(scene, 1024, 256, (g, w, h) => {
+    const trees = [], out = [], add = m => (out.push(m), m);
+    const sky = add(ST.plane(scene, 600, 170, 0, 60, 200, ST.mat(scene, { flat: true, glow: '#ffffff', tex: ST.paint(scene, rear ? 2048 : 1024, rear ? 512 : 256, (g, w, h) => {
       const gr = g.createLinearGradient(0, 0, 0, h), c = rear ? ['#2a2448', '#a8503a', '#ffc070'] : ['#02030a', '#070c1a', '#1c2440']; c.forEach((x, i) => gr.addColorStop([0, .5, .82][i], x)); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       if (!rear) for (let i = 0; i < 200; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .7})`; g.fillRect(Math.random() * w, Math.random() * h * .7, 1.5, 1.5); }
-      g.fillStyle = rear ? '#3a1c28' : '#030409'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 16) g.lineTo(x, h * .8 - Math.abs(Math.sin(x * .013) * 26 + Math.sin(x * .041) * 11)); g.lineTo(w, h); g.fill();
+      if (rear) { // the end of a day: long clouds lit from under, and hills going back into the haze
+        const R = TW.seeded(31); for (let i = 0; i < 90; i++) { const y = h * (.12 + R() * .55), k = y / h, x = R() * w, l = 90 + R() * 420, q = g.createRadialGradient(0, 0, 0, 0, 0, l), c = k > .42 ? '255,196,120' : k > .28 ? '214,104,84' : '92,60,96'; q.addColorStop(0, `rgba(${c},${.1 + R() * .16})`); q.addColorStop(1, `rgba(${c},0)`); g.save(); g.translate(x, y); g.scale(1, .035 + R() * .05); g.fillStyle = q; g.fillRect(-l, -l, l * 2, l * 2); g.restore(); }
+        [['#b0644c', .73, 17, 1], ['#7c4244', .765, 13, 2.3], ['#4a2632', .8, 9, 4.1]].forEach(([c, y, a, f]) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 4) g.lineTo(x, h * y - Math.sin(x * .0037 * f + f) * a - Math.sin(x * .011 * f) * a * .4 - (f > 4 ? Math.abs(Math.sin(x * .31) * Math.sin(x * .083)) * 7 : 0)); g.lineTo(w, h); g.fill(); }); return;
+      }
+      g.fillStyle = '#030409'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 16) g.lineTo(x, h * .8 - Math.abs(Math.sin(x * .013) * 26 + Math.sin(x * .041) * 11)); g.lineTo(w, h); g.fill();
     }) }))); sky.applyFog = false;
-    const gt = ST.paint(scene, 256, 256, (g, w, h) => { g.fillStyle = rear ? '#7a4a2c' : '#14120e'; g.fillRect(0, 0, w, h); ST.speckle(g, w, h, 2500, rear ? ['#5a3420', '#8c5a34'] : ['#1f1b14', '#0b0a08']); }, 40, 40);
+    const gt = rear ? ST.paint(scene, 1024, 1024, (g, w, h) => { // dry grass
+      const R = TW.seeded(9); g.fillStyle = '#3a2620'; g.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { const x = R() * w, y = R() * h, r = 20 + R() * 70, q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, R() < .5 ? 'rgba(24,16,18,.4)' : 'rgba(120,74,44,.22)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+      for (let i = 0; i < 26000; i++) { const x = R() * w, y = R() * h; g.strokeStyle = ['rgba(168,108,62,.4)', 'rgba(22,14,16,.5)', 'rgba(110,72,46,.5)'][i % 3]; g.lineWidth = .8 + R(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - .5) * 7, y - 4 - R() * 10); g.stroke(); }
+    }, 40, 40) : ST.paint(scene, 256, 256, (g, w, h) => { g.fillStyle = '#14120e'; g.fillRect(0, 0, w, h); ST.speckle(g, w, h, 2500, ['#1f1b14', '#0b0a08']); }, 40, 40); gt.anisotropicFilteringLevel = 16;
     add(ST.plane(scene, 400, 400, 0, -.02, 190, ST.mat(scene, { flat: true, glow: '#ffffff', tex: gt }), 0, Math.PI / 2));
-    const rt = ST.paint(scene, 256, 512, (g, w, h) => { g.fillStyle = rear ? '#4a4040' : '#1a1a1e'; g.fillRect(0, 0, w, h); ST.speckle(g, w, h, 3000, ['rgba(255,255,255,.06)', 'rgba(0,0,0,.2)']); g.fillStyle = '#d8b040'; g.fillRect(w / 2 - 4, 0, 8, h * .42); g.fillStyle = '#c8c8c0'; g.fillRect(8, 0, 6, h); g.fillRect(w - 14, 0, 6, h); }, 1, 34);
+    const rt = ST.paint(scene, rear ? 1024 : 256, rear ? 2048 : 512, (g, w, h) => { g.fillStyle = rear ? '#3c3234' : '#1a1a1e'; g.fillRect(0, 0, w, h); if (rear) { g.save(); g.scale(4, 4); road87(g, w / 4, h / 4); g.restore(); return; } ST.speckle(g, w, h, 3000, ['rgba(255,255,255,.06)', 'rgba(0,0,0,.2)']); g.fillStyle = '#d8b040'; g.fillRect(w / 2 - 4, 0, 8, h * .42); g.fillStyle = '#c8c8c0'; g.fillRect(8, 0, 6, h); g.fillRect(w - 14, 0, 6, h); }, 1, 34);
     add(ST.plane(scene, 7.6, 400, rear ? 1.9 : -1.9, 0, 190, ST.mat(scene, { flat: true, glow: rear ? '#ffffff' : '#9a948a', tex: rt }), 0, Math.PI / 2));
+    if (rear) { // trees, already dark
+      const tm = [3, 8].map(sd => { const t = ST.paint(scene, 1024, 512, (g, w, h) => { const R = TW.seeded(sd); g.clearRect(0, 0, w, h); g.strokeStyle = g.fillStyle = '#1c1018'; g.lineCap = 'round';
+          const limb = (x, y, a, l, d) => { const nx = x + Math.cos(a) * l, ny = y + Math.sin(a) * l; g.lineWidth = Math.max(.8, d * d * .36); g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke(); if (d > 1) for (let i = 0; i < 2 + (R() < .5); i++) limb(nx, ny, a + (R() - .5) * 1.25, l * (.66 + R() * .22), d - 1); };
+          for (let i = 0; i < 6; i++) { const x = 90 + i * 168 + (R() - .5) * 60, H = 230 + R() * 190; if (R() < .5) limb(x, h, -Math.PI / 2 + (R() - .5) * .12, H * .27, 7); else for (let k = 0; k < 30; k++) { const y = h - H * k / 30, r = (1 - k / 30) * H * .21 * (.75 + R() * .5) + 2; g.beginPath(); g.moveTo(x, y - 24); g.lineTo(x + r, y + 8); g.lineTo(x - r, y + 8); g.fill(); } }
+          for (let i = 0; i < 900; i++) { const x = R() * w, l = 10 + R() * 34; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, h); g.lineTo(x + (R() - .5) * 16, h - l); g.stroke(); } }); t.hasAlpha = true; const m = ST.mat(scene, { flat: true, glow: '#ffffff', tex: t }); m.useAlphaFromDiffuseTexture = true; m.transparencyMode = 1; m.alphaCutOff = .35; m.backFaceCulling = false; return m; });
+      for (let i = 0; i < 22; i++) for (const s of [-1, 1]) trees.push(add(ST.plane(scene, 17, 8.5, s * (15 + (i * 7 % 5) * 2.6) + 1.9, 4.1, i * 9, tm[(i + (s > 0)) % 2], s * .5)));
+    }
     const pm = ST.mat(scene, { flat: true, glow: rear ? '#2a1820' : '#0c0c10' }), poles = [];
     for (let i = 0; i < 9; i++) { poles.push(add(ST.box(scene, .16, 7, .16, 7.5, 3.5, i * 22, pm)), add(ST.box(scene, 1.6, .12, .12, 7.5, 6.4, i * 22, pm))); }
     const lamp = (c, x) => { const s = ST.ball(scene, x, .75, 0, .17, .17, .17); s.material = ST.mat(scene, { flat: true, glow: c }); s.applyFog = false; return add(s); };
@@ -261,6 +221,7 @@ TW.Walk = (() => {
       const t = st.t += dt;
       rt.vOffset += sp * dt / (400 / 34); gt.vOffset += sp * dt / 10;
       for (const p of poles) { p.position.z -= sp * dt; if (p.position.z < -6) p.position.z += 198; if (p.position.z > 192) p.position.z -= 198; }
+      for (const p of trees) { p.position.z -= sp * dt; if (p.position.z > 192) p.position.z -= 198; }
       st.carZ -= (rear ? 9 : 62) * dt; if (st.carZ < -160) st.carZ = 190; const z = Math.max(-5, st.carZ);
       onc.forEach(l => { l.position.z = z; }); tail.forEach(l => { l.position.z = rear ? -9 : 46 + Math.sin(t * .2) * 9; });
       const near = clamp(1 - z / 60, 0, 1) * (z > 0 ? 1 : 0);

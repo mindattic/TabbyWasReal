@@ -307,7 +307,11 @@ TW.Room = (() => {
       K.model('Television_01', .62, 'x', r - .27, dh, tz + .05, -Math.PI / 2);
       const noise = ST.paint(scene, 128, 96, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); }), snow = ST.mat(scene, { flat: true, glow: '#ffffff', tex: noise }), tvx = r - .27 - .225; K.plane(.375, .3, tvx, dh + .27, tz + .05 + .064, snow, Math.PI / 2); K.box(.01, .036, .13, tvx - .02, dh + .426, tz - .19, trim);
       solids.push([r - dd, r, tz - tw / 2, tz + tw / 2]);
-      if (live.apple || kid) { K.box(.2, .055, .26, r - .33, dh + .03, tz - tw / 2 + .17, grey); K.box(.004, .012, .02, r - .432, dh + .035, tz - tw / 2 + .1, ST.mat(scene, { flat: true, glow: '#ff2414' })); for (const q of [0, 1]) { K.box(.1, .028, .06, r - .62 - q * .22, .02, tz - .25 + q * .38, K.M(q ? '#b8b4a8' : '#5c5e5c')); K.tube([[r - .43, dh + .02, tz - .3], [r - .5, dh - .02, tz - .3], [r - .5, .02, tz - .28], [r - .62 - q * .22, .02, tz - .25 + q * .38]], .005, trim); } }
+      if (live.apple || kid) { { // grey, two shades of it, with a door for the cartridge
+          const cx = r - .33, cy = dh + .005, zc = tz - tw / 2 + .17, pale = K.M('#c4c2ba', { rough: .55 }), mid = K.M('#74747a', { rough: .55 }), ink = K.M('#17171a', { rough: .4 });
+          K.box(.2, .03, .26, cx, cy + .015, zc, mid); K.box(.2, .032, .26, cx, cy + .047, zc, pale); K.box(.202, .004, .262, cx, cy + .031, zc, ink); K.box(.09, .004, .15, cx - .054, cy + .064, zc + .035, pale); K.box(.004, .024, .15, cx - .1005, cy + .047, zc + .035, mid); K.box(.006, .003, .06, cx - .1, cy + .06, zc + .035, ink);
+          for (let i = 0; i < 7; i++) K.box(.08, .002, .004, cx + .045, cy + .0635, zc - .1 + i * .012, mid); for (const q of [-.095, -.065]) K.box(.006, .01, .022, cx - .101, cy + .017, zc + q, ink); for (const q of [.02, .075]) K.box(.004, .016, .034, cx - .1005, cy + .015, zc + q, ink);
+          K.box(.085, .006, .012, cx - .054, cy + .063, zc + .118, mid); } K.box(.004, .005, .008, r - .432, dh + .042, tz - tw / 2 + .1, ST.mat(scene, { flat: true, glow: '#ff2414' })); for (const q of [0, 1]) { K.box(.1, .028, .06, r - .62 - q * .22, .02, tz - .25 + q * .38, K.M(q ? '#b8b4a8' : '#5c5e5c')); K.tube([[r - .43, dh + .02, tz - .3], [r - .5, dh - .02, tz - .3], [r - .5, .02, tz - .28], [r - .62 - q * .22, .02, tz - .25 + q * .38]], .005, trim); } }
       const fz = Math.min(D - .34, tz + tw / 2 + .34), fdoor = new B.TransformNode('fd', scene); // the mini fridge. it isn't plugged in.
       K.box(.5, .8, .02, r - .27, .42, fz + .24, plastic); K.box(.5, .8, .02, r - .27, .42, fz - .24, plastic); K.box(.5, .02, .48, r - .27, .82, fz, plastic); K.box(.5, .04, .48, r - .27, .03, fz, plastic); K.box(.02, .8, .46, r - .03, .42, fz, plastic); K.box(.4, .01, .44, r - .24, .5, fz, grey);
       fdoor.position.set(r - .53, 0, fz - .24); [K.box(.05, .8, .48, 0, .42, .24, plastic), K.box(.03, .22, .02, -.035, .6, .42, K.M('#a8a8a0', { metal: .8, rough: .3 }))].forEach(m => { m.parent = fdoor; }); solids.push([r - .55, r, fz - .25, fz + .25]);
@@ -315,10 +319,10 @@ TW.Room = (() => {
       const cold = new B.PointLight('cold', ST.v3(r - .3, .78, fz), scene); cold.diffuse = ST.col('#dcecff'); cold.range = 1.6; cold.intensity = 0;
 
       // what he brought
-      K.model('classic_laptop', .4, 'x', bedX - .52, top + .025, beds[0] + (kid ? 0 : -.1), Math.PI / 2 + .15);
+      if (!live.then) K.model('classic_laptop', .4, 'x', bedX - .52, top + .025, beds[0] + (kid ? 0 : -.1), Math.PI / 2 + .15);
       const fl = R.bed !== 'floor'; if (s <= 3) { K.model('vintage_suitcase', .62, 'x', L + .55, fl ? 0 : 0, D - .3, .06, /_01_/); solids.push([L + .2, L + .9, D - .45, D - .15]); }
       if (s <= 2) { K.model('mid_century_lounge_chair', 1.0, 'y', wx + winW / 2 + .15, 0, .72, .5); solids.push([wx + winW / 2 - .15, wx + winW / 2 + .45, .4, 1.02]); }
-      let rab = null; if ((lvl === 0 || kid) && !TW.save.get('done')) { rab = rabbit(K); rab.position.set(L + .72, top + .03, last); rab.rotation.y = -1.9; rab.meshes.forEach(m => m.computeWorldMatrix(true)); }
+      let rab = null; if ((lvl === 0 || kid) && !live.then && !TW.save.get('done')) { rab = rabbit(K); rab.position.set(L + .72, top + .03, last); rab.rotation.y = -1.9; rab.meshes.forEach(m => m.computeWorldMatrix(true)); }
       if (s >= 2 && !kid) { // the wing
         const st = K.plane(1.7 + s * .3, 1.1 + s * .2, .2, H - .006, D * .5, ST.mat(scene, { c: '#4a3414', tex: ST.paint(scene, 256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(4px)'; for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(74,48,16,.35)'; g.beginPath(); g.ellipse(60 + i * 17, 92 + i * 7, 16, 62 - i * 4, .5 - i * .12, 0, 7); g.fill(); } }) }), 0, -Math.PI / 2); st.material.diffuseTexture.hasAlpha = true; st.material.useAlphaFromDiffuseTexture = true; st.material.alpha = .25 * (s - 1); }
 
@@ -368,6 +372,13 @@ TW.Room = (() => {
       const people = [me, her].filter(Boolean).flatMap(p => p.meshes); people.forEach(m => sh.removeShadowCaster(m));
       const pipe = ST.lens(scene, cam, { bloom: .35, th: .85 }); pipe.imageProcessing.exposure = 0;
 
+      // 1987: Mom in the morning; and in the dream, whoever that is
+      const mk = card(scene), mom = live.mom ? mk('mom', TW.Figures.mom, 1.66, bedX + .32, 0, beds[0]) : null, small = live.child ? mk('small', TW.Figures.small, 1.12, wx, .3, .5) : null; if (mom) solids.push([bedX + .1, bedX + .54, beds[0] - .22, beds[0] + .22]);
+      if (live.then) Object.assign(shots, {
+        herbed: { from: [bedX + .75, 1.55, last - .5], at: [L + .95, top, last], reach: 2.8, fov: .8 }, cart: { from: [r - 1.15, dh + .5, tz - tw / 2 + .1], at: [r - .33, dh + .03, tz - tw / 2 + .17], reach: 2.4, fov: .5 },
+        suitcase: { from: [bedX + .2, 1.3, D - 1.0], at: [L + .6, .25, D - .3], reach: 2.8, fov: .7 }, mom: { from: [bedX + 1.15, 1.5, beds[0] + 1.5], at: [bedX + .2, 1.05, beds[0]], spot: [bedX + .32, 1.3, beds[0]], reach: 2.6, fov: .8 },
+      });
+      const view = live.light ? { from: [r - .9, 1.35, D - .7], at: [wx + .2, 1.05, 0], fov: .9 } : live.then && live.dark ? { from: [bedX - .5, 1.12, last - .1], at: [r - .3, dh + .16, tz + .1], fov: .82 } : { from: [r - .55, 1.6, D - .4], at: [L + .9, .85, D * .3], fov: 1.0 };
       // where a film would put the camera
       Object.assign(shots, {
         window: { from: [wx + .35, 1.5, 2.1 - s * .12], at: [wx, wy, 0], reach: 3, fov: .8 },
@@ -379,9 +390,9 @@ TW.Room = (() => {
         tv: { from: [r - 1.55, dh + .36, tz + .1], at: [r - .3, dh + .25, tz + .05], fov: .62 },
         rabbit: { from: [L + 1.45, top + .5, last - .55], at: [L + .72, top + .15, last], fov: .6 },
       });
-      const who = body(scene, cam, { area, solids, shots, start: [Math.min(r - 1, bedX + .55), D - .75, Math.PI + .25], view: { from: [r - .55, 1.6, D - .4], at: [L + .9, .85, D * .3], fov: 1.0 } });
+      const who = body(scene, cam, { area, solids, shots, start: [Math.min(r - 1, bedX + .55), D - .75, Math.PI + .25], view });
       const st = { ready: false, fade: 0, dark: live.dark ? 1 : 0, tv: 0, n: 0 };
-      Promise.all(K.waits).then(ns => { ns.forEach(n => n && n.meshes.forEach(m => { m.receiveShadows = true; sh.addShadowCaster(m, false); })); st.ready = true; });
+      Promise.all(K.waits).then(ns => { ns.forEach(n => n && n.meshes.forEach(m => { m.receiveShadows = true; sh.addShadowCaster(m, false); })); return scene.whenReadyAsync(); }).then(() => { st.ready = true; });
       const V3 = ST.v3(), rabS = rab;
       return { camera: cam, body: who, opts: live, lvl, state: st, K, scene,
         rabbit: rabS, dispose() { who.dispose(); },
@@ -391,7 +402,10 @@ TW.Room = (() => {
           amb.intensity = (.72 - s * .05) * (.3 + d * .7); sun.intensity = (1.5 + s * .12 + Math.sin(t * 1.7) * .05) * (.22 + d * .78); glow.intensity = (.8 + s * .1) * (.25 + d * .75); pane.emissiveIntensity = (1.5 + s * .15) * (.3 + d * .7);
           lamp.intensity = (s >= 4 && Math.random() < .03 ? .3 : 1) * .95 * d * (1 - age * .45); shade.material.emissiveIntensity = lamp.intensity;
           const on = live.tvOn !== false && !kid || live.dark && live.tvOn !== false; st.tv = ST.toward(st.tv, on ? 1 : 0, 5, dt); tvl.intensity = st.tv * (.35 + Math.random() * .12) * (1 + st.dark * .8);
-          if (st.n++ % 3 === 0) { const g = noise.getContext(); if (st.tv > .05) { const im = g.createImageData(128, 96), q = im.data; for (let i = 0; i < q.length; i += 4) { const v = Math.random() * 190 * st.tv; q[i] = v * .85; q[i + 1] = v * .95; q[i + 2] = v; q[i + 3] = 255; } g.putImageData(im, 0, 0); } else { g.fillStyle = '#050706'; g.fillRect(0, 0, 128, 96); } noise.update(); }
+          if (mom) { mom.material.emissiveColor.set(.62, .6, .56); mom.rotation.z = Math.sin(t * .9) * .008; }
+          if (live.light) { const p = .75 + Math.sin(t * 2) * .2; pane.emissiveIntensity = 2.6 * p; sun.intensity = 1.5 * p; glow.intensity = .9 * p; amb.intensity = .03; if (small && st.ready) { st.up = (st.up || 0) + dt; small.position.y = .56 + .3 + Math.max(0, st.up - 6) * .035; small.visibility = 1 - Math.pow(clamp((st.up - 12) / 26, 0, 1), 2); small.material.emissiveColor.set(.02, .02, .025); } }
+          if (live.light && st.n++ % 6 === 0) { const g = noise.getContext(); g.fillStyle = '#0c0820'; g.fillRect(0, 0, 128, 96); g.fillStyle = '#f8b800'; g.font = 'bold 20px "Courier New"'; g.textAlign = 'center'; g.fillText('RAPTURE', 64, 38); g.fillText('RAIDERS', 64, 56); if (t % 1.1 < .6) { g.fillStyle = '#ff80ff'; g.font = 'bold 15px "Courier New"'; g.fillText('2P', 108, 16); } noise.update(); }
+          else if (!live.light && st.n++ % 3 === 0) { const g = noise.getContext(); if (st.tv > .05) { const im = g.createImageData(128, 96), q = im.data; for (let i = 0; i < q.length; i += 4) { const v = Math.random() * 190 * st.tv; q[i] = v * .85; q[i + 1] = v * .95; q[i + 2] = v; q[i + 3] = 255; } g.putImageData(im, 0, 0); } else { g.fillStyle = '#050706'; g.fillRect(0, 0, 128, 96); } noise.update(); }
           drawer.position.x = ST.toward(drawer.position.x, drawer.goal || 0, 5, dt); fdoor.rotation.y = ST.toward(fdoor.rotation.y, fdoor.goal || 0, 4, dt); cold.intensity = ST.toward(cold.intensity, cold.goal || 0, 5, dt);
           shape.visibility = clamp((cam.position.z - 1.3) / 2, 0, 1) * .5; feet.forEach((f, i) => { f.position.x = dx - .12 + i * .2 + Math.sin(t * .21) * .04; f.visibility = Math.sin(t * .17) > -.2 ? 1 : 0; });
           if (water) water.position.y += Math.sin(t * 3) * .00008;
@@ -466,7 +480,13 @@ TW.Room = (() => {
 
   /* ---------- the way in ---------- */
   const PACKS = ['walnut_veneer', 'dirty_carpet', 'ceiling_interior', 'quatrefoil_jacquard_fabric', 'velour_velvet', 'long_white_tiles', 'white_stucco', 'concrete_floor_worn_001', 'asphalt_02', 'falls', 'Television_01', 'vintage_wooden_drawer_01', 'classic_laptop', 'fancy_picture_frame_01', 'mid_century_lounge_chair', 'vintage_suitcase', 'old_bed_frame', 'exterior_aircon_unit', 'industrial_wall_lamp', 'plastic_monobloc_chair_01', 'metal_trash_can'];
-  // js/places.js adds the rest: SETS[kind](o) -> scene => set, NEEDS[kind] -> the packs it is made of
+  // a painted cut-out standing in a room, turned to you
+  const card = scene => { const seen = {}, { B } = ST; return (key, make, tall, x, y, z) => { // each picture is painted once, however many wear it
+      const t = seen[key] = seen[key] || (() => { const q = new B.DynamicTexture('c', make(), scene, true, B.Texture.TRILINEAR_SAMPLINGMODE); q.hasAlpha = true; q.update(); q.anisotropicFilteringLevel = 8; return q; })(), c = t.getSize();
+      const m = new B.StandardMaterial('c', scene); m.disableLighting = true; m.diffuseTexture = t; m.emissiveColor = B.Color3.White(); m.specularColor = B.Color3.Black(); m.useAlphaFromDiffuseTexture = true; m.transparencyMode = 3; m.alphaCutOff = .4; m.backFaceCulling = false;
+      const p = B.MeshBuilder.CreatePlane('c', { width: tall * c.width / c.height, height: tall }, scene); p.material = m; p.position.set(x, y + tall / 2, z); p.billboardMode = B.Mesh.BILLBOARDMODE_Y; return p;
+    }; };
+  // js/places.js and js/backrooms.js add the rest: SETS[kind](o) -> scene => set, NEEDS[kind] -> the packs it is made of
   const SETS = { motel, walkway }, NEEDS = {};
   const load = async kind => (await ST.load()) && ST.pack(NEEDS[kind] || PACKS).then(() => true, () => false);
   // mounts (or, if the same room is already up, only dims and lights it)
@@ -481,5 +501,6 @@ TW.Room = (() => {
   const walk = (spots, need) => cur.set.body.walk(spots, need == null ? spots.length : need);
   const milk = (c, n) => { const m = carton(cur.set.scene, c, n), k = new ST.B.TransformNode('hand', cur.set.scene); m.parent = k; m.position.y = -.13; k.scaling.setAll(1.15); return cur.set.body.pick(k, [m], { label: 'a carton of milk', yaw: -Math.PI / 2 + .5, dist: .5, light: 1.6 }); };
   const holdRabbit = () => { const r = cur.set.rabbit; if (!r) return Promise.resolve(); const p = r.position.clone(), y = r.rotation.y; return cur.set.body.pick(r, r.meshes, { label: 'the rabbit', dist: .55, y: -.17, keep: true, light: 1 }).then(() => { r.position.copyFrom(p); r.rotation.set(0, y, 0); r.meshes.forEach(m => { m.renderingGroupId = 0; }); }); };
-  return { SETS, NEEDS, kit, body, load, mount, end, here, walk, milk, holdRabbit, get cur() { return cur; } };
+  const ready = async kind => { if (!await ST.load()) return false; for (let i = 0; i < 160 && !here(kind); i++) await TW.sleep(50); return here(kind); }; // it takes a moment to build
+  return { SETS, NEEDS, kit, body, card, ready, load, mount, end, here, walk, milk, holdRabbit, get cur() { return cur; } };
 })();

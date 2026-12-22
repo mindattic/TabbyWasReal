@@ -302,33 +302,34 @@ TW.STORY = (() => {
     AU.sfx('choir', 1);
     await say('And the TV is still on. Still on the title screen. 2P is blinking. 2P is always blinking.', { style: 'nightmare', center: true });
     V.flash(IMG(3), 120);
-    V.bg('tv'); await sleep(400);
-    V.add('room', A.photo({ seed: 77, scene: 'hotel', people: [], w: 360, h: 230, caption: 'room 3__', date: "'87 6 4" }), { x: 26, y: 6, r: -1, nodrag: true });
+    V.bg('tv', { dark: false, mom: true }); await sleep(400);
+    if (!TW.Stage.ok) V.add('room', A.photo({ seed: 77, scene: 'hotel', people: [], w: 360, h: 230, caption: 'room 3__', date: "'87 6 4" }), { x: 26, y: 6, r: -1, nodrag: true });
     await say('When I woke up it was morning and the TV was off and Mom was packing.');
     await say('Look around. I did. I looked around for an hour. I want you to understand that I looked.');
-    await V.hotspots([
-      { x: 26, y: 40, w: 22, h: 30, label: 'her bed', fn: async () => {
+    const spots = [
+      { k: 'herbed', x: 26, y: 40, w: 22, h: 30, label: 'her bed', fn: async () => {
         await say('There were two beds. Mom and Dad\'s, and mine. I had been sleeping in the middle of mine. There had never been a cot. There had never been a third anything.');
         await say('I said "where is Tabby\'s bed" and Dad laughed, the way you laugh at something a kid says when you think they are doing a bit.'); } },
-      { x: 48, y: 34, w: 14, h: 18, label: 'the cartridge', fn: async () => {
+      { k: 'cart', x: 48, y: 34, w: 14, h: 18, label: 'the cartridge', fn: async () => {
         V.add('cart2', A.cartridge({ title: 'CHECKERS', sub: 'A.J.H.', w: 180 }), { x: 64, y: 26, r: 8, scale: .8 });
         await say('The console was still hooked up. The cartridge in the slot was not the pale one. It was Checkers, the one that came in the box with ours at home. It was at home. It was {e:at home}. I had left it at home.');
         await say('I turned it over. My initials were written on the back in ballpoint. A.J.H. In my handwriting. I didn\'t remember doing it.'); } },
-      { x: 2, y: 66, w: 22, h: 26, label: 'the suitcase', fn: async () => {
+      { k: 'suitcase', x: 2, y: 66, w: 22, h: 26, label: 'the suitcase', fn: async () => {
         V.add('tb', A.note('toothbrushes:<br>&#9679; Dad (green)<br>&#9679; Mom (white)<br>&#9679; me (blue)<br>&#9679;', 'lined'), { x: 4, y: 60, r: -6 });
         await say('Her clothes were not in the suitcase. There was no room where her clothes had been. Everything was packed tight, the way Mom always packed.');
         await say('I counted the toothbrushes. Three. I counted them again. Three.'); } },
-      { x: 72, y: 8, w: 24, h: 30, label: 'the window', fn: async () => {
+      { k: 'window', x: 72, y: 8, w: 24, h: 30, label: 'the window', fn: async () => {
         V.add('win', A.real('rail_man', A.photo({ seed: 12, scene: 'falls', people: [], tall: true, tallX: .78, tallS: .6, w: 220, h: 150, date: "'87 6 4" }), { date: "'87 6 4" }), { x: 70, y: 52, r: 5, twitch: true });
         await say('From the window you could see the walkway along the gorge. There was a man standing at the rail in a dark suit. He was not looking at the falls. He was looking up.');
         await say('He was very tall.'); } },
-      { x: 72, y: 70, w: 20, h: 24, label: 'Mom', fn: async () => {
+      { k: 'mom', x: 72, y: 70, w: 20, h: 24, label: 'Mom', fn: async () => {
         await say('"Mom, where\'s Tabby?"', { who: 'ME' });
         await say('"Who\'s Tabby, sweetheart?"', { who: 'MOM' });
         await say('She said it kindly. That was the worst part. Not that she didn\'t know. That she was kind about it, the way you\'re kind to a kid who has a fever.');
         await say('Then she folded something on the bed. Nothing. She folded nothing in half, and in half again, small, the size of a child\'s shirt, and smoothed it flat with both hands and laid it in the corner of the suitcase where there was no room.');
         await say('She shut the lid and looked down at her hands for a while, the way you look at a pair of gloves somebody left at your house.'); } },
-    ]);
+    ];
+    await (await TW.Room.ready('tv') ? TW.Room.walk(spots) : V.hotspots(spots));
     V.fx('shake', 500);
     const c = await V.choose(['We can\'t leave without her', 'Search the hotel', 'Scream']);
     if (c === 2) { AU.whisper('tabby', .1, .5, .8); V.fx('glitch', 1200); await say('{z:TABBY}{z:TABBY}{z:TABBY}', { style: 'nightmare', center: true, auto: 1200 }); }
@@ -413,9 +414,10 @@ TW.STORY = (() => {
     await say('June 3rd, 1989. My fifteenth birthday. Dad took us to dinner and drank through it. At three in the morning he took the car out by himself. Nobody knows where he was going. He went through the light at Fifth and Chester at seventy miles an hour.');
     await say('The other car had a family in it. A father, a mother and a ten-year-old boy, coming home late from somewhere. All three of them died at the intersection.');
     await say('Mom kept saying it: a whole family. That poor whole family. And I thought, before I could stop myself, <i>no. A whole family is four.</i>');
-    V.clear(); V.bg('ward'); AU.setDrone(.3);
+    V.clear(); V.bg('ward', { machines: true }); AU.setDrone(.3);
     await say('Dad lasted two days. On the third morning the doctors asked us about the machines.');
     await say('Mom couldn\'t go in. I went in. I was fifteen and I held his hand, which I hadn\'t done since I was small enough to need to.');
+    V.bg('ward', { machines: true, off: true });
     await say('They turned the machines off one at a time. It got very quiet, until there was only his breathing, and it was not a good sound.');
     await say('He opened his eyes. He found me. He squeezed my hand, hard, the way you squeeze to make somebody listen.');
     await say('"Take care of your mom..."', { who: 'DAD' });

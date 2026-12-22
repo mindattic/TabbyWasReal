@@ -55,7 +55,7 @@ TW.VN = (() => {
     const sc = Math.max(N / vw, M / vh), w = vw * sc, h = vh * sc;
     g.drawImage(v, (N - w) / 2 + dx, (M - h) / 2, w, h); return true;
   }
-  let flat = false; // no WebGL: draw the room the old way
+  const BD = TW.Backdrops; let flat = false; // no WebGL: draw the room the old way
   function bg(mode, opts = {}) {
     // 'drive', 'walkway' and 'motel' are 3D sets. without WebGL they fall back to footage, or the flat drawing of the room.
     const host = $('#bgfx-wrap'), now = () => bgMode === mode && bgOpts === opts; flat = false;
@@ -65,6 +65,7 @@ TW.VN = (() => {
     else if (mode !== 'motel' && TW.Room.SETS[mode]) TW.Room.load(mode).then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts))) flat = true; });
     else if (mode === 'motel') TW.Room.load().then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts, TW.Motel.ROOMS[opts.lvl || 0]))) flat = true; });
     if (mode === 'falls' || mode === 'video') startVideo(opts); else stopVideo();
+    const big = BD.draw[mode] ? [BD.W, BD.H] : [N, M]; if (bgc.width !== big[0]) [bgc.width, bgc.height] = big;
     bgMode = mode; bgOpts = opts; bgT = 0; V_.holdUntil = 0;
     stage.style.background = opts.color || '';
     stage.classList.toggle('paper', mode === 'paper');
@@ -74,7 +75,8 @@ TW.VN = (() => {
     requestAnimationFrame(bgLoop);
     if (!stage.classList.contains('active')) return;
     bgT += 1 / 60;
-    const g = bgg, t = bgT;
+    const g = bgg, t = bgT; if (!flat && TW.Room.SETS[bgMode]) { g.fillStyle = '#000'; g.fillRect(0, 0, N, M); return; }
+    if (BD.draw[bgMode]) { BD.draw[bgMode](g, BD.W, BD.H, t, bgOpts); if (BD.still[bgMode]) bgMode = 'still'; return; }
     switch (bgMode) {
       case 'drive': case 'walkway':
       case 'black': g.fillStyle = '#000'; g.fillRect(0, 0, N, M); break;
@@ -137,12 +139,6 @@ TW.VN = (() => {
         g.fillStyle = `rgba(160,190,255,${f})`; g.fillRect(N * .44, M * .32, N * .12, M * .14);
         break;
       }
-      case 'rain': {
-        g.fillStyle = 'rgba(10,14,20,.35)'; g.fillRect(0, 0, N, M);
-        g.strokeStyle = 'rgba(180,200,220,.4)';
-        for (let i = 0; i < 80; i++) { const x = Math.random() * N, y = Math.random() * M; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 2, y + 8); g.stroke(); }
-        break;
-      }
       case 'light': { // the light in the window. the bed is empty.
         g.fillStyle = '#020208'; g.fillRect(0, 0, N, M);
         const pulse = .6 + Math.sin(t * 2) * .2;
@@ -152,37 +148,11 @@ TW.VN = (() => {
         if (bgOpts.child) { const y = M * .8 - Math.min(t * 6, M * .7); g.fillStyle = '#000'; g.beginPath(); g.arc(N / 2, y - 12, 5, 0, 7); g.fill(); g.fillRect(N / 2 - 4, y - 7, 8, 16); }
         break;
       }
-      case 'void': {
-        g.fillStyle = `rgba(0,0,0,.08)`; g.fillRect(0, 0, N, M);
-        for (let i = 0; i < 6; i++) { g.fillStyle = `rgba(${bgOpts.r || 120},0,0,.05)`; g.beginPath(); g.arc(N / 2 + Math.sin(t * .3 + i) * 80, M / 2 + Math.cos(t * .4 + i * 2) * 40, 40 + i * 9, 0, 7); g.fill(); }
-        break;
-      }
-      case 'paper': g.fillStyle = bgOpts.color || '#cfc5ab'; g.fillRect(0, 0, N, M);
-        for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(90,60,20,.03)'; g.beginPath(); g.arc((i * 97) % N, (i * 61) % M, 20 + (i % 7) * 6, 0, 7); g.fill(); }
-        bgMode = 'still'; break;
-      case 'cork': {
-        g.fillStyle = '#9a7146'; g.fillRect(0, 0, N, M);
-        for (let i = 0; i < 2600; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(60,35,15,.5)' : 'rgba(200,160,110,.4)'; g.fillRect(Math.random() * N, Math.random() * M, 1, 1); }
-        bgMode = 'still'; break;
-      }
       case 'ward': {
         g.fillStyle = '#c9d3c6'; g.fillRect(0, 0, N, M);
         g.fillStyle = 'rgba(0,0,0,.06)'; for (let x = 0; x < N; x += 16) g.fillRect(x, 0, 1, M); for (let y = 0; y < M; y += 16) g.fillRect(0, y, N, 1);
         const flick = Math.random() < .04 ? .5 : 0;
         g.fillStyle = `rgba(0,0,0,${flick})`; g.fillRect(0, 0, N, M);
-        break;
-      }
-      case 'gold': { // the Golden Kingdom
-        const gr = g.createRadialGradient(N / 2, M * .3, 5, N / 2, M * .3, N * .8);
-        gr.addColorStop(0, '#fff6d0'); gr.addColorStop(.4, '#e8b030'); gr.addColorStop(1, '#2a1800');
-        g.fillStyle = gr; g.fillRect(0, 0, N, M);
-        g.strokeStyle = 'rgba(255,255,255,.4)';
-        for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(N / 2, M * .3, 20 + i * 18 + Math.sin(t + i) * 3, 6 + i * 6, t * .1 * (i % 2 ? 1 : -1), 0, 7); g.stroke(); }
-        break;
-      }
-      case 'pills': {
-        g.fillStyle = 'rgba(240,240,236,.25)'; g.fillRect(0, 0, N, M);
-        for (let i = 0; i < 3; i++) { const x = Math.random() * N, y = Math.random() * M; g.save(); g.translate(x, y); g.rotate(Math.random() * 3); g.fillStyle = TW.pick(['#f6f6f0', '#e8a0b0', '#ffe07a', '#c0d8ff']); g.fillRect(-6, -3, 12, 6); g.restore(); }
         break;
       }
       case 'stars': { g.fillStyle = '#000'; g.fillRect(0, 0, N, M); for (let i = 0; i < 90; i++) { g.fillStyle = '#fff'; g.fillRect((i * 53 + t * (1 + i % 3) * 8) % N, (i * 31) % M, 1, 1); } break; }

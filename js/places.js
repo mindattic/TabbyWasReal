@@ -10,13 +10,11 @@
     const lamp = (x, y, z, c, i, r) => { const l = new B.PointLight('l', ST.v3(x, y, z), scene); l.diffuse = ST.col(c); l.intensity = i; l.range = r; return l; };
     const sky = (i, c, g) => { const a = new B.HemisphericLight('a', ST.v3(0, 1, 0), scene); a.intensity = i; a.diffuse = ST.col(c); a.groundColor = ST.col(g); a.specular = B.Color3.Black(); return a; };
     // a painted cut-out standing in the room, turned to you
-    const seen = {}, card = (key, make, tall, x, y, z) => { // each picture is painted once, however many wear it
-      const t = seen[key] = seen[key] || (() => { const q = new B.DynamicTexture('c', make(), scene, true, B.Texture.TRILINEAR_SAMPLINGMODE); q.hasAlpha = true; q.update(); q.anisotropicFilteringLevel = 8; return q; })(), c = t.getSize();
-      const m = new B.StandardMaterial('c', scene); m.disableLighting = true; m.diffuseTexture = t; m.emissiveColor = B.Color3.White(); m.specularColor = B.Color3.Black(); m.useAlphaFromDiffuseTexture = true; m.transparencyMode = 3; m.alphaCutOff = .4; m.backFaceCulling = false;
-      const p = B.MeshBuilder.CreatePlane('c', { width: tall * c.width / c.height, height: tall }, scene); p.material = m; p.position.set(x, y + tall / 2, z); p.billboardMode = B.Mesh.BILLBOARDMODE_Y; return p;
-    };
+    const card = RM.card(scene);
     return { B, K, cam, lamp, sky, card };
   }
+
+  RM.begin = begin; // js/backrooms.js builds with it too
 
   /* ---------- the chapel, inside ---------- */
   NEEDS.chapel = ['dirty_carpet', 'painted_plaster_wall', 'ceiling_interior', 'velour_velvet', 'walnut_veneer', 'white_stucco', 'asphalt_02', 'brass_candleholders', 'brass_goblets', 'glass_angel'];

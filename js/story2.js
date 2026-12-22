@@ -16,18 +16,19 @@
     await say('I went down on the last Friday because I had a roll of quarters and nothing to do. That\'s what I told myself.');
     V.add('door', A.doc({ head: 'EMPLOYEES ONLY', width: 200, body: 'NO ADMITTANCE<br>THIS DOOR IS ALARMED<br><br><span class="hand">(it wasn\'t)</span>' }), { x: 62, y: 10, r: 5 });
     await say('The door in the back was propped open with a mop bucket. I don\'t know why I went through it. I would like to say I heard the music. I don\'t think I did. I think I just knew.');
-    V.clear(); V.bg('black');
-    V.add('store', A.storeroom(), { x: 0, y: 0, r: 0, nodrag: true, cls: 'fullbg noshadow', z: 1 });
+    V.clear(); V.bg('store'); const real = await TW.Room.ready('store');
+    if (!real) { V.bg('black'); V.add('store', A.storeroom(), { x: 0, y: 0, r: 0, nodrag: true, cls: 'fullbg noshadow', z: 1 }); }
     await say('Storage. A dozen cabinets under drop cloths, like furniture in a dead person\'s house. And one that wasn\'t covered.');
-    await V.hotspots([
-      { x: 4, y: 22, w: 30, h: 58, label: 'the covered cabinets', fn: async () => { await say('A driving game. A boxing game. A gun game with the gun cut off at the cable. Normal things. I lifted every sheet. I don\'t know what I thought would be under them.'); } },
-      { x: 43, y: 18, w: 13, h: 64, label: 'the black one', fn: async () => {
+    const spots = [
+      { k: 'sheets', x: 4, y: 22, w: 30, h: 58, label: 'the covered cabinets', fn: async () => { await say('A driving game. A boxing game. A gun game with the gun cut off at the cable. Normal things. I lifted every sheet. I don\'t know what I thought would be under them.'); } },
+      { k: 'black', x: 43, y: 18, w: 13, h: 64, label: 'the black one', fn: async () => {
         await say('It had been spray painted black all over, sloppily, the screen bezel and the coin door included. No marquee. No name. The paint had run in drips down the side like it was done in a hurry.');
         await say('It was plugged in. It was warm. The coin door was taped shut, but the screen said CREDIT 9. And up in the corner, blinking: 2P.'); } },
-      { x: 56, y: 30, w: 6, h: 50, label: 'the back panel', fn: async () => {
+      { k: 'panel', x: 56, y: 30, w: 6, h: 50, label: 'the back panel', fn: async () => {
         V.add('pcb', A.doc({ head: 'BOARD', width: 260, body: 'no manufacturer marks.<br>every chip scratched clean with something sharp.<br>one sticker, on the biggest chip:<br><br><span style="color:#a80;font-size:20px">\u2726 a gold angel \u2726</span><br><br><span class="hand">same sticker. same angel.</span>' }), { x: 68, y: 40, r: -4, tape: true });
         await say('The back panel was off. I am not an electronics guy, but I know what a board looks like. Every chip had been scratched clean with a knife. Except one. It had a sticker on it. A little gold angel.'); } },
-    ]);
+    ];
+    await (real ? TW.Room.walk(spots) : V.hotspots(spots));
     await say('I pressed START.');
     AU.sfx('coin');
     const r = await ST.game(ST.arcade1987());
@@ -200,7 +201,7 @@
       await say('Same man. In the window at the hotel in 1987. In the waiting room in 1994. On the 22 bus. At the far end of the lot. In every photo of my daughters.');
       await say('He has not aged one day.');
     } }]);
-    V.clear(); V.bg('tv');
+    V.clear(); V.bg('tv', { lvl: 0 });
     await say('Mae is two. Junie turns one today. She was due on June 3rd. She came on the 2nd, and I have never been so relieved in my life. I need you to understand why I was relieved.');
     V.bg('falls', { clip: 'wall', rate: .55, freak: .6, tall: true, tallX: .8 });
     await say('This June it was twelve years. I am in Niagara Falls. I told my wife it was a conference. The motor inn has a different name now.');
