@@ -2,7 +2,7 @@
    The mouse does everything. Move it: you look around. Hold the left button: you walk where you are looking, and your
    eyes come level again. Let go and stand still, and they settle on the nearest thing worth looking at. The right
    button or Space looks at that thing properly: the camera goes where a film would put it, or you pick the thing up
-   and turn it over. Touch is the same thing with one thumb: hold to walk, drag to look (or steer), tap a thing to go
+   and turn it over. Touch is the same thing with one thumb: hold to walk, drag to turn (or steer), tap a thing to go
    and look at it. Arrows/WASD and a gamepad work too. Nothing has to be hunted for. */
 'use strict';
 TW.Room = (() => {
@@ -76,7 +76,7 @@ TW.Room = (() => {
     let mode = 'view', list = [], focus = null, done = null, tween = null, held = null, shownFor = null;
     cam.rotationQuaternion = new B.Quaternion(); const q = new B.Quaternion();
     const free = (x, z) => P.area.some(a => x > a[0] && x < a[1] && z > a[2] && z < a[3]) && !P.solids.some(s => x > s[0] - BODY && x < s[1] + BODY && z > s[2] - BODY && z < s[3] + BODY);
-    const HOW = () => TW.prompt({ mouse: 'hold the left button to walk &middot; move to look', keys: 'arrows to walk and turn', pad: 'left stick walks &middot; right stick looks', touch: 'hold to walk &middot; drag to look' });
+    const HOW = () => TW.prompt({ mouse: 'hold the left button to walk &middot; move to turn', keys: 'arrows to walk and turn', pad: 'left stick walks &middot; right stick turns', touch: 'hold to walk &middot; drag to turn' });
     const tell = () => say(held.o.label || 'turn it over', TW.prompt({ mouse: 'move to turn it &middot; space to put it back', keys: 'arrows turn it &middot; space puts it back', pad: 'stick turns it &middot; A puts it back', touch: 'drag to turn it &middot; tap to put it back' }));
     let moved = 0;
     const say = (s, k) => { const id = s && s + k; if (id === shownFor) return; shownFor = id; lab.classList.toggle('hidden', !s); if (s) lab.innerHTML = `<b>${s}</b><i>${k}</i>`; };
@@ -138,9 +138,9 @@ TW.Room = (() => {
           if (free(me.x + ax * m, me.z + az * m)) { me.x += ax * m; me.z += az * m; break; }
         }
         me.step += Math.hypot(me.vf, me.vs) * dt * 2.6; if (Math.floor(me.step / Math.PI) !== me.foot) { me.foot = Math.floor(me.step / Math.PI); AU.sfx('step', .25); }
-        // eyes
-        const looking = Math.abs(h.hx) + Math.abs(h.hy) + Math.abs(h.t) > 0;
-        if (looking) { me.hp = clamp(me.hp + h.hy, -1.1, 1.1); me.hold = .9; }
+        // eyes. you only ever turn; up and down looks after itself (below).
+        const looking = Math.abs(h.hx) + Math.abs(h.t) > 0;
+        if (looking) me.hold = .9;
         me.hold -= dt; me.idle = moving ? 0 : me.idle + dt; me.lost = moving || looking || focus ? 0 : (me.lost || 0) + dt;
         const e = eyes(); let best = null, bs = 9;
         for (const s of list) {
@@ -148,11 +148,17 @@ TW.Room = (() => {
           const sc = d + off * 1.3 + (s.done ? 2.2 : 0) - (focus && focus.s === s ? .35 : 0); if (d < (sh.reach || 2.5) && off < 1.25 && sc < bs) { bs = sc; best = { s, y, p }; }
         }
         focus = best;
-        if (moving && !looking) me.hp = ST.toward(me.hp, 0, 2.4, dt); // eyes level again
-        else if (best && me.idle > .35 && me.hold <= 0) { me.yaw += wrap(best.y - me.yaw) * (1 - Math.exp(-dt * 2.4)); me.hp = ST.toward(me.hp, best.p, 2.4, dt); }
+        // the old way: if a level line the way you face runs over or under something, the eyes tilt to it. nothing there, they come level.
+        const settle = best && !looking && me.idle > .35 && me.hold <= 0; let tilt = 0, bk = 0;
+        for (const k in P.shots) {
+          const sh = P.shots[k], w = ST.v3(...(sh.spot || sh.at)), [y, p] = aim(e, w), hd = Math.hypot(w.x - e.x, w.z - e.z), win = clamp(.2 + .35 / hd, .25, .7), n = clamp((win - Math.abs(wrap(y - me.yaw))) / (win * .6), 0, 1) * clamp((5.5 - hd) / 1.5, 0, 1);
+          if (n / (.6 + hd) > bk) { bk = n / (.6 + hd); tilt = p * n; }
+        }
+        me.hp = ST.toward(me.hp, clamp(settle ? best.p : tilt, -.9, .9), settle ? 2.4 : 3.2, dt);
+        if (settle) me.yaw += wrap(best.y - me.yaw) * (1 - Math.exp(-dt * 2.4));
         else if (!best && me.lost > 3) { // standing there with nothing in reach: the eyes drift, slowly, toward the nearest thing still to see
           let n = null, nd = 1e9; for (const s of list) { const sh = P.shots[s.k]; if (!sh || s.done) continue; const w = ST.v3(...(sh.spot || sh.at)), d = B.Vector3.Distance(w, e); if (d < nd) { nd = d; n = w; } }
-          if (n) { const [y, p] = aim(e, n), k = clamp((me.lost - 3) / 1.5, 0, 1) * dt; me.yaw += clamp(wrap(y - me.yaw) * 1.1, -.6, .6) * k; me.hp += clamp((p - me.hp) * 1.1, -.3, .3) * k; }
+          if (n) me.yaw += clamp(wrap(aim(e, n)[0] - me.yaw) * 1.1, -.6, .6) * clamp((me.lost - 3) / 1.5, 0, 1) * dt;
         }
         cam.position.copyFrom(e); B.Quaternion.RotationYawPitchRollToRef(me.yaw, me.hp, me.vt * -.006, cam.rotationQuaternion); cam.fov = ST.toward(cam.fov, .95, 3, dt);
         if (moving) moved += dt; const how = moved < .7 && me.idle + moved < 40 || me.lost > 3;
