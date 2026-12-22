@@ -1,7 +1,8 @@
 /* shmup.js — RAPTURE RAIDERS
    You are the Winged Avenger. You cannot fire your cannon in open sky.
    You must cling to the great golden ships. They will shoot at you.
-   They will hit the ship instead. The ship will flash. Let go.            */
+   They will hit the ship instead. The ship will flash. Let go.
+   All the player does is move: the guns fire by themselves, flying into a ship holds on, steering off its edge lets go. */
 'use strict';
 TW.Raiders = (() => {
   const { AU, ART, clamp, rand } = TW;
@@ -139,7 +140,7 @@ TW.Raiders = (() => {
     const apple = opts.mode === 'apple';
     TW.pressed = {}; // a 'p' typed at the gate must not start the game paused
     const mode = apple ? 'nes' : opts.mode;
-    const moves = Object.assign({ cling: true, shield: true, jump: true }, opts.moves || {});
+    const moves = Object.assign({ cling: true }, opts.moves || {});
     const W = mode === 'nes' ? 256 : 240, H = mode === 'nes' ? 240 : 320;
     canvas.width = W; canvas.height = H;
     const g = canvas.getContext('2d', { willReadFrequently: opts.mode === 'apple' }); g.imageSmoothingEnabled = false;
@@ -171,7 +172,7 @@ TW.Raiders = (() => {
 
     function newPlayer(isP2) {
       return { x: isP2 ? W * .65 : W * .4, y: H - 40, vx: 0, vy: 0, w: 10, h: 10, isP2, alive: true, inv: 2, cling: null, cx: 0, cy: 0,
-        cool: 0, shield: 100, shielding: false, broken: false, jumpCool: 0, lostT: 0, name: isP2 ? 'TABBY' : 'ANDY' };
+        cool: 0, push: 0, jumpCool: 0, lostT: 0, name: isP2 ? 'TABBY' : 'ANDY' };
     }
     S.player = newPlayer(false);
     if (opts.p2) S.p2 = newPlayer(true);
@@ -224,19 +225,15 @@ TW.Raiders = (() => {
         const f = S.finger; f.x = clamp(f.x + T.dx * q, Math.max(8, p.x - 70), Math.min(W - 8, p.x + 70)); f.y = clamp(f.y + T.dy * q, Math.max(8, p.y - 70), Math.min(H - 10, p.y + 70)); T.dx = T.dy = 0;
         F.l = f.x < p.x - 1.6; F.r = f.x > p.x + 1.6; F.u = f.y < p.y - 1.6; F.d = f.y > p.y + 1.6;
       } else S.finger = null;
-      const tj = T.jump; T.jump = false;
       return {
         l: (k.ArrowLeft || k.a || pad.l || F.l) && c > .5, r: (k.ArrowRight || k.d || pad.r || F.r) && c > .5,
         u: (k.ArrowUp || k.w || pad.u || F.u) && c > .5, d: (k.ArrowDown || k.s || pad.d || F.d) && c > .5,
-        fire: (k.z || k.j || k[' '] || pad.fire || T.on) && c > .5,
-        shield: (k.x || k.k || k.Shift || pad.shield || T.shield) && c > .5,
-        jump: (tj || TW.consume('c') || TW.consume('l') || TW.consume('Control') || (pad.jump && !S._pj)) && c > .5,
-        _pj: pad.jump,
+        fire: c > .5, // it fires by itself. all you do is move.
       };
     }
     // Tabby plays the way you remember her playing. You don't remember.
     function ai(p) {
-      const o = { l: 0, r: 0, u: 0, d: 0, fire: 1, shield: 0, jump: 0 };
+      const o = { l: 0, r: 0, u: 0, d: 0, fire: 1, jump: 0 };
       if (S.flags.p2script) return S.flags.p2script(p, o);
       let tx = S.player.alive ? S.player.x + 30 : W / 2, ty = S.player.alive ? S.player.y : H - 50;
       const free = S.carriers.find(c => !c.dead && c.y > 30 && c.y < H - 60 && !c.crit && !(S.player.cling === c));
@@ -258,18 +255,11 @@ TW.Raiders = (() => {
         if (opts.onContinue) opts.onContinue(API);
       } else { API.end({ gameover: true }); }
     }
-    function shieldTick(p, inp, dt) {
-      // the halo: limited invulnerability
-      if (inp.shield && moves.shield && !p.broken && p.shield > 0) { if (!p.shielding) AU.sfx('shield'); p.shielding = true; p.shield -= 55 * dt; if (p.shield <= 0) { p.shield = 0; p.broken = true; p.shielding = false; } }
-      else { p.shielding = false; p.shield = Math.min(100, p.shield + 14 * dt); if (p.broken && p.shield > 35) p.broken = false; }
-    }
-
     function updatePlayer(p, dt) {
       if (!p.alive) { handleDead(p, dt); return; }
       const inp = readInput(p);
       const spd = p.cling ? 1.0 : 1.9;
       p.inv = Math.max(0, p.inv - dt); p.cool = Math.max(0, p.cool - dt); p.jumpCool = Math.max(0, p.jumpCool - dt);
-      shieldTick(p, inp, dt);
       let mx = (inp.r ? 1 : 0) - (inp.l ? 1 : 0), my = (inp.d ? 1 : 0) - (inp.u ? 1 : 0);
       if (S.control < 1 && !p.isP2) { mx *= S.control; my *= S.control; }
       if (p.cling) {
@@ -280,16 +270,19 @@ TW.Raiders = (() => {
           p.cx = clamp(p.cx + mx * spd, -c.w / 2 - 4, c.w / 2 + 4);
           p.cy = clamp(p.cy + my * spd, -c.h / 2 + 4, c.h / 2 - 4);
           p.x = c.x + p.cx; p.y = c.y + p.cy;
-          if (inp.jump && (moves.jump || c.crit)) {
-            p.cling = null; p.jumpCool = .45;
-            p.vx = (p.cx < 0 ? -1 : 1) * 3.4; p.vy = -1.2;
-            AU.sfx('jump');
+          // steer off the edge of the hull and you let go. quicker when it is flashing.
+          const ox = mx && Math.abs(p.cx) >= c.w / 2 + 4 && Math.sign(mx) === Math.sign(p.cx) ? Math.sign(mx) : 0, oy = my && Math.abs(p.cy) >= c.h / 2 - 4 && Math.sign(my) === Math.sign(p.cy) ? Math.sign(my) : 0;
+          p.push = ox || oy ? p.push + dt : 0;
+          if (inp.jump || p.push > (c.crit ? .1 : .3)) {
+            p.cling = null; p.jumpCool = .45; p.push = 0;
+            p.vx = ox || oy ? ox * 3.4 : (p.cx < 0 ? -1 : 1) * 3.4; p.vy = oy ? oy * 3.4 : -1.2;
+            if (!p.isP2) S.finger = null; AU.sfx('jump');
           }
         }
       }
       if (!p.cling) {
         // crisp 8-way flight: no drift. only a jump off a hull carries momentum, and it bleeds off fast.
-        const n = mx && my ? .7071 : 1, fs = p.isP2 ? 1.9 : (inp.fire ? 2.05 : 2.45);
+        const n = mx && my ? .7071 : 1, fs = p.isP2 ? 1.9 : 2.3;
         p.vx *= .82; p.vy *= .82;
         p.x = clamp(p.x + mx * fs * n + p.vx, 8, W - 8); p.y = clamp(p.y + my * fs * n + p.vy, S.horizon * .4 + 10, H - 10);
         if (p.jumpCool <= 0 && moves.cling) for (const c of S.carriers) {
@@ -327,7 +320,7 @@ TW.Raiders = (() => {
     }
 
     function hurtPlayer(p) {
-      if (!p.alive || p.inv > 0 || p.shielding) return false;
+      if (!p.alive || p.inv > 0) return false;
       if (p.isP2 && !S.flags.p2mortal) return false; // bullets pass through her. they always did.
       if (S.noDeath && !p.isP2 && S.flags.godmode) return false;
       p.alive = false; p.lostT = 1.6; p.cling = null;
@@ -359,7 +352,6 @@ TW.Raiders = (() => {
       if (!p.alive) handleDead(p, dt);
       const inp = readInput(p);
       p.inv = Math.max(0, p.inv - dt); p.cool = Math.max(0, p.cool - dt);
-      shieldTick(p, inp, dt);
       const mx = (inp.r ? 1 : 0) - (inp.l ? 1 : 0), my = (inp.d ? 1 : 0) - (inp.u ? 1 : 0);
       rp.vx = rp.vx * .86 + mx * .011; rp.vy = rp.vy * .86 + my * .011;
       rp.x = clamp(rp.x + rp.vx, -1.1, 1.1); rp.y = clamp(rp.y + rp.vy, -.6, .95);
@@ -392,7 +384,7 @@ TW.Raiders = (() => {
       S.r3 = S.r3.filter(e => e.z > .6 && !e.dead);
       for (const b of S.r3b) {
         b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
-        if (b.z <= PZ + .2 && !b.done) { b.done = true; if (Math.hypot(b.x - rp.x, b.y - rp.y) < .09 && p.alive) { if (p.shielding) spawnFx(p.x, p.y, 4, '#3cbcfc'); else hurtPlayer(p); } }
+        if (b.z <= PZ + .2 && !b.done) { b.done = true; if (Math.hypot(b.x - rp.x, b.y - rp.y) < .09 && p.alive) hurtPlayer(p); }
       }
       S.r3b = S.r3b.filter(b => b.z > PZ - 1.4);
       if (inp.fire && p.cool <= 0 && p.alive) { p.cool = .07; S.r3s.push({ x: rp.x - .06, y: rp.y + .02, z: PZ }, { x: rp.x + .06, y: rp.y + .02, z: PZ }); AU.sfx('cannon'); }
@@ -464,7 +456,6 @@ TW.Raiders = (() => {
       if (p.alive && !(p.inv > 0 && (S.frame & 2))) {
         g.save(); g.translate(p.x, p.y); g.rotate(rp.vx * 7); g.scale(2.6, 2.6);
         g.drawImage(spr.p1[(S.frame >> 2) & 1], -8, -7);
-        if (p.shielding) { g.strokeStyle = (S.frame & 2) ? '#fcfcfc' : '#3cbcfc'; g.lineWidth = .6; g.beginPath(); g.arc(0, 0, 11, 0, 7); g.stroke(); }
         g.restore();
       }
       for (const f of S.fx) { g.fillStyle = f.col; g.fillRect(f.x, f.y, f.s, f.s); }
@@ -504,7 +495,7 @@ TW.Raiders = (() => {
           if ((S.frame & 3) === 0) AU.sfx('alarm');
           if (c.crit > 2.1) {
             c.dead = true; spawnFx(c.x, c.y, 60, null, true); AU.sfx('boom'); S.shake = 14; S.flash = .5;
-            for (const p of [S.player, S.p2]) if (p && p.cling === c) { p.cling = null; if (!p.shielding) hurtPlayer(p); }
+            for (const p of [S.player, S.p2]) if (p && p.cling === c) { p.cling = null; hurtPlayer(p); }
             if (c.onDeath) c.onDeath(API);
           }
         }
@@ -580,8 +571,7 @@ TW.Raiders = (() => {
         for (const p of [S.player, S.p2]) {
           if (!p || !p.alive) continue;
           const d = Math.hypot(b.x - p.x, b.y - p.y);
-          if (p.shielding && d < 14) { b.dead = true; spawnFx(b.x, b.y, 2, '#3cbcfc'); }
-          else if (d < 3 + b.r) { if (hurtPlayer(p)) b.dead = true; }
+          if (d < 3 + b.r) { if (hurtPlayer(p)) b.dead = true; }
         }
       }
       S.bullets = S.bullets.filter(b => !b.dead && b.y > -10 && b.y < H + 10 && b.x > -10 && b.x < W + 10);
@@ -674,13 +664,7 @@ TW.Raiders = (() => {
       if (S.p2) txt((S.flags.p2label || '2P') + (S.p2.gone ? ' ------' : ' ' + pad6(S.score * .7 + 1986)), W - 9, 10, '#f878f8', 'right');
       // lives as little wings
       for (let i = 0; i < Math.max(0, S.lives); i++) { g.fillStyle = '#fcfcfc'; g.fillRect(4 + i * 9, H - 9, 3, 2); g.fillRect(8 + i * 9, H - 9, 3, 2); g.fillRect(6 + i * 9, H - 10, 2, 4); }
-      // shield
       const p = S.player;
-      if (moves.shield) {
-        g.fillStyle = '#222'; g.fillRect(W - 54, H - 10, 50, 5);
-        g.fillStyle = p.broken ? '#a80020' : p.shielding ? '#fcfcfc' : '#3cbcfc'; g.fillRect(W - 54, H - 10, p.shield / 2, 5);
-        txt('HALO', W - 80, H - 5, '#3cbcfc');
-      }
       if (p.cling) txt('CANNON', W / 2, H - 4, (S.frame & 8) ? '#f8b800' : '#fcfcfc', 'center');
       if (S.credits != null && mode === 'arcade') txt('CREDIT ' + S.credits, 4, H - 14, '#7c7c7c');
       // boss bar
@@ -701,11 +685,7 @@ TW.Raiders = (() => {
         g.restore();
       } else g.drawImage(sp, (p.x - 8) | 0, (p.y - 7) | 0);
       if (!p.isP2) { g.fillStyle = (S.frame & 4) ? '#fcfcfc' : '#f83800'; g.fillRect((p.x - 1) | 0, (p.y - 1) | 0, 2, 2); } // your heart: the only part they can hit
-      if (p.shielding) {
-        g.strokeStyle = (S.frame & 2) ? '#fcfcfc' : '#3cbcfc'; g.lineWidth = 1;
-        g.beginPath(); g.arc(p.x, p.y, 12 + Math.sin(S.t * 30), 0, 7); g.stroke();
-        g.beginPath(); g.ellipse(p.x, p.y - 12, 7, 2, 0, 0, 7); g.stroke();
-      } else { g.strokeStyle = '#f8b800'; g.beginPath(); g.ellipse(p.x, p.y - 10, 4, 1.2, 0, 0, 7); g.stroke(); }
+      g.strokeStyle = '#f8b800'; g.beginPath(); g.ellipse(p.x, p.y - 10, 4, 1.2, 0, 0, 7); g.stroke();
       if (p.isP2 && S.flags.p2tag) txt(S.flags.p2tag, p.x, p.y + 16, '#f878f8', 'center');
     }
 
@@ -824,7 +804,6 @@ TW.Raiders = (() => {
       if (S.paused) { draw(); g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H); txt('PAUSE', W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
       // fixed-ish step at 60hz feel
       update(dt); draw();
-      S._pj = (TW.pollPad() || {}).jump;
     }
     S.raf = requestAnimationFrame(loop);
     return API;

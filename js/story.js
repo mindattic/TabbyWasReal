@@ -17,11 +17,8 @@ TW.STORY = (() => {
     return new Promise(res => {
       V.hideText(); V.show('game');
       $('#cab').className = cfg.mode;
-      const mv = cfg.moves || {}, only = mv.cling === false; $('#game').classList.toggle('noshield', mv.shield === false); $('#game').classList.toggle('nojump', mv.jump === false);
-      const helpNow = () => { $('#game-help').innerHTML = TW.prompt({ mouse: KEYS, keys: KEYS,
-        touch: 'drag anywhere to fly and fire' + (only ? '' : '<br>fly into a golden ship to hold on &middot; LET GO to jump off'),
-        pad: 'STICK move &nbsp; <b>A</b> fire' + (mv.shield === false ? '' : ' &nbsp; <b>B</b> halo') + (mv.jump === false ? '' : ' &nbsp; <b>X</b> let go / jump') + ' &nbsp; <b>START</b> pause' }); };
-      const KEYS = cfg.help || 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>X</b> halo shield &nbsp; <b>C</b> let go / jump &nbsp; <b>P</b> pause<br>fly into a golden ship to hold on &mdash; the cannon only works while you hold on';
+      const only = (cfg.moves || {}).cling === false, more = cfg.help || (only ? 'it fires by itself' : 'it fires by itself &middot; fly into a golden ship to hold on &middot; steer off its edge to let go');
+      const helpNow = () => { $('#game-help').innerHTML = TW.prompt({ mouse: 'ARROWS move &nbsp; <b>P</b> pause', keys: 'ARROWS move &nbsp; <b>P</b> pause', touch: 'drag anywhere to fly', pad: 'STICK move &nbsp; <b>START</b> pause' }) + '<br>' + more; };
       helpNow(); addEventListener('hands', helpNow);
       AU.setDrone(0, 800);
       AU.music(cfg.music || cfg.mode, { vol: 1 });
@@ -92,7 +89,7 @@ TW.STORY = (() => {
         [5, a => a.carrier({ x: 80 })],
         [6, a => a.say('You could barely shoot in open sky. You had to <b>hold on</b> to the big gold ships. Fly into one.', 5200)],
         [9, a => { for (let i = 0; i < 4; i++) a.cherub(null, { path: 'dive' }); }],
-        [12, a => a.say('Holding on, the cannon woke up. <b>Z</b> to fire. <b>C</b> to let go. <b>X</b> for the halo.', 5000)],
+        [12, a => a.say('Holding on, the cannon woke up. Nobody had to press anything. To let go, you flew off the <b>edge</b>.', 5000)],
         [14, a => { a.carrier({ x: 180 }); a.ophan(120); }],
         [18, a => { for (let i = 0; i < 6; i++) setTimeout(() => a.cherub(null, { path: TW.pick(['sine', 'dive']) }), i * 400); }],
         [20, a => a.say('They never aimed at the ships. They aimed at <i>you</i>. The ship was just in the way.', 4800)],
@@ -131,7 +128,7 @@ TW.STORY = (() => {
     const S0 = { state: 0 };
     return {
       mode: 'arcade', room: 'arcade', echo: .5, lives: 3, credits: 9, continueText: 'CREDIT -1', music: 'arcade',
-      help: 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>X</b> halo &nbsp; <b>C</b> let go &nbsp; &mdash; the board was warm. it had been on for a long time.',
+      help: 'steer off the edge of a ship to let go &mdash; the board was warm. it had been on for a long time.',
       script: [
         [0, a => { a.banner('RAPTURE RAIDERS', 3000, '#f8b800'); a.say('It was the same game. It was the same game the way a photograph is the same as a face.', 5000); }],
         [3, a => { for (let i = 0; i < 6; i++) setTimeout(() => a.cherub(30 + i * 36, { path: 'sine' }), i * 250); }],
@@ -207,7 +204,7 @@ TW.STORY = (() => {
     const lost = [];
     return {
       mode: 'dream', room: 'void', echo: .8, p2: true, ground: 'dream', lives: 3, credits: 99, noDeath: true, music: 'dream', continueText: 'SHE PRESSED START FOR YOU',
-      help: 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>X</b> halo &nbsp; <b>C</b> let go<br>everything you hold on to, they will shoot at',
+      help: 'everything you hold on to, they will shoot at',
       script: [
         [0, a => {
           a.S.p2.hidden = true; a.S.p2.x = -99; a.S.flags.p2label = '2P';
@@ -225,7 +222,7 @@ TW.STORY = (() => {
         [6 + people.length * 7 + 4, a => {
           a.S.enemies = []; a.S.bullets = []; a.S.flags.quiet = true;
           a.S.p2.hidden = false; a.S.p2.gone = false; a.S.p2.x = a.W / 2; a.S.p2.y = 70; a.S.p2.alive = true; a.S.p2.inv = 0;
-          a.S.flags.p2tag = 'TABBY'; a.S.flags.light = true; a.S.flags.tabby = .9;
+          a.S.flags.p2tag = 'TABBY'; a.S.flags.light = true; a.S.flags.noFire = true; a.S.flags.tabby = .9;
           AU.sfx('choir', 1.4);
           a.say('She was at the top of the screen. Exactly where I left her.', 0);
         }],

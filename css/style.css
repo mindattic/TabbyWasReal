@@ -447,12 +447,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } body { overscro
 .thumbring { position: fixed; z-index: 70; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; border: 2px solid rgba(255,240,210,.55); background: radial-gradient(rgba(255,240,210,.18), transparent 70%); pointer-events: none; opacity: 0; transform: scale(.5); transition: opacity .18s, transform .18s; }
 .thumbring.on { opacity: 1; transform: none; }
 
-/* the 1987 game under two thumbs */
+/* the 1987 game under a thumb */
 #thumbs { display: none; } .by-touch #thumbs { display: block; }
 #thumbs button { position: absolute; z-index: 5; width: 84px; height: 84px; border-radius: 50%; border: 2px solid rgba(242,215,122,.6); background: rgba(20,14,8,.45); color: #f2d77a; font: bold 14px "Courier New", monospace; touch-action: none; }
 #thumbs button:active { background: rgba(242,215,122,.35); }
-#thumbs [data-k=shield] { right: calc(18px + var(--sr)); bottom: calc(124px + var(--sb)); } #thumbs [data-k=jump] { right: calc(82px + var(--sr)); bottom: calc(40px + var(--sb)); } #thumbs [data-k=pause] { right: calc(12px + var(--sr)); top: calc(12px + var(--st)); width: 46px; height: 46px; }
-.noshield #thumbs [data-k=shield], .nojump #thumbs [data-k=jump] { display: none; }
+#thumbs [data-k=pause] { right: calc(12px + var(--sr)); top: calc(12px + var(--st)); width: 46px; height: 46px; }
 .by-touch #game.in3d #game-help { bottom: auto; top: calc(14px + var(--st)); padding: 0 64px; } .by-touch #game.in3d #game-caption { bottom: auto; top: calc(58px + var(--st)); }
 
 /* the drawer, the fridge, the laptop */

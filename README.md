@@ -41,24 +41,24 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
 |---|---|---|---|---|
 | Menus, pages, the board | click | tap | arrows, Enter; Esc closes | stick or D-pad, A; B closes; right stick scrolls |
 | Walk | hold the left button | hold a thumb still | up / W | left stick |
-| Look, steer | move | drag | left and right | right stick |
+| Turn, steer | move | drag | left and right | right stick |
 | Inspect, pick up, put back | right button or Space | tap the thing | Space | A |
-| The game: fly, fire | arrows, Z | drag anywhere | arrows, Z | left stick, A |
-| The game: halo, let go, pause | X, C, P | HALO, LET GO, II | X, C, P | B, X, Start |
+| The game: move (it fires by itself) | arrows | drag anywhere | arrows | left stick |
+| The game: pause | P | II | P | Start |
 | Running dreams | hold the button | hold the screen | hold any key | hold A |
 
 
 - **Forum:** click threads. Highlight text, because some of it is hidden. Type `tabitha` anywhere.
 - **Story:** click or press Space / Enter to advance. Number keys pick choices. Collage pieces can be dragged, and a tap
   holds one up to read. On small screens a paper is held up first and then goes on the board.
-- **Rapture Raiders:** arrows move, **Z** fires, **X** raises the halo shield, **C** lets go or jumps, **P** pauses.
-  Fly into a golden ship to cling to it. The rapid-fire cannon only works while you cling. The enemies all aim at
-  you, so they hit the ship instead, and when it starts flashing you let go.
+- **Rapture Raiders:** moving and dodging is all there is to do; the guns fire by themselves. **P** pauses.
+  Fly into a golden ship to cling to it, and steer off its edge to let go. The rapid-fire cannon only works while you
+  cling. The enemies all aim at you, so they hit the ship instead, and when it starts flashing you let go.
 - **Running dreams:** hold any key (or the mouse) to keep going. The camera does all the looking, nothing can be missed
   or failed, and if you let go it still takes you there, slowly.
-- **Walking (the motel room and the walkway):** move the mouse to look around. Hold the **left button** to walk where you are
-  looking; your eyes come level as you go. **Right button** or **Space** inspects what your eyes have settled on, or picks it
-  up (move to turn it over, Space to put it back). Touch does the same with one thumb: hold to walk, drag to look or steer, tap a thing to go and
+- **Walking (the motel room and the walkway):** move the mouse to turn left and right. There is no looking up or down to do: when
+  you face something higher or lower the eyes tilt to it by themselves. Hold the **left button** to walk where you are facing. **Right button** or **Space** inspects what your eyes have settled on, or picks it
+  up (move to turn it over, Space to put it back). Touch does the same with one thumb: hold to walk, drag to turn or steer, tap a thing to go and
   look at it.
 - **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
   room, the whispers through the wall, then the pills. Walk around the room and look at things: the window, the door, the milk in the fridge,

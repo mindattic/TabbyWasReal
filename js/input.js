@@ -130,17 +130,17 @@
   });
 
   /* ---------- the 1987 game, under a thumb ----------
-     Drag anywhere: the ship follows the finger and fires. Two buttons for the other hand. */
-  const T = TW.thumb = { on: false, dx: 0, dy: 0, shield: false, jump: false };
-  const g = $('#game'), pads = el('div', '', '<button data-k="shield">HALO</button><button data-k="jump">LET GO</button><button data-k="pause">II</button>'); pads.id = 'thumbs'; g.appendChild(pads);
+     Drag anywhere: the ship follows the finger. It fires by itself. */
+  const T = TW.thumb = { on: false, dx: 0, dy: 0 };
+  const g = $('#game'), pads = el('div', '', '<button data-k="pause">II</button>'); pads.id = 'thumbs'; g.appendChild(pads);
   let fid = null, lx = 0, ly = 0;
   g.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse') return; const k = e.target.dataset && e.target.dataset.k; e.preventDefault();
-    if (k) { if (k === 'pause') TW.pressed.p = true; else T[k] = true; try { e.target.setPointerCapture(e.pointerId); } catch (_) {} return; }
+    if (k) { TW.pressed.p = true; return; }
     if (fid == null) { fid = e.pointerId; lx = e.clientX; ly = e.clientY; T.on = true; }
   });
   g.addEventListener('pointermove', e => { if (e.pointerId !== fid) return; T.dx += e.clientX - lx; T.dy += e.clientY - ly; lx = e.clientX; ly = e.clientY; });
-  const off = e => { if (e.pointerId === fid) { fid = null; T.on = false; T.dx = T.dy = 0; } else if (e.target.dataset && e.target.dataset.k === 'shield') T.shield = false; };
+  const off = e => { if (e.pointerId === fid) { fid = null; T.on = false; T.dx = T.dy = 0; } };
   addEventListener('pointerup', off); addEventListener('pointercancel', off);
 
   use(matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse');

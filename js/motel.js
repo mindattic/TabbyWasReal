@@ -271,7 +271,7 @@
       <h1 class="w-rainbow">~*~ RAPTURE RAIDERS ~*~</h1><div class="w-uc">UNDER CONSTRUCTION</div>
       <p>Hi! Im Kyle and Im 13 and this is my page about the BEST GAME EVER that nobody has heard of. I got it at a swap meet in 1994. Its for the old grey console, my dad had one in the garage.</p>
       <p class="w-blink">!!! if your cartridge has a SEAL on it then its a FAKE !!!</p>
-      <h3>CHEATS (not tested)</h3><ul><li>Title screen: hold UP + FIRE and press 2P START. something happens. im not going to say what.</li><li>If the ship starts flashing LET GO. my sister made that rule.</li><li>Stage 2 password: CHURCH (doesnt work for me)</li></ul>
+      <h3>CHEATS (not tested)</h3><ul><li>Title screen: hold UP and press 2P START. something happens. im not going to say what.</li><li>If the ship starts flashing LET GO. my sister made that rule.</li><li>Stage 2 password: CHURCH (doesnt work for me)</li></ul>
       <h3>HIGH SCORES</h3><p>1. JEN ... 9,999,990<br>2. KYL ... 412,300</p>
       <p>my sister plays 2P. shes better than me. dont tell her i said that.</p>
       <p class="w-small">Last updated: March 3, 1996. I will update more soon!!!</p>
@@ -454,15 +454,15 @@
 
   /* ---------------- the game in the room: better every night ---------------- */
   const VERS = {
-    2: { mode: 'apple', moves: { cling: false, shield: false, jump: false }, len: 50, label: 'v1.0  3.5 DISK', p2: false },
-    3: { mode: 'apple', moves: { cling: true, shield: false, jump: true }, len: 55, label: 'v1.1  3.5 DISK (the disk was warm)', p2: false },
-    4: { mode: 'nes', moves: { cling: true, shield: true, jump: true }, len: 60, label: 'v2.0  8-BIT', p2: 'ghost' },
-    5: { mode: 'nes', moves: { cling: true, shield: true, jump: true }, len: 60, label: 'v2.1  8-BIT + 2P', p2: true },
-    6: { mode: 'arcade', moves: { cling: true, shield: true, jump: true }, len: 65, label: 'v3.0  16-BIT', p2: true, rear: true },
+    2: { mode: 'apple', moves: { cling: false }, len: 50, label: 'v1.0  3.5 DISK', p2: false },
+    3: { mode: 'apple', moves: { cling: true }, len: 55, label: 'v1.1  3.5 DISK (the disk was warm)', p2: false },
+    4: { mode: 'nes', moves: { cling: true }, len: 60, label: 'v2.0  8-BIT', p2: 'ghost' },
+    5: { mode: 'nes', moves: { cling: true }, len: 60, label: 'v2.1  8-BIT + 2P', p2: true },
+    6: { mode: 'arcade', moves: { cling: true }, len: 65, label: 'v3.0  16-BIT', p2: true, rear: true },
   };
   function motelGame(n) {
     const v = VERS[n]; if (!v) return null;
-    const script = [[0, a => { a.banner('RAPTURE RAIDERS  ' + v.label.split('  ')[0], 2400); a.say(n === 2 ? 'Only the feathers. Just the one button.' : n === 3 ? 'It let me hold on tonight. It hadn\'t, last night.' : n === 4 ? 'Colours. Eight bits. An Apple can\'t do this. It did this.' : n === 5 ? 'Player 2 was already in when I pressed start.' : 'Sixteen bits. It is beautiful. The room is so small.', 4200); }]];
+    const script = [[0, a => { a.banner('RAPTURE RAIDERS  ' + v.label.split('  ')[0], 2400); a.say(n === 2 ? 'Only the feathers. It fires by itself.' : n === 3 ? 'It let me hold on tonight. It hadn\'t, last night.' : n === 4 ? 'Colours. Eight bits. An Apple can\'t do this. It did this.' : n === 5 ? 'Player 2 was already in when I pressed start.' : 'Sixteen bits. It is beautiful. The room is so small.', 4200); }]];
     for (let t = 3; t < v.len - 6; t += 2.2) script.push([t, a => { a.cherub(null, { red: Math.random() < .3 }); if (t > 15 && Math.random() < .5) a.cherub(null); }]);
     if (v.moves.cling) for (let t = 6; t < v.len - 10; t += 11) script.push([t, a => a.carrier({ hp: 34 })]);
     for (let t = 18; t < v.len - 8; t += 14) script.push([t, a => a.ophan()]);
@@ -472,7 +472,7 @@
     script.push([v.len - 4, a => { a.banner(n < 6 ? 'TO BE CONTINUED' : 'SEE YOU TOMORROW, ANDY', 3000, '#f878f8'); }]);
     script.push([v.len, a => a.end({ done: true })]);
     return { mode: v.mode, room: 'motel99', echo: [0, 0, 0, .35, .6, .8, 1][n], music: v.mode === 'arcade' ? 'arcade' : 'nes', moves: v.moves, p2: !!v.p2 && v.p2 !== 'ghost', noDeath: true, credits: 99, script,
-      help: v.moves.cling ? undefined : 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>P</b> pause<br>that is all it does. tonight.' };
+      help: v.moves.cling ? undefined : 'that is all it does. tonight.' };
   }
 
   /* ---------------- dreams. you can see them only if you skip the pills. ---------------- */
@@ -673,7 +673,7 @@
     await V.say('And then it was the game. The rear view. The part the hardware couldn\'t do.', { auto: 1800 });
     AU.stopMusic(.5);
     await TW.STORY.game({ mode: 'nes', room: 'void', echo: .7, noDeath: true, credits: 99, music: 'nes', moves: { cling: false },
-      help: 'ARROWS steer &nbsp; <b>Z</b> fire<br>don\'t leave her behind',
+      help: 'don\'t leave her behind',
       script: [[0, a => a.rear(20, { say: 'DON\'T LEAVE TABBY BEHIND' })], [10, a => a.say('Something small and pink was in the road behind us, getting smaller.', 4000)], [21, a => a.end({})]] });
   }
 
