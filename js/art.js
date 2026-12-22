@@ -373,7 +373,7 @@ TW.ART = (() => {
     x.restore();
     return c;
   }
-  // an Orbiter cartridge. A real one is charcoal with a printed label and the gold seal. The pale one is the bootleg:
+  // a console cartridge. A real one is charcoal with a printed label and the gold seal. The pale one is the bootleg:
   // dishwater grey, thin plastic, mould flash on the seams, an empty square where the seal goes, a typed label.
   function cartridge(o = {}) {
     const W = o.w || 230, k = W / 230, H = Math.round(250 * k), c = cv(W, H), x = c.getContext('2d');
@@ -388,7 +388,7 @@ TW.ART = (() => {
       x.strokeStyle = '#8f8b80'; x.lineWidth = 1; x.strokeRect(150, 52, 30, 18); // where the seal goes
     } else { // the gold seal
       x.fillStyle = '#d8b04a'; x.beginPath(); x.ellipse(165, 61, 16, 10, 0, 0, 7); x.fill();
-      x.fillStyle = '#6a4a0a'; x.font = 'bold 6px Arial'; x.textAlign = 'center'; x.fillText('ORBITER', 165, 60); x.fillText('SEAL', 165, 67);
+      x.fillStyle = '#6a4a0a'; x.font = 'bold 6px Arial'; x.textAlign = 'center'; x.fillText('TESTED', 165, 60); x.fillText('SEAL', 165, 67);
     }
     // label
     x.save(); x.translate(115, 150); x.rotate(pale ? -.025 : 0);
@@ -406,7 +406,7 @@ TW.ART = (() => {
       x.fillStyle = '#f8f0d0'; x.textAlign = 'center'; x.font = 'bold 18px Georgia, serif'; x.fillText(o.title || 'CHECKERS', 0, -26);
       x.fillStyle = '#c00'; x.fillRect(-36, -8, 72, 40); x.fillStyle = '#111';
       for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) x.fillRect(-36 + i * 9, -8 + j * 10, 9, 10);
-      x.fillStyle = '#f8f0d0'; x.font = '9px Arial'; x.fillText('ORBITER VIDEO ARCADE', 0, 50);
+      x.fillStyle = '#f8f0d0'; x.font = '9px Arial'; x.fillText('HOME VIDEO ARCADE', 0, 50);
     }
     x.restore();
     if (!pale && o.sub) { x.fillStyle = '#e8e8f8'; x.font = 'italic 12px "Segoe Print", "Comic Sans MS", cursive'; x.textAlign = 'center'; x.fillText(o.sub, 115, 228); }

@@ -13,7 +13,7 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
 - **Milestone:** "the full story, playable start to finish"
 - **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at mindattic.com/tabbywasreal/
   through `/publish` when the owner chooses. `/release` skips it: there is nothing to build.
-- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the knockoff Orbiter cartridge 1987,
+- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the knockoff cartridge 1987,
   the 1992 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.
 
 ## 3. Done when (acceptance checks)

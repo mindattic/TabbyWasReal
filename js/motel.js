@@ -13,7 +13,7 @@
     { name: 'Room 12', beds: 1, bed: 'single', bath: 'toilet', roaches: 5, desc: 'A single bed. The first roach came out from under the fridge while I was looking at it. It did not run. It waited until I looked away.' },
     { name: 'Room 12', beds: 1, bed: 'cot', bath: 'none', roaches: 16, desc: 'A cot. There is no bathroom door anymore, only paneling where it was. The ceiling has a stain shaped like a wing.' },
     { name: 'Room 1 2', beds: 1, bed: 'floor', bath: 'none', roaches: 40, desc: 'A mattress on the floor. I can touch both walls if I lie across it. The roaches are on the ceiling now, all facing the window.' },
-    { name: 'Room 12', beds: 2, bed: 'twin', bath: 'tub', child: true, desc: 'Two little beds. A harvest gold bedspread. An Orbiter hooked up to the television. I know this room. I have always known this room.' },
+    { name: 'Room 12', beds: 2, bed: 'twin', bath: 'tub', child: true, desc: 'Two little beds. A harvest gold bedspread. A grey game console hooked up to the television. I know this room. I have always known this room.' },
   ];
   const N = 320, M = 180;
   function geo(lvl) {
@@ -82,7 +82,7 @@
       else if (R.bath === 'shower') { g.fillStyle = '#c8c0a0'; g.fillRect(B.x + 6, B.y + 14, 16, B.h - 30); g.fillStyle = '#6a5a30'; g.fillRect(B.x + 6, B.y + B.h - 18, 16, 2); }
       else { g.fillStyle = '#d8d8d0'; g.fillRect(B.x + 10, B.y + B.h - 22, 10, 12); }
     } else { g.fillStyle = '#4a3a26'; g.fillRect(B.x, B.y + 4, B.w, B.h - 4); g.strokeStyle = 'rgba(0,0,0,.4)'; g.strokeRect(B.x + 1, B.y + 6, B.w - 2, B.h - 8); }
-    // dresser, television, and (after the first night) the Orbiter
+    // dresser, television, and (after the first night) the console
     const T = G.tv;
     g.fillStyle = '#4a2e16'; g.fillRect(T.x - 6, T.y + T.h, T.w + 30, fy - T.y - T.h);
     g.fillStyle = '#3a3a34'; g.fillRect(T.x, T.y, T.w, T.h);
@@ -274,7 +274,7 @@
     shrine: n => ({ url: 'http://www.starhaven.com/Area51/Nebula/7734/', cls: 'w-stars', html: `
       <marquee scrollamount="4">WELCOME TO MY RAPTURE RAIDERS SHRINE!!! &nbsp;&nbsp; ~ GOD IS WATCHING ~ &nbsp;&nbsp; sign my guestbook!!!</marquee>
       <h1 class="w-rainbow">~*~ RAPTURE RAIDERS ~*~</h1><div class="w-uc">UNDER CONSTRUCTION</div>
-      <p>Hi! Im Kyle and Im 13 and this is my page about the BEST GAME EVER that nobody has heard of. I got it at a swap meet in 1994. Its for the ORBITER, my dad had one in the garage.</p>
+      <p>Hi! Im Kyle and Im 13 and this is my page about the BEST GAME EVER that nobody has heard of. I got it at a swap meet in 1994. Its for the old grey console, my dad had one in the garage.</p>
       <p class="w-blink">!!! if your cartridge has a SEAL on it then its a FAKE !!!</p>
       <h3>CHEATS (not tested)</h3><ul><li>Title screen: hold UP + FIRE and press 2P START. something happens. im not going to say what.</li><li>If the ship starts flashing LET GO. my sister made that rule.</li><li>Stage 2 password: CHURCH (doesnt work for me)</li></ul>
       <h3>HIGH SCORES</h3><p>1. JEN ... 9,999,990<br>2. KYL ... 412,300</p>
@@ -299,7 +299,7 @@
       <li>${n >= 5 ? '<a data-go="tabby">tabbys page!!!</a>' : '<span class="w-dead">(no title)</span> <small>Not yet</small>'}</li></ol><p class="w-small">Join the ring! E-mail the ringmaster.</p>` }),
     laddertop: n => ({ url: 'http://www.starhaven.com/SiliconValley/Lab/1986/', cls: 'w-grey', html: `<center><h1>LADDERTOP SOFTWARE</h1><p><i>Games For The Thinking Family since 1985</i></p><hr>
       <p><b>Welcome to the World Wide Web!</b></p></center>
-      <p><b>RAPTURE RAIDERS</b> &mdash; Kestrel 48 disk, Orbiter cartridge. 1 or 2 players. <b>SOLD OUT.</b><br>Please do not write to us asking for more copies. Every copy is spoken for.</p>
+      <p><b>RAPTURE RAIDERS</b> &mdash; Kestrel 48 disk, console cartridge. 1 or 2 players. <b>SOLD OUT.</b><br>Please do not write to us asking for more copies. Every copy is spoken for.</p>
       <p>Mrs. Kowal says hello. She says she does not know us. That is all right.</p>
       <p>E-mail: <u>gm@laddertop.invalid</u></p><hr><center><p class="w-counter">Visitors: <b>000000</b></p><p class="w-small">This page was made on a Kestrel 48.<br>Last updated: June 3, 1986</p></center>${RING(n)}` }),
     tabby: n => ({ url: 'http://members.seraphfire.net/~tabby/', cls: 'w-pink', html: `<h1 class="w-rainbow">~*~ TABBYS PAGE ~*~</h1>
@@ -446,7 +446,7 @@
   }
   function garageDir(open) {
     open('garage/', `<div class="gar">
-      <div class="g-doc"><b>LADDERTOP SOFTWARE</b><br>"Games For The Thinking Family"<br>RR #2, Tonawanda, New York<br><br>RAPTURE RAIDERS &mdash; $14.95<br>KESTREL 48 disk &middot; ORBITER cartridge &middot; 1 or 2 players<br><br><i>"The angels are not your friends."</i><br><small>mimeographed flyer, 1986. found folded in the Gideon Bible at Matthew 2.</small></div>
+      <div class="g-doc"><b>LADDERTOP SOFTWARE</b><br>"Games For The Thinking Family"<br>RR #2, Tonawanda, New York<br><br>RAPTURE RAIDERS &mdash; $14.95<br>KESTREL 48 disk &middot; console cartridge &middot; 1 or 2 players<br><br><i>"The angels are not your friends."</i><br><small>mimeographed flyer, 1986. found folded in the Gideon Bible at Matthew 2.</small></div>
       <div class="g-doc letter">Peter &mdash;<br><br>I found the printouts in the garage. I read what you and Wesley wrote about the angels. I prayed over every page. I want you to understand I am not angry. I am afraid.<br><br>Our Lady did not send the angels to guard us. You are right about that and it is the worst thing you have ever been right about. They are not watching over. They are watching.<br><br>I burned the disks in the driveway. All but the ones you already sold. God forgive you. God forgive me for buying you the computer.<br><br>&mdash; Mom<br><small>(St. Amelia's bulletin paper. June 4, 1986.)</small></div>
       <div class="g-doc census"><b>1990 CENSUS &mdash; ENUMERATOR NOTE</b><br>Address: RR #2 Tonawanda<br>Respondent: KOWAL, Dolores, 58<br>Household: 1<br><br><i>Resp. states she has no children. Garage door painted over from inside. Holy water font by every door. Resp. offered me milk.</i></div>
       ${hasGen('garage') ? '<div class="g-doc"><img src="assets/photos/gen/garage.jpg" style="width:100%"><br><small>GARAGE.JPG, 1985. Petey was nineteen that year and Wes was twenty. Neither of them is in this picture. The boy at the keyboard is about thirteen. The man standing behind him is not anyone. He is not in any other photo, and he is older than the garage. The Sacred Heart is hung where you\'d hang a level. The holy-water font by the door to the house is full. Nobody has filled it in thirteen years.</small></div>' : ''}
@@ -642,7 +642,7 @@
       await V.say('Inside was a three-and-a-half-inch floppy disk. Black plastic, a metal shutter. A typed label. A little angel drawn on it in ballpoint.');
       V.add('fl', TW.ART.floppy({ title: 'RAPTURE RAIDERS', sub: 'v1.0 GOLD MASTER  (c) 1986 LTS', sub2: '720K', w: 220, note: 'legit copy' }), { x: 52, y: 10, r: 5 });
       await V.say('The 1.0. Gone gold on June 3rd, 1986, on a three-and-a-half, 720K, the kind of disk everybody was switching to that year. Every other master went into a coffee can in Dolores Kowal\'s driveway. This one didn\'t. It was supposed to change hands on Saturday, at midnight. It is Wednesday. Somebody in this motel knows my name, and knows I came early.');
-      await V.say('It fit the drive in my laptop. When I looked up there was an Orbiter hooked up to the television, grey, two controllers, the same as the one in Room 12 in 1987. I want to tell you it was there all along. I don\'t think it was there all along.');
+      await V.say('It fit the drive in my laptop. When I looked up there was a game console hooked up to the television, the grey box, two controllers, the same as the one in Room 12 in 1987. I want to tell you it was there all along. I don\'t think it was there all along.');
     } else if (VERS[n]) {
       await V.say(['', '', 'The disk was in the drive when I came back from the bathroom. The light was on. It wanted me to play.', 'I played. I wasn\'t going to.', 'The game was better tonight. It has no right to be better. It is a disk. It cannot get better.', 'There was a second controller plugged into the laptop. I didn\'t bring a controller.', 'I played it again. It doesn\'t look like a 1987 game anymore. It doesn\'t look like anything that could run in this room.'][n]);
       await TW.STORY.game(motelGame(n));

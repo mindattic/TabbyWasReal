@@ -6,7 +6,7 @@
 
 A creepypasta in one browser page, with its rooms, roads and dreams rendered in 3D. It mixes an archived 1990s conspiracy board (the ARG), a collage visual novel,
 nightmare runs that turn into an 8-bit platformer, and three playable versions of **Rapture Raiders**, an angel-robot
-shooter that nobody can prove ever existed: a pale knockoff cartridge for the Orbiter console from 1987, a black arcade
+shooter that nobody can prove ever existed: a pale knockoff console cartridge from 1987, a black arcade
 cabinet from 1992 and the Kenoma at the end.
 
 Andrew Hanson remembers his little sister Tabitha. Nobody else does. There are no birth records and no school

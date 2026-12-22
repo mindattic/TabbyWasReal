@@ -56,7 +56,7 @@
     V.bg('void', { r: 160 }); V.fx('breathe'); AU.setDrone(1); AU.music('dream', { vol: .4, slow: 1.4 }); AU.sour(80);
     const shards = [
       ['rx2', A.doc({ head: 'ER DISCHARGE', width: 220, body: 'HANSON, A.<br>intoxication, mixed<br>released to self<br><span class="hand">tall man in the waiting room</span>' })],
-      ['pawn', A.doc({ head: 'PAWN TICKET #0386', width: 200, body: 'ORBITER console, 2 controllers<br>$60.00<br><span class="hand">it came home with us from the motel. Dad said we always had it.<br>kept the checkers cartridge. couldn\'t sell it. couldn\'t look at it.</span>' })],
+      ['pawn', A.doc({ head: 'PAWN TICKET #0386', width: 200, body: 'video game console, grey, 2 controllers<br>$60.00<br><span class="hand">it came home with us from the motel. Dad said we always had it.<br>kept the checkers cartridge. couldn\'t sell it. couldn\'t look at it.</span>' })],
       ['motel', A.photo({ seed: 102, scene: 'hotel', people: [{ tall: true }], w: 180, h: 120, date: "'93 3 3" })],
       ['bus', A.note('saw him on the 22 bus.<br>same suit. same face.<br>1987 to 1993 and he did not age', 'red')],
       ['scr', A.scrawl('dont leave tabby behind', 40)],

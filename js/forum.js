@@ -104,7 +104,7 @@ TW.Forum = (() => {
   function faq(w) {
     w.appendChild(post({ by: 'mikehauser1777', title: 'RR Truther FAQ', date: 'Sept 14, 1993', meta: 'Moderator<br>Posts: 3,311', seed: 1777, html:
       `<p><b>Q: Is Rapture Raiders real?</b><br>${z('Every encyclopedia', 2)} that mentions it calls Rapture Raiders to be an urban legend that grew out of a mixture of influences in the 1970s and 1980s.[1] ${z('and a copyright date of 198?', 3)},[3] although no such copyright has ever been registered.[4]</p>
-       <p><b>Q: What platform?</b><br>Reports disagree. Most say an unlicensed Orbiter cartridge in pale grey plastic with no seal (the "bootleg cartridge"). Some older members insist on a 5&frac14;" Kestrel 48 floppy in a plain sleeve. Rarely, an arcade board in an unmarked black cabinet. French reports call it <i>Ravisseur</i>. No ROM dump has ever been verified. ${z('The author of the entry claims in the description to be in possession of a ROM im', 2)}</p>
+       <p><b>Q: What platform?</b><br>Reports disagree. Most say an unlicensed console cartridge in pale grey plastic with no seal (the "bootleg cartridge"). Some older members insist on a 5&frac14;" Kestrel 48 floppy in a plain sleeve. Rarely, an arcade board in an unmarked black cabinet. French reports call it <i>Ravisseur</i>. No ROM dump has ever been verified. ${z('The author of the entry claims in the description to be in possession of a ROM im', 2)}</p>
        <p><b>Q: Didn't someone die?</b><br>The page was edited to add a claim ${z('resulting in the Murder/Suicide of a teenager named David Carlson and his girlfriend, Maria Schiffer', 1)}. No newspaper record exists. Please stop emailing me about it.</p>
        <p><b>Q: Why do the angels have robot parts?</b><br>Nobody knows. Some say the sprite is a robot. Some say it's an angel in armor. Several members say "it was both, and it was neither, and that bothered you as a kid."</p>
        <p><b>Q: Why does everyone remember a 2nd player?</b><br>Next question.</p>
@@ -121,7 +121,7 @@ TW.Forum = (() => {
   function intro(w) {
     w.appendChild(post({ by: 'ghautnor651', title: 'Brief Introduction', date: 'January 3, 1993', seed: 651, html:
       `<p>${z('take all these words,', 2)} game from the mid-'80s called "Rapture Raiders" in English or sometimes called "Ravisseur" (sp?) in French.</p>
-       <p>It isn't in any Orbiter catalogue, and no copy anyone has described carries the gold Orbiter seal, so as far as I can tell this was never an officially licensed game.</p>
+       <p>It isn't in any catalogue, and no copy anyone has described carries the gold seal, so as far as I can tell this was never an officially licensed game.</p>
        <p>The only context given to the player was included in the instruction manual which was printed in black and white:</p>
        <img src="${IMG(2)}" alt="" style="max-width:260px">
        <blockquote>\u201cRise up as the Winged Avenger against the Golden Kingdom and reclaim the souls of your ${z('elete', 2)} stolen family. Do battle with a friend against the Almighty.\u201d</blockquote>
@@ -173,13 +173,13 @@ TW.Forum = (() => {
 
   function disk(w) {
     w.appendChild(post({ by: 'basement_tapes', title: 'disk or cart??', date: 'April 11, 1995', seed: 1978, html:
-      `<p>settle something for me. the FAQ says orbiter cart. i KNOW it was a floppy. 5 1/4. kestrel 48. plain manila sleeve, label typed on a typewriter, little angel drawn next to it in pen. my cousins had it in summer '86. there was no cart. we didnt even have an orbiter.</p>
+      `<p>settle something for me. the FAQ says console cart. i KNOW it was a floppy. 5 1/4. kestrel 48. plain manila sleeve, label typed on a typewriter, little angel drawn next to it in pen. my cousins had it in summer '86. there was no cart. we didnt even have a console.</p>
        <p>am i crazy. dont answer that</p>` }));
     const rep = [
-      ['wurlitzer', 'it was a cart. orbiter. grey but the wrong grey, too light, like it sat in a window for a year. cheap. you could see where the plastic squished out at the seams. no seal. white label, angel drawn on in pen. we blew in it before we ever put it in, i dont know why. christmas 1986. i HELD it. you are thinking of some other game'],
+      ['wurlitzer', 'it was a cart. grey but the wrong grey, too light, like it sat in a window for a year. cheap. you could see where the plastic squished out at the seams. no seal. white label, angel drawn on in pen. we blew in it before we ever put it in, i dont know why. christmas 1986. i HELD it. you are thinking of some other game'],
       ['k_brennan', 'you are both wrong it was an arcade cab. spray painted black. no marquee. nobody had RR at HOME, you put a quarter in it at the bowling alley'],
       ['basement_tapes', 'the kestrel didnt even have joysticks we used the PADDLES. two paddles. my cousin always took the second one. how would i know that if i was making it up'],
-      ['wurlitzer', 'the orbiter had two controllers and my brother always took the second one. so what. every little brother takes the second one'],
+      ['wurlitzer', 'the console had two controllers and my brother always took the second one. so what. every little brother takes the second one'],
       ['INAT', `it ports itself. it goes where the hardware is.`],
       ['k_brennan', 'what does that even mean'],
       ['INAT', `whatever is in the room. thats what it runs on. ${z('it was in your room', 1)}`],
