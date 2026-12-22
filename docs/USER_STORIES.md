@@ -64,3 +64,8 @@ _Nothing recorded yet._
 | TWR-T41 | 2026-12-22 | feature | closed | Andy is an actuary in Massachusetts; the 1987 family trip and the 1999 drive in the rain both go to Niagara Falls, and every Reno, desert and California reference goes | 3808623 |
 | TWR-T42 | 2026-12-22 | fix | closed | The console is never named: every mention of Orbiter is removed from the game and docs | ea66a1e |
 | TWR-T43 | 2026-12-22 | fix | closed | Walking into furniture slides past it instead of stopping, and a left click no longer puts a held object back | ba17456 |
+| TWR-T44 | 2026-12-22 | feature | closed | /release in this repo builds dist/site and uploads it to mindattic.com/tabbywasreal through MindAttic.Deploy; dry run only lists what would change | 38078a7 |
+| TWR-T45 | 2026-12-22 | feature | closed | The Silver Bells Chapel is a 3D place you walk around in, built to the same standard as Room 12 | d3d1bcb |
+| TWR-T46 | 2026-12-22 | feature | closed | The 1987 TV room, the ward, the light, the rear-window view and the four dream corridors get real surfaces, models and light like Room 12 | dc5564a |
+| TWR-T47 | 2026-12-22 | feature | closed | The whole game (gate, story, 3D places, the 1987 game, dream runs, forum, laptop) reads and plays at every common screen size and aspect ratio: phones upright and sideways, tablets, laptops, 4:3 and ultrawide | 4a397ff |
+| TWR-T48 | 2026-12-22 | feature | closed | Every screen can be played start to finish by touch alone, keyboard alone or gamepad alone, and the prompts name the one in use | 4a397ff |
