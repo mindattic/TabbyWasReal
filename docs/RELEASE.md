@@ -11,7 +11,7 @@ waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk fr
 
 ## 2. The milestone: TabbyWasReal 1.0 {#milestone}
 - **Milestone:** "the full story, playable start to finish"
-- **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at tabbywasreal.com
+- **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at mindattic.com/tabbywasreal/
   through `/publish` when the owner chooses. `/release` skips it: there is nothing to build.
 - **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the knockoff Orbiter cartridge 1987,
   the 1992 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.

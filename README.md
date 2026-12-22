@@ -84,13 +84,19 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/audio.js` | WebAudio chiptunes, a detuned lullaby, the drone, the choir |
 | `assets/` | the source story page and its images, the Reno background clips (`video/`), public-domain photos (`photos/`), the KJV (`bible/`), found media (`found/`, see `found/CREDITS.md`) |
 | `assets/photos/gen/` | generated photographs (`manifest.js` lists which slots have one; the rest use mock-ups) |
-| `tools/` | `gen_photos.py` (OpenAI Images API), `install_photo.py`, `make_clips.py` (ffmpeg) and their job lists |
+| `tools/` | `build-site.ps1` (the folder that gets published), `gen_photos.py` (OpenAI Images API), `install_photo.py`, `make_clips.py` (ffmpeg) and their job lists |
 | `docs/PHOTO_PROMPTS.md` | every photo slot, where it appears and its prompt |
 | `docs/RELEASE.md` | the 1.0 milestone and what has been verified |
 
 Without WebGL the game still plays: the shooter falls back to a flat screen, the drives to video and the dreams to text.
 
 Add `#fast` to the URL for instant text when testing.
+
+## Publishing
+
+It goes online at `https://mindattic.com/tabbywasreal/` by FTP through MindAttic.Deploy (site slug `tabbywasreal`).
+Deploy runs `tools/build-site.ps1`, which writes `dist/site/` from the tracked files, and uploads what changed.
+From MindAttic.Deploy: `node --use-system-ca src/deploy.js --site tabbywasreal` (add `--dry-run` to preview).
 
 ## Credits and licences
 
