@@ -15,6 +15,7 @@
   })();
 
   VN.init(); TW.Forum.init();
+  setTimeout(() => TW.Stage.load(), 300); // the 3D engine is big: fetch it while they read the gate
 
   let busy = false;
   TW.main = {

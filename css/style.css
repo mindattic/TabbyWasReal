@@ -178,6 +178,10 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .hot .lab { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: #f99; font-size: 13px; opacity: 0; transition: opacity .2s;
   text-shadow: 0 0 4px #000; white-space: nowrap; }
 .hot:hover .lab { opacity: 1; }
+/* everything in the room says what it is: no hunting for the clickable thing */
+.hot.motel { border-color: rgba(255,255,255,.16); }
+.hot.motel .lab { opacity: .85; }
+.hot.motel.done .lab { opacity: .5; }
 
 #chapter-card { position: absolute; inset: 0; z-index: 60; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center;
   color: #ddd; text-align: center; }
@@ -201,7 +205,15 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 /* ---------- run ---------- */
 #run { background: #000; display: none; align-items: center; justify-content: center; }
 #run.active { display: flex; }
-#runcv { display: block; image-rendering: pixelated; }
+#run-cap { position: absolute; left: 8%; right: 8%; bottom: 9vh; text-align: center; font: italic 30px Georgia, serif; color: #fff; text-shadow: 0 0 10px #000, 2px 2px 0 #000; }
+#run-cap.bit { font: 26px "Courier New", monospace; }
+#run-hud { position: absolute; left: 30px; top: 22px; font: 22px "Courier New", monospace; color: #fff; white-space: pre; text-shadow: 2px 2px 0 #000; }
+#run-hint { position: absolute; left: 0; right: 0; bottom: 3vh; text-align: center; font: 15px "Courier New", monospace; color: rgba(255,255,255,.6); }
+
+/* ---------- the 3D canvas: moved into whichever screen is using it ---------- */
+#stagecv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+#stagecv.pix { image-rendering: pixelated; }
+#bgfx-wrap #stagecv { z-index: 1; }
 
 /* ---------- game ---------- */
 #game { background: #000; display: none; align-items: center; justify-content: center; flex-direction: column; }
@@ -227,9 +239,12 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 }
 
 /* the glass of the cabinet: the room behind you, faintly */
-#reflect { position: absolute; display: none; pointer-events: none; mix-blend-mode: screen; filter: blur(1.6px) contrast(1.1); opacity: .1;
-  transform: scaleX(-1); border-radius: inherit; z-index: 2; }
-#cab.nes #reflect { border-radius: 22px / 28px; }
+/* the picture is on the tube in the 3D room; the flat cabinet is only used without WebGL */
+#game.in3d #cab { position: absolute; inset: 0; background: none; border: 0; outline: 0; box-shadow: none; padding: 0; pointer-events: none; }
+#game.in3d #cab::before, #game.in3d #cab::after, #game.in3d #gamecv { display: none; }
+#game.in3d #game-caption { bottom: 7.5vh; padding: 0 12%; font-size: 18px; color: #e8e4d8; text-shadow: 0 0 8px #000, 0 0 3px #000, 1px 1px 0 #000; }
+#game.in3d #game-help { position: absolute; left: 0; right: 0; bottom: 1vh; margin: 0; color: #8a8478; text-shadow: 0 0 4px #000; animation: helpfade 1s 14s forwards; }
+@keyframes helpfade { to { opacity: 0; } }
 
 /* ---------- motel overlays: drawer, fridge, laptop ---------- */
 .ovl { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.72); opacity: 0; transition: opacity .4s; }

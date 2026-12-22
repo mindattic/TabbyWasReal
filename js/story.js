@@ -12,7 +12,8 @@ TW.STORY = (() => {
   const TAB = m => ({ child: true, c: '#d07aa0', hair: '#7a5a3a', ht: .4, missing: m });
 
   /* ---------- launchers ---------- */
-  function game(cfg) {
+  async function game(cfg) {
+    await TW.Stage.load(); // instant once it has loaded; the title screens cover the first time
     return new Promise(res => {
       V.hideText(); V.show('game');
       $('#cab').className = cfg.mode;
@@ -20,16 +21,17 @@ TW.STORY = (() => {
       AU.setDrone(0, 800);
       AU.music(cfg.music || cfg.mode, { vol: 1 });
       TW.lastGame = TW.Raiders.create($('#gamecv'), Object.assign({}, cfg, {
-        onEnd: r => { TW.Reflect.stop(); AU.stopMusic(1); V.show('novel'); AU.setDrone(.5, 2000); res(r); },
+        onEnd: r => { TW.Stage.stopGame(); AU.stopMusic(1); V.show('novel'); AU.setDrone(.5, 2000); res(r); },
       }));
-      TW.Reflect.start(cfg.mode);
+      TW.Stage.startGame(cfg);
     });
   }
   async function run(cfg) {
     V.hideText(); V.show('run');
     AU.music(cfg.music || 'lullaby', { vol: .5 });
     AU.sour(cfg.sour || 25);
-    const r = await TW.Runner.run($('#runcv'), cfg);
+    await TW.Stage.load();
+    const r = await TW.Walk.run($('#run'), cfg);
     AU.stopMusic(1.5);
     V.show('novel');
     return r;
@@ -54,6 +56,7 @@ TW.STORY = (() => {
       AU.sour(18);
       for (let i = 0; i < lines.length; i++) {
         a.say(lines[i], 3600); await sleep(3800);
+        a.S.flags.tabby = .8 - i * .13; // the room is letting go of her while he nods off
         a.S.control = Math.max(0, 1 - (i + 1) * .25); a.S.dim = Math.min(.7, (i + 1) * .14);
       }
       a.S.player.inv = 999; a.S.player.cling = null;
@@ -64,12 +67,12 @@ TW.STORY = (() => {
       await sleep(4400);
       a.S.dim = .25;
       if (a.S.p2) a.S.p2.cling = null;
-      a.S.flags.gate = 0.001;
+      a.S.flags.gate = 0.001; a.S.flags.tabby = .12;
       a.S.flags.p2tag = '';
       a.S.flags.p2script = (p, o) => { if (p.x < a.W / 2 - 2) o.r = 1; if (p.x > a.W / 2 + 2) o.l = 1; o.u = 1; o.fire = 0; return o; };
       a.say('In the dream the top of the screen opened.', 5000);
       await until(() => a.S.p2.y < 32, 14000);
-      a.S.p2.hidden = true; AU.sfx('choir', 1.6);
+      a.S.p2.hidden = true; a.S.flags.tabby = 0; AU.sfx('choir', 1.6);
       a.say('PLAYER 2 HAS BEEN TAKEN UP', 0);
       for (let i = 0; i <= 40; i++) { a.S.white = i / 40; await sleep(70); }
       a.S.p2.gone = true;
@@ -77,7 +80,7 @@ TW.STORY = (() => {
       a.end({});
     }
     return {
-      mode: 'apple', music: 'nes', p2: true, lives: 3, credits: 99, noDeath: true, continueText: '2P PRESSED START FOR YOU',
+      mode: 'apple', room: 'hotel87', music: 'nes', p2: true, lives: 3, credits: 99, noDeath: true, continueText: '2P PRESSED START FOR YOU',
       script: [
         [0, a => { a.banner('STAGE 1   ABOVE THE FALLS', 2600); a.say('Tabby took the second controller. She always took the second of anything.', 4200); }],
         [2.5, a => { for (let i = 0; i < 5; i++) setTimeout(() => a.cherub(40 + i * 44, { path: 'sine' }), i * 300); }],
@@ -92,7 +95,7 @@ TW.STORY = (() => {
         [25, a => a.say('When the ship started flashing you let go. That was the rule. Tabby made up the rule.', 4800)],
         [26, a => { a.ophan(60); a.ophan(200); }],
         [31, a => { for (let i = 0; i < 5; i++) a.cherub(null, { path: 'straight' }); }],
-        [34, a => { a.rear(17, { say: 'And then the picture turned around.' }); a.wait(x => x.S.view === 'top'); }],
+        [34, a => { a.S.flags.tabby = .88; a.rear(17, { say: 'And then the picture turned around.' }); a.wait(x => x.S.view === 'top'); }],
         [34.5, a => a.say('The Orbiter could not do that. I have read the hardware manuals since. Two kilobytes of memory. It could not do that.', 5200)],
         [36, a => { a.carrier({ x: 128 }); a.seraph(); }],
         [42, a => { for (let i = 0; i < 8; i++) setTimeout(() => a.cherub(null, { red: true, path: 'dive' }), i * 350); }],
@@ -122,7 +125,7 @@ TW.STORY = (() => {
   function arcade1987() {
     const S0 = { state: 0 };
     return {
-      mode: 'arcade', lives: 3, credits: 9, continueText: 'CREDIT -1', music: 'arcade',
+      mode: 'arcade', room: 'arcade', echo: .5, lives: 3, credits: 9, continueText: 'CREDIT -1', music: 'arcade',
       help: 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>X</b> halo &nbsp; <b>C</b> let go &nbsp; &mdash; the board was warm. it had been on for a long time.',
       script: [
         [0, a => { a.banner('RAPTURE RAIDERS', 3000, '#f8b800'); a.say('It was the same game. It was the same game the way a photograph is the same as a face.', 5000); }],
@@ -198,7 +201,7 @@ TW.STORY = (() => {
   function dream(people) {
     const lost = [];
     return {
-      mode: 'dream', p2: true, ground: 'dream', lives: 3, credits: 99, noDeath: true, music: 'dream', continueText: 'SHE PRESSED START FOR YOU',
+      mode: 'dream', room: 'void', echo: .8, p2: true, ground: 'dream', lives: 3, credits: 99, noDeath: true, music: 'dream', continueText: 'SHE PRESSED START FOR YOU',
       help: 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>X</b> halo &nbsp; <b>C</b> let go<br>everything you hold on to, they will shoot at',
       script: [
         [0, a => {
@@ -217,7 +220,7 @@ TW.STORY = (() => {
         [6 + people.length * 7 + 4, a => {
           a.S.enemies = []; a.S.bullets = []; a.S.flags.quiet = true;
           a.S.p2.hidden = false; a.S.p2.gone = false; a.S.p2.x = a.W / 2; a.S.p2.y = 70; a.S.p2.alive = true; a.S.p2.inv = 0;
-          a.S.flags.p2tag = 'TABBY'; a.S.flags.light = true;
+          a.S.flags.p2tag = 'TABBY'; a.S.flags.light = true; a.S.flags.tabby = .9;
           AU.sfx('choir', 1.4);
           a.say('She was at the top of the screen. Exactly where I left her.', 0);
         }],
