@@ -28,7 +28,6 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
 | 90 | TWR-T31 The world in 3D | rooms, glass, drives and dream walks in Babylon.js, a motel room and walkway you walk around in with the mouse |
 
 ## 5. Out of scope (not before this milestone)
-- Touch controls for phones: the shooter is keyboard or gamepad only for now.
 - Recorded voice acting and music: everything is synthesized.
 - Clearing the rights to `assets/images/` (the original story's reference images) is required before public hosting,
   not before the milestone.
@@ -44,4 +43,8 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
   through by a person yet.
 - 2026-12-22 (TWR-T38 to TWR-T42): all seven rooms, the walkway, the milk carton, the 1987 game, the arcade and the dream were
   opened in headless Chrome with no page errors. Night 1 was run from the drive to the first page, and mouse look, hold-to-walk,
-  levelling and right-click were driven with real mouse events. Touch and gamepad have not been tried on a device.
+  levelling and right-click were driven with real mouse events.
+- 2026-12-22 (TWR-T47, TWR-T48): the gate, forum, room, choices, collage, a dream run and the 1987 game were photographed at
+  360x640, 390x844, 844x390, 768x1024, 1024x768, 1366x768 and 2560x1080 with nothing cut off. The gate, a thread, walking,
+  inspecting, a choice and the 1987 game were driven by touch events, by keys alone and by a simulated gamepad in headless
+  Chrome. Not tried on a real phone or with a real gamepad yet.

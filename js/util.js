@@ -62,7 +62,7 @@ TW.consume = k => { const p = TW.pressed[k]; TW.pressed[k] = false; return p; };
 TW.pollPad = () => {
   const pads = navigator.getGamepads ? navigator.getGamepads() : [];
   const p = pads && [...pads].find(Boolean);
-  if (!p) return null;
+  if (!p) return null; // the first one plugged in
   const b = i => p.buttons[i] && p.buttons[i].pressed;
   const ax = p.axes[0] || 0, ay = p.axes[1] || 0;
   return { l: ax < -.4 || b(14), r: ax > .4 || b(15), u: ay < -.4 || b(12), d: ay > .4 || b(13), fire: b(0) || b(7), shield: b(1) || b(6), jump: b(2) || b(3) || b(4) || b(5), start: b(9) };

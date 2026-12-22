@@ -33,10 +33,24 @@ chained from the inside. Every night the room is smaller and the game is better.
 
 ## Play
 
-Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or build step is needed. Use headphones.
+Open `index.html` in a browser (Chrome, Edge, Firefox or Safari). No server or build step is needed. Use headphones.
+It fits phones (upright or sideways), tablets, laptops, 4:3 and ultrawide, and all of it can be played by **mouse, touch,
+keyboard alone or gamepad alone**. The prompts name whichever was used last.
+
+| | Mouse | Touch | Keyboard | Gamepad |
+|---|---|---|---|---|
+| Menus, pages, the board | click | tap | arrows, Enter; Esc closes | stick or D-pad, A; B closes; right stick scrolls |
+| Walk | hold the left button | hold a thumb still | up / W | left stick |
+| Look, steer | move | drag | left and right | right stick |
+| Inspect, pick up, put back | right button or Space | tap the thing | Space | A |
+| The game: fly, fire | arrows, Z | drag anywhere | arrows, Z | left stick, A |
+| The game: halo, let go, pause | X, C, P | HALO, LET GO, II | X, C, P | B, X, Start |
+| Running dreams | hold the button | hold the screen | hold any key | hold A |
+
 
 - **Forum:** click threads. Highlight text, because some of it is hidden. Type `tabitha` anywhere.
-- **Story:** click or press Space / Enter to advance. Number keys pick choices. Collage pieces can be dragged.
+- **Story:** click or press Space / Enter to advance. Number keys pick choices. Collage pieces can be dragged, and a tap
+  holds one up to read. On small screens a paper is held up first and then goes on the board.
 - **Rapture Raiders:** arrows move, **Z** fires, **X** raises the halo shield, **C** lets go or jumps, **P** pauses.
   Fly into a golden ship to cling to it. The rapid-fire cannon only works while you cling. The enemies all aim at
   you, so they hit the ship instead, and when it starts flashing you let go.
@@ -44,8 +58,8 @@ Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or b
   or failed, and if you let go it still takes you there, slowly.
 - **Walking (the motel room and the walkway):** move the mouse to look around. Hold the **left button** to walk where you are
   looking; your eyes come level as you go. **Right button** or **Space** inspects what your eyes have settled on, or picks it
-  up (move to turn it over, Space to put it back). Also: arrows or WASD; a gamepad (left stick walks, right stick looks, A
-  inspects); touch (left half walks, right half looks, tap inspects).
+  up (move to turn it over, Space to put it back). Touch does the same with one thumb: hold to walk, drag to look or steer, tap a thing to go and
+  look at it.
 - **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
   room, the whispers through the wall, then the pills. Walk around the room and look at things: the window, the door, the milk in the fridge,
   the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his 1995 laptop
@@ -82,6 +96,7 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/chapel.js` | the Silver Bells Chapel across the lot: the baptism register, the drive-up confessional, the requiem and the cup |
 | `js/stage.js` | the Babylon.js core and the rooms Rapture Raiders is played in: the 1987 hotel TV, the 1999 motel TV, the arcade, the void. Glass, glint, silhouettes, and reflections with nobody in front of them (`ghosted()`) |
 | `js/sprites.js` | Andy, Tabby and the grown Andy seen from behind: solid drawn figures with a light edge from the screen, never a face |
+| `js/input.js` | Fits everything to the window (`--t` words, `--s` things on the board), knows which hands are in use (`TW.device`, `TW.prompt`), moves a selection with keys or a pad, the pad's on-screen keyboard, touch for the shooter |
 | `js/room.js` | Room 12 and the walkway as places you walk around in: the mouse controls, collision, where the eyes settle, the camera shot for each object, things you pick up (the milk carton, the rabbit), and the room for each night |
 | `js/walk.js` | places you go through on rails: the running dreams (which fall in resolution and colour until they are a game) and the drives behind fogged glass |
 | `js/shmup.js` | Rapture Raiders: Axelay-style rolling ground, ship clinging, the impossible rear view, Yaldabaoth |

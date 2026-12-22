@@ -185,7 +185,7 @@
       [80, 30, 'Asbury Park, NJ \u2014 1998', 'Quarter Moon. On the wall, a 1987 photo of the arcade floor. Back corner: a black cabinet. Nobody working there had ever noticed it.', 'arcade'],
       [88, 24, 'my old mall \u2014 1999', 'It\'s a parking lot now. I stood where the storeroom would have been. A tall man was standing at the far end of the lot, looking up.', 'street'],
     ];
-    await V.hotspots(pins.map(([x, y, t, d, sc], i) => ({ cls: 'pin', x: 12 + x * .68 - 2, y: 4 + y * .4 * innerWidth / innerHeight - 3, w: 4, h: 6, label: t, fn: async () => {
+    await V.hotspots(pins.map(([x, y, t, d, sc], i) => ({ cls: 'pin', on: 'map', x: x - 3, y: y - 5, w: 6, h: 10, label: t, fn: async () => {
       V.add('pin' + i, A.photo({ seed: 200 + i, scene: sc, people: [{ c: '#2a3a5a' }, { child: true, c: '#c47' }, { child: true, c: '#4a7' }], tall: true, tallX: .88, tallS: .45, w: 160, h: 110, caption: t.split(' \u2014')[0], date: t.slice(-4) }), { x: 2 + (i * 13) % 80, y: 60 + (i % 2) * 8, r: (i % 2 ? 6 : -6), tape: true });
       await say(d);
     } })), 7);
@@ -194,7 +194,7 @@
     const big = A.photo({ seed: 210, scene: 'falls', people: [{ c: '#2a3a5a' }, { child: true, c: '#c47', ht: .5 }, { child: true, c: '#4a7', ht: .4 }], tall: true, tallX: .86, tallS: .55, w: 520, h: 330, caption: 'the girls, 1999', date: '99 04 18' });
     V.add('big', A.real('girls_2018', big, { caption: 'the girls, 1999', date: '99 04 18', w: 520 }), { x: 18, y: 4, r: 0, nodrag: true });
     await say('Find him.', { auto: 300 });
-    await V.hotspots([{ x: 66, y: 10, w: 12, h: 48, label: '?', fn: async () => {
+    await V.hotspots([{ on: 'big', x: 80, y: 6, w: 14, h: 58, label: '?', fn: async () => {
       V.flash('#fff', 50);
       V.add('zoom', A.photo({ seed: 5, scene: 'void', people: [], tall: true, tallX: .5, tallS: 1.4, w: 200, h: 260, date: false, caption: '1987 = 1999' }), { x: 62, y: 18, r: 4, twitch: true, sfx: 'thump' });
       await say('Same man. In the window at the hotel in 1987. In the waiting room in 1994. On the 22 bus. At the far end of the lot. In every photo of my daughters.');

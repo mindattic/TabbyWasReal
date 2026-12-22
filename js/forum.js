@@ -63,7 +63,7 @@ TW.Forum = (() => {
     w.appendChild(el('div', 'f-foot', `powered by freeforums &middot; all times are local &middot; <span id="forget" style="cursor:pointer;text-decoration:underline">${TW.save.d.done ? 'drink' : 'clear capture cache'}</span><br><br>${ghost('if you can read this, highlight the rest of the page.')}`));
     root.appendChild(w);
     root.scrollTop = 0;
-    $('#forget').onclick = () => { if (confirm(TW.save.d.done ? 'Forget everything?' : 'Clear all saved progress?')) { TW.save.wipe(); location.reload(); } };
+    $('#forget').onclick = async () => { if (await TW.ask(TW.save.d.done ? 'Forget everything?' : 'Clear all saved progress?')) { TW.save.wipe(); location.reload(); } };
   }
 
   function index() {

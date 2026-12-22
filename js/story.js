@@ -17,11 +17,16 @@ TW.STORY = (() => {
     return new Promise(res => {
       V.hideText(); V.show('game');
       $('#cab').className = cfg.mode;
-      $('#game-help').innerHTML = cfg.help || 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>X</b> halo shield &nbsp; <b>C</b> let go / jump &nbsp; <b>P</b> pause<br>fly into a golden ship to hold on &mdash; the cannon only works while you hold on';
+      const mv = cfg.moves || {}, only = mv.cling === false; $('#game').classList.toggle('noshield', mv.shield === false); $('#game').classList.toggle('nojump', mv.jump === false);
+      const helpNow = () => { $('#game-help').innerHTML = TW.prompt({ mouse: KEYS, keys: KEYS,
+        touch: 'drag anywhere to fly and fire' + (only ? '' : '<br>fly into a golden ship to hold on &middot; LET GO to jump off'),
+        pad: 'STICK move &nbsp; <b>A</b> fire' + (mv.shield === false ? '' : ' &nbsp; <b>B</b> halo') + (mv.jump === false ? '' : ' &nbsp; <b>X</b> let go / jump') + ' &nbsp; <b>START</b> pause' }); };
+      const KEYS = cfg.help || 'ARROWS move &nbsp; <b>Z</b> fire &nbsp; <b>X</b> halo shield &nbsp; <b>C</b> let go / jump &nbsp; <b>P</b> pause<br>fly into a golden ship to hold on &mdash; the cannon only works while you hold on';
+      helpNow(); addEventListener('hands', helpNow);
       AU.setDrone(0, 800);
       AU.music(cfg.music || cfg.mode, { vol: 1 });
       TW.lastGame = TW.Raiders.create($('#gamecv'), Object.assign({}, cfg, {
-        onEnd: r => { TW.Stage.stopGame(); AU.stopMusic(1); V.show('novel'); AU.setDrone(.5, 2000); res(r); },
+        onEnd: r => { removeEventListener('hands', helpNow); TW.Stage.stopGame(); AU.stopMusic(1); V.show('novel'); AU.setDrone(.5, 2000); res(r); },
       }));
       TW.Stage.startGame(cfg);
     });

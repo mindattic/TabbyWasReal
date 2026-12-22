@@ -18,20 +18,21 @@ TW.VN = (() => {
     bgc.width = 320; bgc.height = 180;
     requestAnimationFrame(bgLoop);
     // drag any piece around the board. rearrange the evidence. it won't help.
-    let drag = null, ox = 0, oy = 0;
+    let drag = null, ox = 0, oy = 0, far = 0;
     collage.addEventListener('pointerdown', e => {
       const p = e.target.closest('.piece'); if (!p || p.dataset.nodrag) return;
-      drag = p; const r = p.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top;
+      drag = p; ox = e.clientX; oy = e.clientY; far = 0;
       p.classList.add('dragging'); p.style.zIndex = 20 + (++zTop); p.setPointerCapture(e.pointerId); e.stopPropagation();
     });
     collage.addEventListener('pointermove', e => {
       if (!drag) return;
-      const sr = collage.getBoundingClientRect();
-      drag.style.left = ((e.clientX - sr.left - ox) / sr.width * 100) + '%';
-      drag.style.top = ((e.clientY - sr.top - oy) / sr.height * 100) + '%';
+      const dx = e.clientX - ox, dy = e.clientY - oy; far += Math.abs(dx) + Math.abs(dy); if (far < 8) return;
+      drag.moved = true; drag.style.left = parseFloat(drag.style.left) + dx + 'px'; drag.style.top = parseFloat(drag.style.top) + dy + 'px'; ox = e.clientX; oy = e.clientY;
       if (strings.length) drawStrings();
     });
-    collage.addEventListener('pointerup', () => { if (drag) { drag.classList.remove('dragging'); drag = null; } });
+    const drop = () => { if (!drag) return; const p = drag; p.classList.remove('dragging'); drag = null; if (far < 8) { if (upP === p) settle(); else hold(p); } }; // a tap holds it up to read
+    collage.addEventListener('pointerup', drop); collage.addEventListener('pointercancel', drop);
+    addEventListener('resize', () => { Object.values(pieces).forEach(p => { p.moved = false; if (p !== upP) place(p); }); if (upP) hold(upP); placeHot(); if (strings.length) setTimeout(drawStrings, 400); });
   }
   let zTop = 0;
 
@@ -194,7 +195,7 @@ TW.VN = (() => {
     let p = node;
     if (node instanceof HTMLCanvasElement) { p = el('div', 'piece'); p.appendChild(node); if (o.w) { node.style.width = o.w + 'px'; } }
     if (!p.classList.contains('piece')) p.classList.add('piece');
-    p.style.left = (o.x == null ? 30 : o.x) + '%';
+    settle(); p.o = o; p.style.left = (o.x == null ? 30 : o.x) + '%';
     p.style.top = (o.y == null ? 20 : o.y) + '%';
     p.style.transform = `rotate(${o.r || 0}deg)` + (o.scale ? ` scale(${o.scale})` : '');
     p.style.setProperty('--r', (o.r || 0) + 'deg');
@@ -209,11 +210,28 @@ TW.VN = (() => {
     p.classList.add('enter');
     collage.appendChild(p);
     pieces[id] = p;
+    p.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => { if (pieces[id] === p) (upP === p ? hold : place)(p); }); });
+    place(p); if (TW.fit.compact && p.matches('.doc, .clip, .note')) hold(p); // small screens: read it first, then it goes on the board
     if (o.sfx !== false) AU.sfx(o.sfx || 'click');
     return p;
   }
+  /* the board was laid out at 1280 x 720. everything on it grows and shrinks with the window and stays inside it. */
+  let upP = null, upSaid = 0;
+  function place(p) {
+    const o = p.o; if (p.moved || !o || p.matches('.fullbg, .mapfit')) return;
+    const W = collage.clientWidth, H = collage.clientHeight, w = p.offsetWidth, h = p.offsetHeight, own = o.scale || 1, s = Math.min(TW.fit.s, W * .94 / w / own, H * .94 / h / own), lost = TW.fit.compact ? H * .74 : H;
+    const cw = w * s * own, ch = h * s * own, x = (o.x == null ? 30 : o.x) / 100 * W + w * s * (1 - own) / 2, y = (o.y == null ? 20 : o.y) / 100 * H * (lost / H) + h * s * (1 - own) / 2;
+    p.style.scale = s; p.style.zIndex = p.z = p.z || p.style.zIndex;
+    p.style.left = Math.max(W * .02, Math.min(x, W * .98 - cw)) + cw / 2 - w / 2 + 'px'; p.style.top = Math.max(H * .015, TW.fit.compact || ch > H * .8 ? Math.min(y, Math.max(lost, ch) - ch) : y) + ch / 2 - h / 2 + 'px';
+  }
+  function hold(p) { // up close, above the words
+    if (upP && upP !== p) settle(); if (p.matches('.fullbg, .mapfit') || p.dataset.nodrag) return; upP = p; upSaid = 0; p.z = p.z || p.style.zIndex;
+    const W = collage.clientWidth, H = collage.clientHeight, w = p.offsetWidth, h = p.offsetHeight, room = H * (TW.fit.compact ? .7 : .78), s = Math.min(W * .95 / w, room / h, TW.fit.t * 1.45);
+    p.classList.add('up'); p.style.zIndex = 998; p.style.scale = s; p.style.left = (W - w) / 2 + 'px'; p.style.top = Math.max(room - h * s, 0) / 2 + H * .015 + h * s / 2 - h / 2 + 'px';
+  }
+  function settle() { const p = upP; if (!p) return; upP = null; p.classList.remove('up'); p.style.zIndex = p.z; place(p); if (strings.length) setTimeout(drawStrings, 400); }
   function get(id) { return pieces[id]; }
-  function remove(id) { if (pieces[id]) { pieces[id].remove(); delete pieces[id]; } }
+  function remove(id) { if (pieces[id]) { if (upP === pieces[id]) upP = null; pieces[id].remove(); delete pieces[id]; } }
   function clear() { Object.keys(pieces).forEach(remove); collage.innerHTML = ''; strings = []; hot.innerHTML = ''; }
   // the memory is eaten: blurs, greys, goes.
   async function eat(id, ms = 1400) {
@@ -256,6 +274,7 @@ TW.VN = (() => {
   function waitAdvance() { return new Promise(r => { advanceRes = r; }); }
 
   async function say(text, o = {}) {
+    if (upP && upSaid++) settle();
     tbox.className = '';
     if (o.style) o.style.split(' ').forEach(c => tbox.classList.add(c));
     if (o.center) tbox.classList.add('center');
@@ -298,7 +317,7 @@ TW.VN = (() => {
 
   function choose(opts, o = {}) {
     return new Promise(res => {
-      chs.innerHTML = '';
+      settle(); chs.innerHTML = '';
       opts.forEach((t, i) => {
         const b = el('button', '', `<span class="k">${i + 1}.</span>${markup(t)}`);
         b.onclick = e => { e.stopPropagation(); chs.innerHTML = ''; removeEventListener('keydown', kh); AU.sfx('click'); res(i); };
@@ -310,12 +329,22 @@ TW.VN = (() => {
   }
 
   // hotspots: [{x,y,w,h,label,fn}] (percent). resolves after `need` are visited.
+  // {on: id} measures from that picture instead of from the window, wherever the picture has ended up.
+  let spots = [];
+  function placeHot() {
+    const W = hot.clientWidth, H = hot.clientHeight;
+    for (const [h, d] of spots) {
+      const p = h.on && pieces[h.on], c = p && p.getBoundingClientRect(), q = p ? [c.left + h.x / 100 * c.width, c.top + h.y / 100 * c.height, h.w / 100 * c.width, h.h / 100 * c.height] : [h.x / 100 * W, h.y / 100 * H, h.w / 100 * W, h.h / 100 * H];
+      const mw = Math.max(q[2], 34), mh = Math.max(q[3], 34); Object.assign(d.style, { left: q[0] - (mw - q[2]) / 2 + 'px', top: q[1] - (mh - q[3]) / 2 + 'px', width: mw + 'px', height: mh + 'px' });
+    }
+  }
   function hotspots(list, need = list.length) {
+    settle(); spots = [];
     return new Promise(res => {
       hot.innerHTML = ''; let count = 0, busy = false; hideText();
       list.forEach(h => {
         const d = el('div', 'hot' + (h.cls ? ' ' + h.cls : ''), `<div class="lab">${h.label}</div>`);
-        Object.assign(d.style, { left: h.x + '%', top: h.y + '%', width: h.w + '%', height: h.h + '%' });
+        spots.push([h, d]);
         d.onclick = async e => {
           e.stopPropagation(); if (busy) { advance(); return; } if (d.classList.contains('done')) return;
           busy = true; d.classList.add('done'); AU.sfx('click');
@@ -325,6 +354,7 @@ TW.VN = (() => {
         };
         hot.appendChild(d);
       });
+      placeHot(); setTimeout(placeHot, 500);
     });
   }
 
@@ -360,5 +390,5 @@ TW.VN = (() => {
   addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && $('#novel').classList.contains('active') && !chs.children.length) { e.preventDefault(); advance(); } });
   document.addEventListener('click', e => { if ($('#novel').classList.contains('active') && !e.target.closest('.piece') && !e.target.closest('#choices') && !e.target.closest('.hot')) advance(); });
 
-  return { init, show, bg, add, get, remove, clear, eat, string, drawStrings, say, hideText, choose, hotspots, fx, unfx, flash, chapter, advance, pieces };
+  return { init, show, bg, add, get, remove, clear, eat, string, drawStrings, say, hideText, choose, hotspots, fx, unfx, flash, chapter, advance, pieces, get waiting() { return !!advanceRes; } };
 })();

@@ -145,7 +145,7 @@ TW.Raiders = (() => {
     const g = canvas.getContext('2d', { willReadFrequently: opts.mode === 'apple' }); g.imageSmoothingEnabled = false;
     fit();
     function fit() {
-      const sc = Math.max(1, Math.min((innerWidth - 80) / W, (innerHeight - 170) / H));
+      const sc = Math.max(.5, Math.min((innerWidth - (innerWidth < 700 ? 60 : 80)) / W, (innerHeight - (innerHeight < 500 ? 90 : 170)) / H)); // (flat screen only)
       canvas.style.width = (W * sc) + 'px'; canvas.style.height = (H * sc) + 'px';
     }
     addEventListener('resize', fit);
@@ -217,13 +217,20 @@ TW.Raiders = (() => {
     function readInput(p) {
       if (p.isP2) return ai(p);
       const pad = TW.pollPad() || {};
-      const k = TW.keys, c = S.control;
+      const k = TW.keys, c = S.control, T = TW.thumb, F = { l: 0, r: 0, u: 0, d: 0 };
+      if (T.on) { // a finger: the ship goes where the finger has gone since it touched
+        const q = 1.25 * W / Math.min(innerWidth, innerHeight * 1.05);
+        if (!S.finger) S.finger = { x: p.x, y: p.y };
+        const f = S.finger; f.x = clamp(f.x + T.dx * q, Math.max(8, p.x - 70), Math.min(W - 8, p.x + 70)); f.y = clamp(f.y + T.dy * q, Math.max(8, p.y - 70), Math.min(H - 10, p.y + 70)); T.dx = T.dy = 0;
+        F.l = f.x < p.x - 1.6; F.r = f.x > p.x + 1.6; F.u = f.y < p.y - 1.6; F.d = f.y > p.y + 1.6;
+      } else S.finger = null;
+      const tj = T.jump; T.jump = false;
       return {
-        l: (k.ArrowLeft || k.a || pad.l) && c > .5, r: (k.ArrowRight || k.d || pad.r) && c > .5,
-        u: (k.ArrowUp || k.w || pad.u) && c > .5, d: (k.ArrowDown || k.s || pad.d) && c > .5,
-        fire: (k.z || k.j || k[' '] || pad.fire) && c > .5,
-        shield: (k.x || k.k || k.Shift || pad.shield) && c > .5,
-        jump: (TW.consume('c') || TW.consume('l') || TW.consume('Control') || (pad.jump && !S._pj)) && c > .5,
+        l: (k.ArrowLeft || k.a || pad.l || F.l) && c > .5, r: (k.ArrowRight || k.d || pad.r || F.r) && c > .5,
+        u: (k.ArrowUp || k.w || pad.u || F.u) && c > .5, d: (k.ArrowDown || k.s || pad.d || F.d) && c > .5,
+        fire: (k.z || k.j || k[' '] || pad.fire || T.on) && c > .5,
+        shield: (k.x || k.k || k.Shift || pad.shield || T.shield) && c > .5,
+        jump: (tj || TW.consume('c') || TW.consume('l') || TW.consume('Control') || (pad.jump && !S._pj)) && c > .5,
         _pj: pad.jump,
       };
     }

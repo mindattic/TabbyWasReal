@@ -7,7 +7,7 @@ TW.Walk = (() => {
   const { AU, clamp, lerp } = TW, ST = TW.Stage;
   const $ = s => document.querySelector(s);
   let held = false;
-  addEventListener('pointerdown', () => { held = true; }); addEventListener('pointerup', () => { held = false; }); addEventListener('blur', () => { held = false; });
+  addEventListener('pointerdown', () => { held = true; }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { held = false; }); addEventListener('blur', () => { held = false; });
   const going = () => { const k = TW.keys, p = TW.pollPad(); return held || k.ArrowUp || k.ArrowRight || k.ArrowLeft || k.w || k.d || k.a || k[' '] || k.Enter || (p && (p.u || p.r || p.fire || p.jump)); };
 
   /* ---------- the dreams ---------- */
@@ -173,7 +173,7 @@ TW.Walk = (() => {
           const n = 1 + Math.round(Math.pow(warp, 1.3) * 7); ST.pixel(n); cr.n = warp < .4 ? 64 : lerp(9, 3, (warp - .4) / .6);
           pipe.bloomWeight = .45 * (1 - warp * .6); cap.classList.toggle('bit', warp > .5);
           hud.textContent = warp > .45 ? `1P ANDY    MEMORIES ${String(st.got).padStart(2, '0')}    TIME ${String(Math.max(0, 86 - (st.t | 0))).padStart(3, '0')}\n${S.name}` : '';
-          hint.textContent = o.hint !== false && (st.t < 6 || st.idle > 4) ? 'hold any key to keep going' : '';
+          hint.textContent = o.hint !== false && (st.t < 6 || st.idle > 4) ? TW.prompt({ mouse: 'hold the button to keep going', touch: 'hold the screen to keep going', keys: 'hold any key to keep going', pad: 'hold A to keep going' }) : '';
           if (st.z >= L) { AU.sfx('static'); clear(); ST.unmount(); resolve({ collected: st.got }); }
         } };
       });

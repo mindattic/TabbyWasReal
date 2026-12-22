@@ -25,7 +25,7 @@ TW.Stage = (() => {
           B = window.BABYLON;
           canvas = document.createElement('canvas'); canvas.id = 'stagecv';
           engine = new B.Engine(canvas, true, { preserveDrawingBuffer: false, stencil: false, audioEngine: false });
-          addEventListener('resize', () => current && engine.resize());
+          addEventListener('resize', () => { if (current) { const n = px; px = 0; pixel(n || 1); } });
           res(true);
         } catch (e) { console.warn('no WebGL: flat screens only', e); failed = true; res(false); }
       });
@@ -72,7 +72,9 @@ TW.Stage = (() => {
       if (current !== cur || !canvas.clientWidth) return;
       const dt = Math.min(.05, engine.getDeltaTime() / 1000); cur.t += dt;
       set.update(dt, cur.t);
-      if (current === cur) scene.render(); // update() may have ended the scene
+      if (current !== cur) return; // update() may have ended the scene
+      const c = set.camera, f = c && c.fov; if (c && !set.framed) c.fov = widen(f, engine.getRenderWidth() / engine.getRenderHeight());
+      scene.render(); if (c) c.fov = f;
     });
     return cur;
   }
@@ -82,10 +84,14 @@ TW.Stage = (() => {
     c.scene.dispose(); canvas.style.display = 'none';
   }
   // one screen pixel becomes n: how a place turns into a game
-  let px = 0;
+  let px = 0, pw = 0, ph = 0;
+  // a lens is measured top to bottom. on a tall screen it opens up, so the sides of the room are still there.
+  const widen = (f, asp) => asp >= 1.45 ? f : 2 * Math.atan(Math.tan(f / 2) * Math.pow(1.45 / asp, .6));
   function pixel(n) {
-    if (n === px && engine.getRenderWidth() === Math.floor(canvas.clientWidth / n)) return;
-    px = n; engine.setHardwareScalingLevel(n); engine.resize();
+    if (n === px && canvas.clientWidth === pw && canvas.clientHeight === ph) return;
+    px = n; pw = canvas.clientWidth; ph = canvas.clientHeight; // sharp on a phone's dense screen, affordable on a 4K one
+    const q = clamp(Math.sqrt(2.6e6 / Math.max(1, pw * ph)), .6, Math.min(2.2, devicePixelRatio || 1));
+    engine.setHardwareScalingLevel(n > 1 ? n : 1 / q); engine.resize();
     canvas.classList.toggle('pix', n > 1);
   }
 
@@ -398,7 +404,7 @@ TW.Stage = (() => {
       const target = v3(0, EYE, 0);
 
       return {
-        camera: cam, state: st, ghost, tab, andy, him,
+        camera: cam, framed: true, state: st, ghost, tab, andy, him,
         update(dt, t) {
           const S = TW.lastGame && TW.lastGame.S; if (!S) return;
           T.update(t);
@@ -448,10 +454,10 @@ TW.Stage = (() => {
           // the camera: comes in from the doorway, sits down behind them, breathes. it backs away when he sleeps.
           st.sleep = toward(st.sleep, kids && S.control < .5 ? 1 : 0, .16, dt);
           st.light = toward(st.light, F.light ? 1 : 0, .5, dt);
-          const near = (H / .7) / (2 * Math.tan(cam.fov / 2)) * Math.max(1, 1.28 / (engine.getAspectRatio(cam) || 1.6));
+          const near = (H / .7) / (2 * Math.tan(cam.fov / 2)) * Math.max(1, (engine.getAspectRatio(cam) < .8 ? .92 : 1.5) / (engine.getAspectRatio(cam) || 1.6)), high = engine.getAspectRatio(cam) < .8 ? .16 : 0; // an upright phone: closer, and up out of the way of the thumbs
           const inn = ease(clamp(t / 4.5, 0, 1)), d = lerp(near + 1.7, near, inn) + st.sleep * .75 + st.light * .35 + (isVoid ? .16 : 0);
           cam.position.set(Math.sin(t * .31) * .035 + st.lean * .015 + (1 - inn) * .5, EYE + .03 + Math.sin(t * .47) * .012 + (1 - inn) * .35 + st.sleep * .12, -d);
-          target.set(st.lean * .008, EYE - .035 - st.sleep * .1 - (isVoid ? .06 : 0), 0); cam.setTarget(target);
+          target.set(st.lean * .008, EYE - .035 - st.sleep * .1 - (isVoid ? .06 : 0) - high, 0); cam.position.y -= high; cam.setTarget(target);
           if (S.shake) cam.position.x += (Math.random() - .5) * .006 * Math.min(4, S.shake);
           pipe.bloomWeight = (isVoid ? .5 : .32) + (S.white || 0) * .9;
         },

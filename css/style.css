@@ -410,3 +410,64 @@ body.fps #grain { opacity: .05; } body.fps #scan { opacity: .35; }
 .look { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); z-index: 45; text-align: center; pointer-events: none; text-shadow: 0 0 6px #000, 0 0 2px #000; animation: lookin .35s; }
 .look b { display: block; font: 22px Georgia, serif; color: #f1ead6; } .look i { font: 13px "Courier New", monospace; color: #b8b0a0; }
 @keyframes lookin { from { opacity: 0; } }
+
+/* ---------- every screen, every hand (js/input.js sets --t: words, --s: things on the board) ---------- */
+:root { --t: 1; --s: 1; --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+.gate-inner { max-width: min(calc(640px * var(--t)), 94vw); max-height: 100vh; overflow: auto; font-size: calc(16px * var(--t)); }
+.gate-line.tiny { font-size: calc(12px * var(--t)); } #gate-name { font-size: calc(22px * var(--t)); } #gate-go { font-size: calc(16px * var(--t)); min-height: 40px; }
+.f-wrap { max-width: 960px; zoom: max(1, var(--t)); }
+#textbox { font-size: calc(17px * var(--t)); width: min(calc(880px * var(--t)), calc(94vw - var(--sl) - var(--sr))); padding: .9em 1.3em 1em; min-height: 6em; bottom: calc(max(12px, 3.4vh) + var(--sb)); max-height: 60vh; overflow-y: auto; }
+#textbox.center { bottom: auto; } #textbox.nightmare { font-size: calc(22px * var(--t)); } #textbox.whisper { font-size: calc(17px * var(--t)); }
+#speaker, #more { font-size: calc(12px * var(--t)); }
+#choices { width: max-content; max-width: 94vw; max-height: 94vh; overflow-y: auto; gap: calc(10px * var(--t)); }
+#choices button { font-size: calc(18px * var(--t)); min-width: min(calc(340px * var(--t)), 86vw); padding: .6em 1.4em; min-height: 44px; }
+.low #choices button { padding: .35em 1.2em; } .low #textbox { min-height: 4.4em; line-height: 1.4; }
+#chapter-card { padding: 0 6vw; } #chapter-card .t { font-size: calc(46px * var(--t)); } #chapter-card .n, #chapter-card .d { font-size: calc(13px * var(--t)); }
+.compact #chapter-card .t { font-size: 34px; }
+.hot .lab, .look i { font-size: calc(13px * var(--t)); } .look b { font-size: calc(22px * var(--t)); } .look { width: max-content; max-width: 92vw; bottom: calc(9vh + var(--sb)); }
+#run-cap { font-size: calc(30px * var(--t)); } #run-cap.bit { font-size: calc(26px * var(--t)); } #run-hud { font-size: calc(22px * var(--t)); left: calc(3vw + var(--sl)); top: calc(3vh + var(--st)); } #run-hint { font-size: calc(15px * var(--t)); }
+.compact #run-cap { font-size: 23px; left: 5%; right: 5%; } .compact #run-hud { font-size: 15px; }
+#game, #run { touch-action: none; -webkit-user-select: none; user-select: none; } #novel, #choices { -webkit-user-select: none; user-select: none; }
+#game.in3d #game-caption { font-size: calc(18px * var(--t)); } #game-help { font-size: calc(12px * var(--t)); }
+
+/* the board. a paper held up to read sits in front of everything until you are done with it */
+#collage { touch-action: none; z-index: 5; } .piece { max-width: none; }
+.piece.up { box-shadow: 0 0 0 200vmax rgba(0,0,0,.45), 0 18px 60px rgba(0,0,0,.8); transform: none !important; animation: none !important; }
+.piece, .piece.up { transition: opacity .8s, filter .8s, scale .3s, left .3s, top .3s; } .piece.dragging { transition: none; }
+.piece.mapfit { left: 50% !important; top: 3vh !important; transform: translateX(-50%) !important; animation: none; } .piece.mapfit canvas { width: min(68vw, 116vh); height: auto; } .tall .piece.mapfit canvas { width: 96vw; }
+
+/* selected by a key or a pad; and with no mouse to hover, the names of things are simply there */
+.sel { outline: 3px solid #f2d77a !important; outline-offset: 3px; } #choices button.sel { background: #800; color: #fff; }
+#forum .sel { outline-color: #a33 !important; } .by-pad *, .by-keys #novel { cursor: none; }
+.by-touch .hot, .by-keys .hot, .by-pad .hot { border-color: rgba(255,255,255,.28); } .by-touch .hot .lab, .by-keys .hot .lab, .by-pad .hot .lab { opacity: .9; }
+.hot .lab { left: 50%; right: auto; transform: translateX(-50%); width: max-content; }
+
+/* one thumb: hold to walk */
+.thumbring { position: fixed; z-index: 70; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; border: 2px solid rgba(255,240,210,.55); background: radial-gradient(rgba(255,240,210,.18), transparent 70%); pointer-events: none; opacity: 0; transform: scale(.5); transition: opacity .18s, transform .18s; }
+.thumbring.on { opacity: 1; transform: none; }
+
+/* the 1987 game under two thumbs */
+#thumbs { display: none; } .by-touch #thumbs { display: block; }
+#thumbs button { position: absolute; z-index: 5; width: 84px; height: 84px; border-radius: 50%; border: 2px solid rgba(242,215,122,.6); background: rgba(20,14,8,.45); color: #f2d77a; font: bold 14px "Courier New", monospace; touch-action: none; }
+#thumbs button:active { background: rgba(242,215,122,.35); }
+#thumbs [data-k=shield] { right: calc(18px + var(--sr)); bottom: calc(124px + var(--sb)); } #thumbs [data-k=jump] { right: calc(82px + var(--sr)); bottom: calc(40px + var(--sb)); } #thumbs [data-k=pause] { right: calc(12px + var(--sr)); top: calc(12px + var(--st)); width: 46px; height: 46px; }
+.noshield #thumbs [data-k=shield], .nojump #thumbs [data-k=jump] { display: none; }
+.by-touch #game.in3d #game-help { bottom: auto; top: calc(14px + var(--st)); padding: 0 64px; } .by-touch #game.in3d #game-caption { bottom: auto; top: calc(58px + var(--st)); }
+
+/* the drawer, the fridge, the laptop */
+.ovl-win { zoom: max(1, var(--t)); max-height: calc(92vh / max(1, var(--t))); max-width: calc(96vw / max(1, var(--t))); } .ovl.bible .ovl-win, .ovl.desk .ovl-win { height: calc(84vh / max(1, var(--t))); }
+.by-touch .ovl-x { padding: 9px 16px; font-size: 14px; } .by-touch .dk-ic { padding: 4px 0; } .by-touch .ovl input, .by-touch .ovl select, .by-touch .ovl button { min-height: 36px; font-size: 16px; }
+.compact .ovl { padding: 0; } .compact .ovl.desk .ovl-win { width: 100%; max-width: 100vw; height: 100%; max-height: 100%; border-width: 8px; } .compact .ovl.bible .ovl-win { width: 100%; max-width: 100vw; height: 100%; max-height: 100%; border-width: 8px; }
+.tall.compact .bib-text { column-count: 1; font-size: 16px; padding: 10px 16px 30px; } .compact .ovl.fridge .ovl-win { overflow-y: auto; }
+.ovl.ask { z-index: 940; } .ovl.ask .ovl-win { background: #111; color: #ddd; border: 1px solid #844; padding: 22px 26px; font: 17px "Courier New", monospace; display: block; text-align: center; }
+.ovl.ask p { margin: 0 0 18px; } .ovl.ask button, .osk button { position: static; font: 17px "Courier New", monospace; background: #1a0808; color: #eee; border: 1px solid #844; padding: 8px 22px; cursor: pointer; }
+.osk { position: fixed; inset: 0; z-index: 945; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.55); } .osk-win { width: min(720px, 98vw); padding: 14px; background: #0c0c0c; border: 1px solid #555; zoom: max(1, var(--t)); }
+.osk-v { font: 24px "Courier New", monospace; color: #bfb; padding: 4px 6px 12px; } .osk-k { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; } .osk button { padding: 9px 0; text-align: center; } .osk .wide { grid-column: span 2; }
+
+/* the board index, on a phone */
+@media (max-width: 700px) {
+  #choices button { min-width: 86vw; } .f-wrap { padding: 8px 8px 70px; } .f-scraper { font-size: 10px; padding: 5px 8px; }
+  .f-table td, .f-table th { padding: 7px 5px; } .f-table .thread td { padding-top: 11px; padding-bottom: 11px; } .post .body { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; } .f-back { padding: 8px 0; font-size: 15px; }
+  .f-head h1 { font-size: 20px; letter-spacing: 1px; } .f-head .halo { width: 44px; height: 44px; }
+}
