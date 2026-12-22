@@ -51,3 +51,9 @@ _Nothing recorded yet._
 | TWR-T28 | 2026-12-18 | feature | closed | The Silver Bells 24-hour wedding chapel next to the vending machine: on nights 2, 4 and 6 Andy is drawn into a sacrament for the unremembered (a baptism register, a confession where the priest confesses the player's own choices, a requiem Mass with a hymn-board cipher and the cup), plus a catechism tract and a board thread of parish bulletins | — |
 | TWR-T29 | 2026-12-18 | fix | closed | Walt no longer states that Dad paid a gambling debt with Tabby; 'paid in full' stays in the register as an unanswered question | — |
 | TWR-T30 | 2026-12-18 | feature | closed | Mom half-remembers Tabby without knowing it: four plates, the scribbled faces were hers, the habits her body kept; she never knows why | — |
+| TWR-T31 | 2026-12-22 | feature | open | The game's world is rendered in 3D with Babylon.js, so light, glass and the people in the room can carry the story | — |
+| TWR-T32 | 2026-12-22 | feature | open | The places Andy plays and walks are real 3D sets whose camera always does the looking | — |
+| TWR-T33 | 2026-12-22 | feature | closed | Rapture Raiders is played on a 3D television: glint on the glass, light from the picture on the room, silhouettes of Andy and Tabby, Tabby fades out, and afterwards shows only in reflections | d3c0a7d |
+| TWR-T34 | 2026-12-22 | feature | closed | Running dreams become guided 3D walks: one input goes forward, the camera looks for the player, no jumping or tapping | 837a622 |
+| TWR-T35 | 2026-12-22 | feature | closed | The drives and the walk to the vending machine are 3D sets where Tabby's silhouette shows in fogged windshields and wet glass with nothing casting it | 28147b6 |
+| TWR-T36 | 2026-12-22 | feature | open | Rooms, glass and walks works as one: wire its stories together and prove the feature's acceptance end to end | — |
