@@ -48,3 +48,5 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
   360x640, 390x844, 844x390, 768x1024, 1024x768, 1366x768 and 2560x1080 with nothing cut off. The gate, a thread, walking,
   inspecting, a choice and the 1987 game were driven by touch events, by keys alone and by a simulated gamepad in headless
   Chrome. Not tried on a real phone or with a real gamepad yet.
+- 2026-12-22 (TWR-T45): the three chapel visits (nights 2, 4 and 6) were each played to the end in headless Chrome with keys
+  only and no page errors; without WebGL they fall back to the flat drawing.

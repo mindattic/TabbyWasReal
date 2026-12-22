@@ -108,6 +108,8 @@
   }
 
   /* ---------------- helpers ---------------- */
+  // walk to them in the 3D chapel, or click where they are drawn
+  const spots = (list, need) => TW.Room.here('chapel') ? TW.Room.walk(list, need) : TW.VN.hotspots(list, need);
   const V = () => TW.VN, A = () => TW.ART;
   const say = (t, o) => TW.VN.say(t, o);
   const WALT = { who: 'THE MINISTER' };
@@ -148,14 +150,15 @@
     await say('Across the lot, where the laundry room was when I checked in, there is a wedding chapel.');
     v.add('sign', A().doc({ head: 'SILVER BELLS CHAPEL', width: 230, body: 'OPEN 24 HOURS<br>WEDDINGS &middot; BAPTISMS<br>FUNERALS &middot; REMEMBRANCES<br>DRIVE-UP WINDOW<br><br><b>NO WAITING</b>' }), { x: 4, y: 8, r: -3, tape: true });
     await say('Niagara Falls is full of wedding chapels. They have been selling honeymoons here for a hundred years. New York makes you wait a day between the license and the wedding. The sign says no waiting. I never noticed before that you could get anything else at one.');
+    if (TW.Room.here('chapel')) await TW.Room.walk([{ k: 'chapel', label: 'the chapel', fn: async () => { AU.sfx('step'); } }]);
     v.clear(); v.bg('chapel', { walt: true }); AU.setDrone(.4, 1500);
     await say('White folding chairs. A pink runner. Plastic flowers on an arch. A man at the front in a powder-blue tuxedo with a clip-on bow tie and a name tag. The name tag says WALT. Under that, smaller, it says RECEIVING.');
     await say('"There he is. We\'ve been holding the twelve o\'clock for you."', WALT);
-    await v.hotspots([
-      { x: 76, y: 56, w: 14, h: 30, label: 'the font', fn: async () => {
+    await spots([
+      { k: 'font', x: 76, y: 56, w: 14, h: 30, label: 'the font', fn: async () => {
         await say('A birdbath from a garden centre, set up on the right like a font. It is full to the brim with milk. Cold. Not a skin on it.');
         await say('I looked in it the way you look in water. The face in the milk was mine. It was thirteen.'); } },
-      { x: 4, y: 58, w: 20, h: 20, label: 'the register', fn: async () => {
+      { k: 'register', x: 4, y: 58, w: 20, h: 20, label: 'the register', fn: async () => {
         v.add('reg', A().doc({ head: 'REGISTER OF RECEIVINGS', width: 470, body: REGISTER() }), { x: 18, y: 4, r: -1, tape: true, sfx: 'thump' });
         await say('A guest book on a brass stand, the kind for signing at a wedding. It isn\'t for weddings. The heading says REGISTER OF RECEIVINGS.');
         await say('Her whole name. The date. And under Sponsor, in a hand I know from every birthday card I ever got: <b>R. HANSON (father)</b>. Paid in full.');
@@ -163,11 +166,11 @@
         await say('There\'s a line under hers. The ink is still wet. The name is <b>' + name() + '</b>. The date is ' + today() + '. I can count years. I count them for a living. That is ' + words(yearsOut()) + ' years from tonight.');
         await say('I don\'t know who that is. I think you might.');
         v.remove('reg'); } },
-      { x: 10, y: 80, w: 26, h: 16, label: 'the pew rack', fn: async () => {
+      { k: 'pew', x: 10, y: 80, w: 26, h: 16, label: 'the pew rack', fn: async () => {
         v.add('cat', A().doc({ head: 'tract, pew rack, row 1', width: 360, body: CATECHISM }), { x: 30, y: 2, r: 2, tape: true });
         await say('A little stapled booklet in the back of every chair, where a hymnal should be. A catechism. Questions and answers, the way the nuns taught my mother. The last answer has been taken out so neatly the page closed up around it.');
         v.remove('cat'); } },
-      { x: 42, y: 14, w: 16, h: 36, label: 'the window', fn: async () => {
+      { k: 'window', x: 42, y: 14, w: 16, h: 36, label: 'the window', fn: async () => {
         AU.sfx('whine');
         await say('Stained glass, but it\'s a lightbox. An angel with a gold halo, holding out a cup. I have a photo of that window in a folder called garage. It is in a church in Tonawanda, New York. I passed the exit for Tonawanda on the way in. It is ten miles from this parking lot. I turned the radio up when I saw the sign, and I have not written that down until now.');
         await say('I looked behind the lightbox for the bulb. There is no bulb. There is no back. It is lit from the same white as my window.'); } },
@@ -214,7 +217,7 @@
   }
   async function confession() {
     const v = V();
-    v.clear(); v.bg('chapel', { out: true }); AU.setDrone(.35, 1500);
+    v.clear(); v.bg('chapel', { out: true, booth: true }); AU.setDrone(.35, 1500);
     await say('The chapel has a drive-up window, like a bank. Over it, in pink hand-lettering: <b>CONFESSIONS &middot; DRIVE UP &middot; PLEASE HAVE YOUR SINS READY</b>. There is a speaker on a post, the kind you order a hamburger from.');
     await say('I don\'t have a car here. I mean, I do. It\'s in the lot. I walked up to the window on foot like a fool and stood where the car is supposed to be, and the speaker clicked on.');
     AU.sfx('static', .4);
@@ -263,14 +266,14 @@
     await say('Every chair in the chapel was taken. The woman from the ice machine. The man in the Boeing jacket. The nurse from Room 4. The man who drives the train. People I have never seen. Bathrobes and slippers, and over the bathrobes, white surplices, like altar boys.');
     await say('They were singing Tabby\'s song. They had words for it. I didn\'t know it had words.');
     await say('One chair in the front row was empty. There was a card on it that said RESERVED.');
-    await v.hotspots([
-      { x: 8, y: 22, w: 12, h: 26, label: 'the hymn board', fn: async () => {
+    await spots([
+      { k: 'hymn', x: 8, y: 22, w: 12, h: 26, label: 'the hymn board', fn: async () => {
         v.add('hy', A().doc({ head: 'TONIGHT', width: 360, body: '<p><b>Psalm 91:11&ndash;12</b><br><i>For he shall give his angels charge over thee, to keep thee in all thy ways. They shall bear thee up in their hands, lest thou dash thy foot against a stone.</i></p><p><b>Revelation 8:1</b><br><i>And when he had opened the seventh seal, there was silence in heaven about the space of half an hour.</i></p><span class="hand">the drawer bible falls open to psalm 91 every night. bear thee up. TAKEN UP.</span>' }), { x: 30, y: 6, r: -2, tape: true });
         await say('Psalm 91. The Bible in my drawer falls open to it every night. <i>They shall bear thee up in their hands.</i> I always read that as a comfort. Read it the way the manual reads. Bear thee up. Take thee up.');
         v.remove('hy'); } },
-      { x: 54, y: 66, w: 10, h: 12, label: 'the reserved chair', fn: async () => {
+      { k: 'reserved', x: 54, y: 66, w: 10, h: 12, label: 'the reserved chair', fn: async () => {
         await say('A white folding chair like the rest. The seat is warm. On the card, under RESERVED, in crayon: <b>2P</b>.'); } },
-      { x: 26, y: 62, w: 48, h: 30, label: 'the congregation', fn: async () => {
+      { k: 'crowd', x: 26, y: 62, w: 48, h: 30, label: 'the congregation', fn: async () => {
         v.bg('chapel', { full: true, walt: true, hymn: true, turned: true }); AU.sfx('thump');
         await say('I walked up the side aisle to see their faces. All of them turned to look at me at the same moment, the way the ships did, the way everything on the screen did.');
         await say('They weren\'t unkind faces. They were patient. They looked like people at a wedding who know something about the groom.');

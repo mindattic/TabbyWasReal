@@ -466,11 +466,14 @@ TW.Room = (() => {
 
   /* ---------- the way in ---------- */
   const PACKS = ['walnut_veneer', 'dirty_carpet', 'ceiling_interior', 'quatrefoil_jacquard_fabric', 'velour_velvet', 'long_white_tiles', 'white_stucco', 'concrete_floor_worn_001', 'asphalt_02', 'falls', 'Television_01', 'vintage_wooden_drawer_01', 'classic_laptop', 'fancy_picture_frame_01', 'mid_century_lounge_chair', 'vintage_suitcase', 'old_bed_frame', 'exterior_aircon_unit', 'industrial_wall_lamp', 'plastic_monobloc_chair_01', 'metal_trash_can'];
-  const load = async () => (await ST.load()) && ST.pack(PACKS).then(() => true, () => false);
+  // js/places.js adds the rest: SETS[kind](o) -> scene => set, NEEDS[kind] -> the packs it is made of
+  const SETS = { motel, walkway }, NEEDS = {};
+  const load = async kind => (await ST.load()) && ST.pack(NEEDS[kind] || PACKS).then(() => true, () => false);
   // mounts (or, if the same room is already up, only dims and lights it)
   function mount(host, kind, o, R) {
     if (cur && ST.current === cur.at && cur.kind === kind && kind === 'motel' && cur.set.lvl === (o.lvl || 0) && !!cur.set.opts.apple === !!o.apple) { const k = cur.set.opts; delete k.dark; delete k.tvOn; Object.assign(k, o); return cur.at; }
-    end(); const at = ST.mount(host, kind === 'motel' ? motel(o, R) : walkway(o)); if (!at) return null;
+    if (cur && ST.current === cur.at && cur.kind === kind && cur.set.takes && cur.set.takes(o)) { const k = cur.set.opts; Object.keys(k).forEach(q => delete k[q]); Object.assign(k, o); return cur.at; }
+    end(); const at = ST.mount(host, SETS[kind](o, R)); if (!at) return null;
     cur = { at, kind, set: at.set }; document.body.classList.add('fps'); return at;
   }
   function end() { if (!cur) return; release(); cur.set.dispose(); if (ST.current === cur.at) ST.unmount(); cur = null; document.body.classList.remove('fps'); }
@@ -478,5 +481,5 @@ TW.Room = (() => {
   const walk = (spots, need) => cur.set.body.walk(spots, need == null ? spots.length : need);
   const milk = (c, n) => { const m = carton(cur.set.scene, c, n), k = new ST.B.TransformNode('hand', cur.set.scene); m.parent = k; m.position.y = -.13; k.scaling.setAll(1.15); return cur.set.body.pick(k, [m], { label: 'a carton of milk', yaw: -Math.PI / 2 + .5, dist: .5, light: 1.6 }); };
   const holdRabbit = () => { const r = cur.set.rabbit; if (!r) return Promise.resolve(); const p = r.position.clone(), y = r.rotation.y; return cur.set.body.pick(r, r.meshes, { label: 'the rabbit', dist: .55, y: -.17, keep: true, light: 1 }).then(() => { r.position.copyFrom(p); r.rotation.set(0, y, 0); r.meshes.forEach(m => { m.renderingGroupId = 0; }); }); };
-  return { load, mount, end, here, walk, milk, holdRabbit, get cur() { return cur; } };
+  return { SETS, NEEDS, kit, body, load, mount, end, here, walk, milk, holdRabbit, get cur() { return cur; } };
 })();

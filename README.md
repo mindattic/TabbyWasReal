@@ -99,6 +99,8 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/input.js` | Fits everything to the window (`--t` words, `--s` things on the board), knows which hands are in use (`TW.device`, `TW.prompt`), moves a selection with keys or a pad, the pad's on-screen keyboard, touch for the shooter |
 | `js/room.js` | Room 12 and the walkway as places you walk around in: the mouse controls, collision, where the eyes settle, the camera shot for each object, things you pick up (the milk carton, the rabbit), and the room for each night |
 | `js/walk.js` | places you go through on rails: the running dreams (which fall in resolution and colour until they are a game) and the drives behind fogged glass |
+| `js/places.js` | The Silver Bells Chapel in 3D: the lot, the inside, the wagon; `SETS` and `NEEDS` are how a new place is added |
+| `js/figures.js` | Painted once and stood in the chapel: Walt, the congregation, the stained-glass angel, the face behind the grille |
 | `js/shmup.js` | Rapture Raiders: Axelay-style rolling ground, ship clinging, the impossible rear view, Yaldabaoth |
 | `lib/babylon.js` | Babylon.js 9.25.0, unmodified, loaded in the background from the gate; `lib/babylon.gltf.js` is its glTF loader |
 | `assets/3d/` | models and surfaces, each packed into one script so they load from disk without a server. Made by `tools/pack_3d.py` |
