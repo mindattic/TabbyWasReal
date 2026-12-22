@@ -69,3 +69,4 @@ _Nothing recorded yet._
 | TWR-T46 | 2026-12-22 | feature | closed | The 1987 TV room, the ward, the light, the rear-window view and the four dream corridors get real surfaces, models and light like Room 12 | dc5564a |
 | TWR-T47 | 2026-12-22 | feature | closed | The whole game (gate, story, 3D places, the 1987 game, dream runs, forum, laptop) reads and plays at every common screen size and aspect ratio: phones upright and sideways, tablets, laptops, 4:3 and ultrawide | 4a397ff |
 | TWR-T48 | 2026-12-22 | feature | closed | Every screen can be played start to finish by touch alone, keyboard alone or gamepad alone, and the prompts name the one in use | 4a397ff |
+| TWR-T49 | 2026-12-22 | fix | closed | docs/RELEASE.md says /release skips this repo; it uploads the site. Correct it and record the 2026-12-22 release. | 255c051 |
