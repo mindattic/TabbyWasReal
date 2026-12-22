@@ -25,7 +25,7 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
 | Priority | Epic (ticket) | What it delivers |
 |---|---|---|
 | 100 | TWR-T2 Tabby Was Real game | forum hub, visual novel, runner, shmup, finale |
-| 90 | TWR-T31 The world in 3D | rooms, glass, drives and dream walks in Babylon.js, with a camera that does the looking |
+| 90 | TWR-T31 The world in 3D | rooms, glass, drives and dream walks in Babylon.js, a motel room and walkway you walk around in with the mouse |
 
 ## 5. Out of scope (not before this milestone)
 - Touch controls for phones: the shooter is keyboard or gamepad only for now.
@@ -42,3 +42,6 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
 - 2026-12-22 (TWR-T31): every 3D set was opened in headless Chrome at 1280x720 (60 fps on the owner's machine) with no page
   errors. The 1987 sleep ending and a dream walk were run to completion, and the no-WebGL fallbacks were opened. Not played
   through by a person yet.
+- 2026-12-22 (TWR-T38 to TWR-T42): all seven rooms, the walkway, the milk carton, the 1987 game, the arcade and the dream were
+  opened in headless Chrome with no page errors. Night 1 was run from the drive to the first page, and mouse look, hold-to-walk,
+  levelling and right-click were driven with real mouse events. Touch and gamepad have not been tried on a device.

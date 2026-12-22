@@ -54,11 +54,14 @@ TW.VN = (() => {
     const sc = Math.max(N / vw, M / vh), w = vw * sc, h = vh * sc;
     g.drawImage(v, (N - w) / 2 + dx, (M - h) / 2, w, h); return true;
   }
+  let flat = false; // no WebGL: draw the room the old way
   function bg(mode, opts = {}) {
-    // 'drive' and 'walkway' are 3D sets. without WebGL they fall back to the footage they replaced.
-    const set = mode === 'drive' || mode === 'walkway';
-    if (set) TW.Stage.load().then(() => { if (bgMode === mode && bgOpts === opts && !TW.Walk.backdrop($('#bgfx-wrap'), mode, opts)) { bgMode = 'video'; startVideo(opts); } });
-    else TW.Walk.endBackdrop();
+    // 'drive', 'walkway' and 'motel' are 3D sets. without WebGL they fall back to footage, or the flat drawing of the room.
+    const host = $('#bgfx-wrap'), now = () => bgMode === mode && bgOpts === opts; flat = false;
+    if (mode !== 'drive') TW.Walk.endBackdrop(); if (mode !== 'walkway' && mode !== 'motel') TW.Room.end();
+    if (mode === 'drive') TW.Stage.load().then(() => { if (now() && !TW.Walk.backdrop(host, mode, opts)) { bgMode = 'video'; startVideo(opts); } });
+    else if (mode === 'walkway') TW.Room.load().then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts))) { bgMode = 'video'; startVideo(opts); } });
+    else if (mode === 'motel') TW.Room.load().then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts, TW.Motel.ROOMS[opts.lvl || 0]))) flat = true; });
     if (mode === 'falls' || mode === 'video') startVideo(opts); else stopVideo();
     bgMode = mode; bgOpts = opts; bgT = 0; V_.holdUntil = 0;
     stage.style.background = opts.color || '';
@@ -80,7 +83,7 @@ TW.VN = (() => {
         if (bgOpts.roll) { g.fillStyle = 'rgba(255,255,255,.15)'; g.fillRect(0, (t * 60) % M, N, 14); }
         break;
       }
-      case 'motel': TW.Motel.draw(g, N, M, t, bgOpts); break;
+      case 'motel': if (flat) TW.Motel.draw(g, N, M, t, bgOpts); else { g.fillStyle = '#000'; g.fillRect(0, 0, N, M); } break;
       case 'chapel': TW.Chapel.draw(g, N, M, t, bgOpts); break;
       case 'video': // real footage that forgets it is real: the pixels get bigger until it is a game
         if (vid && vid.readyState > 1 && cover(g, vid, N, M)) {

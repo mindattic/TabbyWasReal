@@ -158,15 +158,12 @@
       [170, 'June 3, 1987. Day, then month, then year.'],
       [280, 'Somebody scratched it into the plastic under the trackpad, in a kid\'s careful numbers: <b>03 06 87</b>']],
     garage: [[0, 'Password hint: <i>what he sold everything he had for</i>'],
-      [75, 'The milk carton said <i>for the garage</i>. Look the reference up in the Gideon Bible in the drawer: book, chapter:verse, then count along to the word.'],
+      [75, 'The milk carton said <i>for the garage</i>. One word of the verse is rubbed away. The Gideon Bible in the drawer has all of it.'],
       [170, 'Matthew 13:46. Count to the seventh word.'],
       [280, 'In the margin of the drawer Bible, one word is circled so hard the pen went through: <b>pearl</b>']],
     fly: [[50, 'Under it, in pencil: <i>one number too many. book chapter:verse:WORD. count to the word.</i>'],
       [150, 'Type each one into the look-up box above, exactly as written. Read the highlighted word.'],
       [300, 'Somebody already did it, lightly, under each number: <b>ASK &middot; HIS &middot; MOTHER &middot; WHERE &middot; THEY WENT</b>']],
-    carton: [[45, 'The backs are references. Book, chapter:verse:word. The Bible in the drawer.'],
-      [160, 'Take them one at a time to the Gideon Bible and count to the word. Each carton is one sentence.'],
-      [300, 'The ice has written under the numbers, the way frost writes on a window.']],
   };
   function nudge(key, host, extra) {
     const steps = NUDGE[key]; if (!steps || !host) return { miss() {} };
@@ -220,21 +217,19 @@
     return p;
   }
 
-  // the mini fridge: milk cartons. a missing-child panel on the side. scripture on the back.
+  // the mini fridge: a carton of milk. you take it out and turn it round. one side is a missing child, one is a verse.
   const CARTONS = [
-    { night: 1, refs: 'Lamentations 2:19:27 &middot; Song of Solomon 5:2:21 &middot; Song of Solomon 5:2:31 &middot; 1 Samuel 1:11:27 &middot; Genesis 31:11:17', exp: 'SELL BY JUN 03', dec: 'THY SISTER IS NOT HERE' },
-    { night: 4, refs: 'Matthew 13:46:7', exp: 'SELL BY JUN 03', note: 'for the garage', dec: 'PEARL' },
-    { night: 6, refs: '1 Samuel 1:11:2 &middot; 1 Kings 7:5:14 &middot; Genesis 1:1:11', exp: 'SELL BY JUN 03', dec: 'SHE WAS &nbsp;&nbsp;&nbsp;&nbsp; <small>(Genesis 1:1 has only ten words. there is no eleventh.)</small>' },
+    { night: 1, ref: 'Song of Solomon 5:2', verse: 'I sleep, but my heart waketh: it is the voice of my beloved that knocketh.' },
+    { night: 4, ref: 'Matthew 13:46', verse: 'Who, when he had found one ______ of great price, went and sold all that he had, and bought it.', note: 'for the garage' },
+    { night: 6, ref: 'Genesis 4:9', verse: 'Where is Abel thy brother? And he said, I know not.' },
   ];
-  function fridge(n) {
-    const cs = CARTONS.filter(c => c.night <= n).slice(-2);
+  async function fridge(n) {
+    const c = Object.assign({ exp: 'SELL BY JUN 03' }, CARTONS.filter(q => q.night <= n).pop());
+    if (TW.Room.here('motel')) return TW.Room.milk(c, n);
     AU.sfx('click');
-    const p = overlay('fridge', `<div class="fr-in">${n >= 3 && hasGen('milk_carton') ? '<figure class="ph70 solo fr-ph"><div class="ph70-im" style="height:auto"><img src="assets/photos/gen/milk_carton.jpg" style="width:200px;display:block"><b class="ph70-date">\'19 6 2</b></div><figcaption>I took a picture of the panel so I could prove it was blank. In the photo it is blank. On the carton it is less blank.</figcaption></figure>' : ''}${cs.map(c => `<div class="carton"><div class="ct-front">FARM<br>FRESH<br><b>MILK</b><small>${c.exp}</small></div>
-      <div class="ct-side"><b>MISSING</b><div class="ct-sil"></div>TABITHA S. HANSON<br>AGE 7 &middot; 4'0"<br>LAST SEEN<br>JUNE 3 1987<br>RENO NEV.<br><small>HAVE YOU SEEN ME?</small></div>
-      <div class="ct-back">${c.refs}${c.note ? '<br><br><i>' + c.note + '</i>' : ''}</div></div>`).join('')}
-      <p class="fr-cap">${n < 3 ? 'The milk is ice cold. The fridge is not plugged in.' : n < 5 ? 'The milk is ice cold. The fridge is not plugged in. There is a carton for every night I have been here.' : 'The cartons are all the same carton. The photo panel is a little more blank each time I look.'}</p></div>`);
-    nudge('carton', overlay.last.querySelector('.fr-in'), () => cs.map(c => `<p class="nudge-dec">${c.dec}</p>`).join(''));
-    return p;
+    return overlay('fridge', `<div class="fr-in"><div class="carton"><div class="ct-front">FARM<br>FRESH<br><b>MILK</b><small>${c.exp}</small></div>
+      <div class="ct-side"><b>MISSING</b><div class="ct-sil" style="opacity:${clamp(1 - (n - 3) / 4, .07, 1)}"></div>TABITHA S. HANSON<br>AGE 7 &middot; 4'0"<br>LAST SEEN<br>JUNE 3 1987<br>NIAGARA FALLS, N.Y.<br><small>HAVE YOU SEEN ME?</small></div>
+      <div class="ct-back"><div>${c.verse}<br><br>${c.ref}${c.note ? '<br><br><i>' + c.note + '</i>' : ''}</div></div></div></div>`);
   }
 
   // the phone: a grey candy-bar cell phone, the kind with the snake game. No service since Batavia.
@@ -522,15 +517,20 @@
     { eat: 'Nobody at the vending machine. One thing left in it: B4. Already paid for. I left it for her.',
       pool: true, talk: ['They were all out by the pool. The woman from the ice machine, the man in the Boeing jacket, the nurse, the man who drives the train. Bathrobes. Slippers. All of them looking at my window.', 'Nobody said anything. I wanted them to whisper. Whispering would have meant there was still something left to keep from me.'] },
   ];
+  // is the walkable set up? (waits for it. false: no WebGL, use the flat one)
+  async function up3d(kind) { if (!await TW.Room.load()) return false; for (let i = 0; i < 60 && !TW.Room.here(kind); i++) await sleep(50); return TW.Room.here(kind); }
   async function vending(n) {
     const V = TW.VN, v = VEND[n - 1]; if (!v) return;
     V.clear(); V.bg('walkway', { n, src: 'assets/found/video/motel_pool_dusk.webm', tint: 'rgba(20,30,60,.35)' }); AU.sfx('click');
-    if (snap('vending', { date: "'99 6 2", w: 220 }, { x: 64, y: 8, r: -3, tape: true })) await sleep(300);
-    await V.say(v.eat);
-    V.remove('vending');
-    if (v.pool && snap('guests_pool', { date: "'99 6 3", caption: 'I took it from the doorway', w: 270 }, { x: 46, y: 6, r: 3, tape: true })) AU.sfx('thump');
-    for (const l of v.talk) await V.say(l, l[0] === '"' && v.who ? { who: v.who } : {});
-    V.remove('guests_pool');
+    const eat = async () => {
+      if (snap('vending', { date: "'99 6 2", w: 220 }, { x: 64, y: 8, r: -3, tape: true })) await sleep(300);
+      await V.say(v.eat);
+      V.remove('vending');
+      if (v.pool && snap('guests_pool', { date: "'99 6 3", caption: 'I took it from the doorway', w: 270 }, { x: 46, y: 6, r: 3, tape: true })) AU.sfx('thump');
+      for (const l of v.talk) await V.say(l, l[0] === '"' && v.who ? { who: v.who } : {});
+      V.remove('guests_pool');
+    };
+    if (await up3d('walkway')) await TW.Room.walk([{ k: 'machine', label: 'the vending machine', fn: eat }]); else await eat();
   }
 
   async function pills(n) {
@@ -596,7 +596,9 @@
     { k: 'window', r: G.win, label: 'the window', fn: async () => { AU.sfx('whine'); TW.VN.fx('invert', 120); await TW.VN.say(['White. Not fog. Not snow. Light, the way light is in a photograph that is all overexposed. It is warm against my palm.', 'I pressed my face to it and tried to see the parking lot. There was a shape at the very edge of the white. Tall. Very still. Then just white.', 'The white is closer to the glass tonight.', 'I wrote HELP backward on the glass with my finger. In the morning someone had written it forward on the other side.', 'I don\'t go near it anymore.', 'If I stand very close it feels like being looked at by something enormous and kind.', 'It is morning out there. It is June 3rd out there. I can hear the falls.'][n - 1]);
       if (n === 1 && snap('motel_window', { date: "'99 6 2", w: 250 }, { x: 58, y: 6, r: 4, tape: true })) { await TW.VN.say('I took a picture of it with the old Instamatic from my bag. I don\'t own an Instamatic. The print came out of it already developed.'); await TW.VN.say('There was no one else in the room. There are two people in the print. They are looking at the window. They are dressed for 1987.'); TW.VN.remove('motel_window'); } } },
     { k: 'door', r: G.door, label: 'the door', fn: async () => { AU.sfx('knock'); await TW.VN.say(['Locked. Deadbolt. And the chain is on, from the inside. I did not put the chain on. I keep taking it off. I turn around and it\'s on.', 'Chain\'s on. Light under the door. A shadow in the light, two feet, standing there.', 'I asked through the door who was there. A man said, "Housekeeping," in a voice like someone reading the word off a card.', 'The chain is shorter. I swear the chain is shorter.', 'I don\'t try the door anymore. The shadow underneath doesn\'t move anymore either.', 'The door is the same size. The room is not. The door is almost the whole wall.', 'Dad\'s voice on the other side: "Andy, are you two up?" Two.'][n - 1]); } },
-    { k: 'fridge', r: G.fridge, label: 'the mini fridge', fn: async () => { await fridge(n); await TW.VN.say(n === 1 ? 'Two cartons of milk. The kind with the missing kids on the side. I don\'t want to look at the side.' : 'Milk. Ice cold. The fridge isn\'t plugged in.'); } },
+    { k: 'fridge', r: G.fridge, label: 'the mini fridge', fn: async () => { await fridge(n);
+      if (n >= 3 && snap('milk_carton', { date: "'99 6 2", w: 220 }, { x: 60, y: 8, r: 3, tape: true })) { await TW.VN.say('I took a picture of the panel so I could prove it was blank. In the photo it is blank. On the carton it is less blank.'); TW.VN.remove('milk_carton'); }
+      await TW.VN.say(n === 1 ? 'Two cartons of milk. The kind with the missing kids on the side. I put mine back with that side to the wall.' : 'Milk. Ice cold. The fridge isn\'t plugged in.'); } },
     { k: 'drawer', r: G.stand, label: 'the nightstand drawer', fn: async () => { await bible(); await TW.VN.say(n === 1 ? 'A Gideon Bible. King James. It fell open to the Psalms. Somebody wrote in the front cover.' : 'The Bible. The handwriting inside the cover is a little more like mine every night.'); } },
     { k: 'laptop', r: G.bed, label: 'my laptop', fn: async () => { await desktop(n); await TW.VN.say(n === 1 ? 'My laptop. I bought it new in 1995, for school, with two summers of warehouse money: eighty-eight megahertz, a sixteen-hundred-megabyte hard drive, a modem. Everybody at work has moved on to something faster. I kept this one. I know everything that is on it. I would know if anything changed. The motel phone takes the modem. It connects at 28.8. Only the board loads, and my bookmarks. My draft is open. I don\'t remember starting it.' : 'The draft is longer than I left it.'); } },
     { k: 'tv', r: G.tv, label: 'the television', fn: async () => { await tape(n); } },
@@ -614,6 +616,8 @@
     await V.say('I am twenty-four years old. I turn twenty-five at midnight on Saturday, the same minute the disk is supposed to change hands. I have a wife and two little girls and a good job, and nothing in my life has felt like it meant anything since I was thirteen. I thought a long drive in the rain might do me some good.');
     V.remove('fog_drive');
     await V.say('The sign says RAINBOW MOTOR INN. That is the name on the receipt in Mom\'s album, in Dad\'s handwriting. I remember the Horseshoe Inn. I have always remembered the Horseshoe.');
+    V.bg('walkway', { n: 1, arrive: true, src: 'assets/found/video/motel_pool_dusk.webm', tint: 'rgba(20,30,60,.35)' });
+    if (await up3d('walkway')) await TW.Room.walk([{ k: 'room12', label: 'Room 12', fn: async () => { await V.say('Every door on the walkway said 12. Only one of them had a key in it.'); } }]);
   }
 
   async function night(n, page) {
@@ -628,8 +632,12 @@
     await vending(n);
     if (TW.Chapel) await TW.Chapel.visit(n); // nights 2, 4, 6: a little farther than the machine
     V.bg('motel', { lvl: n - 1, apple: n > 1 });
-    const sp = SPOTS(n, G).map(s => Object.assign(pct(s.r), { label: s.label, fn: s.fn, cls: 'motel' }));
-    await V.hotspots(sp, Math.min(sp.length, n === 1 ? 4 : 2));
+    const sp = SPOTS(n, G).map(s => Object.assign(pct(s.r), { k: s.k, label: s.label, fn: s.fn, cls: 'motel' }));
+    const need = Math.min(sp.length, n === 1 ? 4 : 2);
+    if (await up3d('motel')) {
+      if (TW.Room.cur.set.rabbit) sp.push({ k: 'rabbit', label: 'the rabbit', fn: TW.Room.holdRabbit });
+      await TW.Room.walk(sp, need);
+    } else await V.hotspots(sp, need);
     await V.say(n === 1 ? 'So I did the only thing I could think of. I sat on the bed and opened the laptop and I started writing it down. All of it. From the beginning.' : 'I opened the laptop and kept writing.');
     await page();
     // back in the room
@@ -669,5 +677,5 @@
       script: [[0, a => a.rear(20, { say: 'DON\'T LEAVE TABBY BEHIND' })], [10, a => a.say('Something small and pink was in the road behind us, getting smaller.', 4000)], [21, a => a.end({})]] });
   }
 
-  TW.Motel = { TAPES, roadtrip, draw, geo, night, motelGame, bible, fridge, desktop, lookup, loadKJV };
+  TW.Motel = { ROOMS, TAPES, roadtrip, draw, geo, night, motelGame, bible, fridge, desktop, lookup, loadKJV };
 })();

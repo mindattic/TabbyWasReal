@@ -42,11 +42,15 @@ Open `index.html` in a desktop browser (Chrome, Edge or Firefox). No server or b
   you, so they hit the ship instead, and when it starts flashing you let go.
 - **Running dreams:** hold any key (or the mouse) to keep going. The camera does all the looking, nothing can be missed
   or failed, and if you let go it still takes you there, slowly.
+- **Walking (the motel room and the walkway):** move the mouse to look around. Hold the **left button** to walk where you are
+  looking; your eyes come level as you go. **Right button** or **Space** inspects what your eyes have settled on, or picks it
+  up (move to turn it over, Space to put it back). Also: arrows or WASD; a gamepad (left stick walks, right stick looks, A
+  inspects); touch (left half walks, right half looks, tap inspects).
 - **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
-  room, the whispers through the wall, then the pills. Click things in the room: the window, the door, the fridge,
+  room, the whispers through the wall, then the pills. Walk around the room and look at things: the window, the door, the milk in the fridge,
   the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his 1995 laptop
-  and his grey candy-bar cell phone, which has had no service since Batavia (the laptop has to be restarted sometimes, and the BIOS screen goes by fast; dial-up at 28.8; `Links.htm` holds the old home pages he keeps bookmarked; PagerPal, where someone called 2P is always online; IRC, where the board talks about him in #rapture-raiders; also notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on milk
-  cartons as Bible ciphers (BOOK CHAPTER:VERSE:WORD). Some clues are not clues.
+  and his grey candy-bar cell phone, which has had no service since Batavia (the laptop has to be restarted sometimes, and the BIOS screen goes by fast; dial-up at 28.8; `Links.htm` holds the old home pages he keeps bookmarked; PagerPal, where someone called 2P is always online; IRC, where the board talks about him in #rapture-raiders; also notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on the
+  milk carton, which has one verse on it. Some clues are not clues.
 - **The chapel:** on nights 2, 4 and 6 the walk to the vending machine goes a little farther, to the Silver Bells
   Chapel (open 24 hours, no waiting), where the laundry room was. A baptism with nobody to baptize and a register of
   everyone who was received, a drive-up confessional that confesses to Andy, and a requiem Mass for persons who were
@@ -62,8 +66,9 @@ Progress is saved in `localStorage`. The forum footer link clears it.
   fogged windshield, mirrors in the dreams, the vending machine, standing water) sometimes show a child's silhouette
   with nobody there to cast it. Each sighting has an ordinary explanation too (when headlights cross the motel room it
   is a coat on a chair). No text mentions what the glass shows, and she never has a face. New scenes must keep this.
-- **The camera does the looking.** No look controls, no second stick, no hunting for the thing to click. Walking is one
-  input. The parts that are literally a video game stay simple.
+- **Walking is easy and nothing is hidden.** One hand on the mouse is enough. Stand still and the eyes settle on the
+  nearest thing that matters and name it; inspecting it frames it the way a film would. No pixel hunting, no two sticks to
+  master, nothing to fail. The parts that are literally a video game stay simple and easy to read.
 
 ## Structure
 
@@ -76,9 +81,12 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/motel.js` | the motel nights, the room getting worse, fridge, Gideon Bible, laptop desktop, pills, dreams, road trip |
 | `js/chapel.js` | the Silver Bells Chapel across the lot: the baptism register, the drive-up confessional, the requiem and the cup |
 | `js/stage.js` | the Babylon.js core and the rooms Rapture Raiders is played in: the 1987 hotel TV, the 1999 motel TV, the arcade, the void. Glass, glint, silhouettes, and reflections with nobody in front of them (`ghosted()`) |
-| `js/walk.js` | places you go through, on rails: the running dreams (which fall in resolution and colour until they are a game), the walkway to the vending machine, the drives behind fogged glass |
+| `js/sprites.js` | Andy, Tabby and the grown Andy seen from behind: solid drawn figures with a light edge from the screen, never a face |
+| `js/room.js` | Room 12 and the walkway as places you walk around in: the mouse controls, collision, where the eyes settle, the camera shot for each object, things you pick up (the milk carton, the rabbit), and the room for each night |
+| `js/walk.js` | places you go through on rails: the running dreams (which fall in resolution and colour until they are a game) and the drives behind fogged glass |
 | `js/shmup.js` | Rapture Raiders: Axelay-style rolling ground, ship clinging, the impossible rear view, Yaldabaoth |
-| `lib/babylon.js` | Babylon.js 9.25.0, unmodified, loaded in the background from the gate |
+| `lib/babylon.js` | Babylon.js 9.25.0, unmodified, loaded in the background from the gate; `lib/babylon.gltf.js` is its glTF loader |
+| `assets/3d/` | models and surfaces, each packed into one script so they load from disk without a server. Made by `tools/pack_3d.py` |
 | `js/main.js`, `js/util.js` | start-up, the flow from forum to story to motel, saving, shared helpers |
 | `js/art.js` | procedural photos (with Tabby cut out, burned or smeared upward), clippings, documents, crayon drawings |
 | `js/audio.js` | WebAudio chiptunes, a detuned lullaby, the drone, the choir |
@@ -101,6 +109,7 @@ From MindAttic.Deploy: `node --use-system-ca src/deploy.js --site tabbywasreal` 
 ## Credits and licences
 
 - 3D rendering: [Babylon.js](https://www.babylonjs.com/) 9.25.0, Apache License 2.0.
+- Models and surfaces in `assets/3d/`: [Poly Haven](https://polyhaven.com/), CC0.
 - Bible text: King James Version, public domain, from eBible.org.
 - Photographs in `assets/photos/`: Library of Congress, from the John Margolies Roadside America collection, the
   Carol M. Highsmith Archive and the Detroit Publishing Company. All are public domain.

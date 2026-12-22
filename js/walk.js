@@ -184,54 +184,7 @@ TW.Walk = (() => {
   /* ---------- sets that stand behind the text ---------- */
   let bd = null;
   function endBackdrop() { if (bd && ST.current === bd) ST.unmount(); bd = null; }
-  function backdrop(host, kind, o) { bd = ST.ok ? ST.mount(host, kind === 'drive' ? drive(o) : walkway(o)) : null; return bd; }
-
-  /* The walkway, room 12 to the vending machine. You walk while you read. The glass on the machine is very clean. */
-  const walkway = o => scene => {
-    const { B } = ST, n = o.n || 1, END = 11.5;
-    scene.fogMode = B.Scene.FOGMODE_EXP2; scene.fogDensity = .035; scene.fogColor = ST.col('#0b1220'); scene.clearColor = ST.col('#0b1220').toLinearSpace().toColor4(1);
-    const cam = new B.FreeCamera('c', ST.v3(0, 1.55, 0), scene); cam.fov = .95; cam.minZ = .05; cam.inputs.clear(); ST.lens(scene, cam, { bloom: .5, th: .5 });
-    const real = [], keep = m => (real.push(m), m), conc = ST.mat(scene, { tex: ST.paint(scene, 256, 256, (g, w, h) => { g.fillStyle = '#6a665e'; g.fillRect(0, 0, w, h); ST.speckle(g, w, h, 3000, ['#7c786e', '#54504a']); }, 2, 10), spec: .3 });
-    keep(ST.plane(scene, 3, 24, .4, 0, 6, conc, 0, Math.PI / 2));
-    const wall = keep(ST.plane(scene, 24, 2.8, 1.5, 1.4, 6, ST.mat(scene, { tex: ST.paint(scene, 256, 256, ST.TEX.plaster, 8, 1), c: '#c8a080' }), Math.PI / 2)); wall.metadata = 1;
-    keep(ST.plane(scene, 3, 24, .4, 2.8, 6, ST.mat(scene, { c: '#4a4038' }), 0, Math.PI / 2));
-    const white = ST.mat(scene, { c: '#b8b0a0' }), door = i => ST.mat(scene, { spec: .2, tex: ST.paint(scene, 128, 256, (g, w, h) => { g.fillStyle = '#2f5a5a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#1c3838'; g.lineWidth = 6; g.strokeRect(14, 14, w - 28, h - 28); g.fillStyle = '#d8c080'; g.font = 'bold 34px Georgia'; g.textAlign = 'center'; g.fillText('12', w / 2, 70); g.beginPath(); g.arc(w - 20, 138, 6, 0, 7); g.fill(); }) });
-    const dm = door(); // every one of them
-    for (let i = 0; i < 4; i++) {
-      keep(ST.plane(scene, .92, 2.05, 1.48, 1.03, 1.2 + i * 3.1, dm, Math.PI / 2));
-      const lit = i !== 1; keep(ST.plane(scene, 1.15, 1, 1.48, 1.4, 2.6 + i * 3.1, ST.mat(scene, lit ? { flat: true, glow: i === 2 ? '#c89048' : '#6a4a20' } : { c: '#0a0a0e', spec: 1, pow: 200 }), Math.PI / 2));
-      ST.box(scene, .05, .05, 24, -1, 1, 6, white); keep(ST.box(scene, .06, 2.8, .06, -1, 1.4, i * 3.4, white));
-    }
-    ST.plane(scene, 9, 14, -7, -.4, 7, ST.mat(scene, { flat: true, glow: '#1f6f86', tex: ST.paint(scene, 256, 256, (g, w, h) => { g.fillStyle = '#c8f0ff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = 3; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 14 + Math.random() * 20, 0, 5); g.stroke(); } }, 2, 3) }), 0, Math.PI / 2);
-    // the lot behind you, under its one light. you never turn round to see it; the glass does.
-    keep(ST.plane(scene, 9, 6, 0, 1.6, -4, ST.mat(scene, { flat: true, glow: '#ffffff', tex: ST.paint(scene, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * .5, 8, w / 2, h * .5, w * .6); gr.addColorStop(0, '#ffe2b0'); gr.addColorStop(.5, '#a8743c'); gr.addColorStop(1, '#1a1410'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) }))).applyFog = false;
-    const pool = new B.PointLight('p', ST.v3(-3.4, .4, 6), scene); pool.diffuse = ST.col('#58c8e8'); pool.range = 12;
-    const bulb = new B.PointLight('b', ST.v3(.6, 2.5, 3), scene); bulb.diffuse = ST.col('#ffc070'); bulb.intensity = .7; bulb.range = 8;
-    const amb = new B.HemisphericLight('a', ST.v3(0, 1, 0), scene); amb.intensity = .22; amb.specular = B.Color3.Black();
-    // the machine. every button is TaB.
-    ST.box(scene, 1.15, 2, .8, .45, 1, END + .42, ST.mat(scene, { c: '#3a1420', spec: .4 }));
-    ST.plane(scene, .98, 1.5, .45, 1.15, END, ST.mat(scene, { flat: true, glow: '#ffffff', tex: ST.paint(scene, 256, 384, (g, w, h) => {
-      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#d8466e'); gr.addColorStop(1, '#7a1f3c'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#ffe4ec'; g.font = 'bold 84px Georgia'; g.textAlign = 'center'; g.fillText('TaB', w / 2, 110);
-      for (let i = 0; i < 10; i++) { g.fillStyle = '#f4d0dc'; g.fillRect(28 + (i % 2) * 108, 160 + (i >> 1) * 42, 92, 28); g.fillStyle = '#a02048'; g.font = 'bold 18px Georgia'; g.fillText(i === 7 ? 'B4' : 'TaB', 74 + (i % 2) * 108, 181 + (i >> 1) * 42); }
-    }) }));
-    const mach = new B.PointLight('m', ST.v3(.45, 1.2, END - .7), scene); mach.diffuse = ST.col('#ff7a9a'); mach.range = 5;
-    const me = ST.person(scene, 'man', 'stand'), her = ST.person(scene, 'girl', 'stand');
-    const tex = ST.mirror(scene, ST.v3(0, 0, -1), ST.v3(0, 0, END - .02), real, [me, her], 512, 5);
-    const g = ST.plane(scene, .98, 1.5, .45, 1.15, END - .02, ST.glassMat(scene, tex, .9, 300)); g.material.alphaMode = B.Constants.ALPHA_COMBINE; g.material.alpha = .5; tex.clearColor = ST.col('#7a5a68').toColor4(1);
-    const look = ST.v3(0, 1.4, 8), at = ST.v3(), st = { t: 0 };
-    return { camera: cam, state: st, her, me, update(dt) {
-      const t = st.t += dt, k = ST.ease(clamp(t / 15, 0, 1)), z = lerp(0, END - 1.75, k), step = Math.sin(t * 5) * (k > 0 && k < 1 ? 1 : 0);
-      cam.position.set(lerp(0, .42, k), 1.55 + step * .012, z);
-      // door, pool, that window, the machine
-      if (t < 2.5) at.set(1.4, 1.5, 2.2); else if (t < 6.5) at.set(-4, .3, z + 6); else if (t < 9.5) at.set(1.5, 1.4, z + 3); else at.set(.45 + Math.sin(t * .2) * .06, 1.32, END);
-      look.x = ST.toward(look.x, at.x, 1.5, dt); look.y = ST.toward(look.y, at.y, 1.5, dt); look.z = ST.toward(look.z, at.z, 1.5, dt); cam.setTarget(look);
-      pool.intensity = .8 + Math.sin(t * 1.7) * .12 + Math.sin(t * 2.9) * .08; bulb.position.z = z + 1.5; mach.intensity = .8 + (Math.random() < .02 ? -.5 : 0);
-      me.root.position.set(cam.position.x, 0, z - .1); me.echo = 1; me.rim(mach.diffuse, .35);
-      her.root.position.set(cam.position.x + .36, 0, z - .35); her.rim(mach.diffuse, .3);
-      her.echo = clamp(Math.sin(t * .33 - 5.2) * 1.5, 0, 1) * Math.min(.95, .35 + n * .1) * (k > .9 ? 1 : 0);
-    } };
-  };
+  function backdrop(host, kind, o) { bd = ST.ok ? ST.mount(host, drive(o)) : null; return bd; }
 
   /* The car. The windshield fogs, and someone the size of a child is where the fog isn't. The wipers take her with the
      fog and the fog brings her back. No one is in the car to cast it; it could as easily be a smear from a sleeve. */

@@ -240,6 +240,8 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 
 /* the glass of the cabinet: the room behind you, faintly */
 /* the picture is on the tube in the 3D room; the flat cabinet is only used without WebGL */
+/* the game has to be readable: no grain or page scanlines over it */
+body:has(#game.in3d) #scan { display: none; } body:has(#game.in3d) #grain { opacity: .03; }
 #game.in3d #cab { position: absolute; inset: 0; background: none; border: 0; outline: 0; box-shadow: none; padding: 0; pointer-events: none; }
 #game.in3d #cab::before, #game.in3d #cab::after, #game.in3d #gamecv { display: none; }
 #game.in3d #game-caption { bottom: 7.5vh; padding: 0 12%; font-size: 18px; color: #e8e4d8; text-shadow: 0 0 8px #000, 0 0 3px #000, 1px 1px 0 #000; }
@@ -401,3 +403,10 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .cat p { margin: 5px 0; }
 .cat-gone { display: inline-block; width: 70%; height: 0; border-bottom: 1px solid #111; }
 blockquote.bulletin { font-family: Georgia, "Times New Roman", serif; background: #f5f0e0; color: #222; border-left: 4px solid #8a2a2a; }
+
+/* walking around: what your eyes have settled on, and how to look at it properly */
+body.fps #novel { cursor: crosshair; touch-action: none; }
+body.fps #grain { opacity: .05; } body.fps #scan { opacity: .35; }
+.look { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); z-index: 45; text-align: center; pointer-events: none; text-shadow: 0 0 6px #000, 0 0 2px #000; animation: lookin .35s; }
+.look b { display: block; font: 22px Georgia, serif; color: #f1ead6; } .look i { font: 13px "Courier New", monospace; color: #b8b0a0; }
+@keyframes lookin { from { opacity: 0; } }

@@ -162,6 +162,7 @@ TW.AU = (() => {
       case 'key': tone('square', 2200 + Math.random() * 400, t, .015, .02 * v); break;
       case 'static': noise(t, .6 * v, .35, 'highpass', 400); break;
       case 'staticlong': noise(t, 3, .3, 'highpass', 300); break;
+      case 'step': noise(t, .07, .22 * v, 'lowpass', 320); break;
       case 'thump': tone('sine', 60, t, .25, .7, null, { slide: 35 }); break;
       case 'heart': tone('sine', 55, t, .18, .7, null, { slide: 30 }); tone('sine', 50, t + .22, .2, .5, null, { slide: 28 }); break;
       case 'knock': [0, .18, .36].forEach(d => { tone('sine', 140, t + d, .08, .5, null, { slide: 70 }); noise(t + d, .04, .2, 'lowpass', 800); }); break;
