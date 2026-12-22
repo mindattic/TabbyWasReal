@@ -40,8 +40,8 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
 | | Mouse | Touch | Keyboard | Gamepad |
 |---|---|---|---|---|
 | Menus, pages, the board | click | tap | arrows, Enter; Esc closes | stick or D-pad, A; B closes; right stick scrolls |
-| Walk | hold the left button | hold a thumb still | up / W | left stick |
-| Turn, steer | move | drag | left and right | right stick |
+| Walk | hold the left button | push the stick at the bottom centre | up / W | left stick |
+| Turn, steer | move | lean the stick | left and right | left stick |
 | Inspect, pick up, put back | right button or Space | tap the thing | Space | A |
 | The game: move (it fires by itself) | arrows | drag anywhere | arrows | left stick |
 | The game: pause | P | II | P | Start |
@@ -58,11 +58,13 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
   or failed, and if you let go it still takes you there, slowly.
 - **Walking (the motel room and the walkway):** move the mouse to turn left and right. There is no looking up or down to do: when
   you face something higher or lower the eyes tilt to it by themselves. Hold the **left button** to walk where you are facing. **Right button** or **Space** inspects what your eyes have settled on, or picks it
-  up (move to turn it over, Space to put it back). Touch does the same with one thumb: hold to walk, drag to turn or steer, tap a thing to go and
-  look at it.
+  up (move to turn it over, Space to put it back). Touch has one stick at the bottom centre: push it to walk, lean it to turn, and tap a
+  thing to go and look at it. A gamepad needs only its left stick. Lining up is forgiving: walk roughly toward a thing and the walk
+  bends to it.
 - **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
   room, the whispers through the wall, then the pills. Walk around the room and look at things: the window, the door, the milk in the fridge,
   the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his 1995 laptop
+  (on nights 1, 2 and 7 running the hot water fogs the bathroom mirror: a verse with one word gone and, under it, where the verse is, in leet; look it up in the Gideon Bible and write the word back in, or leave it)
   and his grey candy-bar cell phone, which has had no service since Batavia (the laptop has to be restarted sometimes, and the BIOS screen goes by fast; dial-up at 28.8; `Links.htm` holds the old home pages he keeps bookmarked; PagerPal, where someone called 2P is always online; IRC, where the board talks about him in #rapture-raiders; also notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on the
   milk carton, which has one verse on it. Some clues are not clues.
 - **The chapel:** on nights 2, 4 and 6 the walk to the vending machine goes a little farther, to the Silver Bells
@@ -94,6 +96,7 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/novel.js` | the visual novel and collage engine (typewriter, words that get eaten, hotspots, red string) |
 | `js/story.js`, `js/story2.js` | Andy's seven pages, the finale and the game configs |
 | `js/motel.js` | the motel nights, the room getting worse, fridge, Gideon Bible, laptop desktop, pills, dreams, road trip |
+| `js/glass.js` | the fogged bathroom mirror: the verse with a word missing, the leet reference, writing the word back in |
 | `js/chapel.js` | the Silver Bells Chapel across the lot: the baptism register, the drive-up confessional, the requiem and the cup |
 | `js/stage.js` | the Babylon.js core and the rooms Rapture Raiders is played in: the 1987 hotel TV, the 1999 motel TV, the arcade, the void. Glass, glint, silhouettes, and reflections with nobody in front of them (`ghosted()`) |
 | `js/sprites.js` | Andy, Tabby and the grown Andy seen from behind: solid drawn figures with a light edge from the screen, never a face |

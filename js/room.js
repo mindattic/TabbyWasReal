@@ -2,7 +2,7 @@
    The mouse does everything. Move it: you look around. Hold the left button: you walk where you are looking, and your
    eyes come level again. Let go and stand still, and they settle on the nearest thing worth looking at. The right
    button or Space looks at that thing properly: the camera goes where a film would put it, or you pick the thing up
-   and turn it over. Touch is the same thing with one thumb: hold to walk, drag to turn (or steer), tap a thing to go
+   and turn it over. Touch is the same thing with one stick at the bottom centre: push to walk, lean to turn, tap a thing to go
    and look at it. Arrows/WASD and a gamepad work too. Nothing has to be hunted for. */
 'use strict';
 TW.Room = (() => {
@@ -12,21 +12,27 @@ TW.Room = (() => {
 
   /* ---------- hands ---------- */
   const inp = { x: 0, down: false, dx: 0, dy: 0, moved: 0, inspect: false, click: false, touch: null, tap: null };
-  const ring = TW.el('div', 'thumbring'); document.body.appendChild(ring); // under the thumb, while it is walking you
+  const stick = TW.el('div', 'stick', '<i></i>'), knob = stick.firstChild; document.body.appendChild(stick); // one stick, bottom centre: push to walk, lean to turn
+  const lean = e => { const b = stick.getBoundingClientRect(), R = b.width / 2, x = (e.clientX - b.left - R) / R, y = (e.clientY - b.top - R) / R, d = Math.max(1, Math.hypot(x, y)); inp.stick.x = x / d; inp.stick.y = y / d; knob.style.transform = `translate(${x / d * R * .62}px, ${y / d * R * .62}px)`; };
+  const drop = () => { inp.stick = null; knob.style.transform = ''; stick.classList.remove('held'); };
+  const showStick = on => { if (stick.on !== on) { stick.on = on; stick.classList.toggle('on', on); if (!on) drop(); } };
   const busyUI = e => e.target.closest && e.target.closest('.ovl, #choices, button, input');
   addEventListener('pointerdown', e => {
     if (!cur || busyUI(e)) return;
-    if (e.pointerType === 'touch') {
-      if (!inp.touch) inp.touch = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, at: performance.now(), far: 0, walk: false };
+    if (e.pointerType !== 'mouse') { // a finger or a pen
+      const b = stick.getBoundingClientRect();
+      if (stick.on && !inp.stick && Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2) < b.width * .85) { inp.stick = { id: e.pointerId, x: 0, y: 0 }; stick.classList.add('held'); lean(e); return; }
+      if (!inp.touch) inp.touch = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, at: performance.now(), far: 0 };
       return;
     }
     if (e.button === 2) inp.inspect = true; else if (e.button === 0) { inp.down = true; inp.moved = 0; inp.at = performance.now(); grab(); }
   });
   addEventListener('pointermove', e => {
     if (!cur) return;
-    if (e.pointerType === 'touch') {
+    if (e.pointerType !== 'mouse') {
+      if (inp.stick && inp.stick.id === e.pointerId) { lean(e); return; }
       const t = inp.touch; if (!t || t.id !== e.pointerId) return; const k = 620 / Math.min(innerWidth, innerHeight); // the same swipe turns you the same amount on any screen
-      inp.dx += (e.clientX - t.px) * k * (t.walk ? .8 : 1.1); inp.dy += (e.clientY - t.py) * k * (t.walk ? .35 : 1.1);
+      inp.dx += (e.clientX - t.px) * k * 1.1; inp.dy += (e.clientY - t.py) * k * 1.1;
       t.px = e.clientX; t.py = e.clientY; t.far = Math.max(t.far, Math.hypot(t.px - t.x, t.py - t.y)); return;
     }
     if (!cur.set.body.wants) return;
@@ -34,9 +40,10 @@ TW.Room = (() => {
     inp.x = document.pointerLockElement ? 0 : (e.clientX / innerWidth - .5) * 2;
   });
   const up = e => {
-    if (e.pointerType === 'touch') {
-      const t = inp.touch; if (!t || t.id !== e.pointerId) return; inp.touch = null; ring.classList.remove('on');
-      if (e.type === 'pointerup' && !t.walk && t.far < 14 && performance.now() - t.at < 350) { inp.inspect = true; inp.tap = [t.px / innerWidth * 2 - 1, 1 - t.py / innerHeight * 2]; }
+    if (e.pointerType !== 'mouse') {
+      if (inp.stick && inp.stick.id === e.pointerId) { drop(); return; }
+      const t = inp.touch; if (!t || t.id !== e.pointerId) return; inp.touch = null;
+      if (e.type === 'pointerup' && t.far < 14 && performance.now() - t.at < 350) { inp.inspect = true; inp.tap = [t.px / innerWidth * 2 - 1, 1 - t.py / innerHeight * 2]; }
       return;
     }
     if (e.button === 0 && inp.down) { inp.down = false; inp.click = performance.now() - inp.at < 300; }
@@ -52,15 +59,13 @@ TW.Room = (() => {
   function hands() { // -> forward, sideways, turn (-1..1), eye movement
     const k = TW.keys, dead = (v, d, r) => Math.sign(v) * clamp((Math.abs(v) - d) / r, 0, 1);
     let f = inp.down ? 1 : 0, t = Math.abs(inp.x) > .86 ? Math.sign(inp.x) * (Math.abs(inp.x) - .86) / .14 : 0, sd = 0;
-    const th = inp.touch; if (th) { // a thumb that stays put is walking. one that slides off at once is looking.
-      if (!th.walk && th.far < 14 && performance.now() - th.at > 200 && cur.set.body.mode === 'walk') { th.walk = true; ring.classList.add('on'); }
-      if (th.walk) { f = 1; ring.style.left = th.px + 'px'; ring.style.top = th.py + 'px'; }
-    }
+    if (inp.stick) { const dz = (v, d) => Math.sign(v) * clamp((Math.abs(v) - d) / (.95 - d), 0, 1); f = -dz(inp.stick.y, .18); t = dz(inp.stick.x, .22); t *= Math.abs(t) * .4 + .6; }
     if (k.ArrowUp || k.w) f = 1; if (k.ArrowDown || k.s) f = -1; if (k.a) sd = -1; if (k.d) sd = 1; if (k.ArrowLeft) t = -1; if (k.ArrowRight) t = 1; inp.keys = f || t;
     const pad = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(Boolean); let hx = inp.dx * .0026, hy = inp.dy * .0024;
     if (pad) {
-      const a = pad.axes, A = pad.buttons[0] && pad.buttons[0].pressed; f = f || -dead(a[1] || 0, .2, .7); sd = sd || dead(a[0] || 0, .2, .7); const pb = i => pad.buttons[i] && pad.buttons[i].pressed; if (pb(12)) f = 1; if (pb(13)) f = -1; if (pb(14)) t = -1; if (pb(15)) t = 1;
-      hx += dead(a[2] || 0, .2, .7) * .035; hy += dead(a[3] || 0, .2, .7) * .025; if (A && !inp.pad) inp.inspect = true; inp.pad = A;
+      const a = pad.axes, A = pad.buttons[0] && pad.buttons[0].pressed; f = f || -dead(a[1] || 0, .2, .7); t = t || dead(a[0] || 0, .25, .7) || dead(a[2] || 0, .25, .7); // one stick is enough. the other one turns you too.
+      const pb = i => pad.buttons[i] && pad.buttons[i].pressed; if (pb(12)) f = 1; if (pb(13)) f = -1; if (pb(14)) t = -1; if (pb(15)) t = 1;
+      if (A && !inp.pad) inp.inspect = true; inp.pad = A;
     }
     if (TW.consume(' ') || TW.consume('Enter')) inp.inspect = true;
     inp.dx = inp.dy = 0;
@@ -76,7 +81,7 @@ TW.Room = (() => {
     let mode = 'view', list = [], focus = null, done = null, tween = null, held = null, shownFor = null;
     cam.rotationQuaternion = new B.Quaternion(); const q = new B.Quaternion();
     const free = (x, z) => P.area.some(a => x > a[0] && x < a[1] && z > a[2] && z < a[3]) && !P.solids.some(s => x > s[0] - BODY && x < s[1] + BODY && z > s[2] - BODY && z < s[3] + BODY);
-    const HOW = () => TW.prompt({ mouse: 'hold the left button to walk &middot; move to turn', keys: 'arrows to walk and turn', pad: 'left stick walks &middot; right stick turns', touch: 'hold to walk &middot; drag to turn' });
+    const HOW = () => TW.prompt({ mouse: 'hold the left button to walk &middot; move to turn', keys: 'arrows to walk and turn', pad: 'left stick walks and turns', touch: 'push the stick to walk &middot; tap a thing to look at it' });
     const tell = () => say(held.o.label || 'turn it over', TW.prompt({ mouse: 'move to turn it &middot; space to put it back', keys: 'arrows turn it &middot; space puts it back', pad: 'stick turns it &middot; A puts it back', touch: 'drag to turn it &middot; tap to put it back' }));
     let moved = 0;
     const say = (s, k) => { const id = s && s + k; if (id === shownFor) return; shownFor = id; lab.classList.toggle('hidden', !s); if (s) lab.innerHTML = `<b>${s}</b><i>${k}</i>`; };
@@ -97,7 +102,7 @@ TW.Room = (() => {
       await home(); me.idle = 0; me.hold = 1.2; still(); mode = 'walk'; if (locked) grab();
     }
     return {
-      me, get mode() { return mode; }, get wants() { return !!held || mode === 'walk' && !tween; }, next: () => { const s = list.find(e => !e.done); return s && s.k; }, dispose() { lab.remove(); }, go: k => { const s = list.find(e => e.k === k); if (s && mode === 'walk') inspect(s); },
+      me, get mode() { return mode; }, get wants() { return !!held || mode === 'walk' && !tween; }, next: () => { const s = list.find(e => !e.done); return s && s.k; }, dispose() { lab.remove(); showStick(false); }, go: k => { const s = list.find(e => e.k === k); if (s && mode === 'walk') inspect(s); },
       walk(spots, need) { list = spots; list.need = need; TW.VN.hideText(); return new Promise(r => { done = r; home().then(() => { still(); me.idle = 0; me.hold = 2; mode = 'walk'; if (locked) grab(); }); }); },
       // put something in the player's hands. it turns with the mouse, and goes back when they are finished with it.
       pick(node, meshes, o = {}) {
@@ -110,11 +115,12 @@ TW.Room = (() => {
         });
       },
       update(dt, t) {
+        showStick(TW.device === 'touch' && mode === 'walk' && !held && !tween);
         if (held) tell();
         const h = mode === 'walk' || held ? hands() : null;
         if (held) {
           held.t += dt; const n = held.node; n.position.y = ST.toward(n.position.y, held.y, 5, dt);
-          n.rotation.y -= h.hx * 1.8; n.rotation.x = clamp(n.rotation.x - h.hy * 1.5, -1, 1); n.rotation.y -= (h.t + (TW.device === 'pad' ? h.sd : 0)) * dt * 2; if (TW.device === 'keys' || TW.device === 'pad') n.rotation.x = clamp(n.rotation.x + h.f * dt * 1.6, -1, 1);
+          n.rotation.y -= h.hx * 1.8; n.rotation.x = clamp(n.rotation.x - h.hy * 1.5, -1, 1); n.rotation.y -= h.t * dt * 2; if (TW.device === 'keys' || TW.device === 'pad') n.rotation.x = clamp(n.rotation.x + h.f * dt * 1.6, -1, 1);
           if (held.t > .5 && h.inspect) { AU.sfx('click'); held.res(); TW.pressed = {}; }
         }
         if (tween) {
@@ -151,10 +157,11 @@ TW.Room = (() => {
         // the old way: if a level line the way you face runs over or under something, the eyes tilt to it. nothing there, they come level.
         const settle = best && !looking && me.idle > .35 && me.hold <= 0; let tilt = 0, bk = 0;
         for (const k in P.shots) {
-          const sh = P.shots[k], w = ST.v3(...(sh.spot || sh.at)), [y, p] = aim(e, w), hd = Math.hypot(w.x - e.x, w.z - e.z), win = clamp(.2 + .35 / hd, .25, .7), n = clamp((win - Math.abs(wrap(y - me.yaw))) / (win * .6), 0, 1) * clamp((5.5 - hd) / 1.5, 0, 1);
+          const sh = P.shots[k], w = ST.v3(...(sh.spot || sh.at)), [y, p] = aim(e, w), hd = Math.hypot(w.x - e.x, w.z - e.z), win = clamp(.32 + .4 / hd, .4, .9), n = clamp((win - Math.abs(wrap(y - me.yaw))) / (win * .6), 0, 1) * clamp((5.5 - hd) / 1.5, 0, 1);
           if (n / (.6 + hd) > bk) { bk = n / (.6 + hd); tilt = p * n; }
         }
         me.hp = ST.toward(me.hp, clamp(settle ? best.p : tilt, -.9, .9), settle ? 2.4 : 3.2, dt);
+        if (moving && !looking && best && !best.s.done && Math.abs(wrap(best.y - me.yaw)) < .55) me.yaw += wrap(best.y - me.yaw) * (1 - Math.exp(-dt * 1.3)); // roughly in line is near enough: the walk bends toward it
         if (settle) me.yaw += wrap(best.y - me.yaw) * (1 - Math.exp(-dt * 2.4));
         else if (!best && me.lost > 3) { // standing there with nothing in reach: the eyes drift, slowly, toward the nearest thing still to see
           let n = null, nd = 1e9; for (const s of list) { const sh = P.shots[s.k]; if (!sh || s.done) continue; const w = ST.v3(...(sh.spot || sh.at)), d = B.Vector3.Distance(w, e); if (d < nd) { nd = d; n = w; } }
