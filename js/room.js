@@ -35,7 +35,7 @@ TW.Room = (() => {
   });
   const up = e => {
     if (e.pointerType === 'touch') {
-      for (const k of ['walk', 'look']) { const t = inp[k]; if (t && t.id === e.pointerId) { if (t.far < 12 && performance.now() - t.at < 350) inp.inspect = inp.click = true; inp[k] = null; } }
+      for (const k of ['walk', 'look']) { const t = inp[k]; if (t && t.id === e.pointerId) { if (t.far < 12 && performance.now() - t.at < 350) inp.inspect = true; inp[k] = null; } }
       return;
     }
     if (e.button === 0 && inp.down) { inp.down = false; inp.click = performance.now() - inp.at < 300; }
@@ -56,7 +56,7 @@ TW.Room = (() => {
     const pad = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(Boolean); let hx = inp.dx * .0026, hy = inp.dy * .0024;
     if (pad) {
       const a = pad.axes, A = pad.buttons[0] && pad.buttons[0].pressed; f = f || -dead(a[1] || 0, .2, .7); sd = sd || dead(a[0] || 0, .2, .7);
-      hx += dead(a[2] || 0, .2, .7) * .035; hy += dead(a[3] || 0, .2, .7) * .025; if (A && !inp.pad) inp.inspect = inp.click = true; inp.pad = A;
+      hx += dead(a[2] || 0, .2, .7) * .035; hy += dead(a[3] || 0, .2, .7) * .025; if (A && !inp.pad) inp.inspect = true; inp.pad = A;
     }
     if (TW.consume(' ') || TW.consume('Enter')) inp.inspect = true;
     inp.dx = inp.dy = 0;
@@ -107,7 +107,7 @@ TW.Room = (() => {
         if (held) {
           held.t += dt; const n = held.node; n.position.y = ST.toward(n.position.y, held.y, 5, dt);
           n.rotation.y -= h.hx * 1.8; n.rotation.x = clamp(n.rotation.x - h.hy * 1.5, -1, 1); n.rotation.y -= h.t * dt * 2;
-          if (held.t > .5 && (h.inspect || h.click)) { AU.sfx('click'); held.res(); TW.pressed = {}; }
+          if (held.t > .5 && h.inspect) { AU.sfx('click'); held.res(); TW.pressed = {}; }
         }
         if (tween) {
           tween.t += dt; const k = ST.ease(clamp(tween.t / tween.ms, 0, 1));
@@ -125,7 +125,10 @@ TW.Room = (() => {
         const moving = Math.abs(h.f) + Math.abs(h.sd) > .02;
         me.vf = ST.toward(me.vf || 0, h.f * (h.f < 0 ? .9 : 1.7), 7, dt); me.vs = ST.toward(me.vs || 0, h.sd * 1.2, 7, dt); me.vt = ST.toward(me.vt || 0, h.t * 1.7, 8, dt);
         me.yaw += h.hx + me.vt * dt; const S = Math.sin(me.yaw), C = Math.cos(me.yaw), dx = (S * me.vf + C * me.vs) * dt, dz = (C * me.vf - S * me.vs) * dt;
-        if (free(me.x + dx, me.z)) me.x += dx; if (free(me.x, me.z + dz)) me.z += dz;
+        for (const a of [0, .4, -.4, .8, -.8, 1.2, -1.2, 1.5, -1.5]) { // bumping into something turns the step aside, it doesn't stop it
+          const c = Math.cos(a), q = Math.sin(a), ax = (dx * c + dz * q) * c, az = (dz * c - dx * q) * c, m = a && 1 / Math.max(.45, c) * .6 || 1;
+          if (free(me.x + ax * m, me.z + az * m)) { me.x += ax * m; me.z += az * m; break; }
+        }
         me.step += Math.hypot(me.vf, me.vs) * dt * 2.6; if (Math.floor(me.step / Math.PI) !== me.foot) { me.foot = Math.floor(me.step / Math.PI); AU.sfx('step', .25); }
         // eyes
         const looking = Math.abs(h.hx) + Math.abs(h.hy) + Math.abs(h.t) > 0;
@@ -435,7 +438,7 @@ TW.Room = (() => {
       const amb = new B.HemisphericLight('a', ST.v3(0, 1, 0), scene); amb.intensity = .34; amb.diffuse = ST.col('#a8b8e0'); amb.groundColor = ST.col('#40342c'); amb.specular = B.Color3.Black();
       const pipe = ST.lens(scene, cam, { bloom: .4, th: .75 }); pipe.imageProcessing.exposure = 0;
       const arrive = !!o.arrive, who = body(scene, cam, {
-        area: [[E + BODY, X - BODY - .06, -1.9, END - .85]], solids: [[.7, X, 4.7, 5.4], [-1.2, -.5, 10.5, 11.3], ...[0, 1, 2, 3].map(i => [X - .36, X, 2.05 + i * 3.1, 2.85 + i * 3.1])],
+        area: [[E + BODY, .48, -1.9, END - .85]], solids: [ /* a clear lane: chairs and air conditioners are outside it */ [.7, X, 4.7, 5.4], [-1.2, -.5, 10.5, 11.3], ...[0, 1, 2, 3].map(i => [X - .36, X, 2.05 + i * 3.1, 2.85 + i * 3.1])],
         shots: { machine: { from: [vx - .28, 1.42, END - 1.55], at: [vx + .02, 1.22, END], reach: 3.4, fov: .8 }, room12: { from: [X - 1.35, 1.45, .35], at: [X, 1.32, .95], reach: 3.2, fov: .8 } },
         start: arrive ? [-.2, 9.4, Math.PI] : [.2, .9, 0], view: arrive ? { from: [-.75, 1.55, 9.6], at: [.7, 1.35, 1], fov: .95 } : { from: [-.2, 1.55, .7], at: [.1, 1.3, 9], fov: .95 } });
       const st = { ready: false, fade: 0 }; Promise.all(K.waits).then(() => { st.ready = true; });
