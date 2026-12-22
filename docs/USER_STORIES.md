@@ -58,3 +58,8 @@ _Nothing recorded yet._
 | TWR-T35 | 2026-12-22 | feature | closed | The drives and the walk to the vending machine are 3D sets where Tabby's silhouette shows in fogged windshields and wet glass with nothing casting it | 28147b6 |
 | TWR-T36 | 2026-12-22 | feature | open | Rooms, glass and walks works as one: wire its stories together and prove the feature's acceptance end to end | — |
 | TWR-T37 | 2026-12-22 | chore | closed | tools/build-site.ps1 writes dist/site, only the files the page needs, for the FTP upload to mindattic.com/tabbywasreal | fd9eb85 |
+| TWR-T38 | 2026-12-22 | feature | closed | The motel room and the walkway are real first-person 3D places: left side moves, right side looks, and when you stop your eyes settle on the nearest thing; furnished with proper models and textures | 9f3e661 |
+| TWR-T39 | 2026-12-22 | fix | closed | The 1987 game reads clearly (no crushed colours or heavy CRT, bigger angels, war-in-heaven title) and Andy and Tabby are opaque drawn sprites | 7e5d949 |
+| TWR-T40 | 2026-12-22 | fix | closed | The fridge holds an actual 3D milk carton you pick up and turn, with one verse on it instead of a wall of Bible references | 9f3e661 |
+| TWR-T41 | 2026-12-22 | feature | closed | Andy is an actuary in Massachusetts; the 1987 family trip and the 1999 drive in the rain both go to Niagara Falls, and every Reno, desert and California reference goes | 3808623 |
+| TWR-T42 | 2026-12-22 | fix | closed | The console is never named: every mention of Orbiter is removed from the game and docs | ea66a1e |
