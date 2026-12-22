@@ -80,7 +80,7 @@ TW.STORY = (() => {
       a.end({});
     }
     return {
-      mode: 'apple', room: 'hotel87', music: 'nes', p2: true, lives: 3, credits: 99, noDeath: true, continueText: '2P PRESSED START FOR YOU',
+      mode: 'nes', title: true, room: 'hotel87', music: 'nes', p2: true, lives: 3, credits: 99, noDeath: true, continueText: '2P PRESSED START FOR YOU',
       script: [
         [0, a => { a.banner('STAGE 1   ABOVE THE FALLS', 2600); a.say('Tabby took the second controller. She always took the second of anything.', 4200); }],
         [2.5, a => { for (let i = 0; i < 5; i++) setTimeout(() => a.cherub(40 + i * 44, { path: 'sine' }), i * 300); }],

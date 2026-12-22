@@ -22,24 +22,30 @@ TW.Raiders = (() => {
     '.....g....g.....',
     '....ff....ff....',
     '.....f....f.....'];
-  const CHERUB = [
-    'W..........W',
-    'WW..gggg..WW',
-    'WWWgwwwwgWWW',
-    '.WgwwppwwgW.',
-    '.WgwpkkpwgW.',
-    '..gwwppwwg..',
-    '...gwwwwg...',
-    '....gggg....',
-    '...W....W...',
-    '..W......W..'];
+  const CHERUB = [ // a baby's face, curls, a halo and wings. there is no mistaking what you are shooting at.
+    '.......gggggg.......',
+    '......g......g......',
+    '.......gggggg.......',
+    '....................',
+    'WW.....yyyyyy.....WW',
+    'WWWW..yysyysyy..WWWW',
+    'WbWWWyyssssssyyWWWbW',
+    'WWbWWyskssssksyWWbWW',
+    '.WWbWWskssssksWWbWW.',
+    '.WWWWWrssssssrWWWWW.',
+    '..WWbWsssmmsssWbWW..',
+    '...WWW.ssssss.WWW...',
+    '....WWwwwwwwwwWW....',
+    '......wwwwwwww......',
+    '.......wwwwww.......',
+    '........s..s........'];
   function pals(mode) {
     const nes = mode === 'nes';
     return {
       p1: { h: '#fcfcfc', v: '#f83800', b: nes ? '#0078f8' : '#5a8cff', c: '#3cbcfc', C: '#fcfcfc', W: '#fcfcfc', g: '#7c7c7c', f: '#fca044' },
       p2: { h: '#fcfcfc', v: '#000000', b: nes ? '#f878f8' : '#ff8ad8', c: '#fcc4fc', C: '#fcfcfc', W: '#fcfcfc', g: '#7c7c7c', f: '#fca044' },
-      cherub: { W: '#fcfcfc', g: '#f8b800', w: '#fcfcfc', p: '#0058f8', k: '#000000' },
-      cherubR: { W: '#fcfcfc', g: '#f8b800', w: '#fcfcfc', p: '#a80020', k: '#000000' },
+      cherub: { W: '#fcfcfc', b: '#a4c8fc', g: '#f8d800', y: '#f8b800', s: '#fcd8a8', r: '#f87858', m: '#a80020', k: '#000000', w: '#e8e8fc' },
+      cherubR: { W: '#f8a0a0', b: '#d83030', g: '#f83800', y: '#782020', s: '#fcd8a8', r: '#f83800', m: '#500010', k: '#c80000', w: '#a80020' },
     };
   }
 
@@ -159,7 +165,7 @@ TW.Raiders = (() => {
       player: null, p2: null, enemies: [], carriers: [], bullets: [], shots: [], fx: [], texts: [],
       dim: 0, white: 0, flash: 0, caption: '', banner: null, horizon: mode === 'nes' ? 46 : 70, shake: 0,
       script: (opts.script || []).slice().sort((a, b) => a[0] - b[0]), si: 0, flags: {}, waitFor: null,
-      groundTint: null, hideHud: false, noDeath: !!opts.noDeath,
+      title: opts.title ? 5 : 0, groundTint: null, hideHud: false, noDeath: !!opts.noDeath,
     };
     const caption = document.getElementById('game-caption');
 
@@ -173,7 +179,7 @@ TW.Raiders = (() => {
     /* ---------- spawners ---------- */
     const API = {
       S, W, H,
-      cherub(x, o = {}) { S.enemies.push({ kind: 'cherub', x: x == null ? rand(20, W - 20) : x, y: -12, vx: o.vx || 0, vy: o.vy || rand(.6, 1.1), hp: o.hp || 3, t: 0, w: 12, h: 10, fire: o.fire || rand(70, 140), path: o.path || TW.pick(['sine', 'dive', 'straight']), red: o.red, score: 100 }); },
+      cherub(x, o = {}) { S.enemies.push({ kind: 'cherub', x: x == null ? rand(20, W - 20) : x, y: -12, vx: o.vx || 0, vy: o.vy || rand(.6, 1.1), hp: o.hp || 3, t: 0, w: 18, h: 14, fire: o.fire || rand(70, 140), path: o.path || TW.pick(['sine', 'dive', 'straight']), red: o.red, score: 100 }); },
       ophan(x, o = {}) { S.enemies.push({ kind: 'ophan', x: x == null ? rand(40, W - 40) : x, y: -20, vy: .45, vx: 0, hp: o.hp || 26, t: 0, w: 26, h: 26, fire: 90, stop: o.stop || rand(50, 110), score: 800 }); },
       seraph(x, o = {}) { S.enemies.push({ kind: 'seraph', x: x == null ? W / 2 : x, y: -30, vy: .35, vx: 0, hp: o.hp || 60, t: 0, w: 34, h: 26, fire: 60, stop: o.stop || 70, score: 2000 }); },
       carrier(o = {}) {
@@ -537,6 +543,7 @@ TW.Raiders = (() => {
             e.hp -= s.dmg; s.dead = true; e.flash = 2;
             if (e.hp <= 0) {
               e.dead = true; S.score += e.score; spawnFx(e.x, e.y, e.kind === 'throne' ? 120 : 16, null, e.kind !== 'cherub');
+              for (let i = 0; i < 7; i++) S.fx.push({ x: e.x, y: e.y, vx: rand(-1.4, 1.4), vy: rand(-.6, .8), life: rand(50, 90), col: i < 5 ? '#fcfcfc' : '#f83800', s: 3 }); // feathers
               AU.sfx(e.kind === 'cherub' ? 'pop' : 'boom');
               if (e.kind === 'throne') { S.flags.boss = false; S.flags.bossDead = true; S.flash = 1; }
             } else if ((S.frame & 3) === 0) AU.sfx('hit', .5);
@@ -655,9 +662,9 @@ TW.Raiders = (() => {
     function pad6(n) { return String(Math.floor(n)).padStart(6, '0'); }
     function drawHud() {
       g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, W, 12);
-      txt('1P ' + pad6(S.score), 4, 9, '#fcfcfc');
+      txt('1P ' + pad6(S.score), 9, 10, '#fcfcfc');
       txt('HI ' + pad6(S.hi), W / 2, 9, '#f8b800', 'center');
-      if (S.p2) txt((S.flags.p2label || '2P') + (S.p2.gone ? ' ------' : ' ' + pad6(S.score * .7 + 1986)), W - 4, 9, '#f878f8', 'right');
+      if (S.p2) txt((S.flags.p2label || '2P') + (S.p2.gone ? ' ------' : ' ' + pad6(S.score * .7 + 1986)), W - 9, 10, '#f878f8', 'right');
       // lives as little wings
       for (let i = 0; i < Math.max(0, S.lives); i++) { g.fillStyle = '#fcfcfc'; g.fillRect(4 + i * 9, H - 9, 3, 2); g.fillRect(8 + i * 9, H - 9, 3, 2); g.fillRect(6 + i * 9, H - 10, 2, 4); }
       // shield
@@ -704,6 +711,9 @@ TW.Raiders = (() => {
       // spires
       g.fillStyle = dark;
       for (let i = 0; i < 3; i++) { const sx = x + c.w * (.2 + i * .3); g.beginPath(); g.moveTo(sx - 6, y + 14); g.lineTo(sx, y - 10 - (i === 1 ? 10 : 0)); g.lineTo(sx + 6, y + 14); g.fill(); }
+      // a cross on every spire: it is a cathedral, and it flies
+      g.fillStyle = gold;
+      for (let i = 0; i < 3; i++) { const sx = x + c.w * (.2 + i * .3), sy = y - 18 - (i === 1 ? 10 : 0); g.fillRect(sx - 1, sy, 2, 10); g.fillRect(sx - 3, sy + 3, 6, 2); }
       // hull
       g.fillStyle = gold; g.fillRect(x, y + 10, c.w, c.h - 20);
       g.beginPath(); g.moveTo(x, y + c.h - 10); g.lineTo(c.x, y + c.h + 8); g.lineTo(x + c.w, y + c.h - 10); g.fill();
@@ -729,7 +739,7 @@ TW.Raiders = (() => {
 
     function drawEnemy(e) {
       const fl = e.flash ? (e.flash--, true) : false;
-      if (e.kind === 'cherub') { g.drawImage(e.red ? spr.cherubR : spr.cherub, (e.x - 6) | 0, (e.y - 5) | 0); if (fl) { g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(e.x - 6, e.y - 5, 12, 10); } return; }
+      if (e.kind === 'cherub') { g.drawImage(e.red ? spr.cherubR : spr.cherub, (e.x - 10) | 0, (e.y - 8) | 0); if (fl) { g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(e.x - 5, e.y - 4, 10, 8); } return; }
       if (e.kind === 'ophan') { // wheel within a wheel, full of eyes
         g.save(); g.translate(e.x, e.y);
         for (let ring = 0; ring < 2; ring++) {
@@ -744,7 +754,7 @@ TW.Raiders = (() => {
         g.restore(); return;
       }
       if (e.kind === 'seraph') { // six wings
-        g.save(); g.translate(e.x, e.y);
+        g.save(); g.translate(e.x, e.y); g.scale(1.3, 1.3);
         const flap = Math.sin(e.t * 6) * .3;
         g.fillStyle = fl ? '#fff' : '#fcfcfc';
         for (let k = 0; k < 3; k++) for (const s of [-1, 1]) { g.save(); g.scale(s, 1); g.rotate(-.6 + k * .6 + flap); g.fillRect(2, -2, 18, 4); g.fillRect(8, -4, 10, 2); g.restore(); }
@@ -781,12 +791,28 @@ TW.Raiders = (() => {
       }
     }
 
+    // the title screen says plainly what the game is
+    function drawTitle() {
+      const q = 5 - S.title; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+      const gr = g.createLinearGradient(0, 0, 0, H * .7); gr.addColorStop(0, '#fcd868'); gr.addColorStop(1, 'rgba(0,0,80,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.fillStyle = 'rgba(255,255,255,.16)'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI + q * .04; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2 + Math.cos(a) * 400, Math.sin(a) * 400); g.lineTo(W / 2 + Math.cos(a + .11) * 400, Math.sin(a + .11) * 400); g.fill(); }
+      const big = (s, y, z, c) => { g.font = `bold ${z}px Impact, "Arial Black", sans-serif`; g.textAlign = 'center'; g.fillStyle = '#500010'; g.fillText(s, W / 2 + 2, y + 2); g.fillStyle = c; g.fillText(s, W / 2, y); g.textAlign = 'left'; };
+      big('RAPTURE', 66, 44, '#f83800'); big('RAIDERS', 106, 44, '#fcfcfc');
+      for (const [x, y] of [[34, 128], [W - 54, 128], [16, 170], [W - 36, 170]]) g.drawImage(spr.cherub, x, (y + Math.sin(q * 3 + x) * 3) | 0);
+      g.drawImage(spr.p1[0], W / 2 - 24, 142, 32, 28); g.drawImage(spr.p2[0], W / 2 + 2, 150, 32, 28);
+      txt('STORM THE GATES OF HEAVEN', W / 2, 126, '#fcfcfc', 'center', 10);
+      txt('SHOOT DOWN THE ANGELS', W / 2, 194, '#f8b800', 'center', 10);
+      if ((q * 3 | 0) & 1) txt(opts.p2 ? '2 PLAYERS' : '1 PLAYER', W / 2, 214, '#fcfcfc', 'center', 10);
+      txt('(C)1986 LADDERTOP', W / 2, 232, '#bcbcbc', 'center');
+    }
+
     /* ---------- loop ---------- */
     let last = performance.now();
     function loop(now) {
       if (!S.running) return;
       S.raf = requestAnimationFrame(loop);
       let dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (S.title > 0) { S.title -= dt; drawTitle(); return; }
       if (TW.consume('p') || TW.consume('Escape')) S.paused = !S.paused;
       if (S.paused) { draw(); g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H); txt('PAUSE', W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
       // fixed-ish step at 60hz feel

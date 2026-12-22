@@ -19,10 +19,8 @@ TW.Stage = (() => {
   function load() {
     if (loading) return loading;
     loading = new Promise(res => {
-      const s = document.createElement('script');
-      s.src = 'lib/babylon.js';
-      s.onerror = () => { failed = true; res(false); };
-      s.onload = () => {
+      script('lib/babylon.js').then(() => script('lib/babylon.gltf.js')).then(() => pack(['walnut_veneer', 'dirty_carpet', 'Television_01'])).catch(() => { failed = true; res(false); }).then(() => {
+        if (failed) return;
         try {
           B = window.BABYLON;
           canvas = document.createElement('canvas'); canvas.id = 'stagecv';
@@ -30,10 +28,33 @@ TW.Stage = (() => {
           addEventListener('resize', () => current && engine.resize());
           res(true);
         } catch (e) { console.warn('no WebGL: flat screens only', e); failed = true; res(false); }
-      };
-      document.head.appendChild(s);
+      });
     });
     return loading;
+  }
+  const scripts = {};
+  function script(src) {
+    return scripts[src] = scripts[src] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
+  }
+  // packed models and textures (tools/pack_3d.py). a page opened from disk can't fetch files, so they come as scripts.
+  const pack = names => Promise.all(names.map(n => script(`assets/3d/${n}.js`)));
+  // puts a packed model in the scene, `size` metres along `axis`, standing on y = 0, centred. resolves to a parent node.
+  async function model(scene, name, size, axis = 'y', pick) { // pick: keep only the meshes whose name matches
+    await pack([name]);
+    const r = await B.SceneLoader.ImportMeshAsync('', '', 'data:' + TW.PACK[name], scene, null, '.gltf');
+    const n = new B.TransformNode(name, scene); r.meshes[0].parent = n;
+    if (pick) r.meshes = r.meshes.filter(m => { if (!m.getTotalVertices() || pick.test(m.name)) return true; m.dispose(); return false; });
+    const b = r.meshes[0].getHierarchyBoundingVectors(true), k = size ? size / (b.max[axis] - b.min[axis]) : 1;
+    r.meshes[0].position.subtractInPlace(v3((b.min.x + b.max.x) / 2, b.min.y, (b.min.z + b.max.z) / 2));
+    n.scaling.setAll(k); n.meshes = r.meshes.filter(m => m.getTotalVertices() > 0); n.box = { x: (b.max.x - b.min.x) * k, y: (b.max.y - b.min.y) * k, z: (b.max.z - b.min.z) * k };
+    return n;
+  }
+  // a photographed surface: colour, bump and roughness, tiled u by v
+  function surface(scene, name, u = 1, v = 1, o = {}) {
+    const P = TW.PACK[name], m = new B.PBRMaterial(name, scene), t = (d, k) => { const x = new B.Texture(d, scene); x.uScale = u; x.vScale = v; x.anisotropicFilteringLevel = 8; if (k != null) x.level = k; return x; };
+    m.albedoTexture = t(P.d); if (o.c) m.albedoColor = col(o.c).toLinearSpace(); if (P.n) m.bumpTexture = t(P.n, o.bump || 1);
+    m.usePhysicalLightFalloff = false; m.metallic = 0; m.roughness = o.rough == null ? .85 : o.rough; if (o.bright) m.albedoColor.scaleInPlace(o.bright);
+    m.maxSimultaneousLights = 6; return m;
   }
   // make(scene) builds a set and returns { camera, update(dt, t) }
   function mount(host, make) {
@@ -77,7 +98,7 @@ TW.Stage = (() => {
   function paint(scene, w, h, fn, rx = 1, ry = 1) {
     const t = new B.DynamicTexture('paint', { width: w, height: h }, scene, true);
     fn(t.getContext(), w, h); t.update();
-    t.uScale = rx; t.vScale = ry; t.anisotropicFilteringLevel = 8;
+    t.wrapU = t.wrapV = 1; /* a painted texture clamps unless told */ t.uScale = rx; t.vScale = ry; t.anisotropicFilteringLevel = 8;
     return t;
   }
   function mat(scene, o = {}) {
@@ -227,19 +248,19 @@ TW.Stage = (() => {
   function shaders() {
     const S = B.Effect.ShadersStore; if (S.tubeVertexShader) return;
     S.tubeVertexShader = 'precision highp float;attribute vec3 position;attribute vec2 uv;uniform mat4 worldViewProjection;varying vec2 u;void main(){u=uv;gl_Position=worldViewProjection*vec4(position,1.);}';
-    S.tubeFragmentShader = `precision highp float;varying vec2 u;uniform sampler2D pic;uniform vec2 res;uniform float t,round;
+    S.tubeFragmentShader = `precision highp float;varying vec2 u;uniform sampler2D pic;uniform vec2 res;uniform float t,round,wear;
       void main(){
         vec2 q=(floor(u*res)+.5)/res;
         vec3 c=texture2D(pic,q).rgb;
-        c+=.10*(texture2D(pic,q+vec2(1.6/res.x,0.)).rgb+texture2D(pic,q-vec2(1.6/res.x,0.)).rgb);
-        float line=.86+.14*cos(6.2831*(u.y*res.y));
+        c+=.10*wear*(texture2D(pic,q+vec2(1.6/res.x,0.)).rgb+texture2D(pic,q-vec2(1.6/res.x,0.)).rgb);
+        float line=1.-.14*wear*(1.-cos(6.2831*(u.y*res.y)));
         float roll=1.+.03*sin(u.y*5.-t*2.2);
-        vec2 e=abs(u-.5)*2.;float r=pow(pow(e.x,7.)+pow(e.y,7.),1./7.);
+        vec2 e=abs(u-.5)*2.;float r=pow(pow(e.x,14.)+pow(e.y,14.),1./14.);
         float edge=mix(1.,smoothstep(1.,.965,r)*(1.-.35*pow(r,5.)),round);
         gl_FragColor=vec4(pow(c*line*roll*edge*1.04,vec3(2.2)),1.);      // the lens works in linear light
       }`;
   }
-  function tube(scene, src, w, h, bulge, round) {
+  function tube(scene, src, w, h, bulge, round, wear = 1) {
     shaders();
     const n = 24, pos = [], ind = [], uv = [], nor = [];
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
@@ -252,8 +273,8 @@ TW.Stage = (() => {
     const mk = () => { const m = new B.Mesh('tube', scene); vd.applyToMesh(m); return m; };
     const pic = new B.DynamicTexture('pic', src, scene, false, B.Texture.NEAREST_SAMPLINGMODE);
     pic.wrapU = pic.wrapV = 0;
-    const m = new B.ShaderMaterial('tube', scene, 'tube', { attributes: ['position', 'uv'], uniforms: ['worldViewProjection', 'res', 't', 'round'], samplers: ['pic'] });
-    m.setTexture('pic', pic); m.setVector2('res', new B.Vector2(src.width, src.height)); m.setFloat('round', round); m.setFloat('t', 0); m.backFaceCulling = false;
+    const m = new B.ShaderMaterial('tube', scene, 'tube', { attributes: ['position', 'uv'], uniforms: ['worldViewProjection', 'res', 't', 'round', 'wear'], samplers: ['pic'] });
+    m.setTexture('pic', pic); m.setVector2('res', new B.Vector2(src.width, src.height)); m.setFloat('round', round); m.setFloat('wear', wear); m.setFloat('t', 0); m.backFaceCulling = false;
     const screen = mk(); screen.material = m;
     const glass = mk(); glass.position.z = -.012;
     return { screen, glass, update(t) { pic.update(true); m.setFloat('t', t); } };
@@ -279,8 +300,8 @@ TW.Stage = (() => {
     if (room === 'void') return real;
     const arcade = room === 'arcade';
     const wall = mat(scene, { tex: paint(scene, 512, 512, arcade ? (g, w, h) => { g.fillStyle = '#0c0a14'; g.fillRect(0, 0, w, h); speckle(g, w, h, 900, ['#2a1a4a', '#123a4a', '#4a1a3a']); } : TEX.panel, 3, 1), spec: .06 });
-    plane(scene, 9, 3.4, 0, 1.7, .62, wall);
-    const fl = plane(scene, 9, 8, 0, FLOOR, -2.6, mat(scene, { tex: paint(scene, 512, 512, TEX.carpet, 5, 5), c: arcade ? '#4a4a8a' : '#ffffff' }), 0, Math.PI / 2); keep(fl);
+    if (arcade) plane(scene, 9, 3.4, 0, 1.7, .62, wall); else plane(scene, 9, 3.4, 0, 1.7, 1.5, surface(scene, 'walnut_veneer', 5, 1.6, { rough: .5, bright: 1.5 }));
+    const fl = plane(scene, 9, 8, 0, FLOOR, -2.4, !arcade ? surface(scene, 'dirty_carpet', 5, 5, { c: '#e0a848', bright: 3 }) : mat(scene, { tex: paint(scene, 512, 512, TEX.carpet, 5, 5), c: arcade ? '#4a4a8a' : '#ffffff' }), 0, Math.PI / 2); keep(fl);
     // behind you: only the glass ever sees this. a lit wall, a door, a hall.
     const back = keep(plane(scene, 9, 3.4, 0, 1.7, -5.2, mat(scene, { flat: true, glow: '#ffffff', tex: paint(scene, 512, 256, (g, w, h) => {
       const gr = g.createRadialGradient(w * .66, h * .42, 10, w * .66, h * .42, w * .55);
@@ -303,20 +324,16 @@ TW.Stage = (() => {
         plane(scene, .4, .46, x, 1.35, -.06, mat(scene, { flat: true, glow: '#9a9a9a', tex: paint(scene, 64, 72, (g, w, h) => { const c = ['#5a3ac0', '#b03050', '#2a8a8a', '#907020'][i * 2 + (s > 0 ? 1 : 0)], q = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, 44); q.addColorStop(0, c); q.addColorStop(1, '#040308'); g.fillStyle = q; g.fillRect(0, 0, w, h); g.fillStyle = '#d8d8d8'; for (let j = 0; j < 14; j++) g.fillRect((j * 23) % w, (j * 17) % h, 2, 2); g.fillRect(16, 10, 32, 3); }) }));
       }
     } else {
-      const wood = mat(scene, { tex: paint(scene, 256, 256, TEX.panel, 1, 1), c: '#8a6a50', spec: .15 }), dark = mat(scene, { c: '#17120e', spec: .3, pow: 50 });
-      box(scene, 3.2, .4, .75, 0, .47, .22, wood); // the dresser the set is bolted to
-      const bw = W + .4, bx = .1, by = EYE; // body, with the dial panel on the right
-      box(scene, bw, H + .2, .5, bx, by, .3, wood);
-      const t = .05, z = -.0;
-      box(scene, W + 2 * t, t, .12, 0, by + H / 2 + t / 2 - .008, z, dark); box(scene, W + 2 * t, t, .12, 0, by - H / 2 - t / 2 + .008, z, dark);
-      for (const s of [-1, 1]) box(scene, t, H, .12, s * (W / 2 + t / 2 - .008), by, z, dark);
-      box(scene, .2, H, .03, W / 2 + .16, by, .04, dark);
-      const chrome = mat(scene, { c: '#4c4a44', spec: .35, pow: 40 });
-      [.32, .12].forEach(y => { const k = B.MeshBuilder.CreateCylinder('dial', { diameter: .11, height: .05, tessellation: 24 }, scene); k.rotation.x = Math.PI / 2; k.position.set(W / 2 + .16, by + y, 0); k.material = chrome; });
-      for (let i = 0; i < 8; i++) box(scene, .14, .008, .02, W / 2 + .16, by - .1 - i * .035, .02, chrome);
-      box(scene, .4, .08, .28, -.9, .71, .06, mat(scene, { c: '#8a8a8a', spec: .3 })); // the Orbiter
-      box(scene, .014, .014, .01, -.76, .71, -.085, mat(scene, { flat: true, glow: '#ff2010' }));
-      for (const s of [-1, 1]) { const r = B.MeshBuilder.CreateTube('ear', { path: [v3(.0, by + H / 2 + .1, .3), v3(s * .45, by + H / 2 + .62, .36)], radius: .005 }, scene); r.material = chrome; }
+      const dark = mat(scene, { c: '#17120e', spec: .3, pow: 50 }), chrome = mat(scene, { c: '#4c4a44', spec: .35, pow: 40 });
+      // the set itself: a real one, stretched until its screen is the size of the picture
+      model(scene, 'Television_01', 0).then(tv => {
+        const K = W / 1.067; tv.rotation.y = Math.PI; tv.scaling.set(2.95 * K, 3.42, 2.4); tv.position.set(.183 * K, EYE - .9, .56);
+        tv.meshes.forEach(m => { m.material.usePhysicalLightFalloff = false; m.material.maxSimultaneousLights = 6; });
+      }).catch(() => {});
+      box(scene, .37 * (W / 1.067), .11, .012, .815 * (W / 1.067), EYE + .515, -.06, dark); // tape over the maker's name
+      box(scene, .4, .08, .28, -1.05, FLOOR + .05, -.1, mat(scene, { c: '#3a3a3a', spec: .3 })); // the console
+      box(scene, .014, .014, .01, -.9, FLOOR + .06, -.245, mat(scene, { flat: true, glow: '#ff2010' }));
+      for (const s of [-1, 1]) { const r = B.MeshBuilder.CreateTube('ear', { path: [v3(.1, EYE + H / 2 + .1, .5), v3(.1 + s * .45, EYE + H / 2 + .62, .56)], radius: .005 }, scene); r.material = chrome; }
       const bed = mat(scene, { c: room === 'motel99' ? '#6a5a40' : '#b8862a' }); // harvest gold
       keep(box(scene, 1.5, .4, 2, 1.5, .5, -3.4, bed)); if (room === 'hotel87') keep(box(scene, 1.5, .4, 2, -2.3, .5, -3.4, bed));
       const shade = B.MeshBuilder.CreateCylinder('shade', { diameterTop: .22, diameterBottom: .4, height: .3 }, scene); shade.position.set(1.16, 2.02, -3); shade.material = mat(scene, { flat: true, glow: '#ffdf9a' }); keep(shade);
@@ -330,7 +347,7 @@ TW.Stage = (() => {
       const room = cfg.room || 'motel99', isVoid = room === 'void', arcade = room === 'arcade', kids = room === 'hotel87';
       const H = 1, W = src.width / src.height;
       const cam = new B.FreeCamera('cam', v3(0, EYE, -3), scene); cam.fov = .8; cam.minZ = .05; cam.maxZ = 60; cam.inputs.clear();
-      const T = tube(scene, src, W, H, isVoid ? 0 : arcade ? .03 : .055, isVoid ? 0 : 1);
+      const T = tube(scene, src, W, H, isVoid ? 0 : arcade ? .03 : .04, isVoid ? 0 : 1, .3); // easy on the wear: you have to be able to see what they are shooting at
       T.screen.position.y = EYE; T.glass.position.y = EYE;
       const real = furnish(scene, room, W, H), tint = sampler(src);
 
@@ -341,21 +358,24 @@ TW.Stage = (() => {
       const car = new B.PointLight('headlights', v3(-4, 2, -4), scene); car.diffuse = car.specular = col('#fff4dc'); car.intensity = 0; // someone pulling in
 
       // who is here
-      const andy = person(scene, kids || isVoid ? 'boy' : 'man', arcade ? 'stand' : 'sit');
-      const side = -(W / 2 * .55 + .22);
-      andy.root.position.set(kids || isVoid ? side : side - (arcade ? .1 : .06), kids || isVoid ? .54 : arcade ? -.27 : .34, arcade ? -.6 : -.68); andy.root.rotation.y = .16;
-      const tab = kids || isVoid ? person(scene, 'girl', 'sit') : null;
-      if (tab) { tab.root.position.set(-side + .02, .54, -.68); tab.root.rotation.y = -.2; }
+      // solid people, drawn (sprites.js). they sit beside the picture, never in front of it.
+      const seat = W * .3 + .24, seatY = isVoid ? .47 : EYE - .52;
+      const andy = TW.Sprites.make(scene, kids || isVoid ? 'boy' : 'man', kids || isVoid ? .75 : .92);
+      andy.root.position.set(-seat - (kids || isVoid ? 0 : .06), kids || isVoid ? seatY : seatY - .1, -.68); andy.root.rotation.y = -.12;
+      const tab = kids || isVoid ? TW.Sprites.make(scene, 'girl', .72) : null;
+      if (tab) { tab.root.position.set(seat, seatY, -.7); tab.root.rotation.y = .12; }
+      // what the glass and the floor see of him: only a shape
+      const andyBack = person(scene, kids || isVoid ? 'boy' : 'man', arcade ? 'stand' : 'sit'); andyBack.root.position.set(-seat, .54, -.68); andyBack.echo = 1;
       const ghost = person(scene, 'girl', kids || isVoid ? 'sit' : 'stand'), him = visitor(scene);
       const coat = coatOnChair(scene); coat.root.position.set(.42, FLOOR, -2.3);
-      ghost.root.position.set(kids || isVoid ? -side + .02 : .42, kids || isVoid ? .54 : FLOOR, kids || isVoid ? -.68 : -2.3); ghost.root.rotation.y = kids || isVoid ? -.2 : -.1;
+      ghost.root.position.set(kids || isVoid ? seat : .42, kids || isVoid ? .54 : FLOOR, kids || isVoid ? -.68 : -2.3); ghost.root.rotation.y = kids || isVoid ? -.2 : -.1;
 
       let glassM, floorTex;
       if (isVoid) {
         T.glass.dispose(); [him, coat].forEach(q => q.meshes.forEach(m => m.setEnabled(false)));
         // nothing is holding the floor up. it is very clean. she is sitting on it, in it.
-        const f = plane(scene, 40, 40, 0, .46, 8, null, 0, Math.PI / 2);
-        floorTex = mirror(scene, v3(0, 1, 0), v3(0, .46, 0), [T.screen, ...andy.meshes], [ghost], 1024, 8);
+        const f = plane(scene, 40, 40, 0, .46, 8, null, 0, Math.PI / 2); f.alphaIndex = 1; // before the people on it
+        floorTex = mirror(scene, v3(0, 1, 0), v3(0, .46, 0), [T.screen], [ghost, andyBack], 1024, 8);
         f.material = glassMat(scene, floorTex, .55); f.material.specularColor = B.Color3.Black(); f.material.alphaMode = B.Constants.ALPHA_COMBINE;
         const R = TW.seeded(12);
         for (let i = 0; i < 26; i++) { // the photographs
@@ -366,7 +386,7 @@ TW.Stage = (() => {
           p.metadata = R() * 6; floorTex.renderList.push(p); scene.onBeforeRenderObservable.add(() => { p.position.y += Math.sin(performance.now() / 2600 + p.metadata) * .0006; p.rotation.z = Math.sin(performance.now() / 4000 + p.metadata) * .12; });
         }
       } else {
-        const m = mirror(scene, v3(0, 0, -1), v3(0, EYE, 0), real.concat(andy.meshes), [ghost, him, coat], 512, 3);
+        const m = mirror(scene, v3(0, 0, -1), v3(0, EYE, 0), real, [ghost, him, coat, andyBack], 512, 3);
         glassM = T.glass.material = glassMat(scene, m, .2);
       }
       const pipe = lens(scene, cam, { bloom: isVoid ? .5 : .32, th: .6 });
@@ -394,13 +414,13 @@ TW.Stage = (() => {
           st.lean2 = toward(st.lean2, p2 && p2.alive ? clamp((p2.x / src.width - .5) * 2, -1, 1) : 0, 2.5, dt);
           st.nod = toward(st.nod, kids ? 1 - S.control : 0, .9, dt); // he falls asleep. he always falls asleep.
           andy.root.rotation.z = -st.lean * .07 + st.nod * .16; andy.root.rotation.x = Math.sin(t * 1.3) * .008 + st.nod * .13;
-          andy.neck.rotation.set(st.nod * .75 + Math.sin(t * .7) * .02, st.lean * .1, -st.lean * .09 + st.nod * .3);
-          andy.rim(c, .5 + lum * 1.1);
+          andy.neck.rotation.set(0, st.lean * .1, -st.lean * .09 + st.nod * .34 + Math.sin(t * .7) * .015); andy.neck.position.y = andy.neckY - st.nod * .02;
+          andy.rim(c, .5 + lum * 1.1, .62 + lum * .7);
           for (const g of [tab, ghost]) if (g) {
             g.root.rotation.z = -st.lean2 * .1; g.root.rotation.x = Math.sin(t * 1.9 + 1) * .012;
-            g.neck.rotation.set(Math.sin(t * .9) * .03 - .05, st.lean2 * .16, -st.lean2 * .12); // she leans with the ship
+            g.neck.rotation.set(g === tab ? 0 : Math.sin(t * .9) * .03 - .05, st.lean2 * .16, -st.lean2 * .12); // she leans with the ship
           }
-          if (tab) { tab.show(st.pres); tab.rim(c, (.5 + lum * 1.1) * st.pres); }
+          if (tab) { tab.show(st.pres); tab.rim(c, .5 + lum * 1.1, .62 + lum * .7); }
           // when there is enough light to be sure, it is only a coat
           const lit = clamp(car.intensity * 2.5, 0, 1);
           ghost.echo = kids ? clamp(1.15 - st.pres * 1.45, 0, 1) * (1 - (S.white || 0)) : isVoid ? st.echo * (1 - st.pres) : st.echo * (1 - lit);
@@ -448,7 +468,7 @@ TW.Stage = (() => {
   function stopGame() { document.getElementById('game').classList.remove('in3d'); unmount(); }
 
   return {
-    load, mount, unmount, pixel, startGame, stopGame, person, visitor, mirror, ghosted, glassMat, lens, mat, box, plane, paint, ball, speckle, TEX, v3, col, ease, toward, merge,
+    load, pack, model, surface, mount, unmount, pixel, startGame, stopGame, person, visitor, mirror, ghosted, glassMat, lens, mat, box, plane, paint, ball, speckle, TEX, v3, col, ease, toward, merge,
     get B() { return B; }, get engine() { return engine; }, get canvas() { return canvas; }, get current() { return current; }, get ok() { return !!engine && !failed; },
   };
 })();
