@@ -205,14 +205,16 @@
   /* ---------------- night 4: the drive-up confessional. the window confesses to him. ---------------- */
   function sins() {
     const s = TW.save.d, out = [];
-    out.push(s.tabitha === 'held' ? 'I held on to her when she was flashing. I knew the rule. I held on anyway, because I wanted to be the one who didn\'t let go.'
-      : s.tabitha === 'let' ? 'I let go of her when she flashed. It was the rule. I have been proud of keeping a rule.'
-      : 'She came down so slowly, and I didn\'t reach her. I told myself I tried.');
+    // no line about her ship until the arcade scene has set a result
+    if (s.tabitha === 'held') out.push('I held on to her when she was flashing. I knew the rule. I held on anyway, because I wanted to be the one who didn\'t let go.');
+    if (s.tabitha === 'let') out.push('I let go of her when she flashed. It was the rule. I have been proud of keeping a rule.');
+    if (s.tabitha === 'never') out.push('She came down so slowly, and I didn\'t reach her. I told myself I tried.');
     if (s.gary) out.push('I gave four hundred dollars to a man in a diner to be wrong in a different way.');
     if ((s.took || 0) > 0) out.push('I took the pills ' + words(s.took) + (s.took === 1 ? ' night' : ' nights') + '. Not to get well. To stop minding.');
     if ((s.skipped || 0) > 0) out.push('I didn\'t take them. I wanted to see. I wanted it more than I wanted to rest, and that is a kind of greed.');
     if (s.typed) out.push('I typed her name into a machine, just to see what it would do. Like it was a cheat code.');
     if (s.renounced === 1) out.push('A man in a blue tuxedo asked me if I renounced her, and I let him write it down.');
+    if (!out.length) out.push('My dad told me to take care of her. I didn\'t.');
     return out;
   }
   async function confession() {
