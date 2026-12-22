@@ -29,6 +29,7 @@ TW.Forum = (() => {
       { id: 'danny', title: 'my brother Danny (1987) - anyone else???', by: 'lostboy_ohio', date: 'March 9, 1994', replies: 6, posts: danny, need: 1 },
       { id: 'disk', title: 'disk or cart??', by: 'basement_tapes', date: 'April 11, 1995', replies: 9, posts: disk, need: 1 },
       { id: 'motel', title: 'anyone else wake up in a motel room that gets smaller', by: 'nightclerk', date: 'Nov 2, 1995', replies: 3, posts: motel, need: 2 },
+      { id: 'glass', title: 'writing on the bathroom mirror (motel)', by: 'nightclerk', date: 'May 30, 1999', replies: 5, posts: glass, need: 1 },
       { id: 'sliders', title: 'SLIDERS: post your discrepancies', by: 'sliders_anon', date: 'May 2, 1994', replies: 288, posts: sliders, need: 3 },
       { id: 'archive', title: 'the archive', by: 'angelfall', date: 'March 3, 1998', replies: 5, posts: archive, need: 3 },
       { id: 'maker', title: 'who MADE it', by: 'ladder_kid_77', date: 'June 14, 1995', replies: 7, posts: maker, need: 4 },
@@ -253,6 +254,17 @@ TW.Forum = (() => {
     w.appendChild(post({ by: 'xXmidnightriderXx', title: 'RE', date: 'Sept 2, 1995', seed: 666, html: '<p>he made it up. there is no Laddertop Software. "a neighbor told me." "the scan wont upload." its an urban legend inside an urban legend and you all fell for it</p>' }));
     w.appendChild(post({ by: 'oddtwin', title: 'RE: RE', date: 'Sept 3, 1995', seed: 301, html: '<p>i looked up the street on maps. the house numbers go 41, 43, 47. there is no 45. there is a driveway between 43 and 47 that goes back to nothing</p>' }));
     w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Sept 4, 1995', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>nobody who goes in that garage gets more time. \u2014 m</p>') }));
+  }
+  function glass(w) { // how to read the mirror in Room 12, and what comes of answering it
+    w.appendChild(post({ by: 'nightclerk', title: 'writing on the bathroom mirror (motel)', date: 'May 30, 1999', seed: 1212, html:
+      `<p>i do the rooms here when the girl is out. if the shower has been run hot theres writing on the mirror in 12. i windex it. its there the next time.</p>
+       <p>its always a bible line with one word gone out of the middle and then under it like a license plate. last week was</p><blockquote>Jesus ______.<br>J0HN II:E5</blockquote><p>nobody checked into 12 last week</p>` }));
+    w.appendChild(post({ by: 'basement_tapes', title: 'RE: writing on the bathroom mirror (motel)', date: 'May 30, 1999', seed: 1978, html:
+      `<p>thats not a license plate. the letters are numbers and the numbers are letters. 3 is E, 4 is A, 7 is T. and then after the name it goes the other way, E is 3, Z is 2, g is 9. its how you write on a calculator when youre seven</p><p>J0HN II:E5. john 11:35. the book is in the drawer. go look what the word is</p>` }));
+    w.appendChild(post({ by: 'k_brennan', title: 'RE: RE', date: 'May 31, 1999', seed: 302, html: '<p>its the oil off somebodys finger. glass fogs around it. use vinegar. there is a reason for everything on this board and nobody ever wants it</p>' }));
+    w.appendChild(post({ by: 'nightstand_kjv', title: 'RE', date: 'May 31, 1999', seed: 1611, html: '<p>did you write the word back in? you should write it back in. its rude to leave somebody in the middle of a sentence</p>' }));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'June 1, 1999', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>don\'t finish other people\'s sentences for them. you don\'t know who is dictating. \u2014 m</p>') }));
+    if (TW.save.get('glass1') || TW.save.get('glass2') || TW.save.get('glass7')) w.appendChild(post({ by: 'guest', title: 'RE', date: 'June 3, 1999', meta: 'Guest<br>Posts: 0', seed: 7, html: '<p>thank you for the word</p>' }));
   }
   function gideon(w) {
     w.appendChild(post({ by: 'nightstand_kjv', title: 'the Gideon cipher', date: 'May 19, 1999', seed: 1611, html:
