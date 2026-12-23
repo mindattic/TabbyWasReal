@@ -160,9 +160,11 @@ TW.Raiders = (() => {
     const tex = makeGround(mode, W, opts.ground);
     const stars = Array.from({ length: 70 }, () => ({ x: rand(W), y: rand(H), z: rand(.2, 1) }));
 
+    let hi = 31986; // blocked site data makes localStorage throw
+    try { hi = +(localStorage.getItem('rr-hi') || hi); } catch (e) {}
     const S = {
       t: 0, frame: 0, scroll: 0, running: true, paused: false, control: 1,
-      score: 0, hi: +(localStorage.getItem('rr-hi') || 31986), lives: opts.lives || 3, credits: opts.credits == null ? 9 : opts.credits,
+      score: 0, hi, lives: opts.lives || 3, credits: opts.credits == null ? 9 : opts.credits,
       player: null, p2: null, enemies: [], carriers: [], bullets: [], shots: [], fx: [], texts: [],
       dim: 0, white: 0, flash: 0, caption: '', banner: null, horizon: mode === 'nes' ? 46 : 70, shake: 0,
       script: (opts.script || []).slice().sort((a, b) => a[0] - b[0]), si: 0, flags: {}, waitFor: null,
