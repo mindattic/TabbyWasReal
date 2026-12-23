@@ -34,7 +34,7 @@ TW.Stage = (() => {
   }
   const scripts = {};
   function script(src) {
-    return scripts[src] = scripts[src] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
+    return scripts[src] = scripts[src] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete scripts[src]; s.remove(); no(new Error(src)); }; document.head.appendChild(s); });
   }
   // packed models and textures (tools/pack_3d.py). a page opened from disk can't fetch files, so they come as scripts.
   const pack = names => Promise.all(names.map(n => script(`assets/3d/${n}.js`)));
