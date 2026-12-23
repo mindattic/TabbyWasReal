@@ -189,7 +189,7 @@ TW.Raiders = (() => {
       seraph(x, o = {}) { S.enemies.push({ kind: 'seraph', x: x == null ? W / 2 : x, y: -30, vy: .35, vx: 0, hp: o.hp || 60, t: 0, w: 34, h: 26, fire: 60, stop: o.stop || 70, score: 2000 }); },
       carrier(o = {}) {
         const w = o.w || (mode === 'nes' ? 70 : 76), h = o.h || 120;
-        const c = ({ x: o.x == null ? rand(w / 2 + 6, W - w / 2 - 6) : o.x, y: -h / 2 - 4, w, h, vy: o.vy || .32, hp: o.hp || 40, max: o.hp || 40,
+        const c = ({ x: o.x == null ? rand(w / 2 + 13, W - w / 2 - 13) : o.x, y: -h / 2 - 4, w, h, vy: o.vy || .32, hp: o.hp || 40, max: o.hp || 40,
           name: o.name || TW.pick(NAMES), crit: 0, dead: false, special: o.special, immortal: o.immortal, onDeath: o.onDeath, onCling: o.onCling,
           windows: Array.from({ length: 8 }, () => TW.pick(['#f83800', '#0058f8', '#00a800', '#f8b800', '#a800a8'])), t: 0 });
         S.carriers.push(c); return c;
@@ -674,7 +674,7 @@ TW.Raiders = (() => {
       g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, W, 12);
       txt('1P ' + pad6(S.score), 9, 10, '#fcfcfc');
       txt('HI ' + pad6(S.hi), W / 2, 9, '#f8b800', 'center');
-      if (S.p2) txt((S.flags.p2label || '2P') + (S.p2.gone ? ' ------' : ' ' + pad6(S.score * .7 + 1986)), W - 9, 10, '#f878f8', 'right');
+      if (S.p2 || S.flags.p2label) txt((S.flags.p2label || '2P') + (S.p2 && S.p2.gone ? ' ------' : ' ' + pad6(S.score * .7 + 1986)), W - 9, 10, '#f878f8', 'right');
       // lives as little wings
       for (let i = 0; i < Math.max(0, S.lives); i++) { g.fillStyle = '#fcfcfc'; g.fillRect(4 + i * 9, H - 9, 3, 2); g.fillRect(8 + i * 9, H - 9, 3, 2); g.fillRect(6 + i * 9, H - 10, 2, 4); }
       const p = S.player;
