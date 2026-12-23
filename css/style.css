@@ -262,7 +262,8 @@ body:has(#game.in3d) #scan { display: none; } body:has(#game.in3d) #grain { opac
 .bib-head small { letter-spacing: .1em; font-weight: normal; font-style: italic; }
 .bib-nav { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #b9a77f; font: 12px Georgia, serif; }
 .bib-nav select, .bib-nav input, .bib-nav button { font: 12px Georgia, serif; background: #fbf6e7; border: 1px solid #a8956a; color: #1c140c; }
-.bib-nav input { flex: 1; }
+.bib-nav input { flex: 1; min-width: 0; }
+.tall.compact .bib-nav { flex-wrap: wrap; } .tall.compact .bib-nav input { flex-basis: calc(100% - 60px); } /* an upright phone: the lookup box and find take a row of their own */
 .bib-text { flex: 1; overflow-y: auto; padding: 10px 28px 30px; font-size: 13px; line-height: 1.45; text-align: justify; }
 .bib-cols { column-count: 2; column-gap: 26px; column-rule: 1px solid #c9b88e; } /* its own box, as tall as the chapter: columns on the scrolling box itself would run off sideways */
 .bib-text h3 { column-span: all; text-align: center; font-size: 14px; letter-spacing: .2em; margin: 6px 0 10px; }
