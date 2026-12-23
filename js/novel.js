@@ -369,7 +369,7 @@ TW.VN = (() => {
   }
 
   // click / key to advance
-  addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && $('#novel').classList.contains('active') && !chs.children.length) { e.preventDefault(); advance(); } });
+  addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && $('#novel').classList.contains('active') && !chs.children.length) { e.preventDefault(); if (!e.repeat) advance(); } });
   document.addEventListener('click', e => { if ($('#novel').classList.contains('active') && !e.target.closest('.piece') && !e.target.closest('#choices') && !e.target.closest('.hot')) advance(); });
 
   return { init, show, bg, retry, add, get, remove, clear, eat, string, drawStrings, say, hideText, choose, hotspots, fx, unfx, flash, chapter, advance, pieces, get waiting() { return !!advanceRes; } };

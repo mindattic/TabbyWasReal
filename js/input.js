@@ -92,7 +92,7 @@
     const w = where(); if (!w) return; const eat = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     if (w.page) { // novel.js also listens for Enter and space, so take them first while there is more to read
       if (DIR[e.key] && DIR[e.key][1] && box.scrollHeight > box.clientHeight) { leaf(DIR[e.key][1]); e.preventDefault(); }
-      else if (e.key === 'Enter' || e.key === ' ') { if (!unread()) box.scrollTop = 0; else { if (!e.repeat) leaf(1); eat(); } }
+      else if (e.key === 'Enter' || e.key === ' ') { if (e.repeat) eat(); else if (!unread()) box.scrollTop = 0; else { leaf(1); eat(); } } // a held key does nothing: not even back to the top
       return;
     }
     const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
