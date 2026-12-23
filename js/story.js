@@ -38,7 +38,6 @@ TW.STORY = (() => {
     V.show('novel');
     return r;
   }
-  const until = (pred, max = 20000) => new Promise(r => { const t0 = performance.now(); const iv = setInterval(() => { if (pred() || performance.now() - t0 > max) { clearInterval(iv); r(); } }, 50); });
 
   /* =========================================================
      RAPTURE RAIDERS (KNOCKOFF CARTRIDGE, 1987) — the birthday present
@@ -57,28 +56,29 @@ TW.STORY = (() => {
       a.banner('STAGE 2   THE GOLDEN KINGDOM', 3500, '#f8b800');
       AU.sour(18);
       for (let i = 0; i < lines.length; i++) {
-        a.say(lines[i], 3600); await sleep(3800);
+        a.say(lines[i], 3600); await a.sleep(3800);
         a.S.flags.tabby = .8 - i * .13; // the room is letting go of her while he nods off
         a.S.control = Math.max(0, 1 - (i + 1) * .25); a.S.dim = Math.min(.7, (i + 1) * .14);
       }
       a.S.player.inv = 999; a.S.player.cling = null;
-      for (let k = 0; k < 6; k++) { a.S.player.hidden = !a.S.player.hidden; await sleep(260); }
+      for (let k = 0; k < 6; k++) { a.S.player.hidden = !a.S.player.hidden; await a.sleep(260); }
       a.S.player.hidden = true;
-      await sleep(1200);
+      await a.sleep(1200);
       a.say('I remember the music going on without me.', 4200); AU.musicVol(.35, 3000);
-      await sleep(4400);
+      await a.sleep(4400);
       a.S.dim = .25;
       if (a.S.p2) a.S.p2.cling = null;
       a.S.flags.gate = 0.001; a.S.flags.tabby = .12;
       a.S.flags.p2tag = '';
       a.S.flags.p2script = (p, o) => { if (p.x < a.W / 2 - 2) o.r = 1; if (p.x > a.W / 2 + 2) o.l = 1; o.u = 1; o.fire = 0; return o; };
       a.say('In the dream the top of the screen opened.', 5000);
-      await until(() => a.S.p2.y < 32, 14000);
+      await a.until(() => a.S.p2.y < 32, 14000);
       a.S.p2.hidden = true; a.S.flags.tabby = 0; AU.sfx('choir', 1.6);
       a.say('PLAYER 2 HAS BEEN TAKEN UP', 0);
-      for (let i = 0; i <= 40; i++) { a.S.white = i / 40; await sleep(70); }
+      const t0 = a.S.t; // by elapsed time: forty short waits would each round up to a whole frame
+      await a.until(() => (a.S.white = Math.min(1, (a.S.t - t0) / 2.8)) >= 1, 2800);
       a.S.p2.gone = true;
-      await sleep(800);
+      await a.sleep(800);
       a.end({});
     }
     return {
@@ -172,15 +172,15 @@ TW.STORY = (() => {
     async function tabSeq(a, t) {
       a.S.enemies = []; a.S.bullets = [];
       a.S.flags.scrollMul = .4;
-      a.say('The name plate said <span style="color:#f878f8">TABITHA</span>.', 4200); await sleep(4400);
-      a.say('Pink. Her color. I hadn\'t remembered she had a color until that second.', 4600); await sleep(4800);
+      a.say('The name plate said <span style="color:#f878f8">TABITHA</span>.', 4200); await a.sleep(4400);
+      a.say('Pink. Her color. I hadn\'t remembered she had a color until that second.', 4600); await a.sleep(4800);
       a.say('Then everything on the screen turned to look at me.', 3600);
       AU.musicVol(1, 500); AU.sour(60);
-      for (let i = 0; i < 14; i++) setTimeout(() => a.S.running && a.cherub(20 + (i * 47) % 200, { red: true, path: 'straight', vy: .5 }), i * 160);
+      (async () => { for (let i = 0; i < 14; i++) { if (i) await a.sleep(160); if (a.S.running) a.cherub(20 + (i * 47) % 200, { red: true, path: 'straight', vy: .5 }); } })();
       a.ophan(40); a.ophan(200);
       t.immortal = false; t.hp = t.max * .5;
       S0.state = 2;
-      await until(() => t.crit > 0, 20000);
+      await a.until(() => t.crit > 0, 20000);
       if (t.crit > 0) a.say('She started to flash. <b>You let go when they flash.</b> That was the rule.', 0);
     }
     async function interrupt(a, result) {
@@ -188,10 +188,10 @@ TW.STORY = (() => {
       a.say('', 0);
       AU.stopMusic(); AU.sfx('knock');
       a.S.flags.flashlight = .001;
-      await sleep(900);
+      await a.sleep(900);
       a.say('<b>"HEY. WHO\'S BACK THERE?"</b>', 0);
       AU.sfx('thump');
-      await sleep(2600);
+      await a.sleep(2600);
       a.end({ tabitha: result });
     }
     function t0(a) { const t = a.S.tab; if (t) { t.frozen = true; } a.S.control = 0; a.S.enemies = []; a.S.bullets = []; a.S.flags.scrollMul = 0; }
@@ -231,7 +231,8 @@ TW.STORY = (() => {
         const p = a.S.player, q = a.S.p2;
         if (a.S.flags.light && p.alive && Math.hypot(p.x - q.x, p.y - q.y) < 16 && !a.S.flags.met) {
           a.S.flags.met = true; a.S.control = 0;
-          (async () => { for (let i = 0; i <= 50; i++) { a.S.white = i / 50; await sleep(60); } a.end({ lost }); })();
+          const t0 = a.S.t;
+          a.until(() => (a.S.white = Math.min(1, (a.S.t - t0) / 3)) >= 1, 3000).then(() => a.end({ lost }));
         }
       },
       onDraw(a, g) {
@@ -435,5 +436,5 @@ TW.STORY = (() => {
     await say('I was fine for almost two months.', { style: 'letter' });
   }
 
-  return { game, run, until, apple1978, arcade1987, dream, page1, page2, page3, DAD, MOM, ANDY, TAB, IMG };
+  return { game, run, apple1978, arcade1987, dream, page1, page2, page3, DAD, MOM, ANDY, TAB, IMG };
 })();

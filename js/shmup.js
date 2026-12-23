@@ -171,6 +171,8 @@ TW.Raiders = (() => {
       title: opts.title ? 5 : 0, groundTint: null, hideHud: false, noDeath: !!opts.noDeath,
     };
     const caption = document.getElementById('game-caption');
+    let waits = []; // the scripted scenes wait on S.t, so PAUSE and a hidden tab hold them
+    const release = ready => { waits = waits.filter(w => !ready(w) || void w.r()); };
 
     function newPlayer(isP2) {
       return { x: isP2 ? W * .65 : W * .4, y: H - 40, vx: 0, vy: 0, w: 10, h: 10, isP2, alive: true, inv: 2, cling: null, cx: 0, cy: 0,
@@ -196,10 +198,13 @@ TW.Raiders = (() => {
         S.enemies.push({ kind: 'throne', x: W / 2, y: -60, vy: .3, vx: 0, hp: o.hp || 900, max: o.hp || 900, t: 0, w: 90, h: 60, fire: 50, stop: 64, score: 50000, phase: 0 });
         S.flags.boss = true;
       },
-      say(text, ms = 3000) { S.caption = text; caption.innerHTML = text; clearTimeout(S._ct); if (ms) S._ct = setTimeout(() => { if (S.caption === text) { caption.innerHTML = ''; S.caption = ''; } }, ms); },
+      say(text, ms = 3000) { if (!S.running) return; S.caption = text; caption.innerHTML = text; clearTimeout(S._ct); if (ms) S._ct = setTimeout(() => { if (S.caption === text) { caption.innerHTML = ''; S.caption = ''; } }, ms); },
       banner(text, ms = 2000, color) { S.banner = { text, until: S.t + ms / 1000, color }; },
-      end(result) { if (!S.running) return; S.running = false; removeEventListener('resize', fit); cancelAnimationFrame(S.raf); clearTimeout(S._ct); S.caption = ''; caption.innerHTML = ''; try { localStorage.setItem('rr-hi', S.hi | 0); } catch (e) {} setTimeout(() => opts.onEnd && opts.onEnd(result || {}), 30); },
+      end(result) { if (!S.running) return; S.running = false; removeEventListener('resize', fit); cancelAnimationFrame(S.raf); clearTimeout(S._ct); S.caption = ''; caption.innerHTML = ''; try { localStorage.setItem('rr-hi', S.hi | 0); } catch (e) {} release(() => true); setTimeout(() => opts.onEnd && opts.onEnd(result || {}), 30); },
       wait(pred) { S.waitFor = pred; },
+      // resolves when pred() is true, after max ms of game time, or when the game ends
+      until(pred, max = 20000) { return new Promise(r => { if (!S.running) return r(); waits.push({ pred, at: S.t + max / 1000, r }); }); },
+      sleep(ms) { return API.until(() => false, ms); },
     };
 
     function spawnFx(x, y, n = 10, col, big) {
@@ -467,6 +472,7 @@ TW.Raiders = (() => {
     /* ---------- update ---------- */
     function update(dt) {
       S.t += dt; S.frame++;
+      release(w => w.pred() || S.t >= w.at);
       S.scroll += (mode === 'nes' ? 38 : 46) * dt * (S.flags.scrollMul == null ? 1 : S.flags.scrollMul);
       // script
       if (S.waitFor) { if (S.waitFor(API)) S.waitFor = null; else S.scriptHold = (S.scriptHold || 0) + dt; }
