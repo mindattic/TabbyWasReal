@@ -10,6 +10,7 @@ TW.Walk = (() => {
   addEventListener('pointerdown', () => { held = true; }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { held = false; }); addEventListener('blur', () => { held = false; });
   const NOT_GOING = ['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Escape']; // every other held key keeps him going
   const going = () => { const k = TW.keys, p = TW.pollPad(); return held || Object.keys(k).some(n => k[n] && !NOT_GOING.includes(n)) || (p && (p.u || p.r || p.fire || p.jump)); };
+  TW.going = going;
 
   /* ---------- the dreams ---------- */
   const SETS = {
@@ -45,7 +46,6 @@ TW.Walk = (() => {
         // him in the glass, and the shape next to him. old mirrors double things.
         const me = ST.person(scene, name === 'hospital' || name === 'mall' ? 'man' : 'boy', 'stand'), her = ST.person(scene, 'girl', 'stand');
         const men = [ST.visitor(scene), ST.visitor(scene)];
-        men.forEach(m => m.wings.forEach(w => { w.scaling.x = .02; }));
         const seen = [];                       // the camera's list: where it looks, and from where to where
         // photographs, hung in the air at the height of a child's face
         const photos = [], count = Math.min(6, Math.max(3, mems.length));

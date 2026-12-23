@@ -142,6 +142,8 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 .imgpiece.bw img { filter: grayscale(1) contrast(1.4); }
 .redstring { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 
+.vig { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 30; }
+.vig-hint { position: absolute; left: 0; right: 0; bottom: 8%; z-index: 41; text-align: center; font: 15px "Courier New", monospace; letter-spacing: 1px; color: #fff; text-shadow: 0 1px 4px #000, 0 0 10px #000; pointer-events: none; }
 #textbox { position: absolute; left: 50%; transform: translateX(-50%); bottom: 26px; width: min(880px, 94vw); z-index: 40;
   background: rgba(8,6,4,.86); border: 1px solid #554; padding: 16px 22px 18px; min-height: 104px;
   font-family: "Courier New", monospace; font-size: 17px; line-height: 1.5; color: #e9e2cf; box-shadow: 0 0 40px #000; cursor: pointer; }
@@ -373,7 +375,7 @@ body:has(#game.in3d) #scan { display: none; } body:has(#game.in3d) #grain { opac
 .ph70-im img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.35) saturate(.85) contrast(.9) brightness(1.04) blur(.3px); }
 .ph70-im::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, transparent 50%, rgba(60,30,0,.35)), linear-gradient(120deg, rgba(255,120,40,.18), transparent 40%); mix-blend-mode: multiply; }
 .ph70-date { position: absolute; right: 8px; bottom: 6px; color: #ff8a1a; font: bold 13px "Courier New", monospace; text-shadow: 0 0 3px rgba(255,80,0,.8); letter-spacing: .05em; }
-.ph70-tall { position: absolute; left: var(--x); bottom: 12%; width: calc(9px * var(--s)); height: calc(70px * var(--s)); background: radial-gradient(circle at 50% 6%, #0c0c10 0 calc(4px * var(--s)), transparent calc(4.5px * var(--s))), linear-gradient(#0c0c10, #0c0c10) 50% 100%/80% 86% no-repeat; opacity: .78; filter: blur(.7px); }
+.ph70-tall { position: absolute; left: var(--x); bottom: 12%; width: calc(9px * var(--s)); height: calc(48px * var(--s)); background: radial-gradient(circle at 50% 6%, #0c0c10 0 calc(4px * var(--s)), transparent calc(4.5px * var(--s))), linear-gradient(#0c0c10, #0c0c10) 50% 100%/80% 86% no-repeat; opacity: .78; filter: blur(.7px); }
 .ph70 figcaption { font: 13px "Segoe Print", "Comic Sans MS", cursive; color: #2a2a6a; margin-top: 6px; }
 .gar { display: flex; flex-wrap: wrap; gap: 18px; }
 .g-doc { flex: 1 1 340px; background: #f4efdf; border: 1px solid #c9bd98; padding: 14px; font: 13px/1.5 "Courier New", monospace; box-shadow: 2px 3px 8px rgba(0,0,0,.25); }

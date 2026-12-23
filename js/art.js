@@ -49,16 +49,12 @@ TW.ART = (() => {
     ctx.fillStyle = 'rgba(40,20,10,.35)';
     ctx.fillRect(px - headR * .5, hy, headR, headR * .2);
     ctx.filter = 'none';
-    if (opts.tall) { // too tall, too fair
-      ctx.fillStyle = '#f4efe6';
-      ctx.beginPath(); ctx.ellipse(px, hy + headR * .1, headR * .7, headR * 1.05, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.fillRect(px - 1, base - ht + headR * 2.1, 2, ht * .25); // shirt
-    }
     ctx.restore();
   }
 
-  function tallman(ctx, px, base, ht) {
-    person(0, ctx, px, base, ht, { c: '#101014', hair: '#d8d2c0', skin: '#f2ede4', tall: true }, Math.random);
+  // the man in the back of the photograph. nobody in particular, with his back to us.
+  function passerby(ctx, px, base, ht) {
+    person(0, ctx, px, base, ht * .74, { c: '#3b4550', hair: '#4a3524', skin: '#4a3524' }, Math.random);
   }
 
   /* ---------- scenes ---------- */
@@ -152,7 +148,7 @@ TW.ART = (() => {
       const cx = W * ((i + 1) / (n + 1)) + (r() - .5) * 10;
       const ht = H * (pp.ht || (pp.child ? .45 : .78));
       const base = H * (pp.base || .97);
-      if (pp.tall) { tallman(px, cx, H * .7, H * .62); return; }
+      if (pp.tall) { passerby(px, cx, H * .7, H * .62); return; }
       if (pp.missing === 'empty') return;
       if (pp.missing === 'cut') return; // cut out after grading
       person(i, px, cx, base, ht, pp, r);
@@ -179,7 +175,7 @@ TW.ART = (() => {
       }
       pp._cx = cx; pp._ht = ht; pp._base = base;
     });
-    if (o.tall) tallman(px, W * (o.tallX || .9), H * .62, H * .55 * (o.tallS || 1));
+    if (o.tall) passerby(px, W * (o.tallX || .9), H * .62, H * .55 * (o.tallS || 1));
     // grading: faded 1980s drugstore print
     px.globalCompositeOperation = 'multiply';
     px.fillStyle = o.tint || '#f0d6a8'; px.fillRect(0, 0, W, H);
@@ -231,7 +227,7 @@ TW.ART = (() => {
     'were never registered only three no report was filed with niagara county a spokesperson said there is no record of any child ' +
     'by that name the hotel has since been renovated and the room in question no longer exists according to staff the visitor ' +
     'numbers at the falls reached a record high that summer witnesses described a light above the water that some mistook for ' +
-    'fireworks others for a reflection a tall gentleman who declined to give his name told reporters that everyone is accounted for ' +
+    'fireworks others for a reflection a gentleman who declined to give his name told reporters that everyone is accounted for ' +
     'everyone is accounted for the school district confirmed enrolment figures were unchanged and that class photographs from that ' +
     'year show no empty seat the arcade owner said the cabinet had been in storage since he bought the lot and he did not know who ' +
     'painted it black he said he would not plug it in again').split(' ');
@@ -491,5 +487,72 @@ TW.ART = (() => {
     if ((TW.GEN || []).includes(id)) im.src = 'assets/photos/gen/' + id + '.jpg';
     return wrap;
   }
-  return { real, storeroom, sprite, photo, clip, doc, note, ransom, scrawl, bigword, img, crayon, avatar, cartridge, floppy, map, halftone, cv, person, tallman };
+  /* the second controller, wound up, with a rubber band round it */
+  function coiled() {
+    const c = cv(380, 240), g = c.getContext('2d'); g.lineCap = 'round';
+    const rr = (x, y, w, h, q) => { g.beginPath(); g.moveTo(x + q, y); g.arcTo(x + w, y, x + w, y + h, q); g.arcTo(x + w, y + h, x, y + h, q); g.arcTo(x, y + h, x, y, q); g.arcTo(x, y, x + w, y, q); g.closePath(); };
+    g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 16; g.shadowOffsetY = 8; g.fillStyle = '#bdb8ad'; rr(30, 60, 320, 130, 10); g.fill(); g.shadowColor = 'transparent';
+    g.fillStyle = '#26262a'; rr(42, 78, 296, 98, 6); g.fill();
+    g.fillStyle = '#0f0f12'; g.fillRect(62, 118, 50, 17); g.fillRect(78, 102, 17, 50);
+    g.fillStyle = '#8c2b26'; for (const x of [276, 312]) { g.beginPath(); g.arc(x, 136, 13, 0, 7); g.fill(); }
+    for (let i = 0; i < 9; i++) { const x = 142 + i * 11 + Math.sin(i * 2.3) * 3; g.strokeStyle = '#08080a'; g.lineWidth = 9; g.beginPath(); g.moveTo(x, 52); g.quadraticCurveTo(x + 7, 124, x - 2, 198); g.stroke(); g.strokeStyle = '#3a3a40'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 2, 54); g.quadraticCurveTo(x + 5, 124, x - 4, 196); g.stroke(); }
+    g.strokeStyle = '#7d5a34'; g.lineWidth = 9; g.beginPath(); g.moveTo(126, 112); g.quadraticCurveTo(190, 104, 252, 114); g.stroke(); g.beginPath(); g.moveTo(126, 134); g.quadraticCurveTo(190, 142, 252, 131); g.stroke();
+    g.strokeStyle = '#b98a55'; g.lineWidth = 3; g.beginPath(); g.moveTo(127, 110); g.quadraticCurveTo(190, 102, 251, 112); g.stroke(); g.beginPath(); g.moveTo(127, 132); g.quadraticCurveTo(190, 140, 251, 129); g.stroke();
+    return c;
+  }
+  /* the doctor's cards. what Andy is shown, and what is on the card when the doctor looks: the same ink, folded. */
+  function inkblot(i, hers) {
+    const W = 460, H = 340, c = cv(W, H), g = c.getContext('2d'), r = seeded(71 + i * 13), k = cv(W, H), q = k.getContext('2d');
+    const blob = (x, y, a, b, t = 0) => { q.beginPath(); q.ellipse(x, y, a, b, t, 0, 7); q.fill(); };
+    const line = (w, ...p) => { q.lineWidth = w; q.beginPath(); p.forEach(([x, y], n) => n ? q.lineTo(x, y) : q.moveTo(x, y)); q.stroke(); };
+    q.fillStyle = q.strokeStyle = '#000'; q.lineCap = q.lineJoin = 'round';
+    if (!hers) {
+      for (let n = 0; n < 17; n++) { const y = 50 + r() * 240, x = 3 + r() * (n < 6 ? 34 : 128), a = 9 + r() * 30, b = 7 + r() * 24, t = r() * 3; blob(W / 2 + x, y, a, b, t); blob(W / 2 - x, y, a, b, -t); }
+    } else if (i === 0) { // standing, the rabbit by its ear
+      blob(222, 88, 25, 28); blob(192, 98, 9, 20, .5); blob(252, 98, 9, 20, -.5); q.beginPath(); q.moveTo(210, 112); q.lineTo(234, 112); q.lineTo(268, 218); q.quadraticCurveTo(222, 232, 176, 218); q.closePath(); q.fill();
+      line(12, [213, 126], [188, 158], [180, 186]); line(12, [232, 126], [264, 152], [284, 176]); line(13, [208, 220], [206, 286], [196, 291]); line(13, [237, 220], [239, 286], [250, 291]);
+      line(7, [284, 176], [290, 198]); blob(292, 211, 12, 13); blob(293, 238, 12, 19); line(7, [299, 203], [312, 216]); line(6, [287, 252], [283, 268]); line(6, [299, 252], [304, 267]);
+    } else if (i === 1) { // on the floor, from behind
+      blob(220, 108, 28, 31); blob(187, 122, 9, 23, .4); blob(253, 122, 9, 23, -.4); q.beginPath(); q.moveTo(196, 142); q.quadraticCurveTo(220, 130, 246, 142); q.quadraticCurveTo(274, 200, 268, 252); q.lineTo(174, 252); q.quadraticCurveTo(168, 200, 196, 142); q.fill();
+      blob(168, 250, 40, 15, -.12); blob(276, 250, 42, 15, .12); line(12, [250, 160], [288, 200], [282, 226]); q.fillRect(272, 216, 44, 17); line(8, [316, 224], [344, 236], [352, 206], [380, 214], [398, 250], [428, 246]);
+    } else { // on her toes at the rail
+      blob(196, 82, 24, 27); blob(172, 100, 9, 21, .7); q.beginPath(); q.moveTo(186, 106); q.lineTo(211, 106); q.lineTo(232, 200); q.lineTo(160, 206); q.closePath(); q.fill();
+      line(11, [206, 122], [246, 136], [268, 130]); line(11, [190, 122], [238, 148], [262, 138]); line(12, [184, 204], [180, 260], [188, 280]); line(12, [208, 202], [206, 260], [214, 280]);
+      line(9, [258, 142], [420, 130]); line(6, [264, 206], [420, 200]); for (const x of [272, 318, 364, 410]) line(7, [x, 138], [x + 2, 284]);
+    }
+    for (let n = 0; n < 34; n++) { const x = r() * W, y = 26 + r() * 288, a = .6 + r() * 3.6; blob(x, y, a, a); if (!hers) blob(W - x, y, a, a); } // spatter
+    g.fillStyle = '#efeadc'; g.fillRect(0, 0, W, H);
+    const e = cv(W, H), z = e.getContext('2d'); z.filter = 'blur(5px)'; z.drawImage(k, 0, 0); // ink creeps into paper: soften, then find the edge again
+    const d = z.getImageData(0, 0, W, H), D = d.data; for (let n = 0; n < W * H; n++) { const x = n % W, y = n / W | 0, m = hers ? x : Math.min(x, W - 1 - x), w = Math.sin(m * .21 + y * .13) * 16 + Math.sin(m * .067 - y * .19) * 18, a = D[n * 4 + 3] + w; D[n * 4] = 14; D[n * 4 + 1] = 13; D[n * 4 + 2] = 18; D[n * 4 + 3] = a < 96 ? 0 : a < 150 ? (a - 96) * 4 : 216 + Math.min(39, (a - 150) * .4); }
+    z.filter = 'none'; z.putImageData(d, 0, 0); g.drawImage(e, 0, 0);
+    g.strokeStyle = 'rgba(90,80,60,.35)'; g.strokeRect(.5, .5, W - 1, H - 1); if (!hers) { g.fillStyle = 'rgba(90,80,60,.16)'; g.fillRect(W / 2 - .5, 0, 1, H); }
+    g.fillStyle = '#6b6455'; g.font = '13px Georgia'; g.fillText(['I', 'II', 'III'][i], 14, 24);
+    return c;
+  }
+  /* Dad's office: brown stripes, and what is under the corner of them */
+  function wallpaper(q = 1) { // q: how far it has been peeled, 0 to 1
+    const W = 460, H = 360, c = cv(W, H), g = c.getContext('2d');
+    g.fillStyle = '#e9cfe6'; g.fillRect(0, 0, W, H);
+    const uni = (x, y, k, col, mane) => { // one unicorn, trotting
+      g.save(); g.translate(x, y); g.scale(k, Math.abs(k)); g.fillStyle = g.strokeStyle = col; g.lineCap = 'round';
+      g.beginPath(); g.ellipse(0, 0, 21, 11, 0, 0, 7); g.fill();
+      g.lineWidth = 5; for (const [a, b, d] of [[-15, -19, 25], [-9, -5, 26], [11, 9, 26], [16, 24, 21]]) { g.beginPath(); g.moveTo(a, 4); g.lineTo(b, d); g.stroke(); }
+      g.lineWidth = 10; g.beginPath(); g.moveTo(16, -4); g.lineTo(26, -20); g.stroke();
+      g.beginPath(); g.ellipse(32, -23, 10, 5.5, .45, 0, 7); g.fill();
+      g.fillStyle = '#f6e27a'; g.beginPath(); g.moveTo(27, -28); g.lineTo(36, -45); g.lineTo(32, -26); g.fill();
+      g.strokeStyle = mane; g.lineWidth = 5; g.beginPath(); g.moveTo(22, -29); g.quadraticCurveTo(10, -20, 11, -6); g.stroke(); g.beginPath(); g.moveTo(-20, -4); g.quadraticCurveTo(-36, -4, -32, 15); g.stroke();
+      g.restore();
+    };
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) { const x = 40 + i * 92 + (j % 2) * 46, y = 44 + j * 82, p = (i + j) % 2; uni(x, y, p ? 1 : -1, p ? '#8a55b4' : '#e0609c', p ? '#e0609c' : '#8a55b4'); }
+    g.fillStyle = 'rgba(120,80,40,.16)'; g.fillRect(0, 0, W, H); // old paste
+    const edge = [[0, 150], [70, 172], [128, 160], [190, 214], [246, 236], [262, 300], [318, H]].map(([x, y]) => [x * (.1 + .9 * q), H - (H - y) * (.1 + .9 * q)]);
+    g.save(); g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, H); [...edge].reverse().forEach(p => g.lineTo(p[0], p[1])); g.closePath();
+    g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 16; g.shadowOffsetX = -4; g.shadowOffsetY = 6; g.fillStyle = '#8b7250'; g.fill(); g.shadowColor = 'transparent'; g.clip();
+    for (let x = 0; x < W; x += 34) { g.fillStyle = '#6f583a'; g.fillRect(x, 0, 14, H); g.fillStyle = '#a58a62'; g.fillRect(x + 20, 0, 2, H); }
+    g.restore();
+    g.fillStyle = '#d9ccb2'; g.beginPath(); edge.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); [...edge].reverse().forEach(([x, y], i) => g.lineTo(x + (16 + (i % 2) * 9) * (.4 + q), y - (20 + (i % 3) * 7) * (.4 + q))); g.closePath(); g.fill(); // the back of it, curling
+    return c;
+  }
+
+  return { real, storeroom, sprite, photo, clip, doc, note, ransom, scrawl, bigword, img, crayon, avatar, cartridge, floppy, map, halftone, cv, person, passerby, coiled, wallpaper, inkblot };
 })();

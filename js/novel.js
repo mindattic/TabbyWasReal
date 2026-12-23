@@ -127,7 +127,7 @@ TW.VN = (() => {
           // something pulled upward out of the mist: a vertical smear where a person was
           if (fr > .2) { const sx = (N * .62 + Math.sin(t * .2) * 30) | 0; g.globalAlpha = .35 * fr; g.drawImage(bgc, sx, 90, 6, 60, sx - 1, 0, 8, 150); g.globalAlpha = 1; }
           // the man at the rail
-          if (bgOpts.tall) { const k = .4 + .6 * Math.max(0, Math.sin(t * .3)); g.fillStyle = `rgba(5,5,8,${.55 * k})`; const tx = N * (bgOpts.tallX || .84); g.fillRect(tx - 2, 70, 4, 52); g.beginPath(); g.arc(tx, 66, 3, 0, 7); g.fill(); }
+          if (bgOpts.tall) { const k = .4 + .6 * Math.max(0, Math.sin(t * .3)); g.fillStyle = `rgba(5,5,8,${.55 * k})`; const tx = N * (bgOpts.tallX || .84); g.fillRect(tx - 3, 86, 6, 36); g.beginPath(); g.arc(tx, 83, 3.4, 0, 7); g.fill(); }
           if (goingUp) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, (t * 140) % M, N, 3); }
           break;
         }
@@ -214,7 +214,7 @@ TW.VN = (() => {
     if (strings.length) setTimeout(drawStrings, 400); }
   function get(id) { return pieces[id]; }
   function remove(id) { if (pieces[id]) { if (upP === pieces[id]) upP = null; pieces[id].remove(); delete pieces[id]; } }
-  function clear() { Object.keys(pieces).forEach(remove); collage.innerHTML = ''; strings = []; hot.innerHTML = ''; }
+  function clear() { TW.Vig.close(); Object.keys(pieces).forEach(remove); collage.innerHTML = ''; strings = []; hot.innerHTML = ''; }
   // the memory is eaten: blurs, greys, goes.
   async function eat(id, ms = 1400) {
     const p = pieces[id]; if (!p) return;
