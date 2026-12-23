@@ -123,3 +123,4 @@ _Nothing recorded yet._
 | TWR-T100 | 2026-12-22 | fix | closed | js/shmup.js: the HUD draws 2P only if S.p2, so night 4's 'counting up' shows nothing; a random golden ship within 7px of its side limit takes hold again when you steer off on the wall side (found by bughunt) | e0639d6 |
 | TWR-T101 | 2026-12-22 | fix | closed | js/room.js ready() with js/novel.js bg(): after bg() went flat, ready() can load the room but nobody mounts it, so clicks do nothing for 8 s and the flat screen stays (found by bughunt) | 963f5e7 |
 | TWR-T102 | 2026-12-22 | fix | closed | js/art.js real(): wrap.replaceChildren(fr) also removes the tape js/novel.js add() put on the piece, so a taped photo has none once the real one loads (found by bughunt) | f5dbaf4 |
+| TWR-T103 | 2026-12-22 | feature | closed | If the player's ship is destroyed while holding TABITHA, the story says so instead of 'I let go of her' | 1bca6c9 |
