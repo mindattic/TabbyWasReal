@@ -129,7 +129,7 @@
 
   const CATECHISM = `<div class="cat"><b>A CATECHISM FOR THE SECOND PLAYER</b><br><small>for use in the pews. please return to the rack.</small>
     <p><b>Q. Who made you?</b><br>A. The Almighty made me, in a garage, with a soldering iron.</p>
-    <p><b>Q. Why did He make you?</b><br>A. To keep somebody's place, and to be taken up, and not to be remembered.</p>
+    <p><b>Q. Why did He make you?</b><br>A. To save somebody's place, and to be taken up, and not to be remembered.</p>
     <p><b>Q. What is a sacrament?</b><br>A. An outward sign of something taken away.</p>
     <p><b>Q. How many sacraments are there?</b><br>A. Seven, one for each night a man stays in a room.</p>
     <p><b>Q. What is Heaven?</b><br>A. The top of the screen.</p>
@@ -195,7 +195,7 @@
       await say('"Then there\'s a balance outstanding." He wrote <i>contested</i> in the margin in pencil. Then he looked at my hands for a long time, like the money should be in them.', WALT);
       await say('"Somebody always settles," he said. "That\'s what a sponsor is."', WALT);
     } else {
-      await say('I didn\'t say anything. Walt smiled with the bottom half of his face.');
+      await say('I didn\'t say anything. Walt waited exactly as long as a polite person waits.');
       await say('"Silence is consent, in a chapel. Ask any bride."', WALT);
     }
     v.clear(); v.bg('black');
@@ -237,9 +237,9 @@
     await say('They are moving now.');
     const c = await v.choose(['"I\'m here."', '(say nothing)', '(look away from the screen)']);
     if (c === 0) {
-      await say('"Then you know about her now," I said. "I\'m sorry. That\'s how it goes from one person to the next. It isn\'t the game. It was never the game. It\'s the remembering."');
+      await say('"Then you know about her now," I said. "I\'m sorry. That makes two of us. I don\'t know what that does to the count."');
     } else if (c === 1) {
-      await say('You didn\'t say anything. That\'s all right. The Receivers don\'t either. I have never once heard one of them answer a direct question.');
+      await say('You didn\'t say anything. That\'s all right. I wouldn\'t know what to say to me either.');
     } else {
       await say('You looked away. I saw you do it. The blue went off your face for a second, and then it came back, because you came back. Everyone comes back.');
     }
@@ -247,7 +247,7 @@
     const p = await v.choose(['"Remember her."', '"Forget her."', '"Go to sleep."']);
     TW.save.set('penance', p);
     await say(['"Remember her," I told the face. "Once. Before you sleep tonight. Tabitha Samantha Hanson. Pink. A rabbit with one ear chewed flat. That\'s all I\'m asking."',
-      '"Forget her," I told it. I was trying to protect you. I want that on the record. Things that remember her get cleaned up.',
+      '"Forget her," I told it. I was trying to protect you. I want that on the record. I didn\'t say from what. I don\'t know from what.',
       '"Go to sleep," I told it. It is what Tabby told me. It\'s the worst thing anyone ever said to me and it was meant as a kindness.'][p]);
     AU.sfx('bell');
     await say('"<i>Ego te absolvo,</i>" said Walt\'s voice, and the window went dark.', { who: 'THE WINDOW' });
@@ -321,7 +321,7 @@
       await say('"Then somebody will have to drink it for you," he said, and handed the cup along the row, to the RESERVED chair.', WALT);
       await sleep(900); AU.sfx('choir', .5);
       await say('Nobody was in the chair. I watched the cup go to it. I watched it come back. It came back empty, with a ring of milk around the inside, low, the height of a seven-year-old\'s mouth.');
-      await say('That\'s why I remember. Not because I fell asleep at stage two. Because she always took the second of anything. She took my cup.');
+      await say('She always took the second of anything. It could have been the light. There is always somebody who says it could have been the light, and lately it is me.');
     }
     AU.sfx('bell');
     await say('"<i>Ite, missa est,</i>" Walt said. Go. The Mass is ended.', WALT);

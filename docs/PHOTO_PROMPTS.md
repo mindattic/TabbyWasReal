@@ -45,8 +45,8 @@ back to the mock-up.
 |---|---|---|
 | `falls_family` | Night 1, the first photo | A family of four at the iron railing above the Horseshoe Falls at Niagara Falls, New York, early morning in June 1987, with mist rising behind them. No readable signs. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water. |
 | `birthday_gap` | Night 3, the album | A child's birthday party in a wood-paneled 1970s basement, 1976. A cake with candles, an avocado-green shag carpet, paper party hats. A mustached father, a mother with a perm, and a boy of 8 blowing out the candles. Between the boy and the mother there is an obvious empty space at the table, with an extra party hat on an empty chair. |
-| `rail_man` | Night 2, the hotel window | Seen through a 1970s motel window, slightly out of focus: the walkway along the Niagara gorge at dawn, an iron railing, mist rising behind it. A single very tall, very thin man in a dark suit stands at the rail. He is not looking at the water; his head is tilted straight up at the sky. He is too far away to see his face. No readable signs. |
-| `girls_2018` | Night 7, "Find him" | A 1999 disposable-camera snapshot: a man in his mid-twenties holding a baby girl of about ten months, with a two-year-old girl holding his other hand, at a scenic overlook. Far in the background on the right, a very tall pale man in a dark suit stands perfectly still, looking straight up. |
+| `rail_man` | Night 2, the hotel window | Seen through a 1970s motel window, slightly out of focus: the walkway along the Niagara gorge at dawn, an iron railing, mist rising behind it. One ordinary man in a windbreaker stands at the rail with his back to the motel. He is too far away to know. No readable signs. |
+| `girls_2018` | Night 7, "Find him" | A 1999 disposable-camera snapshot: a man in his mid-twenties holding a baby girl of about ten months, with a two-year-old girl holding his other hand, at a scenic overlook. Far in the background on the right, an ordinary man in a jacket and jeans stands at the railing with his back to the camera, looking at the view. |
 
 ## photos.zip, replacing the Library of Congress prints
 
@@ -74,6 +74,8 @@ Use the same slot name as the file, for example `souvenir.jpg`.
 - `kestrel`: a 1985 Polaroid of the Kestrel 48, a made-up beige home computer with a separate floppy drive, on a garage workbench. Only lettering: a small KESTREL 48 badge.
 - `bootleg_cart`: two cartridges on a motel bedspread: a normal charcoal Checkers cartridge with a printed label and a gold seal, and the bootleg in pale, cheap, warped grey plastic with mould flash, an empty square where the seal goes and a typed label with a ballpoint angel.
 - `vending`: the motel's snack and soda machines at night under the walkway; one coil holds a single pink snowball, and every soda button shows the same plain pink can. No readable brands.
-- `fog_drive`: not generated. It is the found photo `fog_road_2` with a very tall thin figure added on the shoulder and a SEP 14 '96 date stamp.
+- `fog_drive`: not generated. It is the found photo `fog_road_2` with a SEP 14 '96 date stamp. The road is empty.
 - `guests_pool`: a flash photo at night of six middle-aged and elderly guests in bathrobes standing around the lit motel pool in silence, all facing the camera.
 - `road_rear`: the view out the rear window of a wood-sided station wagon on a two-lane highway at dusk, 1987, with the road receding.
+- `rail_man`, `girls_2018`: the man was a tall figure in a suit until December 2026. He was repainted by hand as an ordinary man seen from
+  behind; `tools/photo_jobs.json` has the new description if they are ever made again.

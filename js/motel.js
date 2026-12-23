@@ -1,6 +1,6 @@
 /* motel.js — THE RAINBOW MOTOR INN, NIAGARA FALLS, N.Y.
    Andy is writing his post from a motel room. The window is only white. The door is locked and chained
-   from the inside, and he did not chain it. Every night the room is a little smaller and a little worse,
+   from the inside, and he did not chain it. Every night the room is a little worse,
    and every night the game is a little better. Nobody checks out. Is this purgatory? Don't ask the desk. */
 (function () {
   const TW = window.TW, { $, el, sleep, AU, clamp } = TW;
@@ -9,7 +9,7 @@
   const ROOMS = [
     { name: 'Room 12', beds: 2, bed: 'king', bath: 'tub', desc: 'Two king beds. A bathroom with a hot tub, God help me. Wood paneling. Harvest gold carpet. A painting of the falls over the beds. It is painted from out in the middle of the river, where there is nowhere to stand.' },
     { name: 'Room 12', beds: 2, bed: 'queen', bath: 'shower', desc: 'Two queen beds. I am almost sure there were two kings. The tub is a shower now, with a curtain that has a brown line along the bottom.' },
-    { name: 'Room 12', beds: 1, bed: 'double', bath: 'toilet', desc: 'One bed. The bathroom is a toilet and a sink in a closet. The painting of the falls is the same size but the wall is smaller.' },
+    { name: 'Room 12', beds: 1, bed: 'double', bath: 'toilet', desc: 'One bed. The bathroom is a toilet and a sink in a closet. I looked behind the door for the other bed. That is a strange place to look for a bed.' },
     { name: 'Room 12', beds: 1, bed: 'single', bath: 'toilet', roaches: 5, desc: 'A single bed. The first roach came out from under the fridge while I was looking at it. It did not run. It waited until I looked away.' },
     { name: 'Room 12', beds: 1, bed: 'cot', bath: 'none', roaches: 16, desc: 'A cot. There is no bathroom door anymore, only paneling where it was. The ceiling has a stain shaped like a wing.' },
     { name: 'Room 1 2', beds: 1, bed: 'floor', bath: 'none', roaches: 40, desc: 'A mattress on the floor. I can touch both walls if I lie across it. The roaches are on the ceiling now, all facing the window.' },
@@ -300,7 +300,7 @@
     tabby: n => ({ url: 'http://members.seraphfire.net/~tabby/', cls: 'w-pink', html: `<h1 class="w-rainbow">~*~ TABBYS PAGE ~*~</h1>
       <p>HI!!!! my name is TABITHA but evrybody calls me TABBY. i am 7 and a HALF.</p>
       <p>my brother is ANDY he is 13. he is the BEST at games. i am player 2.</p>
-      <p>my favrite things:<br>&hearts; pink snowballs<br>&hearts; my rabbit (one of his ears is flat)<br>&hearts; staying up late<br>&hearts; keeping andys place</p>
+      <p>my favrite things:<br>&hearts; pink snowballs<br>&hearts; my rabbit (one of his ears is flat)<br>&hearts; staying up late<br>&hearts; saving andys place</p>
       <p class="w-blink">ANDY IF YOU ARE READING THIS ITS YOUR TURN</p>
       <p><a data-go="tgb">Sign my guestbook!!!</a></p><p class="w-counter">You are visitor # <b>000001</b></p>
       <p class="w-small">Last updated: tomorrow</p>${RING(n)}` }),
@@ -317,7 +317,7 @@
   // the laptop has to be restarted sometimes. The power-on screen goes by too fast to read, and some of what it says
   // is only there for a tenth of a second before the right words are printed over it.
   const booted = new Set();
-  const ODD = ['She never existed.', 'Nobody remembers.', 'It is your turn.', 'Keep her place.', 'Do not finish.', 'WHAT IS TAKEN UP IS NOT REMEMBERED', 'Saturday.'];
+  const ODD = ['She never existed.', 'Nobody remembers.', 'It is your turn.', 'Save her place.', 'Do not finish.', 'WHAT IS TAKEN UP IS NOT REMEMBERED', 'Saturday.'];
   function post(o, n) {
     const scr = el('div', 'bios', ''); o.querySelector('.ovl-win').appendChild(scr);
     const line = t => { const d = document.createElement('div'); d.textContent = t || '\u00a0'; scr.appendChild(d); return d; };
@@ -349,7 +349,7 @@
   const CHAT = {
     1: [['2P', 'hi andy'], ['2P', 'youre early'], ['2P', 'you were always early']],
     2: [['2P', 'are you still awake'], ['andyhanson74', 'who is this'], ['2P', 'you know who']],
-    3: [['2P', 'did you take them'], ['2P', 'you dont have to'], ['2P', 'i kept your place']],
+    3: [['2P', 'did you take them'], ['2P', 'you dont have to'], ['2P', 'i saved your place']],
     4: [['2P', 'do you still have the rabbit'], ['andyhanson74', 'no'], ['2P', 'yes you do']],
     5: [['2P', 'mae is 2 right'], ['2P', 'thats a good age'], ['2P', 'thats how old i was in the birthday picture. the one with the gap']],
     6: [['2P', 'saturday'], ['2P', 'dont be late'], ['2P', 'you were never late']],
@@ -424,12 +424,12 @@
     ['../found/photos/motel_room_3.jpg', "'87 6 2", 'Room 12. the first night. two beds.'],
     ['souvenir.jpg', "'87 6 3", 'the gift shop, up the street from the falls. it was here. it is a parking garage now.'],
     ['motel.jpg', "'87 6 2", 'twin cottages. one of them is ours.'],
-    ['motel2.jpg', "'87 6 2", 'the office. Dad went in. the man behind the desk was very tall.'],
+    ['motel2.jpg', "'87 6 2", 'the office. Dad went in. he was gone a long time for one key.'],
     ['falls1900.jpg', "'87 6 2", 'the falls, the night we got in. on the left, the way I remember. it is the only picture that has them there.'],
     ['arcade_out.jpg', "'92 10 30", 'Galaxy Games was not here. something was.'],
     ['arcade_in2.jpg', "'92 10 30", 'the back corner.'],
     ['arcade_in.jpg', "'90 7 4", 'the kiddie rides. somebody is still sitting in the yellow car.'],
-    ['mall.jpg', "'92 10 31", 'the mall. look at the upper level railing.'],
+    ['mall.jpg', "'92 10 31", 'the mall, the day after.'],
     ['corridor.jpg', "'88 1 9", 'the hallway outside Dr. Ellison\'s office. it was never this long.'],
     ['../found/photos/playground_empty.jpg', "'87 6 5", 'the school playground. she was in the first grade. there is no first grade class photo with her in it.'],
     ['../found/photos/motel_room_6.jpg', "'99 6 2", 'Room 12. tonight.'],
@@ -437,7 +437,7 @@
   function gallery(open) {
     const tall = (TW.save.get('glass') || 0) + 2;
     open('photos.zip \u2014 ' + PHOTOS.length + ' items', `<div class="gal">${PHOTOS.map((p, i) => `<figure class="ph70" style="--r:${(i % 3 - 1) * 2}deg"><div class="ph70-im"><img src="assets/photos/${(TW.GEN || []).includes(p[0].replace(/\.jpg$/, '')) ? 'gen/' : ''}${p[0]}" loading="lazy">${i % 3 === 2 || i >= 7 ? `<span class="ph70-tall" style="--x:${70 + (i * 7) % 20}%;--s:${Math.min(1.8, .35 + tall * .12 + i * .06)}"></span>` : ''}<b class="ph70-date">${p[1]}</b></div><figcaption>${p[2]}</figcaption></figure>`).join('')}</div>
-      <p class="dk-msg">the ones at the end have him in them. the ones at the beginning have him in them now too.</p>`);
+      <p class="dk-msg">there is somebody in the back of most of these. there is somebody in the back of most photographs.</p>`);
   }
   function garageDir(open) {
     open('garage/', `<div class="gar">
@@ -475,13 +475,19 @@
       help: v.moves.cling ? undefined : 'that is all it does. tonight.' };
   }
 
-  /* ---------------- dreams. you can see them only if you skip the pills. ---------------- */
+  /* ---------------- dreams, if he skips the pills. if he takes them he sleeps, and wakes up with something of his own (REST). neither is truer. ---------------- */
+  const REST = ['I slept nine hours. While I was shaving I remembered the smell of her hair when it was wet. I didn\'t dream it. I was only shaving.',
+    'I slept. I woke up humming, and I got two notes further than I ever have.',
+    'I slept straight through. My hands were steady in the morning. I wrote her name on the motel notepad, just to see, and for once I spelled it without thinking.',
+    'I slept. When I woke up there was a clear minute, before I knew where I was, when I was somebody\'s brother and it wasn\'t sad at all.',
+    'I slept, and in the morning I could do sums again. I worked out how old she would be. Nineteen. In twelve years I had never done that one.',
+    'I slept. I woke up on the left side with all the blanket on the right side. That is where my wife sleeps.'];
   const DREAMS = [
     { bg: ['falls', { clip: 'up', rate: .6, freak: .9 }], soft: 'water. a lot of water. going the wrong way.', lines: ['I am at the rail and the falls are going up.', 'All of it, the whole river, lifting off the rocks into the white.', 'A red coat is folded on the rail. It is very small. It is dry.', 'Somebody behind me says, "You\'re on my side, Andy." I don\'t turn around. In the dream you never turn around.'] },
     { bg: ['motel', { lvl: 0, dark: true }], soft: 'a hallway. doors.', lines: ['A motel hallway with no end. Every door is 12.', 'Behind one of them, two kids are playing a game and laughing at the same time, the way you only laugh with a sibling.', 'I knock. The laughing stops. The game keeps going.', 'A man\'s voice on the other side, very gentle: "Is it your turn?"'] },
     { bg: ['video', { src: 'assets/found/video/road_rear_2.webm', pixAt: 4, pixDur: 6, tint: 'rgba(255,160,60,.12)' }], soft: 'the back seat. the road.', lines: ['The back seat of the wagon. Vinyl hot on the backs of my legs. Dad\'s mustache in the mirror.', 'The seat next to me is warm. There is a dent in it. There is a pink rabbit in the dent, with one ear chewed flat.', 'I hold it the whole way home so it won\'t fall out the back.', 'The license plate on the car behind us says <b>030687</b>. It follows us the whole way home.', 'The road out the back window turns into squares. Then it\'s a game. Then I\'m the one driving away.'] },
     { bg: ['static', { bright: 50, roll: true }], soft: 'an arcade. dark.', lines: ['An arcade where every cabinet is black.', 'At every one of them the same girl is standing on a milk crate to reach, with her back to me.', 'I go down the row and say her name at each one. Nobody turns around. They all say, "In a minute."', 'I put a quarter up on the glass, to hold my place.'] },
-    { bg: ['gold', {}], soft: 'light. a cup.', lines: ['The tall men are standing in the white with a cup.', 'They are not unkind. That is the worst part. They are so patient.', '"Drink," the nearest one says, "and you will stop being so tired."', 'In his other hand he is holding my pill bottle.'] },
+    { bg: ['gold', {}], soft: 'light. a cup.', lines: ['The people from behind the counter are standing in the white with a cup.', 'They are not unkind. They are so patient.', '"Drink," the nearest one says, "and you will stop being so tired."', 'There is a line of people behind me, and everybody in it is holding somebody\'s hand.'] },
     { bg: ['tv', {}], soft: 'my girls. a TV.', lines: ['My daughters are on the floor in front of a television in a room I have never been in.', 'Mae has the first controller. The second controller is moving by itself.', 'Junie says, "She says you can have a turn after."', 'I try to say don\'t finish it. My mouth is full of milk.'] },
   ];
   /* the other guests. they come out at night, when everyone is supposed to be asleep, and talk about him. */
@@ -559,8 +565,8 @@
       await V.say('I took one. Then I lay down and the room got soft at the edges.', {});
       V.fx('blur', 4000); V.bg(D.bg[0], D.bg[1]);
       await V.say(D.soft, { style: 'nightmare', center: true });
-      await V.say('...it was fine. I didn\'t mind.', { style: 'nightmare', center: true });
-      V.unfx();
+      V.unfx(); V.bg('motel', { lvl: n - 1, dark: true, apple: n > 1, tvOn: false });
+      await V.say(REST[(n - 1) % REST.length]);
     } else {
       await V.say('Not tonight. I want to see.');
       V.bg(D.bg[0], D.bg[1]); AU.setDrone(.9); V.fx('breathe');
@@ -596,10 +602,10 @@
   const INTRO = [
     'I remember the drive. I don\'t remember checking in. I remember the key: a green plastic diamond that says RAINBOW MOTOR INN, ROOM 12. I remember thinking the girls would love the hot tub. The girls are not here. I didn\'t tell them where I was going.',
     'I woke up in Room 12 again. It is not the same room. I wrote that down so I would know I noticed. I had slept all the way over on one side of the bed, the way you do when you are leaving space for somebody. I\'m married. It\'s a habit.',
-    'Room 12. Smaller. The painting of the falls is the same size. That is how I can tell. I woke up with one arm hanging off the bed and the hand open. The hand was cold, except for the palm.',
+    'Room 12. One bed. I asked at the office. The girl looked it up and said twelve has always been a single. I woke up with one arm hanging off the bed and the hand open. The hand was cold, except for the palm.',
     'There are roaches now. I counted the beds before I counted anything else. One. I have never once counted the beds in a motel and gotten the number I wanted.',
     'I asked myself the question tonight, out loud, so it would be real: is this a place you go after? Nobody answered. The ice machine answered.',
-    'I can touch both walls. The window is the same size. It is the biggest thing in the room now. I keep trying to work out where she would sleep.',
+    'A mattress on the floor. The window is the biggest thing in the room. I keep trying to work out where she would sleep.',
     'I know this room. I am thirteen years old in this room. Two beds. One is made. One is still warm.',
   ];
   const SPOTS = (n, G) => [
@@ -622,7 +628,7 @@
     V.bg('drive', { src: 'assets/found/video/road_night_1.webm', tint: 'rgba(255,170,90,.2)' });
     await V.say('A man on the board said he had the 1.0. Not a bootleg. The gold master, on a three-and-a-half, the disk every other copy was made from. He said he would hand it to me himself, in Niagara Falls: Rainbow Motor Inn, Room 12, Saturday, June 3rd, midnight.');
     await V.say('There is no Saturday, June 3rd this year. I checked. I went anyway. I left Worcester five days early, told my wife it was a conference, and drove west in the rain: the Mass Pike, then the Thruway, the way Dad drove it in \'87.');
-    if (snap('fog_drive', { date: false, caption: 'Route 20, to stay awake', w: 270 }, { x: 40, y: 8, r: -2, tape: true })) await V.say('Past Albany I got off the Thruway for a while and took the old road, to stay awake. I bought a disposable camera at a gas station in Cherry Valley and took one picture, to prove I was trying to feel something. There is a one-hour photo across from the motel. I didn\'t see the man on the shoulder until I got the prints back. I drove right past that spot. I would have seen him. The date stamp says September. The leaves have started to turn.');
+    if (snap('fog_drive', { date: false, caption: 'Route 20, to stay awake', w: 270 }, { x: 40, y: 8, r: -2, tape: true })) await V.say('Past Albany I got off the Thruway for a while and took the old road, to stay awake. I bought a disposable camera at a gas station in Cherry Valley and took one picture, to prove I was trying to feel something. There is a one-hour photo across from the motel. It is a picture of an empty road. I looked at it for a long time before I noticed I was looking for somebody. The date stamp says September. The leaves have started to turn.');
     await V.say('I am twenty-four years old. I turn twenty-five at midnight on Saturday, the same minute the disk is supposed to change hands. I have a wife and two little girls and a good job, and nothing in my life has felt like it meant anything since I was thirteen. I thought a long drive in the rain might do me some good.');
     V.remove('fog_drive');
     await V.say('The sign says RAINBOW MOTOR INN. That is the name on the receipt in Mom\'s album, in Dad\'s handwriting. I remember the Horseshoe Inn. I have always remembered the Horseshoe.');
@@ -643,7 +649,7 @@
       say: ['There were two rows of pencil marks inside the pantry door in the old house. Mine goes up to when I was seventeen. The other one is a foot lower, and it stops in the spring of 1987.', 'The people before us had children. That is what the marks are. I have never been able to explain why both rows are in Mom\'s handwriting. I painted that door myself, when we sold the house. Two coats.'] },
     { list: ['<u>she was seven</u>', 'she always took the second controller', '"Andrew James"'],
       say: ['Mae says it. Tabby. She says it out the front window in the mornings, and she waves. I had to sit down on the stairs the first time.', 'There is a cat that comes across the yard. It\'s a striped one. That is what you call that kind of cat. My wife taught her the word.'] },
-    { hand: true, list: ['he was 13', 'he was taller then me', 'he let me have the 2nd controler', 'he hummed', 'he said he would stay up'], head: 'things i know about andy',
+    { hand: true, list: ['he was 13', 'he was taller then me', 'he let me have the 2nd controler', 'he hummed', 'he said he would be right back'], head: 'things i know about andy',
       say: ['The list was on the pillow. It isn\'t my list.', 'It is on the motel\'s paper, in the motel\'s pencil. I was alone in the room. I have hardly slept in six nights, and I can write with my left hand if I go slowly. It comes out looking like a child\'s.', 'I read the last one again. I don\'t know who would know that. I know, and I\'m the one it\'s about.'] },
     { list: ['she'],
       say: ['I started the list again from the beginning. I got one word down.', 'It is a very short word. I looked at it until it didn\'t look like a word. It could be anyone. I have two daughters and a wife. It could be anyone.'] },

@@ -71,11 +71,11 @@ TW.pollPad = () => {
 /* ---------- the tab misses you ---------- */
 (() => {
   let base = document.title, t;
-  const lines = ['andy?', 'come back', "don't leave me behind", 'it is your turn', '2P PRESS START', 'you fell asleep', 'i kept your place'];
+  const lines = ['andy?', 'come back', "don't leave me behind", 'it is your turn', '2P PRESS START', 'you said right back', 'i saved your place'];
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { base = document.title; let i = 0; t = setInterval(() => { document.title = lines[i++ % lines.length]; }, 1800); }
     else { clearInterval(t); document.title = base; }
   });
-  console.log('%c she stayed up to play ', 'background:#000;color:#f2d77a;font:20px Georgia');
+  console.log('%c she saved your place ', 'background:#000;color:#f2d77a;font:20px Georgia');
   console.log('%cdo not look for the cartridge. it is looking for you.', 'color:#a00');
 })();
