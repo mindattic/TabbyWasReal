@@ -373,9 +373,9 @@ TW.STORY = (() => {
     await say('Everyone was very polite. Everyone found nothing. You can make a person crazy by being polite to them for long enough.');
     V.add('alb', A.real('birthday_gap', A.photo({ seed: 90, scene: 'birthday', people: [DAD, ANDY, TAB('cut'), MOM], w: 240, h: 160, caption: 'Andy 8!', date: "'82 6 3" }), { caption: 'Andy 8!', date: "'82 6 3" }), { x: 30, y: 44, r: 2, tape: true });
     V.string('alb', 'crayon');
-    await say('There\'s a picture of my 8th birthday. Avocado shag, a sheet cake, Dad\'s mustache. Dad, me, Mom. The spacing is wrong. There is a gap between me and Mom exactly the width of a seven-year-old. No. A toddler. She would have been two.');
-    await say('Mom said I was standing funny. Mom said I always stood funny in pictures.');
-    await say('Look at her arm, though. It is crooked out from her side at the height of a two-year-old\'s shoulders, with the hand cupped. Holding on to nothing. She is the only one in the picture who is smiling down.');
+    await say('There\'s a picture of my 8th birthday. Wood paneling, a cake, Dad\'s mustache. Dad, me, Mom. There is a chair between me and Mom with nobody in it. It is pulled up to the table. There is a plate in front of it. She would have been two.');
+    await say('Count the hats. Dad has one on. I have one on. Mom has one on. The fourth one is sitting on the empty chair. Mom said they came in packs of four. They do. I have bought them for my girls.');
+    await say('Look at Mom, though. She is smiling across the table. I always thought it was at me. To get to me you have to go through the chair.');
     V.clear(); V.bg('paper', { color: '#d9d3c0' });
     await say('Other things were wrong too, small things. The kind you can\'t take to anybody, because each one alone sounds like nothing.');
     const disc = [

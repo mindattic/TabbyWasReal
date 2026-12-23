@@ -1,7 +1,7 @@
 /* story2.js — pages 4–7, and what happens after you finish reading. */
 'use strict';
 (() => {
-  const V = TW.VN, A = TW.ART, AU = TW.AU, sleep = TW.sleep, ST = TW.STORY;
+  const V = TW.VN, A = TW.ART, AU = TW.AU, sleep = TW.sleep, clamp = TW.clamp, ST = TW.STORY;
   const say = (t, o) => V.say(t, o);
   const { DAD, MOM, ANDY, TAB, IMG } = ST;
 
@@ -149,7 +149,7 @@
     V.fx('glitch', 900); AU.sfx('static');
     await say(['He smiled with the bottom half of his face and said, "That\'s all right. There\'s time."', 'He looked at me for a long time and said, "No, you didn\'t." And he was right, and he knew he was right.', 'I drove. I drove until the gas light came on. When I stopped I couldn\'t remember what his car looked like, and I sat there and cried because I understood that was the point.'][c2]);
     V.clear(); V.bg('paper', { color: '#d2c9ae' });
-    V.add('tul', A.photo({ seed: 140, scene: 'school', people: [{ c: '#555' }, { c: '#835' }, { c: '#445' }, { c: '#663' }, { c: '#355' }], w: 300, h: 170, caption: 'Tulsa. Thursdays.', date: '97 02 07' }), { x: 4, y: 6, r: -2, tape: true });
+    V.add('tul', A.photo({ seed: 140, scene: 'school', people: [{ c: '#555' }, { c: '#835' }, { c: '#445' }, { c: '#663' }, { c: '#355' }], w: 300, h: 170, caption: 'Tulsa. Thursdays.', date: '97 02 06' }), { x: 4, y: 6, r: -2, tape: true });
     V.add('tul2', A.note('11 of us.<br>11 different games.<br>a racing game, a pinball table, a board game, a TV show nobody else saw.<br>11 sisters, brothers, a son.<br><br>NOBODY ELSE HAD AN ANGEL.', 'lined'), { x: 56, y: 10, r: 4 });
     await say('Tulsa, 1997. A church basement on Thursdays. Deb ran it. Eleven of us. Every one of us had lost somebody nobody else remembered. Every one of us had a different thing that took them. A pinball table. A board game. A TV channel.');
     await say('I sat in that circle and listened and I felt worse instead of better. Because if it was all of these things, then it was none of them. Then it was just us. Eleven people who needed there to have been someone.');
@@ -187,7 +187,7 @@
       [88, 24, 'my old mall \u2014 1999', 'It\'s a parking lot now. I stood where the storeroom would have been. A tall man was standing at the far end of the lot, looking up.', 'street'],
     ];
     await V.hotspots(pins.map(([x, y, t, d, sc], i) => ({ cls: 'pin', on: 'map', x: x - 3, y: y - 5, w: 6, h: 10, label: t, fn: async () => {
-      V.add('pin' + i, A.photo({ seed: 200 + i, scene: sc, people: [{ c: '#2a3a5a' }, { child: true, c: '#c47' }, { child: true, c: '#4a7' }], tall: true, tallX: .88, tallS: .45, w: 160, h: 110, caption: t.split(' \u2014')[0], date: t.slice(-4) }), { x: 2 + (i * 13) % 80, y: 60 + (i % 2) * 8, r: (i % 2 ? 6 : -6), tape: true });
+      V.add('pin' + i, A.photo({ seed: 200 + i, scene: sc, people: [{ c: '#2a3a5a' }, ...[{ child: true, c: '#c47' }, { child: true, c: '#4a7' }].slice(0, clamp(+t.slice(-4) - 1996, 0, 2))], tall: true, tallX: .88, tallS: .45, w: 160, h: 110, caption: t.split(' \u2014')[0], date: t.slice(-4) }), { x: 2 + (i * 13) % 80, y: 60 + (i % 2) * 8, r: (i % 2 ? 6 : -6), tape: true });
       await say(d);
     } })), 7);
     await say('Look at the photos. Look in the back of every one of them.');
@@ -269,6 +269,8 @@
     if (cup === 0) await say('I had refused it once, in a chapel in a parking lot, and she drank it for me. This time there was nobody to take the second of anything.', { style: 'nightmare', center: true });
     else if (cup === 1) await say('I had drunk from it once already, in a chapel in a parking lot. The second time is easier. Ask anyone who has done anything twice.', { style: 'nightmare', center: true });
     if (TW.save.get('renounced') === 1) await say('Somewhere a man in a powder-blue tuxedo drew a neat line through two initials. I didn\'t feel it. That is what a renunciation is for.', { style: 'nightmare', center: true });
+    const pen = TW.save.get('penance');
+    if (pen != null) await say(['I had asked somebody to say her name once, before they slept. I will never know if they did. I think that is what asking is.', 'I had told somebody to forget her. Nobody has ever done what I asked so quickly.', 'I had told somebody to go to sleep. I know what I said. I know who said it first.'][pen], { style: 'nightmare', center: true });
     await say('I let go of the rabbit. I don\'t remember letting go of the rabbit.', { style: 'nightmare', center: true });
     AU.sfx('choir', 1.2);
     V.bg('static', { bright: 220 }); await sleep(1600);

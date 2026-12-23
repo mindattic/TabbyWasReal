@@ -29,7 +29,7 @@ TW.Forum = (() => {
       { id: 'danny', title: 'my brother Danny (1987) - anyone else???', by: 'lostboy_ohio', date: 'March 9, 1994', replies: 6, posts: danny, need: 1 },
       { id: 'disk', title: 'disk or cart??', by: 'basement_tapes', date: 'April 11, 1995', replies: 9, posts: disk, need: 1 },
       { id: 'motel', title: 'anyone else wake up in a motel room that gets smaller', by: 'nightclerk', date: 'Nov 2, 1995', replies: 3, posts: motel, need: 2 },
-      { id: 'glass', title: 'writing on the bathroom mirror (motel)', by: 'nightclerk', date: 'May 30, 1999', replies: 5, posts: glass, need: 1 },
+      { id: 'glass', title: 'writing on the bathroom mirror (motel)', by: 'nightclerk', date: 'May 30, 1999', replies: TW.save.get('glass1') || TW.save.get('glass2') || TW.save.get('glass7') ? 5 : 4, posts: glass, need: 1 },
       { id: 'sliders', title: 'SLIDERS: post your discrepancies', by: 'sliders_anon', date: 'May 2, 1994', replies: 288, posts: sliders, need: 3 },
       { id: 'archive', title: 'the archive', by: 'angelfall', date: 'March 3, 1998', replies: 5, posts: archive, need: 3 },
       { id: 'maker', title: 'who MADE it', by: 'ladder_kid_77', date: 'June 14, 1995', replies: 7, posts: maker, need: 4 },

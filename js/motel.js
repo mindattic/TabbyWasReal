@@ -154,7 +154,7 @@
 
   const NUDGE = {
     zip: [[0, 'Password hint: <i>her day</i>'],
-      [75, 'The day she went. The archive thread on the board says: day first, two digits each, the way her dad wrote dates. Army habit.'],
+      [75, 'The day she went. Day first, two digits each, the way Dad wrote dates. Army habit.'],
       [170, 'June 3, 1987. Day, then month, then year.'],
       [280, 'Somebody scratched it into the plastic under the trackpad, in a kid\'s careful numbers: <b>03 06 87</b>']],
     garage: [[0, 'Password hint: <i>what he sold everything he had for</i>'],
@@ -187,7 +187,7 @@
     if (!bk) return null; const ch = bk[1][+m[2] - 1]; if (!ch) return null; const v = ch[+m[3] - 1]; if (!v) return null;
     return { book: bk[0], c: +m[2], v: +m[3], text: v, word: m[4] ? (words(v)[+m[4] - 1] || '') : null, wi: m[4] ? +m[4] : 0 };
   }
-  async function bible() {
+  async function bible(counted) {
     const p = overlay('bible', `<div class="bib-head">THE HOLY BIBLE<br><small>Placed by The Gideons</small></div>
       <div class="bib-nav"><select class="bib-b"></select><select class="bib-c"></select><input class="bib-ref" placeholder="look up: Book 1:2:3"><button class="bib-go">find</button></div>
       <div class="bib-text"><div class="bib-cols">opening the drawer&hellip;</div></div>
@@ -213,7 +213,7 @@
     };
     o.querySelector('.bib-ref').onkeydown = e => { if (e.key === 'Enter') o.querySelector('.bib-go').click(); e.stopPropagation(); };
     nudge('fly', o.querySelector('.bib-fly'));
-    show(18, 90); // it falls open to Psalm 91. "He shall give his angels charge over thee."
+    show(...(counted === true ? [3, 0] : [18, 90])); // it falls open to Psalm 91. "He shall give his angels charge over thee." on night 6, to Numbers: everybody is counted
     return p;
   }
 
@@ -283,7 +283,7 @@
       <p><b>jen</b> - 12/9/95<br>kyle its my turn</p>
       <p><b>kyle</b> - 4/11/96<br>who wrote that</p>
       <p><b>lostboy_ohio</b> - 5/9/96<br>i remember my brother. i dont remember your sister. im sorry. i wish i did</p>
-      ${n >= 3 ? '<p><b>andyhanson74</b> - 6/2/99<br>I remember her.</p><p class="w-me">I have never been to this guestbook. That is my handle. That is tonight\'s date.</p>' : ''}</div><p><a data-go="shrine">back to the shrine</a></p>` }),
+      ${n >= 3 ? '<p><b>andyhanson74</b> - 6/2/99<br>I remember her.</p><p class="w-me">I have never been to this guestbook. That is my handle. That is ' + (n < 7 ? 'tonight' : 'last night') + '\'s date.</p>' : ''}</div><p><a data-go="shrine">back to the shrine</a></p>` }),
     ring: n => ({ url: 'http://ring.starhaven.com/lostsibs/list.html', cls: 'w-plain', html: `<h2>The Lost Siblings Ring</h2><p><i>For anyone who had a brother or sister that nobody else remembers.</i><br>Ringmaster: <span class="w-dead">(none)</span> &nbsp; Sites: 7</p><ol class="w-sites">
       <li><span class="w-dead">Remembering Danny</span> <small>404 Not Found</small></li>
       <li><a data-go="shrine">Kyles Rapture Raiders Shrine</a></li>
@@ -305,7 +305,7 @@
       <p><a data-go="tgb">Sign my guestbook!!!</a></p><p class="w-counter">You are visitor # <b>000001</b></p>
       <p class="w-small">Last updated: tomorrow</p>${RING(n)}` }),
     tgb: n => ({ url: 'http://members.seraphfire.net/~tabby/guestbook.html', cls: 'w-pink', html: `<h2>tabbys guestbook</h2><div class="w-gb">
-      <p><b>andyhanson74</b> - 6/3/99<br>I'm coming.</p></div><p class="w-me">It is not June 3rd yet. I didn't write that. I am going to write it.</p><p><a data-go="tabby">back</a></p>` }),
+      <p><b>andyhanson74</b> - 6/3/99<br>I'm coming.</p></div><p class="w-me">${n < 7 ? 'It is not June 3rd yet. I didn\'t write that.' : 'It has been June 3rd for less than a minute. I didn\'t write that.'} I am going to write it.</p><p><a data-go="tabby">back</a></p>` }),
   };
   function browser(open, n, page = 'bookmarks') {
     const pg = WEB[page](n);
@@ -431,7 +431,7 @@
     ['arcade_in.jpg', "'90 7 4", 'the kiddie rides. somebody is still sitting in the yellow car.'],
     ['mall.jpg', "'92 10 31", 'the mall. look at the upper level railing.'],
     ['corridor.jpg', "'88 1 9", 'the hallway outside Dr. Ellison\'s office. it was never this long.'],
-    ['../found/photos/playground_empty.jpg', "'87 6 5", 'the school playground. she was in the second grade. there is no second grade class photo with her in it.'],
+    ['../found/photos/playground_empty.jpg', "'87 6 5", 'the school playground. she was in the first grade. there is no first grade class photo with her in it.'],
     ['../found/photos/motel_room_6.jpg', "'99 6 2", 'Room 12. tonight.'],
   ];
   function gallery(open) {
@@ -485,12 +485,13 @@
     { bg: ['tv', {}], soft: 'my girls. a TV.', lines: ['My daughters are on the floor in front of a television in a room I have never been in.', 'Mae has the first controller. The second controller is moving by itself.', 'Junie says, "She says you can have a turn after."', 'I try to say don\'t finish it. My mouth is full of milk.'] },
   ];
   /* the other guests. they come out at night, when everyone is supposed to be asleep, and talk about him. */
+  const pill = n => { const v = (TW.save.get('pillNights') || {})[n]; return v === undefined ? (TW.save.get('lastTook') ? 0 : 1) : v; }; // that night's answer: 0 took it, 1 didn't
   const WHISPER = {
     1: ['Later. Through the wall, from the room that should be empty. Everyone else is supposed to be asleep.', '\u2014 is that him?', '\u2014 he\'s early.', '\u2014 they\'re always early. don\'t let him hear you say it.'],
-    2: () => ['Two voices on the walkway, right outside the window.', TW.save.get('lastTook') ? '\u2014 he took it last night. he slept like a baby.' : '\u2014 he didn\'t take it last night. he heard us.', '\u2014 does he know why he came?', '\u2014 he thinks it\'s for the disk.'],
+    2: () => ['Two voices on the walkway, right outside the window.', pill(1) === 0 ? '\u2014 he took it last night. he slept like a baby.' : '\u2014 he didn\'t take it last night. he heard us.', '\u2014 does he know why he came?', '\u2014 he thinks it\'s for the disk.'],
     3: ['\u2014 Walt shouldn\'t have said his middle name.', '\u2014 she used to say it like that. Andrew James. when he was in trouble.', '\u2014 hush. he\'s at the wall.'],
     4: ['Footsteps on the walkway. They stop outside my door. Two people, whispering the way parents whisper after the kids are in bed.', '\u2014 how old is he now?', '\u2014 twenty-four. twenty-five on saturday.', '\u2014 and she\'s still seven.', '\u2014 keep your voice down.'],
-    5: () => ['\u2014 he ate the pink one.', '\u2014 he wasn\'t supposed to eat the pink one. that one was hers.', TW.save.get('lastTook') ? '\u2014 it\'s all right. he takes his pills. he won\'t remember it.' : '\u2014 he\'s awake. he\'s been awake every night.'],
+    5: () => ['\u2014 he ate the pink one.', '\u2014 he wasn\'t supposed to eat the pink one. that one was hers.', pill(4) === 0 ? '\u2014 it\'s all right. he took his pill. he won\'t remember it.' : [1, 2, 3].every(i => pill(i)) ? '\u2014 he\'s awake. he\'s been awake every night.' : '\u2014 he was awake last night. he heard us.'],
     6: ['Nobody is supposed to be awake. Everybody is awake. I can hear them in every room, very quietly, all at once, saying the same thing.', '\u2014 Saturday.', '\u2014 Saturday.', '\u2014 does she know he\'s coming?', '\u2014 she\'s the one who asked for him.'],
     7: ['Nobody whispered tonight. Every room was quiet. That was worse.', 'At midnight someone knocked twice, exactly on time. Saturday, June 3rd. I was early. I have always been early.', 'I didn\'t open the door. I was afraid it would be him. I was more afraid it would be her, still seven, and that I wouldn\'t know her.'],
   };
@@ -606,9 +607,9 @@
       if (n === 1 && snap('motel_window', { date: "'99 6 2", w: 250 }, { x: 58, y: 6, r: 4, tape: true })) { await TW.VN.say('I took a picture of it with the old Instamatic from my bag. I don\'t own an Instamatic. The print came out of it already developed.'); await TW.VN.say('There was no one else in the room. There are two people in the print. They are looking at the window. They are dressed for 1987.'); TW.VN.remove('motel_window'); } } },
     { k: 'door', r: G.door, label: 'the door', fn: async () => { AU.sfx('knock'); await TW.VN.say(['Locked. Deadbolt. And the chain is on, from the inside. I did not put the chain on. I keep taking it off. I turn around and it\'s on.', 'Chain\'s on. Light under the door. A shadow in the light, two feet, close together, standing there. They aren\'t very big. Light from down the walkway makes everything the wrong size.', 'I asked through the door who was there. A man said, "Housekeeping," in a voice like someone reading the word off a card. Then, lower, to somebody beside him: "Not yet."', 'The chain is shorter. And there is a second one, low down, where a child could reach it. The screw holes are old. They have been painted over more than once.', 'Somebody pushed a drawing under the door. Crayon. A boy and a girl at a railing, holding hands. In this one it is the boy who is scribbled out. There are kids a few doors down. I have heard them.', 'The door is the same size. The room is not. I listened at it, and somebody on the other side was listening too. You can tell. It is a kind of quiet I have only ever heard from one person.', 'Dad\'s voice on the other side: "Andy, are you two up?" Two.'][n - 1]); } },
     { k: 'fridge', r: G.fridge, label: 'the mini fridge', fn: async () => { await fridge(n);
-      if (n >= 3 && snap('milk_carton', { date: "'99 6 2", w: 220 }, { x: 60, y: 8, r: 3, tape: true })) { await TW.VN.say('I took a picture of the panel so I could prove it was blank. In the photo it is blank. On the carton it is less blank.'); TW.VN.remove('milk_carton'); }
+      if (n >= 3 && snap('milk_carton', { date: "'99 6 2", w: 220 }, { x: 60, y: 8, r: 3, tape: true })) { await TW.VN.say('I took a picture of the carton, so that somebody else would have seen her. In the photo that side is blank. On the carton it isn\'t. It could have been the flash.'); TW.VN.remove('milk_carton'); }
       await TW.VN.say(['A carton of milk, the kind with a missing kid on the side. For twelve years I have wanted one person to write her name down. Somebody did, all of it, with the initial. I put it back with that side to the wall.', 'The same carton. It says who she is and when she was seen. It doesn\'t say who reported her. Somebody has to report you. That is how you get on a carton.', 'There is less milk in it than there was last night. I haven\'t had a glass of milk since I was thirteen. The fridge isn\'t plugged in, so maybe it\'s the heat. It was ice cold.', 'Her picture is going. Her name is as black as the day it was printed. There was never much of a picture. I thought if it was anywhere, it would be there.', 'Four feet even, it says. I never told anybody how tall she was. I never knew. It is about average for seven. I looked it up.', 'It asks where his brother is, and he says he doesn\'t know. He knew. That is the whole story. I put the milk back.', 'There are two glasses next to the carton. One of them has been used and rinsed out and put back upside down, the way we were taught to. I live in a house with that rule. Anyone could have that rule.'][n - 1]); } },
-    { k: 'drawer', r: G.stand, label: 'the nightstand drawer', fn: async () => { await bible(); await TW.VN.say(['A Gideon Bible. King James. It fell open to the Psalms. Somebody wrote in the front cover.', 'Under the Bible there is a motel notepad with the top sheet gone. Whoever used it pressed hard. I rubbed a pencil over it, the way we used to. A game of hangman, not finished. T _ _ _ Y. It could be TEDDY. It could be TOMMY. I tried to think of some more and then I stopped.', 'The handwriting inside the cover is a little more like mine every night. Under it, smaller, somebody has been practicing a capital T.', 'There is a baby tooth in the crease of the page, folded up in motel tissue. People leave all kinds of things in these drawers. I went around my own teeth with my tongue, which is a ridiculous thing to do at twenty-four.', 'There is a page in the front for the family. Births, marriages, deaths. Somebody wrote ANDREW, and a second name under it, and then went over the second name until the paper tore. I have stayed in a lot of motels. A motel Bible doesn\'t have that page.', 'It falls open by itself now. A book does that at the place where it has been held open the most. It was Numbers. It was the part where they count everybody.', 'The handwriting inside the cover is mine. I don\'t know which night it started being mine.'][n - 1]); } },
+    { k: 'drawer', r: G.stand, label: 'the nightstand drawer', fn: async () => { await bible(n === 6); await TW.VN.say(['A Gideon Bible. King James. It fell open to the Psalms. Somebody wrote in the front cover.', 'Under the Bible there is a motel notepad with the top sheet gone. Whoever used it pressed hard. I rubbed a pencil over it, the way we used to. A game of hangman, not finished. T _ _ _ Y. It could be TEDDY. It could be TOMMY. I tried to think of some more and then I stopped.', 'The handwriting inside the cover is a little more like mine every night. Under it, smaller, somebody has been practicing a capital T.', 'There is a baby tooth in the crease of the page, folded up in motel tissue. People leave all kinds of things in these drawers. I went around my own teeth with my tongue, which is a ridiculous thing to do at twenty-four.', 'There is a page in the front for the family. Births, marriages, deaths. Somebody wrote ANDREW, and a second name under it, and then went over the second name until the paper tore. I have stayed in a lot of motels. A motel Bible doesn\'t have that page.', 'It falls open by itself now. A book does that at the place where it has been held open the most. It was Numbers. It was the part where they count everybody.', 'The handwriting inside the cover is mine. I don\'t know which night it started being mine.'][n - 1]); } },
     { k: 'laptop', r: G.bed, label: 'my laptop', fn: async () => { await desktop(n); await TW.VN.say(n === 1 ? 'My laptop. I bought it new in 1995, for school, with two summers of warehouse money: eighty-eight megahertz, a sixteen-hundred-megabyte hard drive, a modem. Everybody at work has moved on to something faster. I kept this one. I know everything that is on it. I would know if anything changed. The motel phone takes the modem. It connects at 28.8. Only the board loads, and my bookmarks. My draft is open. I don\'t remember starting it.' : ['The draft is longer than I left it. Everywhere I had written "my sister" it says "Tabby." I suppose I would have changed that.', 'There is a sentence in the draft I don\'t remember. <i>He always let me win the first one.</i> I wrote "he." I must have been tired.', 'I searched the draft for the word "we." It stops on June 4th.', 'The cursor was at the end of a line I hadn\'t written. <i>ok now say something nice about me.</i> It sounds like me, at three in the morning. I sat there a long time. I couldn\'t think of anything I was sure of.', 'I read the whole draft from the top. If I didn\'t know him I wouldn\'t believe him. I would feel sorry for him. I would ask if there was somebody he could call.', 'The draft is finished. I didn\'t finish it.'][n - 2]); } },
     { k: 'tv', r: G.tv, label: 'the television', fn: async () => { await tape(n); } },
     { k: 'phone', r: G.phone, label: 'my cell phone', fn: async () => { await phone(n); } },
