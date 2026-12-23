@@ -29,7 +29,7 @@ TW.Walk = (() => {
   async function run(host, o) {
     const cap = $('#run-cap'), hud = $('#run-hud'), hint = $('#run-hint');
     const lines = (o.lines || []).slice(), mems = o.memories || ['her shoes', 'her laugh', 'the song she hummed'];
-    const clear = () => { cap.innerHTML = hud.textContent = hint.textContent = ''; };
+    const clear = () => { cap.innerHTML = cap.style.opacity = hud.textContent = hint.textContent = ''; };
     clear();
     // no 3D, or the set did not arrive or would not build: the dream is still told, in its lines alone
     const told = async () => { cap.classList.remove('bit'); for (const l of lines) { cap.innerHTML = l[1]; cap.style.opacity = 1; await TW.sleep(3600); } clear(); return { collected: 0 }; };
@@ -72,9 +72,12 @@ TW.Walk = (() => {
         const gm = new B.StandardMaterial('mirrorglass', scene); gm.diffuseColor = B.Color3.Black(); gm.reflectionTexture = tex; if (name === 'jungle') tex.level = .4; gm.specularColor = B.Color3.White().scale(name === 'jungle' ? 0 : .5); gm.specularPower = 300; gm.fogEnabled = false; if (name === 'jungle') gm.alpha = .85;
         panes.forEach(p => { p.m.material = gm; });
 
-        const w0 = o.warpFrom || 0, st = { z: 0, v: 0, t: 0, step: 0, yaw: 0, pitch: 0, turn: 0, cap: 0, got: 0, idle: 0, hiPx: 1 };
+        const w0 = o.warpFrom || 0, st = { z: 0, v: 0, t: 0, step: 0, yaw: 0, pitch: 0, turn: 0, line: 0, mem: 0, got: 0, idle: 0, hiPx: 1 };
         const look = ST.v3(0, 1.3, 10);
-        const say = (h, s) => { cap.innerHTML = h; cap.style.opacity = 1; st.cap = s; };
+        // the story line and, above it, the memory, each on its own clock: passing a photograph never takes a line away
+        cap.innerHTML = '<div></div><div></div>'; const [memEl, lineEl] = cap.children;
+        const say = (el, h) => { el.innerHTML = h; el.style.opacity = 1; };
+        const fade = (el, left) => { if (left < .6) el.style.opacity = clamp(left / .6, 0, 1); };
         const followAt = o.followAt || 9;
         return { camera: cam, state: st, her, me, update(dt) {
           st.t += dt;
@@ -85,7 +88,8 @@ TW.Walk = (() => {
           const tb = st.t - followAt, back = tb > 0 && tb < 2.6 ? Math.sin(clamp(tb / 2.6, 0, 1) * Math.PI) : 0;
           const on = going(); st.idle = on ? 0 : st.idle + dt;
           const want = S.speed * (o.drag || 1) * (on ? (best && best.slow || 1) * (1 - back * .5) : .34); // let go of everything and it still takes you there
-          st.v = ST.toward(st.v, want, 3, dt); st.z += st.v * dt;
+          st.v = ST.toward(st.v, want, 3, dt); st.z = Math.min(L, st.z + st.v * dt);
+          const there = st.z >= L; if (there) st.v = 0; // the end of the hall: he stands there until everything has been read
           const f0 = Math.sin(st.step); st.step += st.v * dt * 2.1; if (f0 > 0 && Math.sin(st.step) <= 0 && st.v > 1) AU.sfx('thump');
           cam.position.set(Math.sin(st.step * .5) * .035, 1.32 + Math.abs(Math.sin(st.step * .5)) * .045, st.z);
 
@@ -108,18 +112,18 @@ TW.Walk = (() => {
           W.lights.forEach((l, i) => { l.position.z = (Math.floor(st.z / 5.4) + i + .4) * 5.4; l.intensity = (name === 'hospital' ? .6 : 1.5) * (Math.random() < .015 ? .3 : 1); });
           for (const q of photos) {
             q.p.position.y = 1.3 + Math.sin(st.t * 1.6 + q.z) * .04;
-            if (!q.got && st.z > q.z - 1.1) { q.got = true; st.got++; q.fade = 1; AU.sfx(warp > .5 ? 'pickup' : 'bell'); say(`<span class="mem">${mems[(st.got - 1) % mems.length]}</span>`, 3); }
+            if (!q.got && st.z > q.z - 1.1) { q.got = true; st.got++; q.fade = 1; AU.sfx(warp > .5 ? 'pickup' : 'bell'); say(memEl, `<span class="mem">${mems[(st.got - 1) % mems.length]}</span>`); st.mem = 3; }
             if (q.fade > 0) { q.fade -= dt * 1.6; q.p.visibility = Math.max(0, q.fade); q.p.position.y += (1 - q.fade) * .3; }
           }
-          while (lines.length && prog >= lines[0][0] && (st.cap < 1.2 || prog >= lines[0][0] + .08)) { say(lines.shift()[1], 4.5); AU.sfx('type'); }
-          st.cap -= dt; if (st.cap < .6) cap.style.opacity = clamp(st.cap / .6, 0, 1);
+          if (lines.length && prog >= lines[0][0] && st.line < 1.2) { say(lineEl, lines.shift()[1]); st.line = 4.5; AU.sfx('type'); } // the next one waits its turn
+          st.line -= dt; st.mem -= dt; fade(lineEl, st.line); fade(memEl, st.mem);
 
           // and the world turns into a game around you, and it always was one
           const n = 1 + Math.round(Math.pow(warp, 1.3) * 7); ST.pixel(n); cr.n = warp < .4 ? 64 : lerp(9, 3, (warp - .4) / .6);
           pipe.bloomWeight = .45 * (1 - warp * .6); cap.classList.toggle('bit', warp > .5);
           hud.textContent = warp > .45 ? `1P ANDY    MEMORIES ${String(st.got).padStart(2, '0')}    TIME ${String(Math.max(0, 86 - (st.t | 0))).padStart(3, '0')}\n${S.name}` : '';
-          hint.textContent = o.hint !== false && (st.t < 6 || st.idle > 4) ? TW.prompt({ mouse: 'hold the button to keep going', touch: 'hold the screen to keep going', keys: 'hold any key to keep going', pad: 'hold A to keep going' }) : '';
-          if (st.z >= L) { AU.sfx('static'); clear(); ST.unmount(); resolve({ collected: st.got }); }
+          hint.textContent = o.hint !== false && !there && (st.t < 6 || st.idle > 4) ? TW.prompt({ mouse: 'hold the button to keep going', touch: 'hold the screen to keep going', keys: 'hold any key to keep going', pad: 'hold A to keep going' }) : '';
+          if (there && !lines.length && st.line <= 0 && st.mem <= 0) { AU.sfx('static'); clear(); ST.unmount(); resolve({ collected: st.got }); }
         } };
       });
       if (!cur) resolve(told());
