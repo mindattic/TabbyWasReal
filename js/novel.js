@@ -60,7 +60,9 @@ TW.VN = (() => {
   function bg(mode, opts = {}) {
     // 'drive', 'walkway' and 'motel' are 3D sets. without WebGL they fall back to footage, or the flat drawing of the room.
     const host = $('#bgfx-wrap'), now = () => bgMode === mode && bgOpts === opts; flat = false;
-    if (mode !== 'drive') TW.Walk.endBackdrop(); if (!TW.Room.SETS[mode]) TW.Room.end();
+    if (mode !== 'drive') TW.Walk.endBackdrop(); if (!TW.Room.SETS[mode] && !opts.keep) TW.Room.end();
+    // keep: a tape plays over the room without taking it down, so the walk is still there afterwards
+    const room = $('#stagecv'); if (room) room.style.visibility = opts.keep ? 'hidden' : ''; if (TW.Room.cur) document.body.classList.toggle('fps', !opts.keep);
     if (mode === 'drive') TW.Stage.load().then(() => { if (now() && !TW.Walk.backdrop(host, mode, opts)) { bgMode = 'video'; startVideo(opts); } });
     else if (mode === 'walkway') TW.Room.load().then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts))) { bgMode = 'video'; startVideo(opts); } });
     else if (mode !== 'motel' && TW.Room.SETS[mode]) TW.Room.load(mode).then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts))) flat = true; });

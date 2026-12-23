@@ -585,7 +585,7 @@
   async function tape(n) {
     const V = TW.VN, list = (TW.Motel.TAPES || TAPES), t = list[(n - 1) % list.length];
     AU.sfx('click'); await sleep(200); AU.sfx('tvoff');
-    V.bg('video', { src: t[0], tint: 'rgba(40,60,90,.28)', pixAt: n >= 5 ? 5 : null, pixDur: 8 }); V.fx('dim');
+    V.bg('video', { src: t[0], tint: 'rgba(40,60,90,.28)', pixAt: n >= 5 ? 5 : null, pixDur: 8, keep: true }); V.fx('dim');
     await V.say(t[1]);
     if (t[2]) await V.say(t[2]);
     V.unfx(); V.bg('motel', { lvl: n - 1, apple: n > 1 });
