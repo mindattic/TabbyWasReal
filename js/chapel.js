@@ -109,7 +109,7 @@
 
   /* ---------------- helpers ---------------- */
   // walk to them in the 3D chapel, or click where they are drawn
-  const spots = (list, need) => TW.Room.here('chapel') ? TW.Room.walk(list, need) : TW.VN.hotspots(list, need);
+  const spots = async (list, need) => await TW.Room.ready('chapel') ? TW.Room.walk(list, need) : TW.VN.hotspots(list, need);
   const V = () => TW.VN, A = () => TW.ART;
   const say = (t, o) => TW.VN.say(t, o);
   const WALT = { who: 'THE MINISTER' };
@@ -150,7 +150,7 @@
     await say('Across the lot, where the laundry room was when I checked in, there is a wedding chapel.');
     v.add('sign', A().doc({ head: 'SILVER BELLS CHAPEL', width: 230, body: 'OPEN 24 HOURS<br>WEDDINGS &middot; BAPTISMS<br>FUNERALS &middot; REMEMBRANCES<br>DRIVE-UP WINDOW<br><br><b>NO WAITING</b>' }), { x: 4, y: 8, r: -3, tape: true });
     await say('Niagara Falls is full of wedding chapels. They have been selling honeymoons here for a hundred years. New York makes you wait a day between the license and the wedding. The sign says no waiting. I never noticed before that you could get anything else at one.');
-    if (TW.Room.here('chapel')) await TW.Room.walk([{ k: 'chapel', label: 'the chapel', fn: async () => { AU.sfx('step'); } }]);
+    if (await TW.Room.ready('chapel')) await TW.Room.walk([{ k: 'chapel', label: 'the chapel', fn: async () => { AU.sfx('step'); } }]);
     v.clear(); v.bg('chapel', { walt: true }); AU.setDrone(.4, 1500);
     await say('White folding chairs. A pink runner. Plastic flowers on an arch. A man at the front in a powder-blue tuxedo with a clip-on bow tie and a name tag. The name tag says WALT. Under that, smaller, it says RECEIVING.');
     await say('"There he is. We\'ve been holding the twelve o\'clock for you."', WALT);
