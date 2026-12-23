@@ -71,6 +71,9 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
   Chapel (open 24 hours, no waiting), where the laundry room was. A baptism with nobody to baptize and a register of
   everyone who was received, a drive-up confessional that confesses to Andy, and a requiem Mass for persons who were
   not. What you answer there comes back at the end.
+- **The nights are about Tabby, not the room.** Nearly everything he looks at holds a trace of her and a dull reason it
+  isn't one, and each night before he writes he keeps a short list of what he knows about her (`KNOWN` in `js/motel.js`).
+  New text has to keep both readings open: nothing may settle whether she was real, and she never has a face.
 - **Pills:** every night ends at the bottle. Skip them and you see his dreams.
 
 Progress is saved in `localStorage`. The forum footer link clears it.
