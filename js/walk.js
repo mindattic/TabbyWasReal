@@ -30,8 +30,11 @@ TW.Walk = (() => {
     const lines = (o.lines || []).slice(), mems = o.memories || ['her shoes', 'her laugh', 'the song she hummed'];
     const clear = () => { cap.innerHTML = hud.textContent = hint.textContent = ''; };
     clear();
-    if (!ST.ok) return (async () => { for (const l of lines) { cap.innerHTML = l[1]; cap.style.opacity = 1; await TW.sleep(3600); } clear(); return { collected: 0 }; })();
-    const name = SETS[o.set] ? o.set : 'hall'; await ST.pack(TW.Corridors.NEEDS[name]);
+    // no 3D, or the set did not arrive or would not build: the dream is still told, in its lines alone
+    const told = async () => { cap.classList.remove('bit'); for (const l of lines) { cap.innerHTML = l[1]; cap.style.opacity = 1; await TW.sleep(3600); } clear(); return { collected: 0 }; };
+    if (!ST.ok) return told();
+    const name = SETS[o.set] ? o.set : 'hall';
+    try { await ST.pack(TW.Corridors.NEEDS[name]); } catch (e) { console.warn(e); return told(); }
     return new Promise(resolve => {
       const L = (o.goal || 6000) / 85;
       const cur = ST.mount(host, scene => {
@@ -118,7 +121,7 @@ TW.Walk = (() => {
           if (st.z >= L) { AU.sfx('static'); clear(); ST.unmount(); resolve({ collected: st.got }); }
         } };
       });
-      if (!cur) resolve({ collected: 0 });
+      if (!cur) resolve(told());
     });
   }
 
