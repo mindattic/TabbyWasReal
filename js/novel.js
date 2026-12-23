@@ -40,7 +40,7 @@ TW.VN = (() => {
 
   /* ---------- animated backgrounds (low-res, upscaled: everything is a little blurry) ---------- */
   /* the falls: real footage, crushed to 320x180, and wrong. the water stalls. sometimes it climbs. */
-  let vid = null, vidUp = null, pixc = null, pixx = null;
+  let vid = null, vidUp = null, pixc = null, pixx = null, readable = true; // false once a frame may not be read back (opened from file://)
   const CLIPS = { wall: 'assets/found/video/falls_rainbow.webm', view: 'assets/found/video/falls_viewer.webm', crowd: 'assets/found/video/falls_railing_home.webm', up: 'assets/video/falls_up.webm' };
   function mkVid(src) { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = src; return v; }
   function startVideo(o) {
@@ -104,7 +104,7 @@ TW.VN = (() => {
             const q = Math.max(8, Math.round(N / (1 + k * 9)) ), qm = Math.round(q * M / N);
             if (!pixc) { pixc = document.createElement('canvas'); pixx = pixc.getContext('2d'); }
             pixc.width = q; pixc.height = qm; pixx.drawImage(bgc, 0, 0, q, qm);
-            if (k > .35) { const im = pixx.getImageData(0, 0, q, qm), d = im.data, lv = k > .7 ? 3 : 5; for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) d[i + j] = Math.round(d[i + j] / 255 * lv) * (255 / lv); pixx.putImageData(im, 0, 0); }
+            if (k > .35 && readable) try { const im = pixx.getImageData(0, 0, q, qm), d = im.data, lv = k > .7 ? 3 : 5; for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) d[i + j] = Math.round(d[i + j] / 255 * lv) * (255 / lv); pixx.putImageData(im, 0, 0); } catch { readable = false; } // the squares and the tint stay, only the flat colours go
             g.imageSmoothingEnabled = false; g.drawImage(pixc, 0, 0, N, M); g.imageSmoothingEnabled = true;
           }
           if (bgOpts.tint) { g.fillStyle = bgOpts.tint; g.fillRect(0, 0, N, M); }
