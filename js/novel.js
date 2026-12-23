@@ -18,22 +18,23 @@ TW.VN = (() => {
     bgc.width = 320; bgc.height = 180;
     requestAnimationFrame(bgLoop);
     // drag any piece around the board. rearrange the evidence. it won't help.
-    let drag = null, ox = 0, oy = 0, far = 0;
+    let drag = null, ox = 0, oy = 0, sx = 0, sy = 0, far = 0;
     collage.addEventListener('pointerdown', e => {
       const p = e.target.closest('.piece'); if (!p || p.dataset.nodrag) return;
-      drag = p; ox = e.clientX; oy = e.clientY; far = 0;
+      drag = p; ox = sx = e.clientX; oy = sy = e.clientY; far = 0;
       p.classList.add('dragging'); p.style.zIndex = 20 + (++zTop); p.setPointerCapture(e.pointerId); e.stopPropagation();
     });
     collage.addEventListener('pointermove', e => {
       if (!drag) return;
-      const dx = e.clientX - ox, dy = e.clientY - oy; far += Math.abs(dx) + Math.abs(dy); if (far < 8) return;
+      const dx = e.clientX - ox, dy = e.clientY - oy; far = Math.max(far, Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy)); if (far < 8) return; // a jittery finger is still a tap
+      if (drag === upP) drag.home.dragged = true; // moved while held up: it goes down where it was left
       drag.moved = true; drag.style.left = parseFloat(drag.style.left) + dx + 'px'; drag.style.top = parseFloat(drag.style.top) + dy + 'px'; ox = e.clientX; oy = e.clientY;
       if (strings.length) drawStrings();
     });
     const drop = () => { if (!drag) return; const p = drag; p.classList.remove('dragging'); drag = null; if (far < 8) { if (upP === p) settle(); else hold(p); } }; // a tap holds it up to read
     collage.addEventListener('pointerup', drop); collage.addEventListener('pointercancel', drop);
     collage.addEventListener('animationend', e => { if (e.animationName === 'pieceIn' && strings.length) drawStrings(); }); // pins go on once the paper has landed
-    addEventListener('resize', () => { Object.values(pieces).forEach(p => { p.moved = false; if (p !== upP) place(p); }); if (upP) hold(upP); placeHot(); if (strings.length) setTimeout(drawStrings, 400); });
+    addEventListener('resize', () => { const up = upP; upP = null; Object.values(pieces).forEach(p => { p.moved = false; place(p); }); if (up) hold(up); placeHot(); if (strings.length) setTimeout(drawStrings, 400); });
   }
   let zTop = 0;
 
@@ -202,11 +203,13 @@ TW.VN = (() => {
     p.style.left = Math.max(W * .02, Math.min(x, W * .98 - cw)) + cw / 2 - w / 2 + 'px'; p.style.top = Math.max(H * .015, TW.fit.compact || ch > H * .8 ? Math.min(y, Math.max(lost, ch) - ch) : y) + ch / 2 - h / 2 + 'px';
   }
   function hold(p) { // up close, above the words
-    if (upP && upP !== p) settle(); if (p.matches('.fullbg, .mapfit') || p.dataset.nodrag) return; upP = p; upSaid = 0; p.z = p.z || p.style.zIndex;
+    if (upP && upP !== p) settle(); if (p.matches('.fullbg, .mapfit') || p.dataset.nodrag) return; if (upP !== p) p.home = { left: p.style.left, top: p.style.top, scale: p.style.scale }; upP = p; upSaid = 0; p.z = p.z || p.style.zIndex;
     const W = collage.clientWidth, H = collage.clientHeight, w = p.offsetWidth, h = p.offsetHeight, room = H * (TW.fit.compact ? .7 : .78), s = Math.min(W * .95 / w, room / h, TW.fit.t * 1.45);
     p.classList.add('up'); p.style.zIndex = 998; p.style.scale = s; p.style.left = (W - w) / 2 + 'px'; p.style.top = Math.max(room - h * s, 0) / 2 + H * .015 + h * s / 2 - h / 2 + 'px';
   }
-  function settle() { const p = upP; if (!p) return; upP = null; p.classList.remove('up'); p.style.zIndex = p.z; place(p); if (strings.length) setTimeout(drawStrings, 400); }
+  function settle() { const p = upP; if (!p) return; upP = null; p.classList.remove('up'); p.style.zIndex = p.z;
+    if (p.moved) { const h = p.home; p.style.scale = h.scale; if (!h.dragged) { p.style.left = h.left; p.style.top = h.top; } } else place(p); // a dragged paper is never laid out again, only put back
+    if (strings.length) setTimeout(drawStrings, 400); }
   function get(id) { return pieces[id]; }
   function remove(id) { if (pieces[id]) { if (upP === pieces[id]) upP = null; pieces[id].remove(); delete pieces[id]; } }
   function clear() { Object.keys(pieces).forEach(remove); collage.innerHTML = ''; strings = []; hot.innerHTML = ''; }
