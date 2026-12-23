@@ -228,7 +228,7 @@ TW.VN = (() => {
   function drawStrings() {
     if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'redstring'); }
     collage.appendChild(svg);
-    svg.style.zIndex = 999;
+    svg.style.zIndex = 997; // over the board, under a paper held up (998)
     const sr = collage.getBoundingClientRect();
     svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
     svg.innerHTML = strings.map(([a, b]) => {

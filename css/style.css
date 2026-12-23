@@ -34,7 +34,7 @@ body { font-family: "Courier New", Courier, monospace; cursor: default; }
 #gate-go:hover { background: #9f9; color: #000; }
 
 /* ---------- forum ---------- */
-#forum { overflow-y: auto; background: #c9c3b4; color: #111; font-family: Verdana, Tahoma, sans-serif; font-size: 13px; }
+#forum { overflow-y: auto; scroll-padding-top: 52px; /* what is selected stops short of the scraper bar */ background: #c9c3b4; color: #111; font-family: Verdana, Tahoma, sans-serif; font-size: 13px; }
 .f-scraper { background: #111; color: #8f8; font-family: "Courier New", monospace; font-size: 12px; padding: 6px 12px;
   border-bottom: 2px solid #3a3; position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 12px; }
 .f-scraper b { color: #ff6; font-weight: normal; }
