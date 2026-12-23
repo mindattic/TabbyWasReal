@@ -34,6 +34,11 @@ chained from the inside. Every night the game is better. Take your pills.
 ## Play
 
 Open `index.html` in a browser (Chrome, Edge, Firefox or Safari). No server or build step is needed. Use headphones.
+
+On a computer the capture opens in a bare window of its own with no Back button; on a phone, or if pop-ups are blocked, it
+runs in the page. Either way there is a 1999 browser drawn around the board, with its own Back, Forward, Reload, Home and
+bookmarks. The real Back (button, gesture, mouse button, Alt+Left) works that one and does nothing during the story.
+Closing the window always works.
 It fits phones (upright or sideways), tablets, laptops, 4:3 and ultrawide, and all of it can be played by **mouse, touch,
 keyboard alone or gamepad alone**. The prompts name whichever was used last.
 
@@ -109,6 +114,7 @@ have one thing to do, which is to hold (mouse, finger, any key, A). Nothing can 
 |---|---|
 | `index.html`, `css/style.css` | the shell, CRT grain, scanlines and collage styles |
 | `js/forum.js` | the RR Truther Board hub and the ARG threads |
+| `js/browser.js` | the bare window, the 1999 browser around the board (history, bookmarks and the saved pages behind them, some of which appear as pages are read), and catching the real Back button |
 | `js/novel.js` | the visual novel and collage engine (typewriter, words that get eaten, hotspots, red string) |
 | `js/story.js`, `js/story2.js` | Andy's seven pages, the finale and the game configs |
 | `js/vignettes.js` | the small painted scenes between (`TW.Vig.play(name)`): the back window, the wallpaper, the bus, the mantel, the black cabinet and the coin |

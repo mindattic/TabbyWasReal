@@ -1576,6 +1576,28 @@
    "tags": [
     "1987"
    ]
+  },
+  {
+   "id": "the-saved-browser",
+   "type": "object",
+   "name": "The saved browser",
+   "summary": "The browser the board was captured in, with somebody's bookmarks and history still in it. Forward is lit before you have been anywhere. The motel's guest book says four of us, and the next time it says three.",
+   "details": {
+    "dull": "A capture keeps the session it was made from. The front desk corrected a typing error."
+   },
+   "relations": [
+    {
+     "to": "rr-truthers",
+     "kind": "shows"
+    },
+    {
+     "to": "rainbow-motor-inn",
+     "kind": "links-to"
+    }
+   ],
+   "tags": [
+    "1999"
+   ]
   }
  ]
 }

@@ -57,9 +57,12 @@
       document.querySelectorAll('.gate-line')[3].innerHTML = 'status: <span class="warn">PARTIAL &mdash; 1 user could not be remembered. who is andy?</span>';
     }
   }
+  let away = false;
   async function enter() {
     const name = clean(inp.value || '').trim().slice(0, 16) || 'guest';
     TW.playerName = name; TW.save.set('name', name);
+    if (TW.Browser.detach()) { away = true; return; } // it has a window of its own now
+    TW.Browser.trap();
     AU.init(); AU.setDrone(.15, 3000); AU.sfx('staticlong');
     $('#gate').classList.remove('active');
     VN.show('forum');
@@ -67,12 +70,13 @@
   }
   $('#gate-go').onclick = enter;
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') enter(); });
-  inp.focus();
+  if (TW.Browser.own && save.name) { enter(); addEventListener('pointerdown', () => AU.init(), { once: true }); addEventListener('keydown', () => AU.init(), { once: true }); } // sound has to wait for a press
+  else inp.focus();
 
   /* ---------- typing her name anywhere ---------- */
   let typed = '';
   addEventListener('keydown', e => {
-    if (document.activeElement === inp || e.key.length !== 1) return;
+    if (away || document.activeElement === inp || e.key.length !== 1) return;
     typed = (typed + e.key.toLowerCase()).slice(-7);
     if (typed === 'tabitha' || typed.endsWith('tabby')) {
       typed = ''; TW.save.set('typed', 1);

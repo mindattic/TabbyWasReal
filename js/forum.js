@@ -49,8 +49,6 @@ TW.Forum = (() => {
   /* ---------- rendering ---------- */
   function shell(inner, crumb) {
     root.innerHTML = '';
-    const sc = el('div', 'f-scraper', `<span>Internet Archive Scraper v1.3 &middot; by H@cXior98 &middot; retrieved <b>October 31, 2019</b></span><span>objects remembered: <b id="memct">${TW.save.d.done ? '6/9' : '7/9'}</b></span>`);
-    root.appendChild(sc);
     const w = el('div', 'f-wrap');
     w.innerHTML = `<div class="f-head"><div class="halo"></div><h1>RR TRUTHER BOARD</h1><div class="sub">for those who remember Rapture Raiders &middot; est. 1993 &middot; ${TW.save.d.done ? 'members: 1,204' : 'members: 1,205'}</div></div>
       <div class="f-legal">
@@ -67,16 +65,23 @@ TW.Forum = (() => {
     $('#forget').onclick = async () => { if (await TW.ask(TW.save.d.done ? 'Forget everything?' : 'Clear all saved progress?')) { TW.save.wipe(); location.reload(); } };
   }
 
-  function index() {
-    TW.VN.show('forum'); document.title = 'RR Truther Board :: archived';
+  // the browser (browser.js) keeps the history and calls render(); everything that changes page goes through it
+  function index() { TW.VN.show('forum'); TW.Browser.go({ k: 'board' }); }
+  function render(e) { // -> the page's title
+    const all = threads(), t = e.k === 'thread' && (all.find(q => q.id === e.id) || all.find(q => q.eaten));
+    if (t) open(t); else board(all);
+    return t ? t.title.replace(/<[^>]*>/g, '') + ' :: RR Truther Board' : 'RR Truther Board :: archived';
+  }
+
+  function board(all) {
     const read = TW.save.d.read || [];
     const tbl = el('table', 'f-table');
     tbl.innerHTML = '<tr><th>Topic</th><th>Author</th><th>Replies</th><th>Posted</th></tr>';
-    threads().forEach(t => {
+    all.forEach(t => {
       const locked = t.need && !read.includes(t.need);
       const tr = el('tr', 'thread' + (locked ? ' locked' : '') + (t.eaten ? ' eaten' : ''));
       tr.innerHTML = `<td><span class="f-title">${locked ? '[archived object not yet recovered]' : t.title}</span>${t.isNew ? '<span class="f-new">NEW</span>' : ''}</td><td class="f-meta">${t.by}</td><td class="f-meta">${t.replies}</td><td class="f-meta">${t.date}</td>`;
-      tr.onclick = () => { if (locked) { AU.sfx('static', .3); return; } AU.sfx('click'); open(t); };
+      tr.onclick = () => { if (locked) { AU.sfx('static', .3); return; } AU.sfx('click'); TW.Browser.go({ k: 'thread', id: t.id }); };
       tbl.appendChild(tr);
     });
     shell(tbl);
@@ -352,6 +357,6 @@ TW.Forum = (() => {
     w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: new Date().toDateString(), meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost(`<p>${name}, I'm so sorry. now it's you who remembers. \u2014 m</p>`) }));
   }
 
-  function init() { root = $('#forum'); }
-  return { init, index };
+  function init() { root = TW.Browser.init(); }
+  return { init, index, render };
 })();

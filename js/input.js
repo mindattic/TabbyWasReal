@@ -59,7 +59,7 @@
     const all = reach(w.r), sc = scroller(w.r); if (!all.includes(sel)) sel = null;
     if (sel && dx && sel.tagName === 'SELECT') { sel.selectedIndex = clamp(sel.selectedIndex + dx, 0, sel.options.length - 1); sel.onchange && sel.onchange(); return true; }
     if (!sel) { // the first thing on the screen
-      const on = all.filter(e => { const q = e.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight; }), first = on.find(e => !e.matches('.ovl-x')) || on[0];
+      const on = all.filter(e => { const q = e.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight; }), first = on.find(e => !e.matches('.ovl-x') && !e.closest('.nb')) || on[0];
       if (first) { pick(first); return true; } if (sc && dy) sc.scrollBy({ top: dy * innerHeight * .4, behavior: 'smooth' }); return true;
     }
     const a = sel.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, bs = 1e9;
@@ -72,7 +72,7 @@
     // things to read come before things to press: turn the page a little if the next button is far down it
     if (dy && sc) {
       const q = best && best.getBoundingClientRect(), more = dy > 0 ? sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4 : sc.scrollTop > 4;
-      if (more && (!best || (sc.contains(best) && (dy > 0 ? q.top > innerHeight * 1.1 : q.bottom < -innerHeight * .1)))) { sc.scrollBy({ top: dy * innerHeight * .4, behavior: 'smooth' }); return true; }
+      if (more && (!best || best.closest('.nb') || (sc.contains(best) && (dy > 0 ? q.top > innerHeight * 1.1 : q.bottom < -innerHeight * .1)))) { sc.scrollBy({ top: dy * innerHeight * .4, behavior: 'smooth' }); return true; }
     }
     if (best) { pick(best); TW.AU.sfx('key', .4); } return true;
   }
@@ -82,7 +82,8 @@
     if (sel.matches('input')) { if (TW.device === 'pad' && !sel.readOnly) osk(sel); return true; }
     const s = sel; if (!s.matches('select')) { s.click(); if (!document.contains(s)) sel = null; } return true;
   }
-  function back() { const w = where(); if (!w || !w.r) return; const x = w.r.querySelector('.ovl-x, .osk-x, .f-back'); if (x) x.click(); }
+  function back() { const w = where(); if (!w || !w.r) return; const x = w.r.querySelector('.ovl-x, .osk-x'); if (x) x.click(); else if (w.r.id === 'forum') TW.Browser.back(); }
+  TW.back = back; // the real Back button does the same (browser.js)
 
   /* ---------- keys ---------- */
   const DIR = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
