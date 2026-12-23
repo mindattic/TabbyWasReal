@@ -1,0 +1,1442 @@
+{
+ "universe": {
+  "id": "tabby",
+  "name": "TABBY",
+  "tagline": "It is a very short list. So was hers.",
+  "era": "1974 to 1999, and whenever you are reading this",
+  "setting": "Worcester, Massachusetts and Niagara Falls, New York, in the ordinary world. Motels, offices, church basements and a message board. Nothing in it is impossible; it only fails to add up, by one.",
+  "logline": "A man who prices death for a living is trying to prove that he had a little sister. Every test he puts her to, she fails. Then somebody puts the same tests to him, and then to you.",
+  "rules": [
+   "No answer: nothing anywhere confirms or denies that Tabby existed. No author, note, hidden file or later work may settle it.",
+   "Four accounts, always four: she was taken; he made her up; he is the one who was made up; the question means nothing and it hurts anyway. Every piece of evidence serves at least two of them.",
+   "Every account has one fact it cannot survive. Players find that fact by being thorough, not by being clever.",
+   "The tests run both ways: any test Andy has put Tabby to is later put to Andy, and at last to the player, with the same forms and the same politeness.",
+   "Tell the truth about the real world. The science, the arithmetic and the history are real and can be looked up. What frightens is what is true.",
+   "Kindness is the horror. Nobody sneers, chases or threatens. People are patient, helpful and sorry they could not find anything.",
+   "She has no face, and nobody remarks on it.",
+   "There is no villain and no organisation behind it. Whoever looks responsible turns out to be doing paperwork.",
+   "There is always a dull explanation, it is a good one, and it leaves exactly one thing over.",
+   "Count things. Plates, hats, toothbrushes, beds, replies. The dread is a number that is off by one.",
+   "The game may be wrong about itself but never lies about the player: it says only what the player really did.",
+   "Nothing the player types leaves their own device. No mail, calls, tracking, accounts or contact outside the page.",
+   "No real person, company, agency or missing child is named, imitated or implied. Every form and office is invented.",
+   "Never suggest that anyone would be better off dead or never born, and never reward stopping medicine, sleep or help. The question is what it means to be here; the pull is always toward the people in the room.",
+   "The way out always works, first time, without a trick."
+  ]
+ },
+ "source": {
+  "consumer": "TabbyWasReal",
+  "generator": "Claude Code",
+  "version": "1"
+ },
+ "entities": [
+  {
+   "id": "the-radix",
+   "type": "concept",
+   "name": "The radix",
+   "summary": "A life table starts with 100,000 births. Nobody was born. It is a round number somebody chose, called the radix, and the table then says how many of those people are left at each age. They have never existed, and it is known to the person how many of them die at seven.",
+   "details": {
+    "why_it_disturbs": "People who never lived decide what the living pay, how long they work and when they are expected to be gone. They have more effect on you than most people you have met. If having effects is what it takes to exist, they pass and you might not.",
+    "line": "I have killed a hundred thousand people a week for three years and not one of them was ever born. I am good at it. I have never once asked who they were.",
+    "use": "The centre of the whole universe. Tabby is in the table or she is one of the radix. Andy cannot tell which, because the table was built so that nobody could."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "understood-by"
+    },
+    {
+     "to": "account-four",
+     "kind": "supports"
+    },
+    {
+     "to": "life-table-1980",
+     "kind": "appears-in"
+    }
+   ],
+   "tags": [
+    "core",
+    "true"
+   ]
+  },
+  {
+   "id": "off-by-one",
+   "type": "concept",
+   "name": "Off by one",
+   "summary": "The only thing in this universe that ever happens: something is counted twice and comes out one different.",
+   "details": {
+    "examples": "four hats and three people; two rows of pencil marks and one child; members 1,205 and then 1,204; a verse reference with one number too many",
+    "rule": "Never point at it. Let the player do the counting."
+   },
+   "relations": [
+    {
+     "to": "the-radix",
+     "kind": "follows-from"
+    }
+   ],
+   "tags": [
+    "core",
+    "motif"
+   ]
+  },
+  {
+   "id": "the-test-turns",
+   "type": "concept",
+   "name": "The test turns round",
+   "summary": "Andy proves Tabby was real by writing to offices, counting toothbrushes and looking at photographs. She fails every test. Then the player is given his tools and asked to do the same for Andy.",
+   "details": {
+    "turn": "He fails in the same places, for the same dull reasons. Nobody would think to check. The player now knows that almost anyone would."
+   },
+   "relations": [
+    {
+     "to": "layer-3-clerk",
+     "kind": "built-as"
+    },
+    {
+     "to": "andrew-hanson",
+     "kind": "applies-to"
+    },
+    {
+     "to": "the-player",
+     "kind": "applies-to"
+    }
+   ],
+   "tags": [
+    "core"
+   ]
+  },
+  {
+   "id": "being-kept",
+   "type": "concept",
+   "name": "Being kept",
+   "summary": "For the first three or four years of your life you existed only because other people say so. You were there and you have no evidence of it. In about three generations it will be like that again.",
+   "details": {
+    "line": "You were at your own first birthday. Somebody told you.",
+    "why": "This is the feeling to leave people with. Not \"you are not real\", which nobody believes for more than an evening, but \"being real was always something other people were doing for you\"."
+   },
+   "relations": [
+    {
+     "to": "fact-childhood-amnesia",
+     "kind": "rests-on"
+    },
+    {
+     "to": "mom",
+     "kind": "embodied-by"
+    }
+   ],
+   "tags": [
+    "core",
+    "true"
+   ]
+  },
+  {
+   "id": "second-of-anything",
+   "type": "concept",
+   "name": "The second of anything",
+   "summary": "Tabby always took the second controller. Every account on the board has a sibling who did. 2P blinks to say somebody could join, whether or not anybody is there.",
+   "details": {
+    "turn": "On the list in pencil it is Andy who let her have it, so in her account he is the one who is optional."
+   },
+   "relations": [
+    {
+     "to": "tabitha-hanson",
+     "kind": "motif-of"
+    },
+    {
+     "to": "account-three",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "motif"
+   ]
+  },
+  {
+   "id": "account-one",
+   "type": "account",
+   "name": "She was taken",
+   "summary": "Tabitha Hanson lived for seven years and on the night of June 3rd, 1987 the world closed over the place where she was.",
+   "details": {
+    "best_evidence": "Dad's last words; two rows of pencil marks in Mom's handwriting; the plate Mom set and put back",
+    "cannot_survive": "He knows how the rabbit's chewed ear feels between his own teeth",
+    "said_as": "\"Tabby was real.\""
+   },
+   "relations": [
+    {
+     "to": "tabitha-hanson",
+     "kind": "about"
+    },
+    {
+     "to": "andrew-hanson",
+     "kind": "about"
+    }
+   ],
+   "tags": [
+    "core",
+    "account"
+   ]
+  },
+  {
+   "id": "account-two",
+   "type": "account",
+   "name": "He made her up",
+   "summary": "A lonely boy with a frightening father had somebody with him, and on his thirteenth birthday he was too old for her.",
+   "details": {
+    "best_evidence": "Andy drew every picture; every record search is empty; children do this all the time and then forget who they were singing to",
+    "cannot_survive": "Dad said her name, and nobody had ever told Dad",
+    "said_as": "\"Children make up songs all the time.\""
+   },
+   "relations": [
+    {
+     "to": "tabitha-hanson",
+     "kind": "about"
+    },
+    {
+     "to": "andrew-hanson",
+     "kind": "about"
+    }
+   ],
+   "tags": [
+    "core",
+    "account"
+   ]
+  },
+  {
+   "id": "account-three",
+   "type": "account",
+   "name": "He is the one",
+   "summary": "There was a girl in Room 12 who had a big brother, and nobody else remembers him. She has been keeping him going for twelve years by writing down what he would have said.",
+   "details": {
+    "best_evidence": "The list in pencil, 'things i know about andy'; k_brennan searching the member list for him and finding nobody; 'she kept my place'",
+    "cannot_survive": "He is tired, and his jaw hurts, and Junie was born on a Tuesday",
+    "said_as": "\"he said he would stay up\""
+   },
+   "relations": [
+    {
+     "to": "tabitha-hanson",
+     "kind": "about"
+    },
+    {
+     "to": "andrew-hanson",
+     "kind": "about"
+    }
+   ],
+   "tags": [
+    "core",
+    "account"
+   ]
+  },
+  {
+   "id": "account-four",
+   "type": "account",
+   "name": "It means nothing, and it hurts anyway",
+   "summary": "Nobody is missing. A mind counts its family and sometimes comes to the wrong number, and there is no feeling of being wrong that is different from the feeling of being right.",
+   "details": {
+    "best_evidence": "The radix; the mall experiment; eleven people in Tulsa with eleven different games",
+    "cannot_survive": "If there were nobody there, there would be nobody for it to hurt",
+    "said_as": "\"It is an ordinary error. I make a living from ordinary errors.\""
+   },
+   "relations": [
+    {
+     "to": "tabitha-hanson",
+     "kind": "about"
+    },
+    {
+     "to": "andrew-hanson",
+     "kind": "about"
+    }
+   ],
+   "tags": [
+    "core",
+    "account"
+   ]
+  },
+  {
+   "id": "andrew-hanson",
+   "type": "character",
+   "name": "Andrew James Hanson",
+   "summary": "Andy. Born June 3rd, 1974, Worcester, Massachusetts. An actuary, sober, married, with two small daughters. He remembers a little sister nobody else does.",
+   "details": {
+    "voice": "Careful, dry, exact. Gives the ordinary explanation first and means it. Apologises to the reader. Never says he is frightened; says what he counted.",
+    "wants": "One other person to say her name without being asked.",
+    "open": "There is as much evidence for him, outside his own account, as there is for her. He has never looked."
+   },
+   "relations": [
+    {
+     "to": "tabitha-hanson",
+     "kind": "brother-of"
+    },
+    {
+     "to": "mom",
+     "kind": "son-of"
+    },
+    {
+     "to": "dad",
+     "kind": "son-of"
+    },
+    {
+     "to": "mae",
+     "kind": "father-of"
+    },
+    {
+     "to": "junie",
+     "kind": "father-of"
+    },
+    {
+     "to": "andys-wife",
+     "kind": "married-to"
+    }
+   ],
+   "tags": [
+    "main"
+   ]
+  },
+  {
+   "id": "tabitha-hanson",
+   "type": "character",
+   "name": "Tabitha Samantha Hanson",
+   "summary": "Tabby. Seven years old in June 1987, born January 9th, 1980, if she was born.",
+   "details": {
+    "known": "She hummed. She was shorter than him. She took the second of anything. She made up the rule about letting go. He cannot tell anybody more than that, and it gets shorter.",
+    "rule": "No face, no photograph, no sentence longer than a child would say. She is funny and a bit bossy. She is never a ghost, never sinister and never asks to be saved."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "sister-of"
+    },
+    {
+     "to": "the-rabbit",
+     "kind": "owns"
+    },
+    {
+     "to": "the-list-in-pencil",
+     "kind": "may-have-written"
+    }
+   ],
+   "tags": [
+    "main"
+   ]
+  },
+  {
+   "id": "mom",
+   "type": "character",
+   "name": "L. Hanson (Mom)",
+   "summary": "She does not remember a daughter. Her hands do.",
+   "details": {
+    "does": "Folds nothing, small, and packs it. Sets one plate too many and puts it back. Wears down a black crayon.",
+    "dull": "Tired women do things with their hands. She lost her husband that week.",
+    "rule": "The kindest person in the story, and the most frightening scene in any part of it should be hers."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "mother-of"
+    },
+    {
+     "to": "the-fourth-plate",
+     "kind": "set"
+    },
+    {
+     "to": "the-pantry-door",
+     "kind": "wrote-on"
+    }
+   ],
+   "tags": [
+    "main"
+   ]
+  },
+  {
+   "id": "dad",
+   "type": "character",
+   "name": "R. Hanson (Dad)",
+   "summary": "He drank and he gambled. He killed a family of three on June 4th, 1989 and died two days later, having said \"...and Tabby.\"",
+   "details": {
+    "dull": "He was dying and on a great deal of medicine, in a room with a boy who had been saying that name for two years."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "father-of"
+    },
+    {
+     "to": "dads-last-words",
+     "kind": "said"
+    }
+   ],
+   "tags": [
+    "main"
+   ]
+  },
+  {
+   "id": "andys-wife",
+   "type": "character",
+   "name": "Andy's wife",
+   "summary": "Andy turned round in a church basement because of her laugh and has never told her why. She has no name in anything he writes, and he has not noticed.",
+   "details": {
+    "open": "The one person who could tell the player about Andy. Everything she says about him is loving and could be about anyone."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "married-to"
+    }
+   ],
+   "tags": [
+    "main"
+   ]
+  },
+  {
+   "id": "mae",
+   "type": "character",
+   "name": "Mae Hanson",
+   "summary": "Two years old. Waves out of the front window in the mornings and says \"Tabby\".",
+   "details": {
+    "dull": "There is a striped cat."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "daughter-of"
+    }
+   ],
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "junie",
+   "type": "character",
+   "name": "Junie Hanson",
+   "summary": "One year old on June 2nd, 1999. Due on the 3rd.",
+   "details": {
+    "dull": "Babies come early."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "daughter-of"
+    }
+   ],
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "the-man-in-the-photographs",
+   "type": "character",
+   "name": "The man in the photographs",
+   "summary": "The same man is in the back of seven photographs from seven towns over twelve years. He has not aged.",
+   "details": {
+    "change": "He stops being very tall, in a suit, with a wrong smile. That man is in every story of this kind. He becomes an ordinary man you would not pick out.",
+    "new_line": "When I was thirteen he looked old. He looks about my age now.",
+    "dull": "Tourist photographs are full of men of about twenty-five. Andy has been finding him since he was thirteen, and finding is what he is good at.",
+    "never": "No name, no speech with a threat in it, never a chase."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "resembles"
+    },
+    {
+     "to": "account-three",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "main",
+    "rework"
+   ]
+  },
+  {
+   "id": "the-clerk",
+   "type": "character",
+   "name": "The clerk",
+   "summary": "Whoever is behind the counter, on the telephone or at the end of the letter. A different person each time, and always the same sentence: \"I'm sorry, I couldn't find anything. Is there another spelling?\"",
+   "details": {
+    "replaces": "the tall man at the counter, the Receivers and the guard, wherever the story needs somebody to do it",
+    "turn": "In the third layer the clerk is the player."
+   },
+   "relations": [
+    {
+     "to": "the-player",
+     "kind": "becomes"
+    }
+   ],
+   "tags": [
+    "main",
+    "new"
+   ]
+  },
+  {
+   "id": "mikehauser1777",
+   "type": "character",
+   "name": "Mike Hauser (mikehauser1777)",
+   "summary": "The board's moderator, an archivist in Albany. Answers every true thing with \"This is fake.\"",
+   "details": {
+    "polish": "The joke and the hidden note under it are used about fourteen times. Keep the first, the one about ruth and the last.",
+    "deepen": "His reason is wrong. Nobody cleans anything up. He is the one deleting the posts, he keeps the printouts, and the printouts fade because it is thermal paper."
+   },
+   "relations": [
+    {
+     "to": "rr-truthers",
+     "kind": "moderates"
+    }
+   ],
+   "tags": [
+    "board"
+   ]
+  },
+  {
+   "id": "k-brennan",
+   "type": "character",
+   "name": "k_brennan",
+   "summary": "Has a reason for everything on the board and nobody ever wants it. She is right nearly every time.",
+   "details": {
+    "deepen": "She posts more than anybody. She has never said who she lost. In one thread she uses the past tense about a sister and then edits it."
+   },
+   "relations": [
+    {
+     "to": "rr-truthers",
+     "kind": "member-of"
+    },
+    {
+     "to": "account-two",
+     "kind": "argues-for"
+    }
+   ],
+   "tags": [
+    "board"
+   ]
+  },
+  {
+   "id": "rx-ruth",
+   "type": "character",
+   "name": "rx_ruth",
+   "summary": "Tells people not to stop their tablets.",
+   "details": {
+    "change": "Today she is right for a mad reason: \"they\" can see you dream. Let her be right for a plain one. She stopped hers in 1994, and she remembers everything about that winter except her own daughter's birthday, which she missed."
+   },
+   "relations": [
+    {
+     "to": "rr-truthers",
+     "kind": "member-of"
+    }
+   ],
+   "tags": [
+    "board",
+    "rework"
+   ]
+  },
+  {
+   "id": "nightclerk",
+   "type": "character",
+   "name": "nightclerk",
+   "summary": "Does the rooms at the motel. Joined 1995, deleted, still posting.",
+   "details": {
+    "dull": "Two people have used the same login. It is the one taped to the monitor in the office."
+   },
+   "relations": [
+    {
+     "to": "rainbow-motor-inn",
+     "kind": "works-at"
+    },
+    {
+     "to": "rr-truthers",
+     "kind": "member-of"
+    }
+   ],
+   "tags": [
+    "board"
+   ]
+  },
+  {
+   "id": "deb-of-tulsa",
+   "type": "character",
+   "name": "Deb",
+   "summary": "Runs the Thursday group in a church basement in Tulsa.",
+   "details": {
+    "line": "You don't have to be right about them. You only have to have been fond of them."
+   },
+   "relations": [
+    {
+     "to": "the-eleven",
+     "kind": "leads"
+    }
+   ],
+   "tags": [
+    "board"
+   ]
+  },
+  {
+   "id": "walt",
+   "type": "character",
+   "name": "Walt",
+   "summary": "Powder-blue tuxedo, clip-on tie, name tag: WALT, RECEIVING. Marries people and, if asked, does the other thing.",
+   "details": {
+    "keep": "Wholly original and funny. Do not explain him.",
+    "dull": "A licensed officiant with a delivery entrance."
+   },
+   "relations": [
+    {
+     "to": "silver-bells-chapel",
+     "kind": "works-at"
+    }
+   ],
+   "tags": [
+    "keep"
+   ]
+  },
+  {
+   "id": "the-player",
+   "type": "character",
+   "name": "You",
+   "summary": "The person reading. The only witness Andy has, and by the end the only thing that remembers either of them.",
+   "details": {
+    "rule": "Never told that they are not real. Never watched, chased or named by something that should not know. Shown, accurately, how short the list is."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "remembers"
+    }
+   ],
+   "tags": [
+    "main"
+   ]
+  },
+  {
+   "id": "rainbow-motor-inn",
+   "type": "location",
+   "name": "Rainbow Motor Inn, Room 12",
+   "summary": "Niagara Falls, New York, June 1999.",
+   "details": {
+    "polish": "The room getting smaller has been done. Let it change by number instead: the beds already go two, two, one, one, one, one, two. The last night has two again, and one is warm."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "holds"
+    }
+   ],
+   "tags": [
+    "place"
+   ]
+  },
+  {
+   "id": "silver-bells-chapel",
+   "type": "location",
+   "name": "Silver Bells Chapel",
+   "summary": "Open twenty-four hours, no waiting. Where the laundry room was.",
+   "details": {},
+   "relations": [
+    {
+     "to": "rainbow-motor-inn",
+     "kind": "beside"
+    }
+   ],
+   "tags": [
+    "place",
+    "keep"
+   ]
+  },
+  {
+   "id": "rr-truthers",
+   "type": "organization",
+   "name": "The RR Truther Board",
+   "summary": "A hundred people at three in the morning, each with a piece of a different puzzle, insisting that it is one puzzle.",
+   "details": {},
+   "relations": [
+    {
+     "to": "the-eleven",
+     "kind": "overlaps"
+    }
+   ],
+   "tags": [
+    "board"
+   ]
+  },
+  {
+   "id": "the-eleven",
+   "type": "organization",
+   "name": "The Thursday group, Tulsa",
+   "summary": "Eleven people, eleven different games, eleven people nobody else remembers.",
+   "details": {
+    "fact": "If it was all of these things then it was none of them."
+   },
+   "relations": [
+    {
+     "to": "account-four",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "board"
+   ]
+  },
+  {
+   "id": "the-residual-desk",
+   "type": "organization",
+   "name": "The Residual Desk",
+   "summary": "An address on a form. When two counts of the same people differ by one, a form is sent asking somebody to look again. It has never asked for anything else.",
+   "details": {
+    "dull": "A mailing house in Buffalo that lost its contract in 1991 and never cancelled the post box.",
+    "rule": "Not a conspiracy. It does not know anything. It is only very thorough. It is invented, must never look like a real government body, and must say so in its small print."
+   },
+   "relations": [
+    {
+     "to": "layer-1-count",
+     "kind": "sends"
+    },
+    {
+     "to": "the-clerk",
+     "kind": "staffed-by"
+    }
+   ],
+   "tags": [
+    "new"
+   ]
+  },
+  {
+   "id": "life-table-1980",
+   "type": "artifact",
+   "name": "Period life table, females born 1980",
+   "summary": "98,645 of every hundred thousand are alive at seven and 98,622 at eight. Twenty-three do not get there.",
+   "details": {
+    "line": "The number never comes out one short. It should."
+   },
+   "relations": [
+    {
+     "to": "the-radix",
+     "kind": "starts-from"
+    }
+   ],
+   "tags": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "the-fourth-plate",
+   "type": "artifact",
+   "name": "The fourth plate",
+   "summary": "The night Dad died Mom laid four places, looked at them, and put two back.",
+   "details": {
+    "dull": "She had one son, one dead husband, and had not slept."
+   },
+   "relations": [
+    {
+     "to": "account-one",
+     "kind": "supports"
+    },
+    {
+     "to": "account-two",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "the-fourth-hat",
+   "type": "artifact",
+   "name": "The fourth hat",
+   "summary": "Andy's eighth birthday. Three people, and the fourth party hat is on the seat of an empty chair.",
+   "details": {
+    "dull": "They come in packs of four."
+   },
+   "relations": [
+    {
+     "to": "account-one",
+     "kind": "supports"
+    },
+    {
+     "to": "account-three",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "the-pantry-door",
+   "type": "artifact",
+   "name": "The pantry door",
+   "summary": "Two rows of pencil marks in Mom's handwriting. The lower one stops in the spring of 1987. Andy painted over it, two coats.",
+   "details": {
+    "dull": "The people before them had children."
+   },
+   "relations": [
+    {
+     "to": "account-one",
+     "kind": "supports"
+    },
+    {
+     "to": "account-three",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "three-toothbrushes",
+   "type": "artifact",
+   "name": "Three toothbrushes",
+   "summary": "He counted them twice.",
+   "details": {},
+   "relations": [
+    {
+     "to": "account-two",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "the-rabbit",
+   "type": "artifact",
+   "name": "The rabbit",
+   "summary": "Pink, one ear chewed flat. He knows how the ear feels between the teeth.",
+   "details": {},
+   "relations": [
+    {
+     "to": "account-two",
+     "kind": "supports"
+    },
+    {
+     "to": "account-three",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "the-list-in-pencil",
+   "type": "artifact",
+   "name": "Things i know about andy",
+   "summary": "A child's list on motel paper, on the pillow, about him.",
+   "details": {
+    "dull": "He had hardly slept in six nights and can write with his left hand if he goes slowly."
+   },
+   "relations": [
+    {
+     "to": "account-three",
+     "kind": "supports"
+    },
+    {
+     "to": "the-second-list",
+     "kind": "answered-by"
+    }
+   ],
+   "tags": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "the-second-list",
+   "type": "artifact",
+   "name": "Things I know about you",
+   "summary": "The last thing in the whole work. A short list in the same pencil, made only from what the player really did.",
+   "details": {
+    "example": "1. you looked in the fridge. 2. you let her have the second controller. 3. you came back on a tuesday. 4. you stayed longer than you had to.",
+    "last_line": "It is a very short list. So was hers."
+   },
+   "relations": [
+    {
+     "to": "the-player",
+     "kind": "about"
+    },
+    {
+     "to": "the-list-in-pencil",
+     "kind": "answers"
+    }
+   ],
+   "tags": [
+    "new",
+    "ending"
+   ]
+  },
+  {
+   "id": "rapture-raiders",
+   "type": "artifact",
+   "name": "Rapture Raiders",
+   "summary": "A game nobody can prove was made. A cartridge, a floppy, a black cabinet, depending on who is telling it.",
+   "details": {
+    "polish": "Stop short of saying that it eats memories. That is an answer. It is what was on when it happened."
+   },
+   "relations": [
+    {
+     "to": "second-of-anything",
+     "kind": "carries"
+    }
+   ],
+   "tags": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "milk-carton",
+   "type": "artifact",
+   "name": "The milk carton",
+   "summary": "One verse and one name.",
+   "details": {},
+   "relations": [
+    {
+     "to": "tabitha-hanson",
+     "kind": "names"
+    }
+   ],
+   "tags": [
+    "evidence",
+    "keep"
+   ]
+  },
+  {
+   "id": "birth-tabitha",
+   "type": "event",
+   "name": "A birth that was not registered",
+   "summary": "She is born, or it is a Wednesday.",
+   "details": {
+    "date": "1980-01-09"
+   },
+   "relations": [],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "eighth-birthday",
+   "type": "event",
+   "name": "Andy's eighth birthday",
+   "summary": "Three hats are worn and one is on a chair.",
+   "details": {
+    "date": "1982-06-03"
+   },
+   "relations": [
+    {
+     "to": "the-fourth-hat",
+     "kind": "shows"
+    }
+   ],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "room-1987",
+   "type": "event",
+   "name": "The night in Niagara Falls",
+   "summary": "Two children stay up with a game. He falls asleep.",
+   "details": {
+    "date": "1987-06-03"
+   },
+   "relations": [
+    {
+     "to": "tabitha-hanson",
+     "kind": "involves"
+    },
+    {
+     "to": "andrew-hanson",
+     "kind": "involves"
+    }
+   ],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "ward-3-east",
+   "type": "event",
+   "name": "Ward 3 East",
+   "summary": "Doctors who are not monsters give a boy tablets that do not make him forget her. They make him not mind.",
+   "details": {
+    "date": "1987"
+   },
+   "relations": [],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "dads-last-words",
+   "type": "event",
+   "name": "\"...and Tabby\"",
+   "summary": "The only other time anybody says her name.",
+   "details": {
+    "date": "1989-06-06"
+   },
+   "relations": [
+    {
+     "to": "account-one",
+     "kind": "supports"
+    },
+    {
+     "to": "account-two",
+     "kind": "breaks"
+    }
+   ],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "the-mall",
+   "type": "event",
+   "name": "The storeroom at Galaxy Games",
+   "summary": "He finds the game in a dying mall and somebody shouts.",
+   "details": {
+    "date": "1992-10-30",
+    "deepen": "Three years later he reads about an experiment in which people were made to remember being lost in a shopping mall. It is the first time he checks his own memory for the join."
+   },
+   "relations": [
+    {
+     "to": "fact-lost-in-the-mall",
+     "kind": "echoes"
+    }
+   ],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "minute-and-a-half",
+   "type": "event",
+   "name": "A minute and a half",
+   "summary": "He dies in an ambulance and comes back saying \"she kept my place.\"",
+   "details": {
+    "date": "1994-02-11"
+   },
+   "relations": [
+    {
+     "to": "account-three",
+     "kind": "supports"
+    }
+   ],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "junie-early",
+   "type": "event",
+   "name": "Junie comes a day early",
+   "summary": "He has never been so relieved in his life.",
+   "details": {
+    "date": "1998-06-02"
+   },
+   "relations": [],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "room-12",
+   "type": "event",
+   "name": "Seven nights at the Rainbow Motor Inn",
+   "summary": "He writes it all down. The seventh night is a Saturday that is not in the calendar.",
+   "details": {
+    "date": "1999-06"
+   },
+   "relations": [],
+   "tags": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "fact-lost-in-the-mall",
+   "type": "fact",
+   "name": "Lost in the mall",
+   "summary": "Psychologists told 24 people four stories from their childhood, one of them invented: being lost in a shopping mall. About a quarter came to remember it, and some added details nobody had given them.",
+   "details": {
+    "source": "Loftus and Pickrell, 1995",
+    "before_use": "Re-read the paper; quote the numbers exactly."
+   },
+   "relations": [
+    {
+     "to": "the-player",
+     "kind": "addressed-to"
+    }
+   ],
+   "tags": [
+    "true"
+   ]
+  },
+  {
+   "id": "fact-childhood-amnesia",
+   "type": "fact",
+   "name": "Nobody remembers being two",
+   "summary": "Most adults have no memories from before about three and a half. What feels like one is usually a photograph or a story.",
+   "details": {
+    "source": "Childhood amnesia research",
+    "before_use": "Cite a review, and say \"about\"."
+   },
+   "relations": [
+    {
+     "to": "the-player",
+     "kind": "addressed-to"
+    }
+   ],
+   "tags": [
+    "true"
+   ]
+  },
+  {
+   "id": "fact-interpreter",
+   "type": "fact",
+   "name": "The part of you that explains",
+   "summary": "In people whose brain halves had been separated, the speaking half gave confident, sensible reasons for things the other half had done, and did not know it was guessing.",
+   "details": {
+    "source": "Gazzaniga, split-brain studies",
+    "before_use": "Patients, a small number. Do not stretch it to everyone."
+   },
+   "relations": [
+    {
+     "to": "the-player",
+     "kind": "addressed-to"
+    }
+   ],
+   "tags": [
+    "true"
+   ]
+  },
+  {
+   "id": "fact-undercount",
+   "type": "fact",
+   "name": "The count is always wrong",
+   "summary": "Every census misses people, and small children are among the most often missed. The number is known. The names are not.",
+   "details": {
+    "source": "Post-census coverage surveys, 1990",
+    "before_use": "Get the exact 1990 figures from the published survey before quoting any."
+   },
+   "relations": [
+    {
+     "to": "the-player",
+     "kind": "addressed-to"
+    }
+   ],
+   "tags": [
+    "true"
+   ]
+  },
+  {
+   "id": "fact-recall-rewrites",
+   "type": "fact",
+   "name": "Remembering changes it",
+   "summary": "Bringing a memory back seems to make it changeable again before it is stored. The memory you have used most may be the one least like what happened.",
+   "details": {
+    "source": "Reconsolidation research, from 2000",
+    "before_use": "Later than 1999, so Andy cannot know it. Outer layers only."
+   },
+   "relations": [
+    {
+     "to": "the-player",
+     "kind": "addressed-to"
+    }
+   ],
+   "tags": [
+    "true"
+   ]
+  },
+  {
+   "id": "fact-three-generations",
+   "type": "fact",
+   "name": "The last person who knew you",
+   "summary": "Most people cannot give the full names of all eight great-grandparents. Eight people without any one of whom they would not be here.",
+   "details": {
+    "source": "Common observation",
+    "before_use": "Ask the player instead of claiming a figure."
+   },
+   "relations": [
+    {
+     "to": "the-player",
+     "kind": "addressed-to"
+    }
+   ],
+   "tags": [
+    "true"
+   ]
+  },
+  {
+   "id": "layer-1-count",
+   "type": "layer",
+   "name": "1. The count",
+   "summary": "A form from the Residual Desk asks how many people live in your home. It thanks you. Its next letter repeats your answer correctly, says that its other count for the same address is one different, and asks if you would mind looking again.",
+   "details": {
+    "order": 1,
+    "player_does": "Answers, corrects it, and at some point counts.",
+    "cost": "Nothing is checked. The unease comes from the player doing it.",
+    "dull": "Page two explains the adjustment, and the explanation is right."
+   },
+   "relations": [
+    {
+     "to": "the-residual-desk",
+     "kind": "from"
+    }
+   ],
+   "tags": [
+    "arg"
+   ]
+  },
+  {
+   "id": "layer-2-copies",
+   "type": "layer",
+   "name": "2. Nobody has your copy",
+   "summary": "Each visitor's copy differs in a few small fixed ways: the colour of the wagon, which hand holds the rabbit, disk or cartridge, whether there is a fourth hat. The page never mentions it.",
+   "details": {
+    "order": 2,
+    "player_does": "Compares notes with other players and argues, in good faith, about things they each saw.",
+    "why_new": "The players become the RR Truther Board. \"I HELD it. You are thinking of some other game\" stops being fiction. Each of them has a screenshot.",
+    "build": "A number kept on the device picks the variants. No server."
+   },
+   "relations": [
+    {
+     "to": "rr-truthers",
+     "kind": "recreates"
+    }
+   ],
+   "tags": [
+    "arg"
+   ]
+  },
+  {
+   "id": "layer-3-clerk",
+   "type": "layer",
+   "name": "3. The clerk",
+   "summary": "The player gets Andy's folder and a stamp, and is asked to establish that Andrew Hanson existed. The school has a record under another middle name. The exam board has a pass and no candidate. His wife is lovely about him and says nothing that could not be about anyone.",
+   "details": {
+    "order": 3,
+    "player_does": "Stamps the file. FOUND or NO RECORD, and both are honest.",
+    "after": "Andy gets the letter. He is very polite about it."
+   },
+   "relations": [
+    {
+     "to": "the-test-turns",
+     "kind": "is"
+    },
+    {
+     "to": "the-clerk",
+     "kind": "player-as"
+    }
+   ],
+   "tags": [
+    "arg"
+   ]
+  },
+  {
+   "id": "layer-4-radix",
+   "type": "layer",
+   "name": "4. One of the hundred thousand",
+   "summary": "The player is dealt one row of a life table: a name, a town and a birthday. One line arrives for each year of an ordinary life. The table decided at the start when the lines stop.",
+   "details": {
+    "order": 4,
+    "player_does": "Reads on. Most people start hoping.",
+    "after": "\"She was never born. We made her so that the premium would be right. You were the only person who ever knew her.\"",
+    "rule": "An ordinary death at an ordinary age, off the page. No illness played for shock, and never a suicide."
+   },
+   "relations": [
+    {
+     "to": "the-radix",
+     "kind": "is"
+    }
+   ],
+   "tags": [
+    "arg"
+   ]
+  },
+  {
+   "id": "layer-5-what-you-said",
+   "type": "layer",
+   "name": "5. What you said it was",
+   "summary": "Days later the game asks a small question about something the player has already seen. Which bed was hers? Whatever they answer becomes what is there, in every scene, from then on.",
+   "details": {
+    "order": 5,
+    "player_does": "Answers. Goes back to check. Finds that they were right.",
+    "truth": "Much later a plain note says that on one question it changed the room to match, and that on one it did not need to. It does not say which was which. This is true."
+   },
+   "relations": [
+    {
+     "to": "fact-recall-rewrites",
+     "kind": "rests-on"
+    },
+    {
+     "to": "layer-2-copies",
+     "kind": "deepens"
+    }
+   ],
+   "tags": [
+    "arg"
+   ]
+  },
+  {
+   "id": "layer-6-keep-one",
+   "type": "layer",
+   "name": "6. Keep one",
+   "summary": "An optional card. Write down the name of somebody only you still remember. It stays on this device. It is never sent, shown to anyone or used to frighten you.",
+   "details": {
+    "order": 6,
+    "player_does": "Writes a name, or leaves it. Leaving it is respected and not mentioned again.",
+    "after": "At the end it is there, alone on the page, in good clear type. If they cleared their progress, the card says only that there was a name."
+   },
+   "relations": [
+    {
+     "to": "being-kept",
+     "kind": "is"
+    },
+    {
+     "to": "fact-three-generations",
+     "kind": "rests-on"
+    }
+   ],
+   "tags": [
+    "arg"
+   ]
+  },
+  {
+   "id": "layer-7-list",
+   "type": "layer",
+   "name": "7. Things I know about you",
+   "summary": "The second list. Then the board, where the member count is one higher than it was.",
+   "details": {
+    "order": 7,
+    "player_does": "Reads it. Closes the page.",
+    "feeling": "Somebody noticed you were here, it did not amount to much, and it was kept."
+   },
+   "relations": [
+    {
+     "to": "the-second-list",
+     "kind": "is"
+    }
+   ],
+   "tags": [
+    "arg"
+   ]
+  },
+  {
+   "id": "decision-tall-man",
+   "type": "decision",
+   "name": "The very tall man in a suit",
+   "summary": "Slender Man, the Men in Black and the G-Man all got here first. He turns grief into a chase.",
+   "details": {
+    "verdict": "replace",
+    "instead": "The ordinary man who is about your age now, and the clerk."
+   },
+   "relations": [],
+   "tags": [
+    "review",
+    "replace"
+   ]
+  },
+  {
+   "id": "decision-at-you",
+   "type": "decision",
+   "name": "\"He is looking past me. At you.\"",
+   "summary": "The most used last line in the genre. The player feels clever, not frightened.",
+   "details": {
+    "verdict": "cut",
+    "instead": "The second list."
+   },
+   "relations": [],
+   "tags": [
+    "review",
+    "cut"
+   ]
+  },
+  {
+   "id": "decision-gnostics",
+   "type": "decision",
+   "name": "The Gnostic explanation",
+   "summary": "It is good, and it answers the question: \"That is the only reason. I fell asleep.\"",
+   "details": {
+    "verdict": "demote",
+    "instead": "Something he believed in 1993, in a halfway house, because it was the only book there. He is a little embarrassed by it."
+   },
+   "relations": [],
+   "tags": [
+    "review",
+    "demote"
+   ]
+  },
+  {
+   "id": "decision-pills",
+   "type": "decision",
+   "name": "Skipping the pills shows you the truth",
+   "summary": "A tired idea and an unkind one: some players take these tablets.",
+   "details": {
+    "verdict": "change",
+    "instead": "Taking them and not taking them each show something, neither is truer, and nothing is ever unlocked by stopping."
+   },
+   "relations": [],
+   "tags": [
+    "review",
+    "change"
+   ]
+  },
+  {
+   "id": "decision-they-read-the-boards",
+   "type": "decision",
+   "name": "They read the boards too",
+   "summary": "A cover-up is comforting. It means somebody knows.",
+   "details": {
+    "verdict": "cut back",
+    "instead": "Mike deletes the posts himself."
+   },
+   "relations": [],
+   "tags": [
+    "review",
+    "cut back"
+   ]
+  },
+  {
+   "id": "decision-glitch",
+   "type": "decision",
+   "name": "Glitches, shouted names and backwards whispers",
+   "summary": "Loud, and it tells the player when to be scared.",
+   "details": {
+    "verdict": "cut back",
+    "instead": "Silence, and a number that is off by one."
+   },
+   "relations": [],
+   "tags": [
+    "review",
+    "cut back"
+   ]
+  },
+  {
+   "id": "decision-shrinking-room",
+   "type": "decision",
+   "name": "The room that gets smaller",
+   "summary": "House of Leaves and 1408.",
+   "details": {
+    "verdict": "change",
+    "instead": "The number of beds, which already changes."
+   },
+   "relations": [],
+   "tags": [
+    "review",
+    "change"
+   ]
+  },
+  {
+   "id": "decision-anachronisms",
+   "type": "decision",
+   "name": "Words that did not exist yet",
+   "summary": "\"Mandela Effect\" in a 1994 post (named around 2010), a \"phone app\" in May 1999, \"Sliders\" in 1994 (the show began in 1995), an online auction with a throwaway .ru account in 1993.",
+   "details": {
+    "verdict": "fix",
+    "instead": "Period wording. In a story about unreliable records the records have to be right."
+   },
+   "relations": [],
+   "tags": [
+    "review",
+    "fix"
+   ]
+  }
+ ]
+}

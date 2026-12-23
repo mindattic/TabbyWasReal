@@ -30,7 +30,7 @@ TW.Forum = (() => {
       { id: 'disk', title: 'disk or cart??', by: 'basement_tapes', date: 'April 11, 1995', replies: 9, posts: disk, need: 1 },
       { id: 'motel', title: 'anyone else wake up in a motel room that gets smaller', by: 'nightclerk', date: 'Nov 2, 1995', replies: 3, posts: motel, need: 2 },
       { id: 'glass', title: 'writing on the bathroom mirror (motel)', by: 'nightclerk', date: 'May 30, 1999', replies: TW.save.get('glass1') || TW.save.get('glass2') || TW.save.get('glass7') ? 5 : 4, posts: glass, need: 1 },
-      { id: 'sliders', title: 'SLIDERS: post your discrepancies', by: 'sliders_anon', date: 'May 2, 1994', replies: 288, posts: sliders, need: 3 },
+      { id: 'sliders', title: 'SLIDERS: post your discrepancies', by: 'sliders_anon', date: 'May 2, 1995', replies: 288, posts: sliders, need: 3 },
       { id: 'archive', title: 'the archive', by: 'angelfall', date: 'March 3, 1998', replies: 5, posts: archive, need: 3 },
       { id: 'maker', title: 'who MADE it', by: 'ladder_kid_77', date: 'June 14, 1995', replies: 7, posts: maker, need: 4 },
       { id: 'recv', title: 'The Receivers (Pistis Sophia, ch. 131) - READ BEFORE YOU PLAY', by: 'sethian_77', date: 'Oct 31, 1994', replies: 12, posts: receivers, need: 5 },
@@ -146,7 +146,7 @@ TW.Forum = (() => {
     w.appendChild(post({ by: 'lostboy_ohio', title: 'RE: RE', date: 'March 30, 1994', seed: 87, html: `<p>${z('i dont remember what i was asking about. who is danny', 1)}</p>`, eaten: true }));
   }
   function sliders(w) {
-    w.appendChild(post({ by: 'sliders_anon', title: 'SLIDERS: post your discrepancies', date: 'May 2, 1994', seed: 12, html:
+    w.appendChild(post({ by: 'sliders_anon', title: 'SLIDERS: post your discrepancies', date: 'May 2, 1995', seed: 12, html:
       `<p>If you lost someone to RR you probably also have \u201clittle wrong things.\u201d Post them. Patterns matter.</p>
        <p>mine: street name is one letter off. dad's mustache (he never had one?? I remember it). the bread aisle at our grocery store was on the left.</p>` }));
     const rep = [
@@ -156,8 +156,8 @@ TW.Forum = (() => {
       ['rae_s', 'the hotel had a different name on the receipt than on the sign'],
       ['anon', 'there is a gap in every family photo exactly the width of a kid'],
     ];
-    rep.forEach(([u, t], i) => w.appendChild(post({ by: u, title: 'RE', date: 'May ' + (3 + i) + ', 1994', seed: 300 + i, html: `<p>${t}</p>` })));
-    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 9, 1994', meta: 'Moderator', seed: 1777, html: '<p>It is called the Mandela Effect and it is a well-documented quirk of memory. Locking this.</p>' + ghost('<p>these are all the same family. read them again.</p>') }));
+    rep.forEach(([u, t], i) => w.appendChild(post({ by: u, title: 'RE', date: 'May ' + (3 + i) + ', 1995', seed: 300 + i, html: `<p>${t}</p>` })));
+    w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 9, 1995', meta: 'Moderator', seed: 1777, html: '<p>It is called confabulation and it is a well-documented quirk of memory. Locking this.</p>' + ghost('<p>these are all the same family. read them again.</p>') }));
   }
   function receivers(w) {
     w.appendChild(post({ by: 'sethian_77', title: 'The Receivers (Pistis Sophia, ch. 131) - READ BEFORE YOU PLAY', date: 'Oct 31, 1994', seed: 77, html:
@@ -270,7 +270,7 @@ TW.Forum = (() => {
     w.appendChild(post({ by: 'nightstand_kjv', title: 'the Gideon cipher', date: 'May 19, 1999', seed: 1611, html:
       `<p>has nobody else noticed. the numbers. the hidden text on this board, the garage door in that ladder_kid thread, the back of the manual. they arent verses. theres always one number too many.</p>
        <p>its <b>BOOK CHAPTER:VERSE:WORD</b>. you count to the word.</p>
-       <p>and it only works with the King James. specifically the Gideon one. the one in the motel drawer, not your NIV, not your phone app. the gideon printing. every motel in america has the same words in the same place. thats the point. wherever you wake up theres a copy within arms reach.</p>` }));
+       <p>and it only works with the King James. specifically the Gideon one. the one in the motel drawer, not your NIV, not the one that came on your CD-ROM. the gideon printing. every motel in america has the same words in the same place. thats the point. wherever you wake up theres a copy within arms reach.</p>` }));
     w.appendChild(post({ by: 'basement_tapes', title: 'RE: the Gideon cipher', date: 'May 20, 1999', seed: 1978, html:
       `<p>ok i tried the first one off the garage door. MATT 13:46:7. motel bible, KJV:</p>
        <blockquote>Who, when he had found one <b>pearl</b> of great price, went and sold all that he had, and bought it.</blockquote>

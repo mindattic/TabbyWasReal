@@ -121,6 +121,8 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `assets/photos/gen/` | generated photographs (`manifest.js` lists which slots have one; the rest use mock-ups) |
 | `tools/` | `build-site.ps1` (the folder that gets published), `gen_photos.py` (OpenAI Images API), `install_photo.py`, `make_clips.py` (ffmpeg) and the photo job list |
 | `docs/PHOTO_PROMPTS.md` | every photo slot, where it appears and its prompt |
+| `universe/tabby.universe.json` | the canon: the rules, the four accounts of what happened, people, evidence and the planned ARG layers. It is the TABBY universe in Prose; after an edit, `prose --universe-import <path>` |
+| `docs/REVIEW.md` | what to keep, polish and drop, and where the story goes next |
 | `docs/RELEASE.md` | the 1.0 milestone and what has been verified |
 
 Without WebGL the game still plays: the shooter falls back to a flat screen, the drives to video and the dreams to text.
