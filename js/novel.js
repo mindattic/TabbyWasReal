@@ -57,25 +57,26 @@ TW.VN = (() => {
     const sc = Math.max(N / vw, M / vh), w = vw * sc, h = vh * sc;
     g.drawImage(v, (N - w) / 2 + dx, (M - h) / 2, w, h); return true;
   }
-  const BD = TW.Backdrops; let flat = false; // no WebGL: draw the room the old way
+  const BD = TW.Backdrops; let flat = false, lost = null; // no WebGL, or its files never arrived: draw the room the old way. lost: the bg() call to repeat if they do
   function bg(mode, opts = {}) {
     // 'drive', 'walkway' and 'motel' are 3D sets. without WebGL they fall back to footage, or the flat drawing of the room.
-    const host = $('#bgfx-wrap'), now = () => bgMode === mode && bgOpts === opts; flat = false;
+    const host = $('#bgfx-wrap'), now = () => bgMode === mode && bgOpts === opts; flat = false; lost = null;
     if (mode !== 'drive') TW.Walk.endBackdrop(); if (!TW.Room.SETS[mode] && !opts.keep) TW.Room.end();
     // keep: a tape plays over the room without taking it down, so the walk is still there afterwards
     const room = $('#stagecv'); if (room) room.style.visibility = opts.keep ? 'hidden' : ''; if (TW.Room.cur) document.body.classList.toggle('fps', !opts.keep);
     // a dream or the game has the 3D canvas while the novel is away: a set that arrives late waits for the novel, if it is still wanted
     const due = async () => { while (now() && !stage.classList.contains('active')) await sleep(100); return now(); };
     if (mode === 'drive') TW.Stage.load().then(async () => { if (await due() && !TW.Walk.backdrop(host, mode, opts)) { bgMode = 'video'; startVideo(opts); } });
-    else if (mode === 'walkway') TW.Room.load().then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts))) { bgMode = 'video'; startVideo(opts); } });
-    else if (mode !== 'motel' && TW.Room.SETS[mode]) TW.Room.load(mode).then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts))) flat = true; });
-    else if (mode === 'motel') TW.Room.load().then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts, TW.Motel.ROOMS[opts.lvl || 0]))) flat = true; });
+    else if (mode === 'walkway') TW.Room.load().then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts))) { bgMode = 'video'; startVideo(opts); lost = [mode, opts]; } });
+    else if (mode !== 'motel' && TW.Room.SETS[mode]) TW.Room.load(mode).then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts))) { flat = true; lost = [mode, opts]; } });
+    else if (mode === 'motel') TW.Room.load().then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts, TW.Motel.ROOMS[opts.lvl || 0]))) { flat = true; lost = [mode, opts]; } });
     if (mode === 'falls' || mode === 'video') startVideo(opts); else stopVideo();
     const big = BD.draw[mode] ? [BD.W, BD.H] : [N, M]; if (bgc.width !== big[0]) [bgc.width, bgc.height] = big;
     bgMode = mode; bgOpts = opts; bgT = 0; V_.holdUntil = 0;
     stage.style.background = opts.color || '';
     stage.classList.toggle('paper', mode === 'paper');
   }
+  const retry = mode => { if (lost && lost[0] === mode) bg(...lost); };
   const N = 320, M = 180;
   function bgLoop(ms) {
     requestAnimationFrame(bgLoop);
@@ -371,5 +372,5 @@ TW.VN = (() => {
   addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && $('#novel').classList.contains('active') && !chs.children.length) { e.preventDefault(); advance(); } });
   document.addEventListener('click', e => { if ($('#novel').classList.contains('active') && !e.target.closest('.piece') && !e.target.closest('#choices') && !e.target.closest('.hot')) advance(); });
 
-  return { init, show, bg, add, get, remove, clear, eat, string, drawStrings, say, hideText, choose, hotspots, fx, unfx, flash, chapter, advance, pieces, get waiting() { return !!advanceRes; } };
+  return { init, show, bg, retry, add, get, remove, clear, eat, string, drawStrings, say, hideText, choose, hotspots, fx, unfx, flash, chapter, advance, pieces, get waiting() { return !!advanceRes; } };
 })();

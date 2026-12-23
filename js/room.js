@@ -518,6 +518,6 @@ TW.Room = (() => {
   const walk = (spots, need) => cur.set.body.walk(spots, need == null ? spots.length : need);
   const milk = (c, n) => { const m = carton(cur.set.scene, c, n), k = new ST.B.TransformNode('hand', cur.set.scene); m.parent = k; m.position.y = -.13; k.scaling.setAll(1.15); return cur.set.body.pick(k, [m], { label: 'a carton of milk', yaw: -Math.PI / 2 + .5, dist: .5, light: 1.6 }); };
   const holdRabbit = () => { const r = cur.set.rabbit; if (!r) return Promise.resolve(); const p = r.position.clone(), y = r.rotation.y; return cur.set.body.pick(r, r.meshes, { label: 'the rabbit', dist: .55, y: -.17, keep: true, light: 1 }).then(() => { r.position.copyFrom(p); r.rotation.set(0, y, 0); r.meshes.forEach(m => { m.renderingGroupId = 0; }); }); };
-  const ready = async kind => { if (!await load(kind)) return false; for (let i = 0; i < 160 && !here(kind); i++) await TW.sleep(50); return here(kind); }; // the download takes as long as it takes. the limit is only for the mount
+  const ready = async kind => { if (!await load(kind)) return false; if (!here(kind)) TW.VN.retry(kind); for (let i = 0; i < 160 && !here(kind); i++) await TW.sleep(50); return here(kind); }; // the download takes as long as it takes. the limit is only for the mount
   return { SETS, NEEDS, kit, body, card, ready, load, mount, end, here, walk, milk, holdRabbit, get cur() { return cur; } };
 })();
