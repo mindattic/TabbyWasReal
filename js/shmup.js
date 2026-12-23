@@ -337,6 +337,7 @@ TW.Raiders = (() => {
       if (!p.alive || p.inv > 0) return false;
       if (p.isP2 && !S.flags.p2mortal) return false; // bullets pass through her. they always did.
       if (S.noDeath && !p.isP2 && S.flags.godmode) return false;
+      if (p.cling && !p.isP2) p.cling.knocked = true; // off this hull by a hit, not by choice
       p.alive = false; p.lostT = 1.6; p.cling = null;
       spawnFx(p.x, p.y, 26, null, true); AU.sfx('die'); S.shake = 10;
       if (!p.isP2) S.lives--;

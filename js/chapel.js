@@ -208,6 +208,7 @@
     // no line about her ship until the arcade scene has set a result
     if (s.tabitha === 'held') out.push('I held on to her when she was flashing. I knew the rule. I held on anyway, because I wanted to be the one who didn\'t let go.');
     if (s.tabitha === 'let') out.push('I let go of her when she flashed. It was the rule. I have been proud of keeping a rule.');
+    if (s.tabitha === 'shot') out.push('I tell people I let go of her, because that was the rule. Something hit me first. I think something hit me first.');
     if (s.tabitha === 'never') out.push('She came down so slowly, and I didn\'t reach her. I told myself I tried.');
     if (s.gary) out.push('I gave four hundred dollars to a man in a diner to be wrong in a different way.');
     if ((s.took || 0) > 0) out.push('I took the pills ' + words(s.took) + (s.took === 1 ? ' night' : ' nights') + '. Not to get well. To stop minding.');

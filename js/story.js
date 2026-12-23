@@ -152,7 +152,7 @@ TW.STORY = (() => {
           AU.musicVol(.15, 4000);
           const t = a.carrier({ x: 120, name: 'TABITHA', special: true, immortal: true, vy: .2, hp: 40, h: 140 });
           a.S.tab = t;
-          t.onCling = () => { if (S0.state === 0) { S0.state = 1; tabSeq(a, t); } };
+          t.onCling = () => { t.knocked = false; if (S0.state === 0) { S0.state = 1; tabSeq(a, t); } };
           a.say('Then one more ship came down, slower than the others.', 5000);
         }],
       ],
@@ -160,8 +160,8 @@ TW.STORY = (() => {
         if (a.S.flags.flashlight) a.S.flags.flashlight += dt;
         const t = a.S.tab;
         if (t && S0.state === 0 && t.y > a.H * .78) { S0.state = 9; interrupt(a, 'never'); }
-        if (t && S0.state === 2 && !t.crit && (t.dead || !a.S.carriers.includes(t))) { S0.state = 3; interrupt(a, a.S.player.cling === t ? 'held' : 'let'); } // she sank away unflashing
-        if (t && S0.state === 2 && t.crit > 1.35) { S0.state = 3; interrupt(a, a.S.player.cling === t ? 'held' : 'let'); }
+        if (t && S0.state === 2 && !t.crit && (t.dead || !a.S.carriers.includes(t))) { S0.state = 3; interrupt(a, a.S.player.cling === t ? 'held' : t.knocked ? 'shot' : 'let'); } // she sank away unflashing
+        if (t && S0.state === 2 && t.crit > 1.35) { S0.state = 3; interrupt(a, a.S.player.cling === t ? 'held' : t.knocked ? 'shot' : 'let'); }
       },
       onDraw(a, g) {
         const f = a.S.flags.flashlight; if (!f) return;

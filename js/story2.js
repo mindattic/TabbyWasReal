@@ -37,6 +37,7 @@
     V.clear(); V.bg('black'); AU.setDrone(.9);
     if (res === 'held') await say('I held on. I don\'t know why. I knew the rule. I held on and she was flashing and I held on.', { style: 'nightmare', center: true });
     else if (res === 'let') await say('I let go. That was the rule. I let go of her. I have thought about that one second more than anything else in my life.', { style: 'nightmare', center: true });
+    else if (res === 'shot') await say('I didn\'t let go. Something hit me, and when I looked she wasn\'t there. I have told it both ways.', { style: 'nightmare', center: true });
     else await say('I never reached her. She came down so slow and I never reached her.', { style: 'nightmare', center: true });
     await say('And then the flashlight.', { style: 'nightmare', center: true });
     await ST.run({ set: 'mall', goal: 5600, seed: 21, followAt: 4, music: 'arcade', sour: 60, warpFrom: .2,
