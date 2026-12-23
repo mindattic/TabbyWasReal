@@ -49,8 +49,13 @@
     e.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
   const scroller = r => [r, ...r.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 8 && /auto|scroll/.test(getComputedStyle(e).overflowY)).sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth)[0];
+  // a long line on a small phone runs on below the text box: show the rest of it before the page turns
+  const box = $('#textbox');
+  const unread = () => TW.VN.waiting && $('#more').style.visibility === 'visible' && $('#text').getBoundingClientRect().bottom > box.getBoundingClientRect().bottom + 2;
+  const leaf = dy => box.scrollBy({ top: dy * box.clientHeight * .8 }); // not smooth: a second press must see where the first one got to
+  function turn() { if (unread()) return leaf(1); box.scrollTop = 0; TW.VN.advance(); }
   function move(dx, dy) {
-    const w = where(); if (!w || !w.r) return false;
+    const w = where(); if (!w) return false; if (!w.r) { if (dy) leaf(dy); return !!dy; }
     const all = reach(w.r), sc = scroller(w.r); if (!all.includes(sel)) sel = null;
     if (sel && dx && sel.tagName === 'SELECT') { sel.selectedIndex = clamp(sel.selectedIndex + dx, 0, sel.options.length - 1); sel.onchange && sel.onchange(); return true; }
     if (!sel) { // the first thing on the screen
@@ -72,7 +77,7 @@
     if (best) { pick(best); TW.AU.sfx('key', .4); } return true;
   }
   function press() { // -> true if it did something
-    const w = where(); if (!w) return false; if (w.page) { TW.VN.advance(); return true; }
+    const w = where(); if (!w) return false; if (w.page) { turn(); return true; }
     if (!sel || !w.r.contains(sel) || !seen(sel)) { move(0, 1); return true; }
     if (sel.matches('input')) { if (TW.device === 'pad' && !sel.readOnly) osk(sel); return true; }
     const s = sel; if (!s.matches('select')) { s.click(); if (!document.contains(s)) sel = null; } return true;
@@ -84,13 +89,25 @@
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey || !e.isTrusted && !e.fromPad && e.key === undefined) return;
     if (!['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) use('keys');
-    const w = where(); if (!w) return; const typing = document.activeElement && document.activeElement.tagName === 'INPUT', eat = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    const w = where(); if (!w) return; const eat = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if (w.page) { // novel.js also listens for Enter and space, so take them first while there is more to read
+      if (DIR[e.key] && DIR[e.key][1] && box.scrollHeight > box.clientHeight) { leaf(DIR[e.key][1]); e.preventDefault(); }
+      else if (e.key === 'Enter' || e.key === ' ') { if (!unread()) box.scrollTop = 0; else { if (!e.repeat) leaf(1); eat(); } }
+      return;
+    }
+    const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
     if (w.r) {
       if (DIR[e.key] && !(typing && DIR[e.key][0])) { move(...DIR[e.key]); return eat(); }
       if ((e.key === 'PageDown' || e.key === 'PageUp') && scroller(w.r)) { const sc = scroller(w.r); sc.scrollBy({ top: (e.key === 'PageDown' ? .8 : -.8) * Math.min(innerHeight, sc.clientHeight), behavior: 'smooth' }); return eat(); }
       if (e.key === 'Escape') { back(); return eat(); }
       if ((e.key === 'Enter' || e.key === ' ') && !typing) { if (!e.repeat) press(); return eat(); }
     }
+  }, true);
+
+  // a tap or a click is a press too (novel.js turns the page on any click that gets to it)
+  addEventListener('click', e => {
+    if (!active('#novel') || e.target.closest('.piece, #choices, .hot, .ovl, .osk')) return;
+    if (unread()) { e.stopPropagation(); leaf(1); } else box.scrollTop = 0;
   }, true);
 
   /* ---------- pad ---------- */
@@ -105,7 +122,7 @@
     const w = where(); if (!w || active('#game') || active('#run')) { rep.d = null; return; }
     const dx = b(14) || ax(0) < -.5 ? -1 : b(15) || ax(0) > .5 ? 1 : 0, dy = dx ? 0 : b(12) || ax(1) < -.5 ? -1 : b(13) || ax(1) > .5 ? 1 : 0, d = dx || dy ? dx + ',' + dy : null;
     if (d !== rep.d) { rep.d = d; rep.t = now + 380; if (d) move(dx, dy); } else if (d && now > rep.t) { rep.t = now + 130; move(dx, dy); }
-    if (w.r && Math.abs(ax(3)) > .25) { const sc = scroller(w.r); if (sc) sc.scrollTop += ax(3) * 14; }
+    if (Math.abs(ax(3)) > .25) { const sc = w.r ? scroller(w.r) : box; if (sc) sc.scrollTop += ax(3) * 14; }
     if (A || st) press(); if (Bk) back();
   }
   requestAnimationFrame(poll);
