@@ -172,7 +172,7 @@
         v.remove('cat'); } },
       { k: 'window', x: 42, y: 14, w: 16, h: 36, label: 'the window', fn: async () => {
         AU.sfx('whine');
-        await say('Stained glass, but it\'s a lightbox. An angel with a gold halo, holding out a cup. I have a photo of that window in a folder called garage. It is in a church in Tonawanda, New York. I passed the exit for Tonawanda on the way in. It is ten miles from this parking lot. I turned the radio up when I saw the sign, and I have not written that down until now.');
+        await say('Stained glass, but it\'s a lightbox. An angel with a gold halo, holding out a cup. I have seen that window in a photograph. It is in a church in Tonawanda, New York. I passed the exit for Tonawanda on the way in. It is ten miles from this parking lot. I turned the radio up when I saw the sign, and I have not written that down until now.');
         await say('I looked behind the lightbox for the bulb. There is no bulb. There is no back. It is lit from the same white as my window.'); } },
     ], 3);
     v.bg('chapel', { walt: true, dark: true });

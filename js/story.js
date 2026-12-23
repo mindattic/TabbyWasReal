@@ -340,7 +340,7 @@ TW.STORY = (() => {
     V.clear(); V.bg('rain'); AU.setDrone(.6);
     V.add('car', A.photo({ seed: 44, scene: 'car', people: [], w: 300, h: 180, caption: 'drive home', date: "'87 6 4" }), { x: 30, y: 8, r: -2 });
     await say('We checked out at ten. I was put in the way-back of the wagon. Blue, with the wood on the sides. (It was brown. Every photo of that car is brown. I remember blue.)');
-    await say('I kept saying it. Dad pushed the 8-track in and turned it up. Mom turned around and held my hand over the seat and said I had a bad dream, honey, and it\'s okay, it\'s okay.');
+    await say('I kept saying it. Dad pushed the cassette back in and turned it up. Mom turned around and held my hand over the seat and said I had a bad dream, honey, and it\'s okay, it\'s okay.');
     for (let i = 0; i < 3; i++) {
       await V.choose(['DON\'T LEAVE TABBY BEHIND']);
       V.fx('shake', 400); AU.sfx('thump');
