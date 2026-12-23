@@ -245,7 +245,7 @@ body:has(#game.in3d) #scan { display: none; } body:has(#game.in3d) #grain { opac
 #game.in3d #cab { position: absolute; inset: 0; background: none; border: 0; outline: 0; box-shadow: none; padding: 0; pointer-events: none; }
 #game.in3d #cab::before, #game.in3d #cab::after, #game.in3d #gamecv { display: none; }
 #game.in3d #game-caption { bottom: 7.5vh; padding: 0 12%; font-size: 18px; color: #e8e4d8; text-shadow: 0 0 8px #000, 0 0 3px #000, 1px 1px 0 #000; }
-#game.in3d #game-help { position: absolute; left: 0; right: 0; bottom: 1vh; margin: 0; color: #8a8478; text-shadow: 0 0 4px #000; animation: helpfade 1s 14s forwards; }
+#game.in3d #game-help { position: absolute; left: 0; right: 0; bottom: 1vh; margin: 0; line-height: 1.7; color: #a49e90; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000; animation: helpfade 1s 14s forwards; }
 @keyframes helpfade { to { opacity: 0; } }
 
 /* ---------- motel overlays: drawer, fridge, laptop ---------- */
@@ -474,6 +474,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } body { overscro
 .tall.compact .dk-win { position: static; flex: 1; min-height: 0; margin: 0 4px 30px; }
 .tall.compact .pp-list { width: 104px; } .tall.compact .irc-nicks { width: 92px; } .tall.compact .pp-pal, .tall.compact .irc-nicks { overflow-wrap: anywhere; }
 .tall.compact .nv-url { min-width: 0; }
+.tall.compact .bib-head { padding-right: 96px; letter-spacing: .16em; } /* clear of the close button */
+.tall.compact .bios { font-size: min(13px, 2.9vw); padding: 14px 10px; } .tall.compact .dk-clock { white-space: nowrap; padding: 2px 4px; }
 .ovl.ask { z-index: 940; } .ovl.ask .ovl-win { background: #111; color: #ddd; border: 1px solid #844; padding: 22px 26px; font: 17px "Courier New", monospace; display: block; text-align: center; }
 .ovl.ask p { margin: 0 0 18px; } .ovl.ask button, .osk button { position: static; font: 17px "Courier New", monospace; background: #1a0808; color: #eee; border: 1px solid #844; padding: 8px 22px; cursor: pointer; }
 .osk { position: fixed; inset: 0; z-index: 945; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.55); } .osk-win { width: min(720px, 98vw); padding: 14px; background: #0c0c0c; border: 1px solid #555; zoom: max(1, var(--t)); }
