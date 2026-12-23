@@ -8,7 +8,8 @@ TW.Walk = (() => {
   const $ = s => document.querySelector(s);
   let held = false;
   addEventListener('pointerdown', () => { held = true; }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { held = false; }); addEventListener('blur', () => { held = false; });
-  const going = () => { const k = TW.keys, p = TW.pollPad(); return held || k.ArrowUp || k.ArrowRight || k.ArrowLeft || k.w || k.d || k.a || k[' '] || k.Enter || (p && (p.u || p.r || p.fire || p.jump)); };
+  const NOT_GOING = ['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Escape']; // every other held key keeps him going
+  const going = () => { const k = TW.keys, p = TW.pollPad(); return held || Object.keys(k).some(n => k[n] && !NOT_GOING.includes(n)) || (p && (p.u || p.r || p.fire || p.jump)); };
 
   /* ---------- the dreams ---------- */
   const SETS = {
