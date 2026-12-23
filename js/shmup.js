@@ -657,6 +657,7 @@ TW.Raiders = (() => {
       post();
     }
     function post() {
+      if (opts.ru) glow();
       if (apple) appleize(g, W, H, S.t);
       if (opts.onDraw) opts.onDraw(API, g);
       if (!S.hideHud) drawHud();
@@ -677,17 +678,26 @@ TW.Raiders = (() => {
       g.font = `${size}px "Courier New", monospace`; g.textAlign = align; g.fillStyle = '#000';
       g.fillText(s, x + 1, y + 1); g.fillStyle = col; g.fillText(s, x, y); g.textAlign = 'left';
     }
+    // the board in the black cabinet is the same game with more light in it
+    const lit = document.createElement('canvas'); lit.width = W >> 2; lit.height = H >> 2;
+    function glow() {
+      const l = lit.getContext('2d'); l.globalCompositeOperation = 'copy'; l.drawImage(canvas, 0, 0, W, H, 0, 0, lit.width, lit.height); l.globalCompositeOperation = 'multiply'; l.drawImage(lit, 0, 0); // only what is already bright
+      g.save(); g.imageSmoothingEnabled = true; g.globalCompositeOperation = 'lighter'; g.globalAlpha = .18; g.drawImage(lit, 0, 0, W, H);
+      g.globalAlpha = .05; g.fillStyle = '#ffe2a0'; for (let i = 0; i < 5; i++) { const x = W * (i / 4) + Math.sin(S.t * .25 + i * 2) * 26; g.beginPath(); g.moveTo(x - 4, -4); g.lineTo(x + 8, -4); g.lineTo(x + 62, H); g.lineTo(x - 14, H); g.fill(); }
+      g.restore();
+    }
+    const RU = { '1P ': '1 \u0418\u0413\u0420 ', 'HI ': '\u0420\u0415\u041a ', '2P': '2 \u0418\u0413\u0420', CANNON: '\u041f\u0423\u0428\u041a\u0410', 'CREDIT ': '\u041a\u0420\u0415\u0414\u0418\u0422 ', PAUSE: '\u041f\u0410\u0423\u0417\u0410' }, L = s => opts.ru ? RU[s] || s : s;
     function pad6(n) { return String(Math.floor(n)).padStart(6, '0'); }
     function drawHud() {
       g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, W, 12);
-      txt('1P ' + pad6(S.score), 9, 10, '#fcfcfc');
-      txt('HI ' + pad6(S.hi), W / 2, 9, '#f8b800', 'center');
-      if (S.p2 || S.flags.p2label) txt((S.flags.p2label || '2P') + (S.p2 && S.p2.gone ? ' ------' : ' ' + pad6(S.score * .7 + 1986)), W - 9, 10, '#f878f8', 'right');
+      txt(L('1P ') + pad6(S.score), 9, 10, '#fcfcfc');
+      txt(L('HI ') + pad6(S.hi), W / 2, 9, '#f8b800', 'center');
+      if (S.p2 || S.flags.p2label) txt((S.flags.p2label || L('2P')) + (S.p2 && S.p2.gone ? ' ------' : ' ' + pad6(S.score * .7 + 1986)), W - 9, 10, '#f878f8', 'right');
       // lives as little wings
       for (let i = 0; i < Math.max(0, S.lives); i++) { g.fillStyle = '#fcfcfc'; g.fillRect(4 + i * 9, H - 9, 3, 2); g.fillRect(8 + i * 9, H - 9, 3, 2); g.fillRect(6 + i * 9, H - 10, 2, 4); }
       const p = S.player;
-      if (p.cling) txt('CANNON', W / 2, H - 4, (S.frame & 8) ? '#f8b800' : '#fcfcfc', 'center');
-      if (S.credits != null && mode === 'arcade') txt('CREDIT ' + S.credits, 4, H - 14, '#7c7c7c');
+      if (p.cling) txt(L('CANNON'), W / 2, H - 4, (S.frame & 8) ? '#f8b800' : '#fcfcfc', 'center');
+      if (S.credits != null && mode === 'arcade') txt(L('CREDIT ') + S.credits, 4, H - 14, '#7c7c7c');
       // boss bar
       const b = S.enemies.find(e => e.kind === 'throne');
       if (b) { g.fillStyle = '#400'; g.fillRect(20, 16, W - 40, 3); g.fillStyle = '#f8b800'; g.fillRect(20, 16, (W - 40) * b.hp / b.max, 3); }
@@ -804,13 +814,13 @@ TW.Raiders = (() => {
       const gr = g.createLinearGradient(0, 0, 0, H * .7); gr.addColorStop(0, '#fcd868'); gr.addColorStop(1, 'rgba(0,0,80,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
       g.fillStyle = 'rgba(255,255,255,.16)'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI + q * .04; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2 + Math.cos(a) * 400, Math.sin(a) * 400); g.lineTo(W / 2 + Math.cos(a + .11) * 400, Math.sin(a + .11) * 400); g.fill(); }
       const big = (s, y, z, c) => { g.font = `bold ${z}px Impact, "Arial Black", sans-serif`; g.textAlign = 'center'; g.fillStyle = '#500010'; g.fillText(s, W / 2 + 2, y + 2); g.fillStyle = c; g.fillText(s, W / 2, y); g.textAlign = 'left'; };
-      big('RAPTURE', 66, 44, '#f83800'); big('RAIDERS', 106, 44, '#fcfcfc');
+      if (opts.ru) { big('ВОСХИЩЕНИЕ', 66, 36, '#f83800'); big('НАЛЁТЧИКИ', 104, 36, '#fcfcfc'); } else { big('RAPTURE', 66, 44, '#f83800'); big('RAIDERS', 106, 44, '#fcfcfc'); }
       for (const [x, y] of [[34, 128], [W - 54, 128], [16, 170], [W - 36, 170]]) g.drawImage(spr.cherub, x, (y + Math.sin(q * 3 + x) * 3) | 0);
       g.drawImage(spr.p1[0], W / 2 - 24, 142, 32, 28); g.drawImage(spr.p2[0], W / 2 + 2, 150, 32, 28);
-      txt('STORM THE GATES OF HEAVEN', W / 2, 126, '#fcfcfc', 'center', 10);
-      txt('SHOOT DOWN THE ANGELS', W / 2, 194, '#f8b800', 'center', 10);
-      if ((q * 3 | 0) & 1) txt(opts.p2 ? '2 PLAYERS' : '1 PLAYER', W / 2, 214, '#fcfcfc', 'center', 10);
-      txt('(C)1986 LADDERTOP', W / 2, 232, '#bcbcbc', 'center');
+      txt(opts.ru ? 'ШТУРМУЙ ВРАТА НЕБА' : 'STORM THE GATES OF HEAVEN', W / 2, 126, '#fcfcfc', 'center', 10);
+      txt(opts.ru ? 'СБИВАЙ АНГЕЛОВ' : 'SHOOT DOWN THE ANGELS', W / 2, 194, '#f8b800', 'center', 10);
+      if ((q * 3 | 0) & 1) txt(opts.ru ? '2 ИГРОКА' : opts.p2 ? '2 PLAYERS' : '1 PLAYER', W / 2, 214, '#fcfcfc', 'center', 10);
+      txt(opts.ru ? 'КРЕДИТ 9' : '(C)1986 LADDERTOP', W / 2, 232, '#bcbcbc', 'center'); if (opts.ru) glow();
     }
 
     /* ---------- loop ---------- */
@@ -823,7 +833,7 @@ TW.Raiders = (() => {
       const dt = last ? Math.min(.05, (now - last) / 1000) : STEP; last = now; // capped: a stall is not made up
       if (S.title > 0) { S.title -= dt; TW.pressed = {}; drawTitle(); return; } // a pause pressed during the title must not be kept
       if (TW.consume('p') || TW.consume('Escape')) S.paused = !S.paused;
-      if (S.paused) { acc = 0; draw(); g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H); txt('PAUSE', W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
+      if (S.paused) { acc = 0; draw(); g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H); txt(L('PAUSE'), W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
       acc += dt;
       if (acc < DUE) return; // nothing has moved, so the last picture still stands
       do { update(STEP); acc -= STEP; } while (S.running && acc >= DUE);

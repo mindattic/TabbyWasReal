@@ -192,18 +192,13 @@ TW.Stage = (() => {
     };
   }
 
-  // him. taller than the door. the place in the light where wings would be.
+  // him. an ordinary height. he could be anybody.
   function visitor(scene) {
     const root = new B.TransformNode('visitor', scene), m = shadowMat(scene);
     merge([loft(scene, [[.001, 0], [.17, 0], [.18, 1], [.2, 1.75], [.17, 1.86], [.045, 1.92], [.04, 2.1], [.001, 2.1]], .6), ball(scene, 0, 2.2, 0, .09, .135, .1),
       limb(scene, [[-.18, 1.8, 0], [-.24, 1.3, .02], [-.22, .78, .05]], .04), limb(scene, [[.18, 1.8, 0], [.24, 1.3, .02], [.22, .78, .05]], .04)], m, root);
-    const wings = [-1, 1].map(s => {
-      const w = B.MeshBuilder.CreateRibbon('w', { sideOrientation: B.Mesh.DOUBLESIDE, pathArray: [
-        [[.1, 1.8], [.3, 2.35], [.62, 2.65], [.95, 2.45], [1.15, 1.9]], [[.1, 1.6], [.26, 1.7], [.55, 1.5], [.85, 1.0], [1.12, .5]],
-      ].map(p => p.map(q => v3(s * q[0], q[1], -.08))) }, scene);
-      w.material = m; w.parent = root; return w;
-    });
-    return { root, wings, meshes: root.getChildMeshes(), mat: m, rim() {}, show(a) { for (const q of this.meshes) q.visibility = a; } };
+    root.scaling.set(.95, .82, .95);
+    return { root, meshes: root.getChildMeshes(), mat: m, rim() {}, show(a) { for (const q of this.meshes) q.visibility = a; } };
   }
 
   function coatOnChair(scene) {
@@ -321,7 +316,7 @@ TW.Stage = (() => {
       box(scene, w, .3, .4, 0, EYE + H / 2 + .24, -.12, black);
       box(scene, w, .04, .5, 0, EYE - H / 2 - .12, -.2, black).rotation.x = -.22;
       box(scene, w, 1, .3, 0, EYE - H / 2 - .66, -.2, black);
-      plane(scene, w - .08, .24, 0, EYE + H / 2 + .24, -.33, mat(scene, { flat: true, glow: '#ffffff', tex: paint(scene, 512, 128, (g, x, y) => { g.fillStyle = '#120c04'; g.fillRect(0, 0, x, y); g.fillStyle = '#e8b030'; g.font = 'bold 50px Georgia'; g.textAlign = 'center'; g.fillText('RAPTURE RAIDERS', x / 2, 82, x - 30); }) }));
+      plane(scene, w - .08, .24, 0, EYE + H / 2 + .24, -.33, mat(scene, { flat: true, glow: '#ffffff', tex: paint(scene, 512, 128, (g, x, y) => { g.fillStyle = '#070707'; g.fillRect(0, 0, x, y); g.fillStyle = '#0f0f10'; for (let i = 0; i < 13; i++) g.fillRect(12 + i * 39, 0, 4 + i % 3 * 2, 30 + (i * 53) % 90); /* sprayed over, in a hurry */ }) }));
       ['#f83800', '#f8b800', '#3cbcfc'].forEach((c, i) => { const b = B.MeshBuilder.CreateCylinder('k', { diameter: .045, height: .03 }, scene); b.position.set(.1 + i * .08, EYE - H / 2 - .09, -.3); b.material = mat(scene, { c, glow: c, spec: .5 }); });
       box(scene, .014, .13, .014, -.17, EYE - H / 2 - .05, -.3, mat(scene, { c: '#777777', spec: .8 })); const kn = ball(scene, -.17, EYE - H / 2 + .02, -.3, .026, .026, .026); kn.material = mat(scene, { c: '#a00000', spec: 1 });
       for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { // the others. all of them are on.
@@ -438,7 +433,7 @@ TW.Stage = (() => {
             if (V.from) { const q = (t - V.from) / V.len; fa = q < .3 ? q / .3 : q > .8 ? Math.max(0, (1 - q) / .2) : 1; if (q >= 1) { V.from = 0; V.next = t + 18 + Math.random() * 30; } }
             if (S.paused && !V.from) fa = 1; // he is always there when you stop to look
             const P = AT[S.paused ? Math.max(V.stage, 2) : V.stage];
-            him.root.position.set(P[0], FLOOR, P[1]); him.wings.forEach(w => { w.scaling.x = Math.max(.02, P[2]); }); him.echo = fa;
+            him.root.position.set(P[0], FLOOR, P[1]); him.echo = fa;
             // the darker the picture, the more of the room you can see in it
             glassM.reflectionTexture.level = toward(glassM.reflectionTexture.level, .1 + (1 - clamp(lum * 3, 0, 1)) * .16 + (S.dim || 0) * .75 + (S.paused ? .5 : 0) + fa * .06, 3, dt);
           }
