@@ -1598,6 +1598,37 @@
    "tags": [
     "1999"
    ]
+  },
+  {
+   "id": "the-1999-web",
+   "type": "object",
+   "name": "The rest of the web",
+   "summary": "Free home pages from 1994 to 1999, read on the board's browser and on the laptop in Room 12. Some links are broken and have to be typed. The arcade's lost and found says 5 items where the book says 6; the Registry has the number of children the census missed and none of the names; the waiting page has one person ahead of you.",
+   "details": {
+    "dull": "Old pages rot. Links lose their last letter, cameras come down, nobody updates the count.",
+    "true": "The 1990 census figures on the Registry page (about 4.0 million net, 1.6 per cent; children 3.2 per cent, about 2.1 million) are the Census Bureau's own."
+   },
+   "relations": [
+    {
+     "to": "the-saved-browser",
+     "kind": "seen-in"
+    },
+    {
+     "to": "rainbow-motor-inn",
+     "kind": "seen-in"
+    },
+    {
+     "to": "fact-undercount",
+     "kind": "uses"
+    },
+    {
+     "to": "the-rabbit",
+     "kind": "mentions"
+    }
+   ],
+   "tags": [
+    "1999"
+   ]
   }
  ]
 }

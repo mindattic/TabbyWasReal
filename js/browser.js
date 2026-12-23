@@ -1,7 +1,7 @@
 /* browser.js — the window the board is read in.
    Three jobs. (1) On a computer the game opens in a bare window of its own, with no Back button to hit by accident; where
    that can't be had (phones, blocked pop-ups) it runs in the page. (2) A 1999 browser is drawn around the board, with its
-   own Back, Forward, Reload, Home and bookmarks, and a few saved pages behind them. (3) The real Back (button, gesture,
+   own Back, Forward, Reload, Home, bookmarks and an address box; the pages behind them are in web.js. (3) The real Back (button, gesture,
    mouse button or Alt+Left) works that browser instead of leaving. It is only caught once the capture is open, never at
    the gate, and closing the tab or window always works. */
 'use strict';
@@ -25,54 +25,27 @@ TW.Browser = (() => {
     return true;
   }
 
-  /* ---------- the pages that came with it ---------- */
-  const read = () => TW.save.d.read || [];
-  const PAGES = {
-    draft: { title: 'Post a new topic', url: 'rr-truthers.freeforums.[redacted]/post?draft=1', html: () => `
-      <h2>Post a new topic</h2><p class="nb-small">Posting as: <i>(not signed in)</i> &middot; Board: General Discussion</p>
-      <div class="nb-field"><b>Subject</b><span>does anyone remember</span></div>
-      <div class="nb-field nb-tall"><b>Message</b><span>sorry if this is the wrong place for this. i only left the room for two minutes and</span></div>
-      <p class="nb-small">This draft was saved automatically. It was not sent.</p>` },
-    inn: { title: 'Rainbow Motor Inn - Guest Book', url: 'www.rainbowmotorinn.invalid/guests.htm', html: () => {
-      const again = TW.save.get('guests'); if (!again) TW.save.set('guests', 1); else if (again === 1) TW.save.set('guests', 2);
-      return `<h2>Rainbow Motor Inn</h2><p class="nb-small">Niagara Falls, N.Y. &middot; Color TV &middot; Phones &middot; 5 min. to the Falls &middot; We are copying our old guest books onto the World Wide Web!</p><h3>1987</h3>
-      <p><b>May 30.</b> Very clean. Ice machine is loud. <i>D. &amp; P., Erie, Pa.</i></p>
-      <p><b>June 1.</b> The gentleman at the desk was so patient with my mother. <i>Ruth, Oshawa, Ont.</i></p>
-      <p><b>June 4.</b> The ${again ? 'three' : 'four'} of us had a nice time in spite of the weather. Thank you for the extra towels. <i>L. Hanson, Worcester, Mass.</i>${again ? ' <span class="nb-small">(typing error corrected, front desk)</span>' : ''}</p>
-      <p><b>June 6.</b> Found a child's sock behind the heater. Left it at the desk. <i>Room 12</i></p>
-      <p class="nb-small">1988 to follow when Donna has time.</p>`; } },
-    cords: { title: "Vern's Cord Page", url: 'members.cordpage.invalid/~vern/', need: 1, html: () => `
-      <h2>Vern's Cord Page</h2><p>Extension cords, lamp cords, telephone cords, game controller cords. How to put them away so they last.</p>
-      <ol><li>Coil it loose, the way it wants to go.</li><li>Don't wind it around the thing it belongs to. That breaks it where it goes in.</li><li><b>Never use a rubber band.</b> In a warm room a rubber band goes hard in about two years and sticks to the cord.</li></ol>
-      <h3>Letters</h3><p>People write to tell me theirs did it in one night. It didn't. What happens is that nobody had looked at it for a long time, and they remember it as yesterday.</p><p class="nb-small">You are visitor number 000213.</p>` },
-    knots: { title: 'Friendship Bracelets for Beginners', url: 'www.knotsandfloss.invalid/bracelet.html', need: 3, html: () => `
-      <h2>Friendship Bracelets for Beginners</h2><p>You need six strands of floss, about as long as your arm. It is easiest with two people: one makes the knots and one holds the end. If there is nobody to hold the end, tape it to a table.</p>
-      <p>You don't make one for yourself. You make it for somebody, and they wear it until it falls off.</p>
-      <h3>Questions</h3><p><b>Q.</b> I found one I finished when I was seven. I can't think who it was for. <b>A.</b> That happens to everybody. Put it in a drawer.</p><p><b>Q.</b> It's tied. It's the size of a wrist. <b>A.</b> Then they gave it back.</p>` },
-    you: { title: () => TW.playerName || 'guest', url: () => 'members.freeforums.[redacted]/~' + encodeURIComponent((TW.playerName || 'guest').toLowerCase()), need: 5, html: () => `
-      <h2>This page is not in the capture</h2><p>The scraper followed a link to a page called <b>${TW.playerName || 'guest'}</b>. It kept the link. It did not keep the page.</p>
-      <p>Pages that link here: <b>1</b><br>Of those, still available: <b>0</b></p><p class="nb-small">This is normal. Most pages are not kept.</p>` },
-  };
-  const MARKS = [['board', 'RR Truther Board'], ['inn', 'Rainbow Motor Inn'], ['cords', 'Cords'], ['knots', 'bracelets'], ['you', '']];
-  const val = v => typeof v === 'function' ? v() : v;
+  const MARKS = [['board', 'RR Truther Board'], ['inn', 'Rainbow Motor Inn'], ['find', 'Lodestar'], ['cords', 'Cords'], ['knots', 'bracelets'], ['you', '']];
 
   /* ---------- the browser ---------- */
-  const same = (a, b) => a && b && a.k === b.k && a.id === b.id;
+  const same = (a, b) => a && b && a.k === b.k && a.id === b.id && (a.q || '') === (b.q || '');
+  const web = (k, q) => { TW.AU.sfx('click'); go(k === 'board' || k === 'bookmarks' ? HOME : { k, q }); };
   const cur = () => hist[at];
   // it was saved with somebody's history still in it: until it is used, Forward is lit on the board before you have been anywhere
   const ahead = () => hist[at + 1] || (cur() && cur().k === 'board' && !TW.save.get('draft') ? DRAFT : null);
   const canBack = () => at > 0 || !!cur() && cur().k !== 'board';
   function draw(top) {
-    const c = cur(), P = PAGES[c.k]; let title, where;
-    if (P) {
-      page.innerHTML = ''; const w = el('div', 'f-wrap'); w.appendChild(el('div', 'nb-page', P.html())); page.appendChild(w); title = val(P.title); where = val(P.url);
-    } else { title = TW.Forum.render(c); where = 'rr-truthers.freeforums.[redacted]/board' + (c.k === 'thread' ? '?topic=' + c.id : ''); }
+    const c = cur(); let title, where, pg = null;
+    if (TW.Web.PAGES[c.k]) {
+      pg = TW.Web.page(c.k, c.q); page.innerHTML = ''; const w = el('div', 'f-wrap'); w.appendChild(el('div', 'nb-page nv-page ' + pg.cls, pg.html)); page.appendChild(w); title = pg.title; where = pg.addr;
+    } else { title = TW.Forum.render(c); where = 'http://rr-truthers.freeforums.[redacted]/board' + (c.k === 'thread' ? '?topic=' + c.id : ''); }
+    TW.Web.wire(page, pg, web);
     page.scrollTop = top || 0; document.title = title;
     if (c.k === 'draft') TW.save.set('draft', 1);
     $('.nb-back', bar).disabled = !canBack(); $('.nb-fwd', bar).disabled = !ahead();
-    $('.nb-loc span', bar).textContent = 'http://' + where;
+    $('.nb-loc input', bar).value = where;
     const m = $('.nb-marks', bar); m.innerHTML = '';
-    for (const [k, t] of MARKS) { if (PAGES[k] && PAGES[k].need && !read().includes(PAGES[k].need)) continue; const b = el('button', c.k === k ? 'on' : ''); b.textContent = t || TW.playerName || 'guest'; b.onclick = () => { TW.AU.sfx('click'); go({ k }); }; m.appendChild(b); }
+    for (const [k, t] of [...MARKS, ...TW.Web.found().map(k => [k, TW.Web.PAGES[k].title])]) { if (TW.Web.PAGES[k] && !TW.Web.open(k)) continue; const b = el('button', c.k === k ? 'on' : ''); b.textContent = t || TW.playerName || 'guest'; b.onclick = () => web(k); m.appendChild(b); }
     status.innerHTML = `<span>Document: Done</span><span>Internet Archive Scraper v1.3 &middot; retrieved <b>October 31, 2019</b></span><span>objects remembered: <b>${TW.save.d.done ? '6/9' : '7/9'}</b></span>`;
   }
   const keep = () => { if (cur()) cur().top = page.scrollTop; };
@@ -108,10 +81,11 @@ TW.Browser = (() => {
 
   function init() {
     const f = $('#forum');
-    bar = el('div', 'nb', `<div class="nb-tools"><button class="nb-back"><i>&#9664;</i><span>Back</span></button><button class="nb-fwd"><i>&#9654;</i><span>Forward</span></button><button class="nb-re"><i>&#8635;</i><span>Reload</span></button><button class="nb-home"><i>&#8962;</i><span>Home</span></button><div class="nb-loc"><b>Location:</b><span></span></div></div><div class="nb-marks"></div>`);
+    bar = el('div', 'nb', `<div class="nb-tools"><button class="nb-back"><i>&#9664;</i><span>Back</span></button><button class="nb-fwd"><i>&#9654;</i><span>Forward</span></button><button class="nb-re"><i>&#8635;</i><span>Reload</span></button><button class="nb-home"><i>&#8962;</i><span>Home</span></button><div class="nb-loc"><b>Location:</b><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Location"></div></div><div class="nb-marks"></div>`);
     page = el('div'); page.id = 'forum-page'; status = el('div', 'nb-status'); f.append(bar, page, status);
     $('.nb-back', bar).onclick = back; $('.nb-fwd', bar).onclick = forward;
     $('.nb-re', bar).onclick = () => { TW.AU.sfx('click'); keep(); draw(cur().top); }; $('.nb-home', bar).onclick = () => { TW.AU.sfx('click'); go(HOME); };
+    TW.Web.typing($('.nb-loc input', bar), (k, q) => { $('.nb-loc input', bar).blur(); web(k, q); });
     return page;
   }
   return { init, go, back, forward, detach, trap, own, HOME };

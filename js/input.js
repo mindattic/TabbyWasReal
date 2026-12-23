@@ -135,7 +135,7 @@
     if ($('.osk')) return; const o = el('div', 'osk', '<div class="osk-win"><div class="osk-v"></div><div class="osk-k"></div></div>'), v = o.querySelector('.osk-v'), k = o.querySelector('.osk-k');
     const show = () => { v.textContent = (inp.type === 'password' ? '*'.repeat(inp.value.length) : inp.value) + '_'; }, end = () => { o.remove(); pick(inp); };
     const key = (t, fn, c) => { const q = el('button', c || '', t); q.onclick = () => { fn(); show(); TW.AU.sfx('key', .4); }; k.appendChild(q); };
-    for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-') key(c, () => { if (inp.maxLength < 0 || inp.value.length < inp.maxLength) inp.value += c; });
+    for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/~_') key(c, () => { if (inp.maxLength < 0 || inp.value.length < inp.maxLength) inp.value += c; });
     key('space', () => { inp.value += ' '; }, 'wide'); key('&#9003;', () => { inp.value = inp.value.slice(0, -1); }, 'wide');
     key('close', end, 'wide osk-x'); key('OK', () => { end(); inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); }, 'wide');
     show(); body.appendChild(o); pick(k.firstChild);

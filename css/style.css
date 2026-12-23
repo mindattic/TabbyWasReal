@@ -44,7 +44,7 @@ html, body { overscroll-behavior: none; } /* no swiping out of the page by accid
 .nb button:active { border-color: #555 #fff #fff #555; } .nb button:disabled { color: #888; text-shadow: 1px 1px #fff; border-color: transparent; cursor: default; }
 .nb-tools button { min-width: 58px; min-height: 40px; padding: 2px 6px; } .nb-tools i { display: block; font-style: normal; font-size: 15px; line-height: 17px; }
 .nb-loc { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; margin-left: 8px; } .nb-loc b { font-weight: normal; }
-.nb-loc span { flex: 1; min-width: 0; background: #fff; border: 1px solid; border-color: #555 #fff #fff #555; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nb-loc input { font: inherit; color: #000; flex: 1; min-width: 0; background: #fff; border: 1px solid; border-color: #555 #fff #fff #555; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nb-marks { display: flex; gap: 4px; padding: 3px 6px; overflow-x: auto; scrollbar-width: none; } .nb-marks button { border-color: transparent; padding: 3px 8px; white-space: nowrap; } .nb-marks button::before { content: '\25a0'; color: #1a2c8a; margin-right: 5px; }
 .nb-marks button:hover, .nb-marks .on { border-color: #888 #fff #fff #888; }
 .nb-status { display: flex; justify-content: space-between; gap: 12px; padding: 3px 8px; font-size: 11px; border-top: 1px solid #fff; white-space: nowrap; overflow: hidden; } .nb-status b { font-weight: normal; }
@@ -328,7 +328,7 @@ body:has(#game.in3d) #scan { display: none; } body:has(#game.in3d) #grain { opac
 .nv { display: flex; flex-direction: column; height: 100%; background: #c0c0c0; }
 .nv-bar { display: flex; align-items: center; gap: 6px; padding: 4px; border-bottom: 1px solid #808080; }
 .nv-bar button { font: inherit; border: 2px outset #eee; background: #c0c0c0; padding: 1px 8px; cursor: pointer; }
-.nv-url { flex: 1; font: 11px "Courier New", monospace; border: 2px inset #eee; padding: 2px 4px; }
+.nv-url { flex: 1; min-width: 0; color: #000; background: #fff; font: 11px "Courier New", monospace; border: 2px inset #eee; padding: 2px 4px; }
 .nv-status { padding: 2px 6px; border-top: 1px solid #fff; color: #222; }
 .nv-page { flex: 1; overflow: auto; padding: 14px 18px; font: 15px "Times New Roman", Times, serif; line-height: 1.35; }
 .nv-page a { color: #00e; text-decoration: underline; cursor: pointer; }
@@ -350,6 +350,9 @@ body:has(#game.in3d) #scan { display: none; } body:has(#game.in3d) #grain { opac
 .w-gb p { border-bottom: 1px dotted currentColor; padding-bottom: 6px; }
 .w-dead { color: #888; text-decoration: line-through; }
 .w-me { font: italic 13px Georgia, serif; color: #8a1a10; }
+.nb-page .w-me { display: none; } /* Andy's notes are on his laptop, not in the capture */ .w-q { font: 14px "Courier New", monospace; padding: 4px; width: min(300px, 60%); } .w-verse { font-size: 17px; } .w-verse mark { background: #ff6; }
+.dk-ic.flop i { background: linear-gradient(#888 0 0) 50% 0/46% 34% no-repeat, linear-gradient(#eee 0 0) 50% 100%/70% 44% no-repeat, #223; } .post a[data-go], .post a[data-url] { color: #1a2c8a; text-decoration: underline; cursor: pointer; }
+.nv-bar button:disabled { color: #888; } .by-touch .nv-url, .by-touch .nb-loc input, .by-touch .w-q { font-size: 16px; }
 .w-bm li, .w-sites li { margin: 6px 0; }
 .dk-begin { cursor: pointer; }
 .dk-menu { position: absolute; left: 2px; bottom: 26px; background: #c0c0c0; border: 2px outset #eee; padding: 2px; min-width: 150px; }
@@ -491,7 +494,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } body { overscro
 .tall.compact .dk-icons { flex-direction: row; height: auto; gap: 4px; padding: 46px 4px 6px; } .tall.compact .dk-ic { width: 62px; }
 .tall.compact .dk-win { position: static; flex: 1; min-height: 0; margin: 0 4px 30px; }
 .tall.compact .pp-list { width: 104px; } .tall.compact .irc-nicks { width: 92px; } .tall.compact .pp-pal, .tall.compact .irc-nicks { overflow-wrap: anywhere; }
-.tall.compact .nv-url { min-width: 0; }
+.compact .nv-lab { display: none; }
 .tall.compact .bib-head { padding-right: 96px; letter-spacing: .16em; } /* clear of the close button */
 .tall.compact .bios { font-size: min(13px, 2.9vw); padding: 14px 10px; } .tall.compact .dk-clock { white-space: nowrap; padding: 2px 4px; }
 .ovl.ask { z-index: 940; } .ovl.ask .ovl-win { background: #111; color: #ddd; border: 1px solid #844; padding: 22px 26px; font: 17px "Courier New", monospace; display: block; text-align: center; }

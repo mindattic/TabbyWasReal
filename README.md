@@ -39,6 +39,12 @@ On a computer the capture opens in a bare window of its own with no Back button;
 runs in the page. Either way there is a 1999 browser drawn around the board, with its own Back, Forward, Reload, Home and
 bookmarks. The real Back (button, gesture, mouse button, Alt+Left) works that one and does nothing during the story.
 Closing the window always works.
+
+Addresses can be typed into that browser and into the one on the laptop in Room 12; both read the same small 1999 web. Some
+links work. Some are broken the way links really broke, and have to be typed in properly: a full stop at the end, a space
+where a `_` belongs, a last word that is a Bible verse (`Book 1:2:3`), a page name in calculator letters on the floppy in
+drive A. Typing a verse opens the verse, any other words are searched for, and a page found by typing stays in the
+bookmarks. Every address is invented and nothing is sent anywhere.
 It fits phones (upright or sideways), tablets, laptops, 4:3 and ultrawide, and all of it can be played by **mouse, touch,
 keyboard alone or gamepad alone**. The prompts name whichever was used last.
 
@@ -114,7 +120,8 @@ have one thing to do, which is to hold (mouse, finger, any key, A). Nothing can 
 |---|---|
 | `index.html`, `css/style.css` | the shell, CRT grain, scanlines and collage styles |
 | `js/forum.js` | the RR Truther Board hub and the ARG threads |
-| `js/browser.js` | the bare window, the 1999 browser around the board (history, bookmarks and the saved pages behind them, some of which appear as pages are read), and catching the real Back button |
+| `js/web.js` | the pages of the 1999 web, the search engine, how a typed address is understood; used by `browser.js` and the laptop in `motel.js` |
+| `js/browser.js` | the bare window, the 1999 browser around the board (history, bookmarks, address box), and catching the real Back button |
 | `js/novel.js` | the visual novel and collage engine (typewriter, words that get eaten, hotspots, red string) |
 | `js/story.js`, `js/story2.js` | Andy's seven pages, the finale and the game configs |
 | `js/vignettes.js` | the small painted scenes between (`TW.Vig.play(name)`): the back window, the wallpaper, the bus, the mantel, the black cabinet and the coin |

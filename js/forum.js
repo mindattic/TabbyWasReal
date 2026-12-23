@@ -28,14 +28,14 @@ TW.Forum = (() => {
       { id: 'auction', title: 'UP FOR AUCTION!!!', by: 'angelfall', date: 'January 28, 1998', replies: 3, posts: auction },
       { id: 'danny', title: 'my brother Danny (1987) - anyone else???', by: 'lostboy_ohio', date: 'March 9, 1994', replies: 6, posts: danny, need: 1 },
       { id: 'disk', title: 'disk or cart??', by: 'basement_tapes', date: 'April 11, 1995', replies: 9, posts: disk, need: 1 },
-      { id: 'motel', title: 'anyone else get a different number of beds', by: 'nightclerk', date: 'Nov 2, 1995', replies: 3, posts: motel, need: 2 },
+      { id: 'motel', title: 'anyone else get a different number of beds', by: 'nightclerk', date: 'Nov 2, 1995', replies: 4, posts: motel, need: 2 },
       { id: 'glass', title: 'writing on the bathroom mirror (motel)', by: 'nightclerk', date: 'May 30, 1999', replies: TW.save.get('glass1') || TW.save.get('glass2') || TW.save.get('glass7') ? 5 : 4, posts: glass, need: 1 },
       { id: 'sliders', title: 'SLIDERS: post your discrepancies', by: 'sliders_anon', date: 'May 2, 1995', replies: 288, posts: sliders, need: 3 },
       { id: 'archive', title: 'the archive', by: 'angelfall', date: 'March 3, 1998', replies: 5, posts: archive, need: 3 },
       { id: 'maker', title: 'who MADE it', by: 'ladder_kid_77', date: 'June 14, 1995', replies: 7, posts: maker, need: 4 },
       { id: 'recv', title: 'The Receivers (Pistis Sophia, ch. 131) - READ BEFORE YOU PLAY', by: 'sethian_77', date: 'Oct 31, 1994', replies: 12, posts: receivers, need: 5 },
       { id: 'meds', title: 'dont stop taking them', by: 'rx_ruth', date: 'Feb 11, 1999', replies: 5, posts: meds, need: 5 },
-      { id: 'gideon', title: 'the Gideon cipher', by: 'nightstand_kjv', date: 'May 19, 1999', replies: 6, posts: gideon, need: 6 },
+      { id: 'gideon', title: 'the Gideon cipher', by: 'nightstand_kjv', date: 'May 19, 1999', replies: 7, posts: gideon, need: 6 },
       { id: 'bulletin', title: 'St. Amelia\u2019s bulletins, Tonawanda, 1985-86 (estate sale scans)', by: 'altar_guild', date: 'April 2, 1999', replies: 5, posts: bulletins, need: 6 },
     ];
     if (!done) T.push({ id: 'tabby', title: 'Tabby Was Real', by: 'andyhanson74', date: 'August 24, 19' + zalgo('99', 2), replies: read.includes(7) ? 2 : 0, posts: tabby, isNew: true });
@@ -148,6 +148,7 @@ TW.Forum = (() => {
        <p>mom says i'm an only child. there's a bunk bed in my old room. TWO BUNKS. she says it came with the house.</p>
        <p>anyone else??? please</p>` }));
     w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'March 10, 1994', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>email me. not here. \u2014 m</p>') }));
+    w.appendChild(post({ by: 'lostboy_ohio', title: 'RE', date: 'March 29, 1994', seed: 87, html: '<p>i made him a page. <a data-url="members.seraphfire.net/~lost boy/">members.seraphfire.net/~lost</a> boy/</p><p>the link breaks in the middle. theres supposed to be a line there not a space, i dont know how to make the board do it. you have to type it</p>' }));
     w.appendChild(post({ by: 'lostboy_ohio', title: 'RE: RE', date: 'March 30, 1994', seed: 87, html: `<p>${z('i dont remember what i was asking about. who is danny', 1)}</p>`, eaten: true }));
   }
   function sliders(w) {
@@ -202,6 +203,7 @@ TW.Forum = (() => {
        <p>the door is chained. from the INSIDE. i didnt chain it. there is nobody in here but me.</p>
        <p>every night theres a different number of beds. two. then two. then one. i count them out loud now. the tv is always on the channel with nothing on it except sometimes in the corner it says 2P</p>
        <p>tonight there was one more than i checked in with and it had been slept in. i tried to take the chain off and my hands wont do it, they just put it back on, and theres somebody on the other side of the door because i can see their feet under it and the feet are very smal${z('l', 1)}</p>` }));
+    w.appendChild(post({ by: 'ice_machine', title: 'RE', date: 'Nov 3, 1995', seed: 340, html: '<p>i worked summers at the arcade up the street from a place like that. they typed up the old lost and found book, its on the web now if anybody left something. <a data-url="www.starhaven.com/Boardwalk/Arcade/1987.">www.starhaven.com/Boardwalk/Arcade/1987.</a></p><p>edit: works for me??</p>' }));
     w.appendChild(post({ by: 'rae_s', title: 'RE', date: 'Nov 4, 1995', seed: 303, html: '<p>nightclerk you ok? finish the sentence</p>' }));
     w.appendChild(post({ by: 'oddtwin', title: 'RE: RE', date: 'Jan 9, 1998', seed: 301, html:
       '<p>fyi nightclerks account was deleted. i checked the member list in december, GONE. today its back. same join date. 0 posts. but this post is still here under it. can a mod explain how a deleted account gets undeleted</p>' }));
@@ -230,7 +232,7 @@ TW.Forum = (() => {
        <p>the pills turn the volume down. i know. i miss it too. take them at night. take them with water.</p>` }));
     w.appendChild(post({ by: 'sethian_77', title: 'RE', date: 'Feb 12, 1999', seed: 77, html: '<p>or. hear me out. the pills ARE the cup. "by reason of the heaviness of their food I fell into a deep sleep." ask yourself who benefits when you stop dreaming</p>' }));
     w.appendChild(post({ by: 'rx_ruth', title: 'RE: RE', date: 'Feb 12, 1999', seed: 211, html: '<p>i am trying to help you.</p>' }));
-    w.appendChild(post({ by: 'k_brennan', title: 'RE: RE: RE', date: 'Feb 14, 1999', seed: 302, html: '<p>ruth who is andy. theres no andy on this board. i searched the member list</p>' }));
+    w.appendChild(post({ by: 'k_brennan', title: 'RE: RE: RE', date: 'Feb 14, 1999', seed: 302, html: '<p>ruth who is andy. theres no andy on this board. i searched the member list</p><p>also everybody should read <a data-go="friends">this</a>. not being mean</p>' }));
     w.appendChild(post({ by: 'rx_ruth', title: 'RE: RE: RE: RE', date: 'Feb 14, 1999', seed: 211, html: `<p>${z('there will be', 1)}</p>`, eaten: true }));
     w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'Feb 15, 1999', meta: 'Moderator', seed: 1777, html: '<p>This is fake.</p>' + ghost('<p>i don\'t know who she is. i have never known who she is. \u2014 m</p>') }));
   }
@@ -282,6 +284,7 @@ TW.Forum = (() => {
        <p>7th word is <b>pearl</b>.</p><p>it opens the garage.</p>` }));
     w.appendChild(post({ by: 'k_brennan', title: 'RE: RE', date: 'May 20, 1999', seed: 302, html: '<p>i did the rest of them with my NIV and got "the" "and" "of" "a." its nonsense. you people would find a message in a cereal box. you are all crazy</p>' }));
     w.appendChild(post({ by: 'nightstand_kjv', title: 'RE: RE: RE', date: 'May 21, 1999', seed: 1611, html: '<p>i SAID not the NIV. the words have to be the ones in the drawer.</p>' }));
+    w.appendChild(post({ by: 'nightstand_kjv', title: 'RE', date: 'May 21, 1999', seed: 1611, html: '<p>and its not only doors. somebody pencilled a web address in the front of mine and the end of it is a verse. <a data-url="www.starhaven.com/Registry/Psalms 147:4:14">www.starhaven.com/Registry/</a>Psalms 147:4:14. it isnt a broken link. you put in the word</p><p>if you dont have a drawer theres one <a data-go="kjv">here</a></p>' }));
     w.appendChild(post({ by: 'sethian_77', title: 'RE', date: 'May 22, 1999', seed: 77, html: '<p>a pearl. "and I forgot the pearl for which my parents had sent me." the hymn of the pearl. it was never about a garage</p>' }));
     w.appendChild(post({ by: 'xXmidnightriderXx', title: 'RE', date: 'May 23, 1999', seed: 666, html: '<p>what garage. opens WHAT. there is no door. there was never a door. basement_tapes what does "it opens the garage" even mean</p>' }));
     w.appendChild(post({ by: 'mikehauser1777', title: 'RE', date: 'May 24, 1999', meta: 'Moderator', seed: 1777, html: '<p>Locking this.</p>' + ghost('<p>some of the numbers are just numbers. i can\'t tell you which. \u2014 m</p>') }));

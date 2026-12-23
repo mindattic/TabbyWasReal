@@ -191,7 +191,7 @@
     const p = overlay('bible', `<div class="bib-head">THE HOLY BIBLE<br><small>Placed by The Gideons</small></div>
       <div class="bib-nav"><select class="bib-b"></select><select class="bib-c"></select><input class="bib-ref" placeholder="look up: Book 1:2:3"><button class="bib-go">find</button></div>
       <div class="bib-text"><div class="bib-cols">opening the drawer&hellip;</div></div>
-      <div class="bib-fly">Inside the front cover, in ballpoint, not Andy's handwriting:<br><i>Matthew 7:7:1 &middot; Matthew 2:13:26 &middot; Matthew 2:13:27 &middot; Judges 19:26:21 &middot; Matthew 2:13:3 &middot; Daniel 6:18:4</i></div>`);
+      <div class="bib-fly">Inside the front cover, in ballpoint, not Andy's handwriting:<br><i>Matthew 7:7:1 &middot; Matthew 2:13:26 &middot; Matthew 2:13:27 &middot; Judges 19:26:21 &middot; Matthew 2:13:3 &middot; Daniel 6:18:4</i><br><br>And lower down, in pencil, crossed out and then written in again:<br><i>starhaven / Registry / Psalms 147:4:14</i></div>`);
     const o = overlay.last; AU.sfx('click');
     await loadKJV().catch(() => null);
     const tx = o.querySelector('.bib-text'), cols = tx.firstElementChild, sb = o.querySelector('.bib-b'), sc = o.querySelector('.bib-c');
@@ -256,63 +256,15 @@
     mail: `From: LTS <gm@laddertop.invalid>\nTo: andyhanson74\nSubject: RE: RE: the 1.0\nDate: May 9, 1999\n\nYes. The 1.0. Gone gold June 3rd, 1986, on a 3 1/2. Not the cart, not the cabinet.\nThe master. The one every other disk was copied from.\n\nWe will hand it to you ourselves.\nRainbow Motor Inn, Niagara Falls, N.Y. Room 12. Saturday, June 3rd. Midnight.\n\nCome alone. Come on time.\nYou were always early.\n\n- P. & W.`,
     readme: `READ ME FIRST.TXT\n\nThis disk is the property of LADDERTOP SOFTWARE, Tonawanda N.Y.\nDO NOT COPY. DO NOT FINISH.\nIf found please return to Mrs. D. Kowal.\nShe will say she does not know us. That is all right.\n\n- P. & W.`,
   };
-  // the bookmarks on the laptop. Free home pages, 1994-1999: tiled stars, hit counters, a ring of sites that link
-  // to each other. Most of the ring is gone. Some of it was never there.
-  const RING = n => `<p class="w-ring">This site is a member of the <b>Lost Siblings Ring</b><br>[<a data-go="ring">&lt;&lt; prev</a>] [<a data-go="ring">list sites</a>] [<a data-go="${n >= 5 ? 'tabby' : 'ring'}">next &gt;&gt;</a>]</p>`;
-  const WEB = {
-    bookmarks: n => ({ url: 'file:///C|/NETVOY/BOOKMARK.HTM', cls: 'w-plain', html: `<h3>Bookmarks for andyhanson74</h3><ul class="w-bm">
-      <li><a data-go="shrine">~*~ The RAPTURE RAIDERS Shrine ~*~</a></li>
-      <li><a data-go="ring">Lost Siblings Ring - site list</a></li>
-      <li><a data-go="laddertop">Laddertop Software Online</a></li>
-      <li><span class="w-dead">RR Truther Board (archived)</span> <small>(already open in another window)</small></li>
-      ${n >= 5 ? '<li><a data-go="tabby">tabbys page!!!</a> <small class="w-me">I did not bookmark this.</small></li>' : ''}</ul>` }),
-    shrine: n => ({ url: 'http://www.starhaven.com/Area51/Nebula/7734/', cls: 'w-stars', html: `
-      <marquee scrollamount="4">WELCOME TO MY RAPTURE RAIDERS SHRINE!!! &nbsp;&nbsp; ~ GOD IS WATCHING ~ &nbsp;&nbsp; sign my guestbook!!!</marquee>
-      <h1 class="w-rainbow">~*~ RAPTURE RAIDERS ~*~</h1><div class="w-uc">UNDER CONSTRUCTION</div>
-      <p>Hi! Im Kyle and Im 13 and this is my page about the BEST GAME EVER that nobody has heard of. I got it at a swap meet in 1994. Its for the old grey console, my dad had one in the garage.</p>
-      <p class="w-blink">!!! if your cartridge has a SEAL on it then its a FAKE !!!</p>
-      <h3>CHEATS (not tested)</h3><ul><li>Title screen: hold UP and press 2P START. something happens. im not going to say what.</li><li>If the ship starts flashing LET GO. my sister made that rule.</li><li>Stage 2 password: CHURCH (doesnt work for me)</li></ul>
-      <h3>HIGH SCORES</h3><p>1. JEN ... 9,999,990<br>2. KYL ... 412,300</p>
-      <p>my sister plays 2P. shes better than me. dont tell her i said that.</p>
-      <p class="w-small">Last updated: March 3, 1996. I will update more soon!!!</p>
-      <p class="w-update">UPDATE May 1996: does anyone remember my sister. her name is Jenny. she got the high score. please sign my guestbook if you remember her. my mom says i made her up for the page.</p>
-      <p><a data-go="gb">Sign my Guestbook!</a> &nbsp; <a data-go="gb">View my Guestbook</a></p>
-      <p class="w-counter">You are visitor # <b>000412</b></p>${RING(n)}<p class="w-small">Best viewed with NetVoyager 3.0 at 800x600</p>` }),
-    gb: n => ({ url: 'http://guestbook.starhaven.com/view?u=7734', cls: 'w-stars', html: `<h2>Kyles Guestbook</h2><div class="w-gb">
-      <p><b>RaiderFan</b> - 11/2/95<br>cool page!!! i never heard of this game</p>
-      <p><b>jen</b> - 12/9/95<br>kyle its my turn</p>
-      <p><b>kyle</b> - 4/11/96<br>who wrote that</p>
-      <p><b>lostboy_ohio</b> - 5/9/96<br>i remember my brother. i dont remember your sister. im sorry. i wish i did</p>
-      ${n >= 3 ? '<p><b>andyhanson74</b> - 6/2/99<br>I remember her.</p><p class="w-me">I have never been to this guestbook. That is my handle. That is ' + (n < 7 ? 'tonight' : 'last night') + '\'s date.</p>' : ''}</div><p><a data-go="shrine">back to the shrine</a></p>` }),
-    ring: n => ({ url: 'http://ring.starhaven.com/lostsibs/list.html', cls: 'w-plain', html: `<h2>The Lost Siblings Ring</h2><p><i>For anyone who had a brother or sister that nobody else remembers.</i><br>Ringmaster: <span class="w-dead">(none)</span> &nbsp; Sites: 7</p><ol class="w-sites">
-      <li><span class="w-dead">Remembering Danny</span> <small>404 Not Found</small></li>
-      <li><a data-go="shrine">Kyles Rapture Raiders Shrine</a></li>
-      <li><span class="w-dead">my sister Corinne (1983)</span> <small>This site has been removed</small></li>
-      <li><span class="w-dead">Twins of Plainfield</span> <small>404 Not Found</small></li>
-      <li><a data-go="laddertop">Laddertop Software Online</a> <small class="w-me">why is this in here</small></li>
-      <li><span class="w-dead">mikes archive</span> <small>This page is no longer available</small></li>
-      <li>${n >= 5 ? '<a data-go="tabby">tabbys page!!!</a>' : '<span class="w-dead">(no title)</span> <small>Not yet</small>'}</li></ol><p class="w-small">Join the ring! E-mail the ringmaster.</p>` }),
-    laddertop: n => ({ url: 'http://www.starhaven.com/SiliconValley/Lab/1986/', cls: 'w-grey', html: `<center><h1>LADDERTOP SOFTWARE</h1><p><i>Games For The Thinking Family since 1985</i></p><hr>
-      <p><b>Welcome to the World Wide Web!</b></p></center>
-      <p><b>RAPTURE RAIDERS</b> &mdash; Kestrel 48 disk, console cartridge. 1 or 2 players. <b>SOLD OUT.</b><br>Please do not write to us asking for more copies. Every copy is spoken for.</p>
-      <p>Mrs. Kowal says hello. She says she does not know us. That is all right.</p>
-      <p>E-mail: <u>gm@laddertop.invalid</u></p><hr><center><p class="w-counter">Visitors: <b>000000</b></p><p class="w-small">This page was made on a Kestrel 48.<br>Last updated: June 3, 1986</p></center>${RING(n)}` }),
-    tabby: n => ({ url: 'http://members.seraphfire.net/~tabby/', cls: 'w-pink', html: `<h1 class="w-rainbow">~*~ TABBYS PAGE ~*~</h1>
-      <p>HI!!!! my name is TABITHA but evrybody calls me TABBY. i am 7 and a HALF.</p>
-      <p>my brother is ANDY he is 13. he is the BEST at games. i am player 2.</p>
-      <p>my favrite things:<br>&hearts; pink snowballs<br>&hearts; my rabbit (one of his ears is flat)<br>&hearts; staying up late<br>&hearts; saving andys place</p>
-      <p class="w-blink">ANDY IF YOU ARE READING THIS ITS YOUR TURN</p>
-      <p><a data-go="tgb">Sign my guestbook!!!</a></p><p class="w-counter">You are visitor # <b>000001</b></p>
-      <p class="w-small">Last updated: tomorrow</p>${RING(n)}` }),
-    tgb: n => ({ url: 'http://members.seraphfire.net/~tabby/guestbook.html', cls: 'w-pink', html: `<h2>tabbys guestbook</h2><div class="w-gb">
-      <p><b>andyhanson74</b> - 6/3/99<br>I'm coming.</p></div><p class="w-me">${n < 7 ? 'It is not June 3rd yet. I didn\'t write that.' : 'It has been June 3rd for less than a minute. I didn\'t write that.'} I am going to write it.</p><p><a data-go="tabby">back</a></p>` }),
-  };
-  function browser(open, n, page = 'bookmarks') {
-    const pg = WEB[page](n);
-    open('NetVoyager - [' + pg.url + ']', `<div class="nv"><div class="nv-bar"><button data-go="bookmarks">Bookmarks</button> Location: <input class="nv-url" value="${pg.url}" readonly></div><div class="nv-page ${pg.cls}">${pg.html}</div><div class="nv-status">Document: Done &nbsp; (28.8 Kbps)</div></div>`);
-    const w = overlay.last.querySelector('.nv');
-    w.querySelectorAll('[data-go]').forEach(a => a.onclick = () => { AU.sfx('click'); browser(open, n, a.dataset.go); });
-    if (page === 'tgb') TW.save.set('tabbypage', 1);
+  // the browser on the laptop. The pages are in web.js: the board's browser has the same ones.
+  const trail = { at: -1, list: [] };
+  function browser(open, n, page = 'bookmarks', q = '', keep) {
+    if (!keep) { trail.list = trail.list.slice(0, trail.at + 1); trail.list.push([page, q]); trail.at++; }
+    const pg = TW.Web.page(page, q, { n, laptop: true });
+    open('NetVoyager - [' + pg.url + ']', `<div class="nv"><div class="nv-bar"><button class="nv-back"${trail.at > 0 ? '' : ' disabled'}>Back</button><button data-go="bookmarks">Bookmarks</button> <span class="nv-lab">Location:</span> <input class="nv-url" value="${pg.url}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="nv-page ${pg.cls}">${pg.html}</div><div class="nv-status">Document: Done &nbsp; (28.8 Kbps)</div></div>`);
+    const w = overlay.last.querySelector('.nv'), go = (p, s) => { AU.sfx('click'); browser(open, n, p, s); };
+    TW.Web.wire(w, pg, go); TW.Web.typing(w.querySelector('.nv-url'), go, { n, laptop: true });
+    w.querySelector('.nv-back').onclick = () => { if (trail.at < 1) return; AU.sfx('click'); trail.at--; browser(open, n, ...trail.list[trail.at], true); };
   }
   // the laptop has to be restarted sometimes. The power-on screen goes by too fast to read, and some of what it says
   // is only there for a tenth of a second before the right words are printed over it.
@@ -384,10 +336,28 @@
     const nicks = ['@mikehauser1777', 'andyhanson74', 'k_brennan', 'nightclerk', 'sethian_77', 'wurlitzer', 'xXmidnightriderXx', ...(n >= 5 ? ['2P'] : [])];
     open('IRC - irc.starhaven.net', `<div class="irc"><div class="irc-topic">#rapture-raiders: DO NOT FINISH THE GAME | FAQ on the board | no ROM requests | andy we know where you are</div><div class="irc-main"><div class="irc-log">${lines}</div><div class="irc-nicks">${nicks.join('<br>')}</div></div><input class="irc-in" value="${n === 7 ? '/join #room12' : ''}" readonly></div>`);
   }
+  // drive A. There is a disk in it from the second night on, and the light under the slot is on.
+  function floppy(open, n) {
+    AU.sfx('key');
+    if (n < 2) return open('3\u00bd Floppy (A:)', '<p>A:\\ is not accessible.</p><p>The device is not ready. Please put a disk in drive A.</p><p class="dk-msg">There is no disk in it. The light under the slot is on.</p>');
+    open('3\u00bd Floppy (A:)', `<pre> Volume in drive A is ${n >= 5 ? 'ANDY' : 'NO NAME'}
+ Directory of A:\\
+
+README   1ST        211  06-03-86  12:00a
+RR       EXE     41,472  06-03-86  12:00a
+WHERE    TXT         ${n >= 4 ? '62' : '41'}  06-0${n >= 4 ? '2-99' : '3-86'}  12:00a
+        3 file(s)
+              0 bytes free</pre><p><button data-f="readme">README.1ST</button> <button data-f="rr">RR.EXE</button> <button data-f="where">WHERE.TXT</button></p><div class="fl-out"></div>`);
+    const w = overlay.last.querySelector('.dk-body'), out = w.querySelector('.fl-out'), SAY = {
+      readme: `<pre>${DESK.readme}</pre>`, rr: '<p>This program is already running.</p><p class="dk-msg">It isn\'t. I looked.</p>',
+      where: `<pre>on the starhaven\nW41T1NG / R00M / IZ${n >= 4 ? '\n\nthe other one is still waiting' : ''}</pre><p class="dk-msg">Somebody typed that the way kids write on a calculator. The letters are numbers and the numbers are letters.</p>`,
+    };
+    w.querySelectorAll('[data-f]').forEach(q => q.onclick = () => { AU.sfx('click'); out.innerHTML = SAY[q.dataset.f]; });
+  }
   async function desktop(n) {
     const unlocked = TW.save.get('zip') ? ' unlocked' : '', garage = TW.save.get('garage') ? ' unlocked' : '';
     const files = [
-      ['links', 'Links.htm', 'htm'], ['pager', 'PagerPal', 'ppic'], ['irc', 'IRC', 'ircic'], ['notes', 'NOTES.TXT', 'txt'], ['mail', 'RE_ the 1.0.eml', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked],
+      ['links', 'Links.htm', 'htm'], ['pager', 'PagerPal', 'ppic'], ['irc', 'IRC', 'ircic'], ['notes', 'NOTES.TXT', 'txt'], ['mail', 'RE_ the 1.0.eml', 'txt'], ['post', 'tabby_was_real_DRAFT.txt', 'txt'], ['zip', 'photos.zip', 'zip' + unlocked], ['floppy', '3\u00bd Floppy (A:)', 'flop'],
       ...(n >= 4 ? [['garage', 'garage/', 'dir' + garage]] : []), ...(n >= 2 ? [['readme', 'READ ME FIRST.TXT', 'txt']] : []), ['trash', 'Trash', 'trash'],
     ];
     const p = overlay('desk', `<div class="dk-bar"><span class="dk-begin">Begin</span><div class="dk-menu hidden"><div data-m="restart">Restart...</div><div class="off">Shut Down...</div></div> <span class="dk-task">tabby_was_real_DRAFT.txt</span> <span class="dk-clock">&#9742; 28.8 &nbsp; ${n < 7 ? 'Wed Jun 2 11:5' + (8 - (n % 2)) + ' PM' : 'Sat Jun 3 12:00 AM'}</span></div>
@@ -408,7 +378,8 @@
     menu.querySelector('[data-m=restart]').onclick = () => { menu.classList.add('hidden'); win.classList.add('hidden'); post(o, n); };
     o.querySelectorAll('.dk-ic').forEach(ic => ic.onclick = () => {
       AU.sfx('click'); const id = ic.dataset.id;
-      if (id === 'links') browser(open, n);
+      if (id === 'links') { trail.list = []; trail.at = -1; browser(open, n); }
+      else if (id === 'floppy') floppy(open, n);
       else if (id === 'pager') pager(open, n);
       else if (id === 'irc') irc(open, n);
       else if (id === 'notes' || id === 'readme' || id === 'mail') open({ notes: 'NOTES.TXT', readme: 'READ ME FIRST.TXT', mail: 'RE: RE: the 1.0' }[id], `<pre>${DESK[id]}</pre>`);
