@@ -19,16 +19,15 @@ TW.Stage = (() => {
   function load() {
     if (loading) return loading;
     loading = new Promise(res => {
-      script('lib/babylon.js').then(() => script('lib/babylon.gltf.js')).then(() => pack(['walnut_veneer', 'dirty_carpet', 'Television_01'])).catch(() => { failed = true; res(false); }).then(() => {
-        if (failed) return;
+      script('lib/babylon.js').then(() => script('lib/babylon.gltf.js')).then(() => pack(['walnut_veneer', 'dirty_carpet', 'Television_01'])).then(() => {
         try {
           B = window.BABYLON;
           canvas = document.createElement('canvas'); canvas.id = 'stagecv';
           engine = new B.Engine(canvas, true, { preserveDrawingBuffer: false, stencil: false, audioEngine: false });
           addEventListener('resize', () => { if (current) { const n = px; px = 0; pixel(n || 1); } });
           res(true);
-        } catch (e) { console.warn('no WebGL: flat screens only', e); failed = true; res(false); }
-      });
+        } catch (e) { console.warn('no WebGL: flat screens only', e); failed = true; res(false); } // no WebGL is final
+      }, () => { loading = null; res(false); }); // a file that didn't arrive: the next call asks again
     });
     return loading;
   }
