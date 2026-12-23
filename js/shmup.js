@@ -163,7 +163,7 @@ TW.Raiders = (() => {
     let hi = 31986; // blocked site data makes localStorage throw
     try { hi = +(localStorage.getItem('rr-hi') || hi); } catch (e) {}
     const S = {
-      t: 0, frame: 0, scroll: 0, running: true, paused: false, control: 1,
+      t: 0, frame: 0, drawn: 0, scroll: 0, running: true, paused: false, control: 1,
       score: 0, hi, lives: opts.lives || 3, credits: opts.credits == null ? 9 : opts.credits,
       player: null, p2: null, enemies: [], carriers: [], bullets: [], shots: [], fx: [], texts: [],
       dim: 0, white: 0, flash: 0, caption: '', banner: null, horizon: mode === 'nes' ? 46 : 70, shake: 0,
@@ -472,6 +472,10 @@ TW.Raiders = (() => {
     /* ---------- update ---------- */
     function update(dt) {
       S.t += dt; S.frame++;
+      // muzzle and hit flashes last so many steps, however often the picture is drawn
+      for (const p of [S.player, S.p2]) if (p && p.muzzle > 0) p.muzzle--;
+      for (const c of S.carriers) if (c.hit > 0) c.hit--;
+      for (const e of S.enemies) if (e.flash > 0) e.flash--;
       if (S.caption && S.t >= S.capUntil) caption.innerHTML = S.caption = ''; // on game time, so PAUSE keeps it up
       release(w => w.pred() || S.t >= w.at);
       S.scroll += (mode === 'nes' ? 38 : 46) * dt * (S.flags.scrollMul == null ? 1 : S.flags.scrollMul);
@@ -491,6 +495,7 @@ TW.Raiders = (() => {
         if (opts.onUpdate) opts.onUpdate(API, dt);
         return;
       }
+      for (const s of stars) { s.y += s.z * .3; if (s.y > S.horizon + 20) { s.y = 0; s.x = rand(W); } }
       updatePlayer(S.player, dt);
       if (S.p2) updatePlayer(S.p2, dt);
 
@@ -602,7 +607,6 @@ TW.Raiders = (() => {
       // the sky above the sky
       g.fillStyle = mode === 'dream' ? '#0a0604' : '#000'; g.fillRect(-10, -10, W + 20, H + 20);
       for (const s of stars) {
-        s.y += s.z * .3; if (s.y > S.horizon + 20) { s.y = 0; s.x = rand(W); }
         g.fillStyle = s.z > .7 ? '#fcfcfc' : '#7c7c7c'; g.fillRect(s.x | 0, s.y | 0, 1, 1);
       }
       // gate of heaven glow at the very top
@@ -634,7 +638,7 @@ TW.Raiders = (() => {
       let n = 0;
       for (const b of S.bullets) {
         n++;
-        if (mode === 'nes' && S.bullets.length > 24 && ((n + S.frame) & 1)) continue;
+        if (mode === 'nes' && S.bullets.length > 24 && ((n + S.drawn) & 1)) continue;
         g.fillStyle = (S.frame & 4) ? '#f83800' : '#fcfcfc';
         g.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
         g.fillStyle = '#f8b800'; g.fillRect(b.x - 1, b.y - 1, 2, 2);
@@ -690,7 +694,7 @@ TW.Raiders = (() => {
         g.save(); g.translate(p.x, p.y); g.rotate(a + Math.PI / 2);
         g.fillStyle = '#7c7c7c'; g.fillRect(-2, -13, 4, 10); g.fillStyle = '#bcbcbc'; g.fillRect(-1, -13, 1, 10);
         g.fillStyle = '#f8b800'; g.fillRect(-3, -4, 6, 3);
-        if (p.muzzle > 0) { p.muzzle--; g.fillStyle = (S.frame & 1) ? '#fcfcfc' : '#fca044'; g.beginPath(); g.arc(0, -15, 3 + (S.frame & 1) * 2, 0, 7); g.fill(); }
+        if (p.muzzle > 0) { g.fillStyle = (S.drawn & 1) ? '#fcfcfc' : '#fca044'; g.beginPath(); g.arc(0, -15, 3 + (S.drawn & 1) * 2, 0, 7); g.fill(); }
         g.restore();
       } else g.drawImage(sp, (p.x - 8) | 0, (p.y - 7) | 0);
       if (!p.isP2) { g.fillStyle = (S.frame & 4) ? '#fcfcfc' : '#f83800'; g.fillRect((p.x - 1) | 0, (p.y - 1) | 0, 2, 2); } // your heart: the only part they can hit
@@ -703,7 +707,6 @@ TW.Raiders = (() => {
       const flashing = c.crit && ((S.frame >> 1) & 1);
       const gold = flashing ? '#fcfcfc' : (c.hit ? '#fcfcfc' : (mode === 'nes' ? '#f8b800' : '#d8a830'));
       const dark = flashing ? '#f83800' : (mode === 'nes' ? '#ac7c00' : '#8a6418');
-      c.hit = Math.max(0, (c.hit || 0) - 1);
       // spires
       g.fillStyle = dark;
       for (let i = 0; i < 3; i++) { const sx = x + c.w * (.2 + i * .3); g.beginPath(); g.moveTo(sx - 6, y + 14); g.lineTo(sx, y - 10 - (i === 1 ? 10 : 0)); g.lineTo(sx + 6, y + 14); g.fill(); }
@@ -734,7 +737,7 @@ TW.Raiders = (() => {
     }
 
     function drawEnemy(e) {
-      const fl = e.flash ? (e.flash--, true) : false;
+      const fl = e.flash > 0;
       if (e.kind === 'cherub') { g.drawImage(e.red ? spr.cherubR : spr.cherub, (e.x - 10) | 0, (e.y - 8) | 0); if (fl) { g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(e.x - 5, e.y - 4, 10, 8); } return; }
       if (e.kind === 'ophan') { // wheel within a wheel, full of eyes
         g.save(); g.translate(e.x, e.y);
@@ -803,16 +806,20 @@ TW.Raiders = (() => {
     }
 
     /* ---------- loop ---------- */
-    let last = performance.now();
+    // the game moves in 60 Hz steps whatever the screen's rate: none on an early frame, several on a late one
+    const STEP = 1 / 60, DUE = STEP * .6; // due a little past half a step, so neither 60 nor 120 Hz sits on the edge
+    let last = 0, acc = 0;
     function loop(now) {
       if (!S.running) return;
       S.raf = requestAnimationFrame(loop);
-      let dt = Math.min(.05, (now - last) / 1000); last = now;
+      const dt = last ? Math.min(.05, (now - last) / 1000) : STEP; last = now; // capped: a stall is not made up
       if (S.title > 0) { S.title -= dt; TW.pressed = {}; drawTitle(); return; } // a pause pressed during the title must not be kept
       if (TW.consume('p') || TW.consume('Escape')) S.paused = !S.paused;
-      if (S.paused) { draw(); g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H); txt('PAUSE', W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
-      // fixed-ish step at 60hz feel
-      update(dt); draw();
+      if (S.paused) { acc = 0; draw(); g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H); txt('PAUSE', W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
+      acc += dt;
+      if (acc < DUE) return; // nothing has moved, so the last picture still stands
+      do { update(STEP); acc -= STEP; } while (S.running && acc >= DUE);
+      S.drawn++; draw();
     }
     S.raf = requestAnimationFrame(loop);
     return API;

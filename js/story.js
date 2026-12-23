@@ -156,7 +156,8 @@ TW.STORY = (() => {
           a.say('Then one more ship came down, slower than the others.', 5000);
         }],
       ],
-      onUpdate(a) {
+      onUpdate(a, dt) {
+        if (a.S.flags.flashlight) a.S.flags.flashlight += dt;
         const t = a.S.tab;
         if (t && S0.state === 0 && t.y > a.H * .78) { S0.state = 9; interrupt(a, 'never'); }
         if (t && S0.state === 2 && !t.crit && (t.dead || !a.S.carriers.includes(t))) { S0.state = 3; interrupt(a, a.S.player.cling === t ? 'held' : 'let'); } // she sank away unflashing
@@ -169,7 +170,6 @@ TW.STORY = (() => {
         const gr = g.createRadialGradient(x, y, 4, x, y, 90);
         gr.addColorStop(0, 'rgba(255,255,230,.95)'); gr.addColorStop(1, 'rgba(255,255,230,0)');
         g.fillStyle = gr; g.fillRect(0, 0, a.W, a.H);
-        a.S.flags.flashlight += 1 / 60;
       },
     };
     async function tabSeq(a, t) {
