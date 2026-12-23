@@ -801,7 +801,7 @@ TW.Raiders = (() => {
       if (!S.running) return;
       S.raf = requestAnimationFrame(loop);
       let dt = Math.min(.05, (now - last) / 1000); last = now;
-      if (S.title > 0) { S.title -= dt; drawTitle(); return; }
+      if (S.title > 0) { S.title -= dt; TW.pressed = {}; drawTitle(); return; } // a pause pressed during the title must not be kept
       if (TW.consume('p') || TW.consume('Escape')) S.paused = !S.paused;
       if (S.paused) { draw(); g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H); txt('PAUSE', W / 2, H / 2, '#fcfcfc', 'center', 10); return; }
       // fixed-ish step at 60hz feel
