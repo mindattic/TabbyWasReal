@@ -1,5 +1,8 @@
 # What to keep, polish and drop
 
+> Written before the story was cut back to one evening (TWR-T118). The seven nights, the chapel, Walt, the clerk and the life table
+> it discusses are no longer in the game. The README has the rules that apply now.
+
 Read on December 23rd, 2026: the seven pages, the ending, the forum, the nightly lists and most of the motel and chapel
 text. This judges the writing and the ideas. It is not a playthrough, and it doesn't cover the shooting stages.
 

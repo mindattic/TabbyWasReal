@@ -7,9 +7,7 @@ TW.Glass = (() => {
   const { AU, el, clamp } = TW;
   // the blank is _ and `ran` is a word that runs down the glass once the answer is in
   const GLASS = {
-    1: { verse: 'can a maid _ her ornaments, or a bride her attire?', ref: 'J3R3M14H  Z:EZ', word: 'forget', end: 'I wrote it in with my finger. There is more of that verse, but it isn\'t on the glass. <i>Yet my people have forgotten me days without number.</i>' },
     2: { verse: 'the maid is not _ but sleepeth', ref: 'M477H3W  g:ZA', word: 'dead', ran: 'not', end: 'I wrote it in with my finger. The glass was already running. By the time I had found a towel, one of the other words was gone.' },
-    7: { verse: 'I shall go to him, but he shall not _ to me', ref: 'Z  54MU3L  IZ:ZE', word: 'return', end: 'It is what David says about his child. I knew the word. I looked it up anyway, so that I could say that I had looked it up.' },
   };
   const has = n => !!GLASS[n], solved = n => !!TW.save.get('glass' + n);
 
@@ -73,8 +71,8 @@ TW.Glass = (() => {
   // the bathroom, on the nights when there is hot water
   async function visit(n, bible) {
     const V = TW.VN, q = GLASS[n]; if (!q) return;
-    if (!solved(n) && await V.choose([n === 2 ? '(run the shower hot)' : '(run the water hot)', '(turn off the light)'])) return;
-    if (!solved(n)) await V.say(n === 1 ? 'I ran it as hot as it would go and stood there with my clothes on. The mirror went white from the edges in. Somebody had written on it, before.' : n === 2 ? 'I took a shower. I got out and the mirror was white, and there was writing on it. A finger leaves something behind on glass. You can\'t see it until it fogs.' : 'The mirror fogged. I didn\'t have to wait. I knew there would be writing.');
+    if (!solved(n) && await V.choose(['(run the shower hot)', '(leave it)'])) return;
+    if (!solved(n)) await V.say('When I got out the mirror was white, and there was writing on it. Somebody who had the room before me had done it with a finger. A finger leaves something behind on glass, and you can\'t see it until it fogs.');
     V.hideText(); const was = solved(n), ok = await open(n, bible);
     await V.say(ok ? (was ? 'The word was still there.' : q.end) : 'One word is gone out of the middle of it, and the line underneath isn\'t a word at all, unless the letters are numbers and the numbers are letters. I left it. It isn\'t my handwriting. It isn\'t anyone\'s, on glass.');
   }

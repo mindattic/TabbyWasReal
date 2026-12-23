@@ -284,20 +284,26 @@ TW.Room = (() => {
       for (const [w, x, z, ry] of [[D, L + .01, D / 2, 1], [D, r - .01, D / 2, 1], [W, 0, .01, 0]]) { const b = K.box(w, .09, .02, x, .045, z, trim); if (ry) b.rotation.y = Math.PI / 2; }
       const solids = [], area = [[L + BODY, r - BODY, BODY, D - BODY]], shots = {};
 
-      // the front wall: the window, which is only white, and the door, which is chained
+      // the front wall: the window, with the parking lot in it, and the door
       const winW = Math.min(1.9, W * .4) + (kid ? .2 : 0), winH = 1.15 + s * .05, wx = L + .55 + winW / 2, wy = 1.42;
-      const pane = K.M('#000000', { glow: '#ffffff' }); pane.emissiveIntensity = 1.6; K.plane(winW, winH, wx, wy, .012, pane);
-      const shape = K.plane(.3, winH, wx + winW * .3, wy, .016, ST.mat(scene, { flat: true, glow: '#ffffff', tex: ST.paint(scene, 64, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(5px)'; g.fillStyle = '#8d8a84'; g.beginPath(); g.ellipse(32, 58, 8, 13, 0, 0, 7); g.fill(); g.fillRect(20, 70, 24, 186); }) })); shape.material.diffuseTexture.hasAlpha = true; shape.material.opacityTexture = shape.material.diffuseTexture;
+      const day = kid && !live.dark, view_ = ST.paint(scene, 512, 320, (g, w, h) => { // the parking lot, through wet glass
+        const q = g.createLinearGradient(0, 0, 0, h); (day ? ['#c9cfd2', '#b4bab8', '#6f726c', '#5a5c58'] : ['#0a0e1a', '#131826', '#0c0e14', '#08090d']).forEach((c, i) => q.addColorStop([0, .5, .56, 1][i], c)); g.fillStyle = q; g.fillRect(0, 0, w, h);
+        g.filter = 'blur(3px)'; g.fillStyle = day ? '#7f8478' : '#070a10'; g.fillRect(0, 128, w, 50); g.fillRect(60, 96, 150, 60); g.fillRect(330, 104, 120, 60); // across the road
+        const spot = (x, y, rr, c) => { const s = g.createRadialGradient(x, y, 0, x, y, rr); s.addColorStop(0, c); s.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = s; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); };
+        if (!day) { [[92, 124, '#ffb868'], [150, 126, '#ffcf90'], [370, 130, '#ffb060'], [420, 90, '#ffe2b0'], [250, 60, '#ffd9a0']].forEach(([x, y, c]) => spot(x, y, 24, c)); spot(476, 60, 90, 'rgba(255,60,110,.55)'); spot(476, 250, 80, 'rgba(255,60,110,.22)'); spot(250, 240, 60, 'rgba(255,200,130,.2)'); }
+        for (const [x, c] of day ? [[40, '#7a5a3a'], [190, '#44536b'], [340, '#8a8c88']] : [[40, '#1c222c'], [190, '#241a1a'], [340, '#20242a']]) { g.fillStyle = c; g.beginPath(); g.moveTo(x, 262); g.lineTo(x + 4, 226); g.lineTo(x + 28, 220); g.lineTo(x + 44, 196); g.lineTo(x + 92, 196); g.lineTo(x + 112, 222); g.lineTo(x + 128, 228); g.lineTo(x + 130, 262); g.fill(); g.fillStyle = day ? '#23282c' : '#0a0d12'; g.beginPath(); g.moveTo(x + 34, 220); g.lineTo(x + 48, 201); g.lineTo(x + 88, 201); g.lineTo(x + 104, 221); g.fill(); }
+        g.filter = 'none'; });
+      const pane = K.M('#000000', { glow: '#ffffff', tex: view_ }); pane.emissiveIntensity = day ? 1.5 : 1; K.plane(winW, winH, wx, wy, .012, pane);
+      const wetT = ST.paint(scene, 256, 512, (g, w, h) => { g.clearRect(0, 0, w, h); const R_ = TW.seeded(8); for (let i = 0; i < 260; i++) { const x = R_() * w, y = R_() * h, l = 1 + R_() * R_() * 3; g.fillStyle = 'rgba(200,215,235,.38)'; g.beginPath(); g.ellipse(x, y, l * .7, l, 0, 0, 7); g.fill(); if (R_() < .13) { g.fillStyle = 'rgba(190,205,230,.14)'; g.fillRect(x - .7, y - 60 * R_(), 1.4, 60 * R_()); } } }), wetM = ST.mat(scene, { flat: true, glow: '#c8a890', tex: wetT }); wetT.hasAlpha = true; wetM.opacityTexture = wetT; if (!day) K.plane(winW, winH, wx, wy, .02, wetM);
       for (const q of [-1, 1]) K.box(.05, winH + .1, .05, wx + q * winW / 2, wy, .03, trim); K.box(winW + .1, .05, .05, wx, wy + winH / 2, .03, trim); K.box(winW + .1, .05, .09, wx, wy - winH / 2, .05, trim); K.box(.03, winH, .03, wx, wy, .03, trim);
       const orange = ST.surface(scene, 'velour_velvet', 1.5, 1, { c: '#d8742a', bright: 1.2 }); orange.albedoTexture = null; orange.albedoColor = ST.col(['#c86a22', '#bc6424', '#a45824', '#8a4c24', '#6c3e22', '#50301e'][s]).toLinearSpace(); orange.subSurface.isTranslucencyEnabled = false;
       K.curtain(wx - winW / 2 - .3, wx - winW / 2 + .12, .35, wy + winH / 2 + .14, .12, orange, 1); K.curtain(wx + winW / 2 - .12, wx + winW / 2 + .3, .35, wy + winH / 2 + .14, .12, orange, 5); K.tube([[wx - winW / 2 - .36, wy + winH / 2 + .15, .12], [wx + winW / 2 + .36, wy + winH / 2 + .15, .12]], .014, brass);
       const ac = [wx, .34, .13]; K.box(1.05, .4, .24, ...ac, plastic); for (let i = 0; i < 9; i++) K.box(.7, .012, .01, wx - .12, .2 + i * .034, .255, grey); K.box(.16, .1, .01, wx + .38, .44, .255, trim); solids.push([wx - .52, wx + .52, 0, .22]);
       const dx = r - .62, dm = ST.surface(scene, 'walnut_veneer', 1, 1.5, { c: '#a8704a', rough: .4, bright: 1.5 });
       K.box(.9, 2.05, .05, dx, 1.025, .02, dm); for (const q of [-1, 1]) K.box(.07, 2.12, .08, dx + q * .485, 1.06, .02, trim); K.box(1.04, .07, .08, dx, 2.09, .02, trim);
-      K.plane(.16, .1, dx, 1.68, .05, K.M('#ffffff', { rough: .4, tex: ST.paint(scene, 128, 80, (g, w, h) => { g.fillStyle = '#b89048'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1008'; g.font = 'bold 62px Georgia'; g.textAlign = 'center'; g.fillText(lvl === 5 ? '1 2' : '12', w / 2, 62); }) }), Math.PI);
+      K.plane(.2, .27, dx, 1.5, .05, K.M('#ffffff', { rough: .5, tex: ST.paint(scene, 200, 270, (g, w, h) => { g.fillStyle = '#ece6d2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8a8272'; g.strokeRect(5, 5, w - 10, h - 10); g.fillStyle = '#a01c18'; g.font = 'bold 17px Arial'; g.textAlign = 'center'; g.fillText('IN CASE OF FIRE', w / 2, 30); g.strokeStyle = '#333'; g.lineWidth = 2; g.strokeRect(24, 44, 152, 70); for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(24 + i * 25, 60); g.lineTo(24 + i * 25, 114); g.stroke(); } g.fillStyle = '#a01c18'; g.beginPath(); g.arc(137, 88, 5, 0, 7); g.fill(); g.fillStyle = '#444'; for (let i = 0; i < 11; i++) g.fillRect(24, 130 + i * 11, 120 + (i * 37) % 34, 3); }) }), Math.PI);
       K.ball(dx - .36, .98, .1, .06, .06, .06, brass); K.cyl(.028, .03, dx - .36, 1.16, .06, brass).rotation.x = Math.PI / 2; K.box(.12, .03, .012, dx - .3, 1.38, .052, brass); K.box(.05, .05, .02, dx - .5, 1.38, .07, brass);
       for (let i = 0; i < 12; i++) { const u = i / 11, l = B.MeshBuilder.CreateTorus('link', { diameter: .021, thickness: .005, tessellation: 12 }, scene); l.position.set(lerp(dx - .27, dx - .49, u), 1.38 - Math.sin(u * Math.PI) * .05, .072); l.rotation.set(i % 2 ? Math.PI / 2 : 0, 0, .3); l.material = brass; } // on, from the inside
-      const crack = K.plane(.86, .018, dx, .012, .048, ST.mat(scene, { flat: true, glow: '#fff4d8' })), feet = [-.12, .08].map(q => K.plane(.09, .02, dx + q, .012, .05, ST.mat(scene, { flat: true, glow: '#050403' })));
 
       // the bed or beds, heads against the left wall
       const quilt = ST.surface(scene, 'quatrefoil_jacquard_fabric', 2.2, 2.2, { rough: .9 }), tone = R.bed === 'cot' ? '#6a7058' : kid ? '#e0a828' : ['#c8602a', '#b8582a', '#a4502a', '#84482a', '#6a5038', '#8a8068'][s]; quilt.albedoTexture = null; quilt.albedoColor = ST.col(tone).toLinearSpace(); quilt.bumpTexture.level = 1.6;
@@ -336,18 +342,38 @@ TW.Room = (() => {
       const fz = Math.min(D - .34, tz + tw / 2 + .34), fdoor = new B.TransformNode('fd', scene); // the mini fridge. it isn't plugged in.
       K.box(.5, .8, .02, r - .27, .42, fz + .24, plastic); K.box(.5, .8, .02, r - .27, .42, fz - .24, plastic); K.box(.5, .02, .48, r - .27, .82, fz, plastic); K.box(.5, .04, .48, r - .27, .03, fz, plastic); K.box(.02, .8, .46, r - .03, .42, fz, plastic); K.box(.4, .01, .44, r - .24, .5, fz, grey);
       fdoor.position.set(r - .53, 0, fz - .24); [K.box(.05, .8, .48, 0, .42, .24, plastic), K.box(.03, .22, .02, -.035, .6, .42, K.M('#a8a8a0', { metal: .8, rough: .3 }))].forEach(m => { m.parent = fdoor; }); solids.push([r - .55, r, fz - .25, fz + .25]);
-      const m0 = carton(scene, { verse: '', ref: '', exp: 'SELL BY JUN 03' }, lvl + 1); for (const [q, y] of [[-.1, Math.PI / 2 + .2], [.06, Math.PI / 2 - .3]]) { const c = q < 0 ? m0 : m0.clone('c2'); c.position.set(r - .34, .505, fz + q); c.rotation.y = y; }
+      { const seal = K.M('#8c8a80', { rough: .7 }), chromeF = K.M('#b8b8b0', { metal: .8, rough: .25 }); for (const y of [.06, .78]) K.box(.012, .012, .46, r - .502, y, fz, seal); K.box(.5, .018, .5, r - .27, .838, fz, K.M('#6a4a2c', { rough: .4 })); for (const [a, b] of [[-.06, -.2], [-.06, .2], [-.46, -.2], [-.46, .2]]) K.cyl(.018, .02, r + a, .008, fz + b, trim); K.box(.004, .03, .1, -.027, .74, .1, chromeF).parent = fdoor; for (const y of [.3, .56]) K.box(.05, .05, .4, .05, y, .24, plastic).parent = fdoor; for (let i = 0; i < 9; i++) K.box(.38, .006, .006, r - .24, .507, fz - .2 + i * .05, chromeF); }
+      const m0 = carton(scene, { verse: '', ref: '', exp: 'SELL BY JUN 03' }, 1); if (kid) m0.setEnabled(false); m0.position.set(r - .34, .512, fz - .06); m0.rotation.y = Math.PI / 2 + .2; // the one he made
       const cold = new B.PointLight('cold', ST.v3(r - .3, .78, fz), scene); cold.diffuse = ST.col('#dcecff'); cold.range = 1.6; cold.intensity = 0;
+
+      // the rest of what is in a motel room
+      const ivory = K.M('#d8d0b8', { rough: .45 }), glassy = K.M('#cfe0dc', { rough: .05, a: .28 }), black = K.M('#141414', { rough: .35 });
+      const paper = (w, h, x, y, z, ry, rx, pw, ph, fn) => K.plane(w, h, x, y, z, K.M('#ffffff', { rough: .7, tex: ST.paint(scene, pw, ph, fn) }), ry, rx);
+      K.lathe([[0, 0], [.17, 0], [.2, -.03], [.19, -.08], [.12, -.115], [0, -.125]], -.2, H, D * .48, K.M('#f0e4c4', { rough: .4, glow: kid ? '#50402a' : '#ffdca0' })); K.cyl(.045, .02, -.2, H - .13, D * .48, brass); K.cyl(.06, .03, .9, H - .015, D * .3, ivory); // ceiling light, smoke alarm
+      K.box(.075, .115, .008, dx - .72, 1.2, .02, ivory); K.box(.01, .025, .014, dx - .72, 1.2, .028, ivory); for (const z of [.7, D - 1.3]) K.box(.008, .115, .075, L + .012, .32, z, ivory); K.box(.012, .09, .13, r - .014, 1.45, tz + tw / 2 + .28, ivory); // switch, outlets, thermostat
+      const gz_ = tz - tw * .28 - .05; K.box(.03, .82, .62, r - .02, 1.5, gz_, wood); K.plane(.54, .74, r - .038, 1.5, gz_, K.M('#ffffff', { rough: .5, tex: ST.paint(scene, 270, 370, (g, w, h) => { g.fillStyle = '#e6dcbc'; g.fillRect(0, 0, w, h); g.fillStyle = '#c9d2a4'; g.fillRect(16, 60, w - 32, h - 90); g.fillStyle = '#7fa9b8'; g.beginPath(); g.moveTo(90, 60); g.bezierCurveTo(60, 150, 170, 180, 130, 250); g.bezierCurveTo(110, 290, 150, 310, 140, h - 30); g.lineTo(186, h - 30); g.bezierCurveTo(196, 300, 160, 280, 178, 240); g.bezierCurveTo(210, 170, 110, 140, 136, 60); g.fill(); g.strokeStyle = '#a8603a'; g.lineWidth = 2; for (const y of [96, 140, 196, 262, 306]) { g.beginPath(); g.moveTo(16, y); g.lineTo(w - 16, y + 14); g.stroke(); } for (const x of [44, 216, 240]) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x + 6, h - 30); g.stroke(); } g.fillStyle = '#3a2a1a'; g.textAlign = 'center'; g.font = 'bold 21px Georgia'; g.fillText('NIAGARA FALLS', w / 2, 30); g.font = '12px Georgia'; g.fillText('and vicinity', w / 2, 48); }) }), Math.PI / 2); // a map over the dresser
+      K.lathe([[0, 0], [.075, 0], [.085, .15], [.092, .155], [.08, .012], [0, .012]], r - .28, dh + .003, tz + tw / 2 - .13, K.M('#6a3a22', { rough: .4 })); // ice bucket
+      K.lathe([[0, .01], [.1, .01], [.125, .27], [.118, .27], [.095, .02]], r - .22, 0, tz - tw / 2 - .22, K.M('#5a4630', { rough: .7 })); // wastebasket
+      { // the motel's phone, on the nightstand
+        const px = L + .16, pz_ = sz - .13, tan = K.M('#b8a888', { rough: .4 }); K.skin(10, 6, (u, v) => { const a = lerp(-.095, .095, u), b = lerp(-.08, .08, v); return [px + b, nh + .017 + (.055 - (b + .08) * .2) * Math.min(1, 14 * Math.min(u, 1 - u, v, 1 - v)), pz_ + a]; }, tan);
+        K.tube([[px - .045, nh + .085, pz_ - .1], [px - .045, nh + .098, pz_ - .07], [px - .045, nh + .1, pz_], [px - .045, nh + .098, pz_ + .07], [px - .045, nh + .085, pz_ + .1]], .017, tan); for (let i = 0; i < 12; i++) K.box(.013, .006, .013, px + .012 + (i / 3 | 0) * .018, nh + .058 - (i / 3 | 0) * .0035, pz_ - .022 + i % 3 * .022, K.M('#efe8d4'));
+      }
+      let clock = null;
+      if (!kid) {
+        const bz = tz - tw / 2 + .2; K.box(.24, .008, .34, r - .24, dh + .006, bz, K.M('#7a5232', { rough: .5 })); for (const q of [0, 1]) K.lathe([[.026, .002], [.033, .1], [.031, .1], [.024, .006]], r - .26, dh + .01, bz - .06 + q * .11, glassy); K.box(.07, .018, .045, r - .18, dh + .02, bz + .08, K.M('#e8e4da', { rough: .6 })); // a tray, two glasses, soap
+        const tX = Math.min(wx + winW / 2 + .15, dx - 1.05), tZ = .72; K.cyl(.33, .025, tX, .72, tZ, wood); K.cyl(.028, .68, tX, .37, tZ, black); K.lathe([[0, .03], [.06, .03], [.22, .012], [.22, 0], [0, 0]], tX, 0, tZ, black); solids.push([tX - .28, tX + .28, tZ - .28, tZ + .28]); // a round table at the window: an ashtray, a folder from the tourist office
+        K.lathe([[0, 0], [.055, 0], [.062, .022], [.054, .022], [.05, .008], [0, .008]], tX + .12, .733, tZ - .1, K.M('#8a5a2c', { rough: .1, a: .85 })); paper(.21, .28, tX - .1, .735, tZ + .02, .3, Math.PI / 2, 160, 214, (g, w, h) => { g.fillStyle = '#f2ecd8'; g.fillRect(0, 0, w, h); g.fillStyle = '#23508a'; g.fillRect(0, 0, w, 44); g.fillStyle = '#fff'; g.font = 'bold 21px Georgia'; g.textAlign = 'center'; g.fillText('NIAGARA', w / 2, 29); g.fillStyle = '#7da0b8'; g.fillRect(14, 56, w - 28, 74); g.fillStyle = '#e8f0f4'; g.fillRect(40, 70, 70, 60); g.fillStyle = '#777'; for (let i = 0; i < 6; i++) g.fillRect(14, 144 + i * 10, 100 + (i * 29) % 32, 3); });
+        K.box(.08, .06, .17, L + .33, nh + .047, sz + .14, black); const face = (g, w, h) => { g.fillStyle = '#120404'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff3018'; g.font = 'bold 34px "Courier New"'; g.textAlign = 'center'; g.fillText(live.time || '8:15', w / 2, 32); }, ct = ST.paint(scene, 128, 40, face); K.plane(.12, .036, L + .371, nh + .05, sz + .14, ST.mat(scene, { flat: true, glow: '#ffffff', tex: ct }), -Math.PI / 2); clock = () => { face(ct.getContext(), 128, 40); ct.update(); };
+        const hz = D - 1.55; K.box(.02, .1, .62, L + .02, 1.72, hz, K.M('#3a2414', { rough: .4 })); for (const q of [-.22, 0, .22]) K.tube([[L + .03, 1.7, hz + q], [L + .08, 1.69, hz + q], [L + .09, 1.74, hz + q]], .007, brass); // his raincoat, on the hook
+        K.skin(28, 26, (u, v) => { const w = .1 + .13 * Math.min(1, v * 4) + v * .05, a = (u - .5) * 2; return [L + .09 + (1 - a * a) * (.05 + .04 * v) + Math.sin(a * 14) * .009 * v, 1.71 - v * .98, hz + a * w]; }, K.M('#6d6248', { rough: .85 })); for (const s_ of [-1, 1]) K.tube([[L + .11, 1.58, hz + s_ * .2], [L + .13, 1.3, hz + s_ * .255], [L + .13, 1.02, hz + s_ * .25]], .045, K.M('#665b43', { rough: .85 }));
+      }
 
       // what he brought
       if (!live.then) K.model('classic_laptop', .4, 'x', bedX - .52, top + .025, beds[0] + (kid ? 0 : -.1), Math.PI / 2 + .15);
       const fl = R.bed !== 'floor'; if (s <= 3) { K.model('vintage_suitcase', .62, 'x', L + .55, fl ? 0 : 0, D - .3, .06, /_01_/); solids.push([L + .2, L + .9, D - .45, D - .15]); }
-      if (s <= 2) { K.model('mid_century_lounge_chair', 1.0, 'y', wx + winW / 2 + .15, 0, .72, .5); solids.push([wx + winW / 2 - .15, wx + winW / 2 + .45, .4, 1.02]); }
-      let rab = null; if ((lvl === 0 || kid) && !live.then && !TW.save.get('done')) { rab = rabbit(K); rab.position.set(L + .72, top + .03, last); rab.rotation.y = -1.9; rab.meshes.forEach(m => m.computeWorldMatrix(true)); }
-      if (s >= 2 && !kid) { // the wing
-        const st = K.plane(1.7 + s * .3, 1.1 + s * .2, .2, H - .006, D * .5, ST.mat(scene, { c: '#4a3414', tex: ST.paint(scene, 256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(4px)'; for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(74,48,16,.35)'; g.beginPath(); g.ellipse(60 + i * 17, 92 + i * 7, 16, 62 - i * 4, .5 - i * .12, 0, 7); g.fill(); } }) }), 0, -Math.PI / 2); st.material.diffuseTexture.hasAlpha = true; st.material.useAlphaFromDiffuseTexture = true; st.material.alpha = .25 * (s - 1); }
-
-      // the bathroom, which gets smaller too, and then is a wall
+      { const cX = kid ? wx + winW / 2 + .15 : Math.max(L + .55, wx - .1); K.model('mid_century_lounge_chair', 1.0, 'y', cX, 0, .8, kid ? .5 : -.5); solids.push([cX - .3, cX + .3, .45, 1.1]); }
+      let rab = null; if (!kid && !live.then) { rab = rabbit(K); rab.position.set(L + .72, top + .03, last); rab.rotation.y = -1.9; rab.meshes.forEach(m => m.computeWorldMatrix(true)); }
+      // the bathroom
       const L2 = new B.PointLight('bath', ST.v3(bx - bW * .2, 2.1, D + bD * .5), scene); L2.diffuse = ST.col(R.bath === 'toilet' ? '#d8f0c0' : '#e8fff4'); L2.range = 5; L2.intensity = has ? .55 : 0;
       let mir = null, me = null, her = null, water = null;
       if (has) {
@@ -377,16 +403,12 @@ TW.Room = (() => {
         shots.bath = R.bath === 'toilet' ? { from: [bx, 1.55, D - .25], at: [sx - .1, 1.3, z1], spot: [bx, 1.35, D + .2], fov: .9 } : { from: [bx + .15, 1.6, D + .1], at: [x0 + .5, .6, D + 1.1], spot: [bx, 1.2, D + .5], fov: 1.05 };
       }
 
-      // roaches: they only move while you are looking somewhere else
-      const nr = R.roaches || 0, bug = K.M('#24110a', { rough: .25 }), rs = [], rnd = TW.seeded(lvl * 91 + 3);
-      if (nr) { const b0 = K.ball(0, 0, 0, .014, .009, .034, bug); b0.isVisible = false; const lg = [];
-        for (let i = 0; i < nr; i++) { const ceil = s >= 5 ? i % 4 !== 0 : s >= 4 && i % 3 === 0, m = b0.createInstance('r' + i); const q = { m, y: ceil ? H - .012 : .012, x: lerp(L + .3, r - .3, rnd()), z: lerp(.3, D - .3, rnd()), a: ceil ? Math.PI + (rnd() - .5) * .4 : rnd() * 6, go: 0 }; if (i === 0) { q.x = r - .7; q.z = fz; } m.position.set(q.x, q.y, q.z); m.rotation.y = q.a; rs.push(q); } }
-
-      // light. the window does most of it, and nothing casts it.
+      // light. tonight: the ceiling fixture and the lamp, the sign through the window, and every so often somebody's headlights.
       const amb = new B.HemisphericLight('a', ST.v3(0, 1, 0), scene); amb.groundColor = ST.col('#6a4c30'); amb.diffuse = ST.col('#ffe8cc'); amb.specular = B.Color3.Black();
-      const sun = new B.SpotLight('win', ST.v3(wx, wy + .25, -1.1), ST.v3(.12, -.28, 1), 2.4, 1.1, scene); sun.diffuse = ST.col('#fffdf4'); sun.range = 14;
-      const glow = new B.PointLight('glow', ST.v3(wx, wy, .7), scene); glow.diffuse = ST.col('#fff8ea'); glow.range = 5.5; glow.specular = ST.col('#888888');
+      const sun = new B.SpotLight('win', ST.v3(wx, wy + .25, -1.1), ST.v3(.12, -.28, 1), 2.4, 1.1, scene); sun.diffuse = ST.col(day ? '#f2f4f2' : '#ff6a90'); sun.range = 14;
+      const glow = new B.PointLight('glow', ST.v3(wx, wy, .7), scene); glow.diffuse = ST.col(day ? '#eef0ee' : '#8090c0'); glow.range = 5.5; glow.specular = ST.col('#888888');
       const lamp = new B.PointLight('lamp', lampP, scene); lamp.diffuse = ST.col('#ffb060'); lamp.range = 4.5;
+      const top_ = new B.PointLight('ceil', ST.v3(-.2, H - .35, D * .48), scene); top_.diffuse = ST.col('#ffdcae'); top_.range = 9; const cars = new B.SpotLight('cars', ST.v3(wx, 1.1, -2.2), ST.v3(0, .12, 1), 1.3, 3, scene); cars.diffuse = ST.col('#fff0cc'); cars.range = 13; cars.intensity = 0;
       const tvl = new B.PointLight('tv', ST.v3(tvx - .3, dh + .3, tz), scene); tvl.diffuse = ST.col('#a8c8ff'); tvl.range = 3;
       const sh = new B.ShadowGenerator(1024, sun); sh.usePercentageCloserFiltering = true; sh.bias = .004; sh.normalBias = .02; sh.darkness = .25;
       const skip = new Set(real); scene.meshes.forEach(m => { m.receiveShadows = true; if (!skip.has(m) && m.position.z > .3) sh.addShadowCaster(m, false); });
@@ -394,12 +416,12 @@ TW.Room = (() => {
       const pipe = ST.lens(scene, cam, { bloom: .35, th: .85 }); pipe.imageProcessing.exposure = 0;
 
       // 1987: Mom in the morning; and in the dream, whoever that is
-      const mk = card(scene), mom = live.mom ? mk('mom', TW.Figures.mom, 1.66, bedX + .32, 0, beds[0]) : null, small = live.child ? mk('small', TW.Figures.small, 1.12, wx, .3, .5) : null; if (mom) solids.push([bedX + .1, bedX + .54, beds[0] - .22, beds[0] + .22]);
+      const mk = card(scene), mom = live.mom ? mk('mom', TW.Figures.mom, 1.66, bedX + .32, 0, beds[0]) : null; if (mom) solids.push([bedX + .1, bedX + .54, beds[0] - .22, beds[0] + .22]);
       if (live.then) Object.assign(shots, {
         herbed: { from: [bedX + .75, 1.55, last - .5], at: [L + .95, top, last], reach: 2.8, fov: .8 }, cart: { from: [r - 1.15, dh + .5, tz - tw / 2 + .1], at: [r - .33, dh + .03, tz - tw / 2 + .17], reach: 2.4, fov: .5 },
         suitcase: { from: [bedX + .2, 1.3, D - 1.0], at: [L + .6, .25, D - .3], reach: 2.8, fov: .7 }, mom: { from: [bedX + 1.15, 1.5, beds[0] + 1.5], at: [bedX + .2, 1.05, beds[0]], spot: [bedX + .32, 1.3, beds[0]], reach: 2.6, fov: .8 },
       });
-      const view = live.light ? { from: [r - .9, 1.35, D - .7], at: [wx + .2, 1.05, 0], fov: .9 } : live.then && live.dark ? { from: [bedX - .5, 1.12, last - .1], at: [r - .3, dh + .16, tz + .1], fov: .82 } : { from: [r - .55, 1.6, D - .4], at: [L + .9, .85, D * .3], fov: 1.0 };
+      const view = live.then && live.dark ? { from: [bedX - .5, 1.12, last - .1], at: [r - .3, dh + .16, tz + .1], fov: .82 } : { from: [r - .55, 1.6, D - .4], at: [L + .9, .85, D * .3], fov: 1.0 };
       // where a film would put the camera
       Object.assign(shots, {
         window: { from: [wx + .35, 1.5, 2.1 - s * .12], at: [wx, wy, 0], reach: 3, fov: .8 },
@@ -420,21 +442,18 @@ TW.Room = (() => {
         update(dt, t) {
           who.update(dt, t); st.fade = ST.toward(st.fade, st.ready ? 1 : 0, 2.2, dt); st.dark = ST.toward(st.dark, live.dark ? 1 : 0, 1.4, dt); const d = 1 - st.dark;
           pipe.imageProcessing.exposure = st.fade * 1.3;
-          amb.intensity = (.72 - s * .05) * (.3 + d * .7); sun.intensity = (1.5 + s * .12 + Math.sin(t * 1.7) * .05) * (.22 + d * .78); glow.intensity = (.8 + s * .1) * (.25 + d * .75); pane.emissiveIntensity = (1.5 + s * .15) * (.3 + d * .7);
+          if (kid) { amb.intensity = .67 * (.3 + d * .7); sun.intensity = 1.5 * (.12 + d * .88); glow.intensity = .8 * (.2 + d * .8); pane.emissiveIntensity = day ? 1.4 : .55 + d * .8; top_.intensity = 0; }
+          else { const buzz = Math.random() < .015 ? .4 : 1, lap = t % 19, u = lap / 3.6; amb.intensity = .42 * (.35 + d * .65); top_.intensity = .8 * d; sun.intensity = .32 * buzz; glow.intensity = .16; cars.intensity = u < 1 ? Math.sin(u * Math.PI) * 1.5 : 0; cars.position.x = wx + lerp(-3, 3, u); cars.direction.x = lerp(.9, -.9, u); wetT.vOffset = t * .012; if (clock && st.at !== live.time) { st.at = live.time; clock(); } }
           lamp.intensity = (s >= 4 && Math.random() < .03 ? .3 : 1) * .95 * d * (1 - age * .45); shade.material.emissiveIntensity = lamp.intensity;
           const on = live.tvOn !== false && !kid || live.dark && live.tvOn !== false; st.tv = ST.toward(st.tv, on ? 1 : 0, 5, dt); tvl.intensity = st.tv * (.35 + Math.random() * .12) * (1 + st.dark * .8);
           if (mom) { mom.material.emissiveColor.set(.62, .6, .56); mom.rotation.z = Math.sin(t * .9) * .008; }
-          if (live.light) { const p = .75 + Math.sin(t * 2) * .2; pane.emissiveIntensity = 2.6 * p; sun.intensity = 1.5 * p; glow.intensity = .9 * p; amb.intensity = .03; if (small && st.ready) { st.up = (st.up || 0) + dt; small.position.y = .56 + .3 + Math.max(0, st.up - 6) * .035; small.visibility = 1 - Math.pow(clamp((st.up - 12) / 26, 0, 1), 2); small.material.emissiveColor.set(.02, .02, .025); } }
-          if (live.light && st.n++ % 6 === 0) { const g = noise.getContext(); g.fillStyle = '#0c0820'; g.fillRect(0, 0, 128, 96); g.fillStyle = '#f8b800'; g.font = 'bold 20px "Courier New"'; g.textAlign = 'center'; g.fillText('RAPTURE', 64, 38); g.fillText('RAIDERS', 64, 56); if (t % 1.1 < .6) { g.fillStyle = '#ff80ff'; g.font = 'bold 15px "Courier New"'; g.fillText('2P', 108, 16); } noise.update(); }
-          else if (!live.light && st.n++ % 3 === 0) { const g = noise.getContext(); if (st.tv > .05) { const im = g.createImageData(128, 96), q = im.data; for (let i = 0; i < q.length; i += 4) { const v = Math.random() * 190 * st.tv; q[i] = v * .85; q[i + 1] = v * .95; q[i + 2] = v; q[i + 3] = 255; } g.putImageData(im, 0, 0); } else { g.fillStyle = '#050706'; g.fillRect(0, 0, 128, 96); } noise.update(); }
+          if (st.n++ % 3 === 0) { const g = noise.getContext(); if (st.tv > .05) { const im = g.createImageData(128, 96), q = im.data; for (let i = 0; i < q.length; i += 4) { const v = Math.random() * 190 * st.tv; q[i] = v * .85; q[i + 1] = v * .95; q[i + 2] = v; q[i + 3] = 255; } g.putImageData(im, 0, 0); } else { g.fillStyle = '#050706'; g.fillRect(0, 0, 128, 96); } noise.update(); }
           drawer.position.x = ST.toward(drawer.position.x, drawer.goal || 0, 5, dt); fdoor.rotation.y = ST.toward(fdoor.rotation.y, fdoor.goal || 0, 4, dt); cold.intensity = ST.toward(cold.intensity, cold.goal || 0, 5, dt);
-          shape.visibility = clamp((cam.position.z - 1.3) / 2, 0, 1) * .5; feet.forEach((f, i) => { f.position.x = dx - .12 + i * .2 + Math.sin(t * .21) * .04; f.visibility = Math.sin(t * .17) > -.2 ? 1 : 0; });
           if (water) water.position.y += Math.sin(t * 3) * .00008;
           if (me) { // the glass over the sink. it is not always wrong.
             me.root.position.set(cam.position.x, 0, cam.position.z - .1); her.root.position.set(cam.position.x - .42, 0, cam.position.z - .5); me.rim(L2.diffuse, .25); her.rim(L2.diffuse, .25);
             her.echo = clamp(Math.sin(t * .29) * 1.6 - .5, 0, 1) * .85; mir.refreshRate = cam.position.z > D - 1.2 ? 1 : 60;
           }
-          for (const q of rs) { V3.set(q.x, q.y, q.z); const seen = cam.isInFrustum(q.m) && cam.position.subtract(V3).length() < 6; if (!seen || q.go > 0) { q.go = seen ? q.go - dt : .12; q.a += (Math.random() - .5) * dt * 9; const nx_ = q.x + Math.sin(q.a) * dt * .5, nz_ = q.z + Math.cos(q.a) * dt * .5; if (nx_ > L + .1 && nx_ < r - .1 && nz_ > .1 && nz_ < D - .1) { q.x = nx_; q.z = nz_; } else q.a += 2; q.m.position.set(q.x, q.y, q.z); q.m.rotation.y = q.a; } }
         } };
     };
   }
@@ -450,12 +469,12 @@ TW.Room = (() => {
       const stucco = ST.surface(scene, 'white_stucco', 12, 2, { c: '#c88868', bright: 1.1 }); real.push(K.plane(18, 2.9, X, 1.45, 6.5, stucco, Math.PI / 2)); K.box(.02, .22, 18, X - .008, .11, 6.5, trim);
       real.push(K.plane(X - E + .5, 18, (X + E) / 2 - .25, 2.7, 6.5, K.M('#5a5044', { rough: .9 }), 0, Math.PI / 2)); K.box(.06, .26, 18, E - .5, 2.72, 6.5, white); K.plane(3.4, 2.9, .2, 1.45, -2.4, stucco);
       K.box(.12, .14, 18, E - .06, -.03, 6.5, K.M('#8a8478', { rough: .9 }));
-      // the doors. every one of them is 12.
+      // the doors: 12 at this end, then 11, 10 and 9
       const dt_ = ST.paint(scene, 256, 512, (g, w, h) => { g.fillStyle = '#23605e'; g.fillRect(0, 0, w, h); for (const [y, q] of [[40, 190], [260, 210]]) { g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 7; g.strokeRect(36, y, w - 72, q); g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 3; g.strokeRect(42, y + 6, w - 84, q - 12); } ST.speckle(g, w, h, 900, ['rgba(0,0,0,.12)', 'rgba(255,255,255,.05)']); }), dmat = K.M('#ffffff', { rough: .35, tex: dt_ });
-      const num = K.M('#ffffff', { rough: .3, tex: ST.paint(scene, 96, 64, (g, w, h) => { g.fillStyle = '#c8a050'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1008'; g.font = 'bold 50px Georgia'; g.textAlign = 'center'; g.fillText('12', w / 2, 49); }) }), sill = K.M('#a89c84', { rough: .7 });
+      const num = no => K.M('#ffffff', { rough: .3, tex: ST.paint(scene, 96, 64, (g, w, h) => { g.fillStyle = '#c8a050'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1008'; g.font = 'bold 50px Georgia'; g.textAlign = 'center'; g.fillText(no, w / 2, 49); }) }), sill = K.M('#a89c84', { rough: .7 });
       const lamps = [], drape = g => { const m = K.M('#000000', { glow: g }); return m; };
       for (let i = 0; i < 4; i++) {
-        const z = .9 + i * 3.1; K.box(.05, 2.05, .9, X - .01, 1.03, z, dmat); for (const q of [-1, 1]) K.box(.09, 2.12, .07, X - .02, 1.06, z + q * .485, trim); K.box(.09, .07, 1.04, X - .02, 2.09, z, trim); K.plane(.17, .11, X - .042, 1.62, z, num, Math.PI / 2); K.ball(X - .08, .98, z - .35, .06, .06, .06, brass); K.box(.5, .015, .75, X - .3, .008, z, K.M('#2a2620', { rough: 1 }));
+        const z = .9 + i * 3.1; K.box(.05, 2.05, .9, X - .01, 1.03, z, dmat); for (const q of [-1, 1]) K.box(.09, 2.12, .07, X - .02, 1.06, z + q * .485, trim); K.box(.09, .07, 1.04, X - .02, 2.09, z, trim); K.plane(.17, .11, X - .042, 1.62, z, num(12 - i), Math.PI / 2); K.ball(X - .08, .98, z - .35, .06, .06, .06, brass); K.box(.5, .015, .75, X - .3, .008, z, K.M('#2a2620', { rough: 1 }));
         const wz = z + 1.55, lit = i !== 1; K.box(.09, .06, 1.42, X - .03, .92, wz, sill); K.box(.07, .05, 1.36, X - .02, 2.02, wz, sill); for (const q of [-1, 0, 1]) K.box(.06, 1.08, .045, X - .02, 1.47, wz + q * .66, sill);
         if (lit) { const c = K.skin(60, 2, (u, v) => [X - .012 + Math.sin(u * 52) * .006, lerp(2, .95, v), wz - .65 + u * 1.3], drape(i === 2 ? '#b87830' : '#5a3a14')); c.isVisible = true; } else K.plane(1.3, 1.06, X - .012, 1.47, wz, K.M('#07080c', { rough: .05 }), Math.PI / 2);
         K.model('exterior_aircon_unit', .72, 'x', X - .2, .16, wz, Math.PI / 2, i % 2 ? /rusted/ : /unit_primitive/);
@@ -467,7 +486,16 @@ TW.Room = (() => {
       // the lot, the rain, the sign, the pool
       const wet = ST.surface(scene, 'asphalt_02', 10, 10, { bright: .8, rough: .28 }); K.plane(40, 40, -21, -.12, 8, wet, 0, Math.PI / 2);
       for (let i = 0; i < 7; i++) K.box(4.4, .004, .1, -4.4, -.115, -3 + i * 2.7, K.M('#8a8a80', { rough: .4 }));
-      const sx = -7, sz = o.arrive ? -9 : 21; for (const q of [-1.3, 1.3]) K.box(.16, 5, .16, sx + q * .5, 2.4, sz + q, trim); const face = ST.paint(scene, 512, 320, (g, w, h) => { g.fillStyle = '#0c0a16'; g.fillRect(0, 0, w, h); ['#f83848', '#f89030', '#f8e048', '#48d868', '#38a8f8', '#a858f8'].forEach((c, i) => { g.strokeStyle = c; g.lineWidth = 11; g.shadowColor = c; g.shadowBlur = 14; g.beginPath(); g.arc(w / 2, 200, 178 - i * 17, Math.PI, 0); g.stroke(); }); g.shadowBlur = 16; g.textAlign = 'center'; g.shadowColor = g.fillStyle = '#ffd0e0'; g.font = 'bold 64px Georgia'; g.fillText('RAINBOW', w / 2, 236); g.font = 'bold 34px Georgia'; g.fillText('MOTOR  INN', w / 2, 278); g.shadowColor = g.fillStyle = '#ff5040'; g.font = 'bold 22px Arial'; g.fillText('NO  VACANCY', w / 2, 308); });
+      const auto = (x, z, c, wagon) => { // a parked car, nose to the walkway (+x)
+        const A = 4.5, B_ = .86, paintM = K.M(c, { metal: .35, rough: .22 }), gl = K.M('#0a0f16', { rough: .04, metal: .3 }), st = (u, a) => { let i = 0; while (i < a.length - 2 && u > a[i + 1][0]) i++; const p = a[i], q = a[i + 1], k = clamp((u - p[0]) / (q[0] - p[0]), 0, 1); return lerp(p[1], q[1], k * k * (3 - 2 * k)); };
+        const deck = [[0, .62], [.03, .82], [.2, .9], [.72, .92], [.96, .78], [1, .55]], roof = wagon ? [[0, .84], [.05, 1.36], [.55, 1.42], [.74, .9], [1, .9]] : [[0, .88], [.16, .9], [.32, 1.36], [.55, 1.38], [.73, .9], [1, .9]];
+        const shell = (hF, w0, w1, m, u0, u1, y0) => K.skin(44, 18, (u, v) => { const U = lerp(u0, u1, u), a = v * Math.PI, h = hF(U), e = Math.min(1, Math.min(U, 1 - U) * 16) * .1 + .9, p = Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), .28), y = lerp(y0, h, Math.pow(Math.sin(a), .3)); return [x - A / 2 + U * A, y - .12, z + p * lerp(w0, w1, clamp((y - y0) / .8, 0, 1)) * e]; }, m);
+        shell(u => st(u, deck), B_, B_ * .94, paintM, 0, 1, .24); shell(u => st(u, roof) - .02, B_ * .92, B_ * .66, gl, wagon ? .03 : .17, .735, .84); shell(u => st(u, roof), B_ * .66, B_ * .6, paintM, wagon ? .05 : .31, .56, wagon ? 1.33 : 1.3);
+        for (const u of [.19, .8]) for (const q of [-1, 1]) { K.cyl(.31, .2, x - A / 2 + u * A, .19, z + q * (B_ - .1), K.M('#0c0c0d', { rough: .8 })).rotation.x = Math.PI / 2; K.cyl(.17, .21, x - A / 2 + u * A, .19, z + q * (B_ - .1), K.M('#8c9094', { metal: .7, rough: .3 })).rotation.x = Math.PI / 2; }
+        for (const q of [-1, 1]) { K.box(.04, .13, .26, x + A / 2 - .06, .53, z + q * .58, K.M('#cfd6da', { rough: .08 })); K.box(.04, .12, .3, x - A / 2 + .03, .55, z + q * .58, K.M('#5a0a0a', { rough: .15 })); } K.box(.08, .13, 1.6, x + A / 2 - .02, .32, z, K.M('#8c9094', { metal: .6, rough: .3 }));
+      };
+      auto(-4.4, 1.0, '#27466b'); auto(-4.5, 6.4, '#5d5f60', true); auto(-4.35, 9.1, '#6a2320');
+      const sx = -7, sz = o.arrive ? -9 : 21; for (const q of [-1.3, 1.3]) K.box(.16, 5, .16, sx + q * .5, 2.4, sz + q, trim); const face = ST.paint(scene, 512, 320, (g, w, h) => { g.fillStyle = '#0c0a16'; g.fillRect(0, 0, w, h); ['#f83848', '#f89030', '#f8e048', '#48d868', '#38a8f8', '#a858f8'].forEach((c, i) => { g.strokeStyle = c; g.lineWidth = 11; g.shadowColor = c; g.shadowBlur = 14; g.beginPath(); g.arc(w / 2, 200, 178 - i * 17, Math.PI, 0); g.stroke(); }); g.shadowBlur = 16; g.textAlign = 'center'; g.shadowColor = g.fillStyle = '#ffd0e0'; g.font = 'bold 64px Georgia'; g.fillText('RAINBOW', w / 2, 236); g.font = 'bold 34px Georgia'; g.fillText('MOTOR  INN', w / 2, 278); g.shadowColor = g.fillStyle = '#ff5040'; g.font = 'bold 22px Arial'; g.fillText('VACANCY', w / 2, 308); });
       const sg = K.plane(4.6, 2.9, sx, 5.2, sz, ST.mat(scene, { flat: true, glow: '#ffffff', tex: face }), o.arrive ? Math.PI + .35 : -.3); sg.applyFog = false; const neon = new B.PointLight('neon', ST.v3(sx + 1, 3.4, sz + (o.arrive ? 2 : -2)), scene); neon.diffuse = ST.col('#ff6090'); neon.range = 15;
       const pz = 3.4, px = -9.2; K.plane(5, 7, px, -.1, pz, ST.mat(scene, { flat: true, glow: '#2a8aa0', tex: ST.paint(scene, 256, 256, (g, w, h) => { g.fillStyle = '#7ad0e0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8ffff'; g.lineWidth = 2.5; g.filter = 'blur(1px)'; for (let i = 0; i < 60; i++) { g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 12 + Math.random() * 18, 0, 5); g.stroke(); } }, 2, 3) }), 0, Math.PI / 2); for (const [w, d, x, z] of [[5.6, .3, 0, 3.6], [5.6, .3, 0, -3.6], [.3, 7.4, 2.65, 0], [.3, 7.4, -2.65, 0]]) K.box(w, .08, d, px + x, -.07, pz + z, sill);
       const pool = new B.PointLight('pool', ST.v3(px + 1, .8, pz), scene); pool.diffuse = ST.col('#50c0e0'); pool.range = 11; for (let i = 0; i < 26; i++) K.box(.02, 1.1, .02, px + 3.4, .45, pz - 4 + i * .32, trim); K.box(.03, .03, 8.2, px + 3.4, 1, pz, trim);
@@ -507,7 +535,7 @@ TW.Room = (() => {
       const m = new B.StandardMaterial('c', scene); m.disableLighting = true; m.diffuseTexture = t; m.emissiveColor = B.Color3.White(); m.specularColor = B.Color3.Black(); m.useAlphaFromDiffuseTexture = true; m.transparencyMode = 3; m.alphaCutOff = .4; m.backFaceCulling = false;
       const p = B.MeshBuilder.CreatePlane('c', { width: tall * c.width / c.height, height: tall }, scene); p.material = m; p.position.set(x, y + tall / 2, z); p.billboardMode = B.Mesh.BILLBOARDMODE_Y; return p;
     }; };
-  // js/places.js and js/backrooms.js add the rest: SETS[kind](o) -> scene => set, NEEDS[kind] -> the packs it is made of
+  // js/backrooms.js adds the rest: SETS[kind](o) -> scene => set, NEEDS[kind] -> the packs it is made of
   const SETS = { motel, walkway }, NEEDS = {};
   const load = async kind => (await ST.load()) && ST.pack(NEEDS[kind] || PACKS).then(() => true, () => false);
   // mounts (or, if the same room is already up, only dims and lights it)

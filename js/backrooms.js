@@ -1,18 +1,28 @@
-/* backrooms.js — the rest of Andy's rooms: the one from 1987, by night, in the dream and in the morning; Ward 3 East;
-   and the storeroom behind the arcade. Same kit and same walking as Room 12 (room.js) and the chapel (places.js). */
+/* backrooms.js — the rest of Andy's rooms: the one from 1987, by night and in the morning; Ward 3 East;
+   and the storeroom behind the arcade. Same kit and same walking as Room 12 (room.js). */
 'use strict';
 (() => {
-  const { lerp } = TW, ST = TW.Stage, RM = TW.Room, FG = TW.Figures, { SETS, NEEDS } = RM, TAU = Math.PI * 2, flat = Math.PI / 2;
+  const { lerp } = TW, ST = TW.Stage, RM = TW.Room, FG = TW.Figures, { SETS, NEEDS } = RM, TAU = Math.PI * 2, H_EYE = 1.55, flat = Math.PI / 2;
+
+  // what every place needs before anything is put in it
+  function begin(scene, clear) {
+    const B = ST.B, K = RM.kit(scene); K.scene = scene; scene.clearColor = ST.col(clear || '#000000').toLinearSpace().toColor4(1); scene.ambientColor = B.Color3.Black();
+    const cam = new B.FreeCamera('eye', ST.v3(0, H_EYE, 0), scene); cam.minZ = .04; cam.maxZ = 90; cam.inputs.clear();
+    const lamp = (x, y, z, c, i, r) => { const l = new B.PointLight('l', ST.v3(x, y, z), scene); l.diffuse = ST.col(c); l.intensity = i; l.range = r; return l; };
+    const sky = (i, c, g) => { const a = new B.HemisphericLight('a', ST.v3(0, 1, 0), scene); a.intensity = i; a.diffuse = ST.col(c); a.groundColor = ST.col(g); a.specular = B.Color3.Black(); return a; };
+    // a painted cut-out standing in the room, turned to you
+    const card = RM.card(scene);
+    return { B, K, cam, lamp, sky, card };
+  }
 
   /* ---------- the motel room, June 1987 ---------- */
   const then = o => { const q = Object.assign({ lvl: 6, then: true, dark: true }, o); return SETS.motel(q, TW.Motel.ROOMS[q.lvl]); };
   SETS.tv = o => then(o);
-  SETS.light = o => then(Object.assign({ light: true }, o)); // the dream. the other bed is empty.
 
   /* ---------- a hospital room ---------- */
   NEEDS.ward = ['painted_plaster_wall', 'floor_tiles_06', 'ceiling_interior', 'velour_velvet', 'wheelchair_01', 'painted_wooden_chair_01'];
   SETS.ward = o => scene => {
-    const { B, K, cam, lamp, sky } = RM.begin(scene, '#0a0d0b'), W = 4.6, D = 5, H = 2.7, hw = W / 2, live = Object.assign({}, o);
+    const { B, K, cam, lamp, sky } = begin(scene, '#0a0d0b'), W = 4.6, D = 5, H = 2.7, hw = W / 2, live = Object.assign({}, o);
     const steel = K.M('#b4b8b8', { metal: .7, rough: .35 }), cream = K.M('#c8c8b8', { rough: .5 }), dark = K.M('#1c201e', { rough: .6 }), sheet = K.M('#dfe2dc', { rough: .95 });
     const wall = (u, v) => ST.surface(scene, 'painted_plaster_wall', u, v, { c: '#b4c6b0', bright: 1.1, rough: .7 }), low = K.M('#7d9480', { rough: .5 }), rail = K.M('#5c6e60', { rough: .5 });
     K.plane(W, D, 0, 0, D / 2, ST.surface(scene, 'floor_tiles_06', 3, 3.3, { c: '#c4ccbc', bright: 1.1, rough: .28 }), 0, flat); K.plane(W, D, 0, H, D / 2, ST.surface(scene, 'ceiling_interior', 4, 4, { c: '#dfe4d8', bright: 1.7 }), 0, flat);
@@ -72,7 +82,7 @@
     return n;
   }
   SETS.store = o => scene => {
-    const { B, K, cam, lamp, sky } = RM.begin(scene, '#040303'), W = 6.6, D = 7, H = 2.9, hw = W / 2, live = Object.assign({}, o), R = TW.seeded(66);
+    const { B, K, cam, lamp, sky } = begin(scene, '#040303'), W = 6.6, D = 7, H = 2.9, hw = W / 2, live = Object.assign({}, o), R = TW.seeded(66);
     const block = (u, v) => { const m = ST.surface(scene, 'painted_plaster_wall', u, v, { c: '#8c8474', bright: 1, rough: .9 }); return m; }, dark = K.M('#1a1816', { rough: .8 }), steel = K.M('#6c6c6a', { metal: .6, rough: .5 }), board = K.M('#7a6040', { rough: .95 });
     K.plane(W, D, 0, 0, D / 2, ST.surface(scene, 'concrete_floor_worn_001', 3, 3.2, { bright: 1.5, rough: .7 }), 0, flat); K.plane(W, D, 0, H, D / 2, K.M('#2a2622', { rough: 1 }), 0, flat);
     for (const s of [-1, 1]) K.plane(D, H, s * hw, H / 2, D / 2, block(4, 1.7), flat); K.plane(W, H, 0, H / 2, 0, block(4, 1.7)); K.plane(W, H, 0, H / 2, D, block(4, 1.7));

@@ -26,12 +26,13 @@ TW.zalgo = (str, n = 4) => [...str].map(c => {
 // slowly "eat" a string: replace letters with blanks
 TW.eat = (str, amt) => [...str].map(c => (c !== ' ' && Math.random() < amt) ? (Math.random() < .5 ? '\u2588' : ' ') : c).join('');
 
-/* ---------- save state: the game remembers what the world forgets ---------- */
+/* ---------- save state: what you have read ---------- */
 TW.save = {
   key: 'tabby-was-real',
   d: null,
   load() {
     try { this.d = JSON.parse(localStorage.getItem(this.key)) || {}; } catch (e) { this.d = {}; }
+    if (this.d.story !== 2) this.d = { name: this.d.name, visits: this.d.visits, story: 2 }; // progress in the first version of the story doesn't fit this one
     this.d.read = this.d.read || [];
     this.d.visits = (this.d.visits || 0) + 1;
     this.d.eaten = this.d.eaten || 0;
@@ -67,15 +68,3 @@ TW.pollPad = () => {
   const ax = p.axes[0] || 0, ay = p.axes[1] || 0;
   return { l: ax < -.4 || b(14), r: ax > .4 || b(15), u: ay < -.4 || b(12), d: ay > .4 || b(13), fire: b(0) || b(7), shield: b(1) || b(6), jump: b(2) || b(3) || b(4) || b(5), start: b(9) };
 };
-
-/* ---------- the tab misses you ---------- */
-(() => {
-  let base = document.title, t;
-  const lines = ['andy?', 'come back', "don't leave me behind", 'it is your turn', '2P PRESS START', 'you said right back', 'i saved your place'];
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { base = document.title; let i = 0; t = setInterval(() => { document.title = lines[i++ % lines.length]; }, 1800); }
-    else { clearInterval(t); document.title = base; }
-  });
-  console.log('%c she saved your place ', 'background:#000;color:#f2d77a;font:20px Georgia');
-  console.log('%cdo not look for the cartridge. it is looking for you.', 'color:#a00');
-})();

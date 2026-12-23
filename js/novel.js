@@ -96,7 +96,6 @@ TW.VN = (() => {
         break;
       }
       case 'motel': if (flat) TW.Motel.draw(g, N, M, t, bgOpts); else { g.fillStyle = '#000'; g.fillRect(0, 0, N, M); } break;
-      case 'chapel': if (flat) TW.Chapel.draw(g, N, M, t, bgOpts); else { g.fillStyle = '#000'; g.fillRect(0, 0, N, M); } break;
       case 'video': // real footage that forgets it is real: the pixels get bigger until it is a game
         if (vid && vid.readyState > 1 && cover(g, vid, N, M)) {
           const k = bgOpts.pixAt == null ? 0 : clamp((t - bgOpts.pixAt) / (bgOpts.pixDur || 6), 0, 1);
@@ -145,15 +144,6 @@ TW.VN = (() => {
         g.fillStyle = gr; g.fillRect(0, 0, N, M);
         g.fillStyle = '#000'; g.fillRect(N * .05, M * .62, N * .38, M * .3); g.fillRect(N * .57, M * .62, N * .38, M * .3);
         g.fillStyle = `rgba(160,190,255,${f})`; g.fillRect(N * .44, M * .32, N * .12, M * .14);
-        break;
-      }
-      case 'light': { // the light in the window. the bed is empty.
-        g.fillStyle = '#020208'; g.fillRect(0, 0, N, M);
-        const pulse = .6 + Math.sin(t * 2) * .2;
-        const gr = g.createLinearGradient(0, 0, 0, M); gr.addColorStop(0, `rgba(255,255,235,${pulse})`); gr.addColorStop(1, 'rgba(255,255,235,0)');
-        g.fillStyle = gr; g.beginPath(); g.moveTo(N * .42, 0); g.lineTo(N * .58, 0); g.lineTo(N * .75, M); g.lineTo(N * .25, M); g.fill();
-        for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(N * .35 + Math.random() * N * .3, (M - (t * 20 + i * 9) % M), 1, 1); }
-        if (bgOpts.child) { const y = M * .8 - Math.min(t * 6, M * .7); g.fillStyle = '#000'; g.beginPath(); g.arc(N / 2, y - 12, 5, 0, 7); g.fill(); g.fillRect(N / 2 - 4, y - 7, 8, 16); }
         break;
       }
       case 'ward': {

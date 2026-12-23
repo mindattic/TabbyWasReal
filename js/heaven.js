@@ -153,7 +153,7 @@ TW.Heaven = (() => {
     return new Promise(res => {
       const box = $('#cab'); box.className = 'full'; TW.VN.show('game'); $('#game-help').innerHTML = ''; TW.Ctl.clear();
       let stage = o.stage || 0, card = null, over = false, cont = 3; lvl = 1; hard = { easy: .7, normal: 1, hard: 1.35 }[o.level || 'normal'];
-      const api = A_ = TW.lastGame = TW.Raiders.create($('#gamecv'), { full: true, mode: 'arcade', lives: 3, credits: 3, p2: !!o.p2, human2: o.p2 === 'pad', ground2: backdrop, ark, angel, script: [], onEnd: r => { TW.Heaven.on = false; AU.stopMusic(1); $('#game-caption').innerHTML = ''; box.className = ''; res({ ...r, score: api.S.score }); }, onDraw: (a, g) => drawCard(a, g) });
+      const api = A_ = TW.lastGame = TW.Raiders.create($('#gamecv'), { full: true, mode: 'arcade', lives: 3, credits: 3, p2: !!o.p2, human2: o.p2 === 'pad', ground2: backdrop, ark, angel, script: [], onEnd: r => { TW.Heaven.on = false; AU.stopMusic(1); $('#game-caption').innerHTML = ''; box.className = ''; res({ ...r, score: api.S.score, stage }); }, onDraw: (a, g) => drawCard(a, g) });
       TW.Heaven.on = true; api.S.flags.two = o.p2 === 'pad'; api.begin = begin;
       function begin(i) {
         stage = i; lvl = i + 1; const s = STAGES[i], S = api.S; S.stage = i; ground(i); S.enemies = []; S.bullets = []; S.carriers = []; S.flags.bossDead = false; card = { t: S.t, ...s, n: i + 1 }; AU.stopMusic(.5); AU.music(s.music, { vol: .8 });
@@ -176,6 +176,13 @@ TW.Heaven = (() => {
     });
   }
 
+  /* ---------- the same game inside the story: js/story.js writes the script, and it ends when the story does ---------- */
+  function story(o) {
+    const st = o.stage || 0, was = o.script[0];
+    const plate = (g, c, api) => { ark(g, c, api); if (!c.plate) return; g.font = 'bold 9px Georgia, serif'; g.textAlign = 'center'; const w = g.measureText(c.plate).width + 10, y = c.y - c.h * .3; g.fillStyle = '#1c1006'; g.fillRect(c.x - w / 2, y - 8, w, 12); g.fillStyle = c.special ? '#f878f8' : '#f8d878'; g.fillText(c.plate, c.x, y + 1.5); g.textAlign = 'left'; };
+    return { ground2: backdrop, ark: plate, angel, ...o, script: [[was[0], a => { A_ = a; lvl = 1; hard = .55; a.S.stage = st; was[1](a); }], ...o.script.slice(1)] };
+  }
+
   /* ---------- the title ---------- */
   function title(o = {}) { // -> when the player has had enough
     return new Promise(async res => {
@@ -195,5 +202,5 @@ TW.Heaven = (() => {
       menu();
     });
   }
-  return { play, title, STAGES, BOSS, on: false, set level(v) { lvl = v; } };
+  return { play, title, story, STAGES, BOSS, F, K, on: false, set level(v) { lvl = v; } };
 })();

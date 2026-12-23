@@ -199,7 +199,7 @@ TW.Raiders = (() => {
       carrier(o = {}) {
         const w = o.w || (mode === 'nes' ? 70 : 76), h = o.h || 120;
         const c = ({ x: o.x == null ? rand(w / 2 + 13, W - w / 2 - 13) : o.x, y: -h / 2 - 4, w, h, vy: o.vy || .32, hp: o.hp || 40, max: o.hp || 40,
-          name: o.name || TW.pick(NAMES), crit: 0, dead: false, special: o.special, immortal: o.immortal, onDeath: o.onDeath, onCling: o.onCling,
+          name: o.name || TW.pick(NAMES), crit: 0, dead: false, plate: o.plate, special: o.special, immortal: o.immortal, onDeath: o.onDeath, onCling: o.onCling,
           windows: Array.from({ length: 8 }, () => TW.pick(['#f83800', '#0058f8', '#00a800', '#f8b800', '#a800a8'])), t: 0 });
         S.carriers.push(c); return c;
       },

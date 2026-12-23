@@ -13,8 +13,8 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
 - **Milestone:** "the full story, playable start to finish"
 - **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at mindattic.com/tabbywasreal/
   through `/release` (`run.ps1 -Redeploy`) when the owner chooses.
-- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the knockoff cartridge 1987,
-  the 1992 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.
+- **The natural stopping point:** all seven parts, the evening in Room 12, the scenes with the game in them (the pale cartridge
+  1987, the black cabinet 1992, the master disk 1999), the whole of Rapture Raiders, and the board after the end play through.
 
 ## 3. Done when (acceptance checks)
 1. build: every `js/*.js` passes `node --check`.
@@ -24,7 +24,7 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers |
 |---|---|---|
-| 100 | TWR-T2 Tabby Was Real game | forum hub, visual novel, runner, shmup, finale |
+| 100 | TWR-T2 Tabby Was Real game | forum hub, visual novel, runner, shmup, ending |
 | 90 | TWR-T31 The world in 3D | rooms, glass, drives and dream walks in Babylon.js, a motel room and walkway you walk around in with the mouse |
 
 ## 5. Out of scope (not before this milestone)
@@ -56,3 +56,7 @@ waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½
   by a person yet.
 - 2026-12-22: released to mindattic.com/tabbywasreal/. All 155 live files matched the build, and the live gate and the chapel's
   confessional opened in headless Chrome with no script errors.
+- 2026-12-23 (TWR-T118): the story was rewritten as one evening; the chapel, the seven nights and the separate finale named in
+  the entries above are gone. All seven parts were played to the end by a script in headless Chrome with no page errors (the shooter
+  scenes were ended early), every board thread and web page was opened, and Room 12 was photographed at 390x844, 844x390, 1024x768,
+  1280x720 and 2560x1080. Not played through by a person, on a real phone or with a real gamepad yet.

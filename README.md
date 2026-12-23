@@ -4,32 +4,21 @@
 **[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/tabbywasreal/)**
 <!-- /mindattic:showcase -->
 
-A creepypasta in one browser page, with its rooms, roads and dreams rendered in 3D. It mixes an archived 1990s conspiracy board (the ARG), a collage visual novel,
-nightmare runs that turn into an 8-bit platformer, and three playable versions of **Rapture Raiders**, an angel-robot
-shooter that nobody can prove ever existed: a pale knockoff console cartridge from 1987, a black arcade
-cabinet from 1992 and the Kenoma at the end.
+A creepypasta in one browser page, with its rooms and roads rendered in 3D: a 1999 message board, a story told in collage and
+short scenes, one evening in a motel room, and **Rapture Raiders**, a complete arcade shooter about two fallen angels who go
+back and storm heaven.
 
-Andrew Hanson remembers his little sister Tabitha. Nobody else does. There are no birth records and no school
-records, and every family photo has a gap the width of a seven-year-old. On his thirteenth birthday, June 3, 1987, in
-Niagara Falls, New York, on a "family vacation" that was really his father's gambling trip (there is a racetrack across
-the river), a man in a gift shop at the back of a tourist arcade gave them a game cartridge: a cheap import, paler
-than a real one, no seal, a typed label with an angel drawn on in pen. Tabby blew into it before they had ever put it in anything.
+June 2, 1987. Andrew Hanson's very religious family is on its way to Niagara Falls. At a flea market outside Batavia his
+father pays five dollars for a box of games. Nearly all of it is 100-in-1 junk that dies after the first level. At the
+bottom is one pale cartridge with an angel drawn on the label by hand, and a sheet of instructions that anyone in that
+family would call blasphemy. His father reads it, and gives it to him anyway. That night, on the last night of being
+twelve, Andy plays it with his little sister Tabby. He goes to the bathroom. When he comes back the second controller is
+coiled up with a rubber band around it, and nobody but Andy remembers that he had a sister.
 
-His father drank and gambled. On Andy's fifteenth birthday in June 1989, he drove drunk through a red light and
-killed himself and a family of three. On the ward, as the machines went off, he said "Take care of your mom... and
-Tabby": the only time anyone else ever said her name. Andy has spent twelve years, a stretch of antipsychotics, a
-two-year binge, a math degree and every vacation looking for the game that took her. He was gone two minutes, in the bathroom. She said she would
-save his place. When he came back the second controller was coiled up with the rubber band still on it.
-
-It is June 1999. He is twenty-four, an actuary with a wife, a two-year-old, a baby and the laptop he bought for
-school in 1995, and a man on the board has offered him the 1.0 gold master: the 3½" disk Laddertop Software sent
-gold on June 3rd, 1986, the one master that didn't go into a coffee can. It is to be handed over at the Rainbow Motor
-Inn in Niagara Falls at midnight on Saturday, June 3rd, the minute he turns twenty-five, on a date that doesn't exist
-this year. He left Worcester, Massachusetts five days early and drove west in the rain, because nothing in his life has
-felt like it meant anything since he was thirteen. He eats out of the vending machine, and the other guests already know his name, his
-job and his middle name, though he never told them. At night, when everyone should be asleep, he can hear them
-talking about him through the wall. He is writing it all down from Room 12. The window is only white, and the door is
-chained from the inside. Every night the game is better. Take your pills.
+June 3, 1999, a Thursday, his twenty-fifth birthday. He is an actuary from Worcester, Massachusetts, with a wife and two
+small girls who think he is at a conference. He has taken Room 12 of the Rainbow Motor Inn for the evening, because a man
+named Wes, who says he made the game, gets off work at eleven and is bringing him the master copy. Andy has about six hours
+to wait and a laptop. He writes it all down.
 
 ## Play
 
@@ -64,12 +53,12 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
 | Running dreams | hold the button | hold the screen | hold any key | hold A |
 
 
-- **Forum:** click threads. Highlight text, because some of it is hidden. Type `tabitha` anywhere.
+- **Forum:** click threads. Highlight text, because some of it is hidden.
 - **Story:** click or press Space / Enter to advance. Number keys pick choices. Collage pieces can be dragged, and a tap
   holds one up to read. On small screens a paper is held up first and then goes on the board.
-- **Rapture Raiders:** moving and dodging is all there is to do; the guns fire by themselves. **P** pauses.
-  Every key and button can be changed under Pause, Controls. Fly close to a golden ship and press LOCK to stand on it: the
-  turret only works while you're on one. The enemies all aim at you, so they hit the ship instead, and when it starts flashing you let go.
+- **Rapture Raiders:** standard twin-stick controls, a keyboard, a mouse or a touch screen; every key and button can be changed
+  under Pause, Controls. Fly close to a golden ship and press LOCK to stand on it and use it as a base: the spread turret only
+  works while you're on one, and the enemies hit the ship instead of you. When it starts flashing, let go.
 - **Running dreams:** hold any key (or the mouse) to keep going. The camera does all the looking, nothing can be missed
   or failed, and if you let go it still takes you there, slowly.
 - **Walking (the motel room and the walkway):** move the mouse to turn left and right. There is no looking up or down to do: when
@@ -77,30 +66,22 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
   up (move to turn it over, Space to put it back). Touch has one stick at the bottom centre: push it to walk, lean it to turn, and tap a
   thing to go and look at it. A gamepad needs only its left stick. Lining up is forgiving: walk roughly toward a thing and the walk
   bends to it.
-- **The motel:** each of Andy's seven pages is a night: a drive or a walk to the vending machine, the guests, the
-  room, the whispers through the wall, then the pills. Walk around the room and look at things: the window, the door, the milk in the fridge,
-  the nightstand drawer (a complete King James Gideon Bible with a reference lookup) and his 1995 laptop
-  (on nights 1, 2 and 7 running the hot water fogs the bathroom mirror: a verse with one word gone and, under it, where the verse is, in leet; look it up in the Gideon Bible and write the word back in, or leave it)
-  and his grey candy-bar cell phone, which has had no service since Batavia (the laptop has to be restarted sometimes, and the BIOS screen goes by fast; dial-up at 28.8; `Links.htm` holds the old home pages he keeps bookmarked; PagerPal, where someone called 2P is always online; IRC, where the board talks about him in #rapture-raiders; also notes, the trash, `photos.zip` and, later, `garage/`). Some passwords are hidden in the forum, in dreams and on the
-  milk carton, which has one verse on it. Some clues are not clues.
-- **The chapel:** on nights 2, 4 and 6 the walk to the vending machine goes a little farther, to the Silver Bells
-  Chapel (open 24 hours, no waiting), where the laundry room was. A baptism with nobody to baptize and a register of
-  everyone who was received, a drive-up confessional that confesses to Andy, and a requiem Mass for persons who were
-  not. What you answer there comes back at the end.
-- **The nights are about Tabby, not the room.** Nearly everything he looks at holds a trace of her and a dull reason it
-  isn't one, and each night before he writes he keeps a short list of what he knows about her (`KNOWN` in `js/motel.js`).
-  New text has to keep both readings open: nothing may settle whether she was real, and she never has a face.
-- **Pills:** every night ends at the bottle. Skip them and you see his dreams; take them and you get something else, no truer.
+- **The motel:** the first six parts are the hours of one evening, 6:12 to 10:55, and the seventh is Wes at the door. Between
+  parts Andy is in the room: the window on the parking lot, the door, the milk in the fridge (he made the carton himself), the
+  nightstand drawer (a complete King James Gideon Bible with a reference lookup), and his 1995 laptop with its dial-up, his
+  mail, `Links.htm`, a zip of photos and a floppy. In the third hour hot water fogs the bathroom mirror: a verse with one word
+  gone, and where to look it up. It can be left alone.
 
 Progress is saved in `localStorage`. The forum footer link clears it.
 
-## Two rules
+## The rules
 
-- **There is no answer.** The game never settles whether Tabby was real. The room and the glass contradict each other:
-  in 1987 she sits beside Andy and the television's reflection doesn't show her; afterwards reflections (the tube, a
-  fogged windshield, mirrors in the dreams, the vending machine, standing water) sometimes show a child's silhouette
-  with nobody there to cast it. Each sighting has an ordinary explanation too (when headlights cross the motel room it
-  is a coat on a chair). No text mentions what the glass shows, and she never has a face. New scenes must keep this.
+- **There is no answer, but there is an ending.** The game never settles whether Tabby was real. Where the cartridge came from,
+  who made it and why his father had it are all explained, and all ordinary. What happened to her isn't. When she goes there is
+  no flash, fade or sound; she is in a photograph the first time you see it and not in it the second. Nobody but Andy
+  remembers her, and she never has a face.
+- **It could happen.** Everything in 1999 is something that could be in a real motel, on a real board or in a real garage:
+  a real calendar, a number of its own on every door, a room that stays the same room. Strange things need a dull reason too.
 - **Walking is easy and nothing is hidden.** One hand on the mouse is enough. Stand still and the eyes settle on the
   nearest thing that matters and name it; inspecting it frames it the way a film would. With nothing in reach, a few
   seconds of standing still turns the eyes slowly toward the nearest thing not yet seen. No pixel hunting, no two sticks to
@@ -127,22 +108,20 @@ have one thing to do, which is to hold (mouse, finger, any key, A). Nothing can 
 | `js/forum.js` | the RR Truther Board hub and the ARG threads |
 | `js/web.js` | the pages of the 1999 web, the search engine, how a typed address is understood; used by `browser.js` and the laptop in `motel.js` |
 | `js/browser.js` | the bare window, the 1999 browser around the board (history, bookmarks, address box), and catching the real Back button |
-| `js/novel.js` | the visual novel and collage engine (typewriter, words that get eaten, hotspots, red string) |
-| `js/story.js`, `js/story2.js` | Andy's seven pages, the finale and the game configs |
+| `js/novel.js` | the visual novel and collage engine (typewriter, hotspots, red string) |
+| `js/story.js` | the seven parts of the story, and the scenes the game is played in |
 | `js/vignettes.js` | the small painted scenes between (`TW.Vig.play(name)`): the back window, the wallpaper, the bus, the mantel, the black cabinet and the coin |
-| `js/motel.js` | the motel nights, fridge, Gideon Bible, laptop desktop, pills, dreams, road trip |
+| `js/motel.js` | the evening in Room 12 hour by hour (`HOURS`): fridge, Gideon Bible, laptop, the drive there |
 | `js/glass.js` | the fogged bathroom mirror: the verse with a word missing, the leet reference, writing the word back in |
-| `js/chapel.js` | the Silver Bells Chapel across the lot: the baptism register, the drive-up confessional, the requiem and the cup |
 | `js/stage.js` | the Babylon.js core and the rooms Rapture Raiders is played in: the 1987 hotel TV, the 1999 motel TV, the arcade, the void. Glass, glint, silhouettes, and reflections with nobody in front of them (`ghosted()`) |
 | `js/sprites.js` | Andy, Tabby and the grown Andy seen from behind: solid drawn figures with a light edge from the screen, never a face |
 | `js/input.js` | Fits everything to the window (`--t` words, `--s` things on the board), knows which hands are in use (`TW.device`, `TW.prompt`), moves a selection with keys or a pad, the pad's on-screen keyboard, touch for the shooter |
-| `js/room.js` | Room 12 and the walkway as places you walk around in: the mouse controls, collision, where the eyes settle, the camera shot for each object, things you pick up (the milk carton, the rabbit), and the room for each night |
+| `js/room.js` | Room 12 and the walkway as places you walk around in: the mouse controls, collision, where the eyes settle, the camera shot for each object, things you pick up (the milk carton, the rabbit) |
 | `js/walk.js` | places you go through on rails: the running dreams (which fall in resolution and colour until they are a game) and the drives behind fogged glass |
-| `js/places.js` | The Silver Bells Chapel in 3D: the lot, the inside, the wagon; `SETS` and `NEEDS` are how a new place is added |
-| `js/backrooms.js` | the 1987 motel room (night, dream and morning), the hospital room, and the storeroom behind the arcade, in 3D |
+| `js/backrooms.js` | the 1987 motel room (night and morning), the hospital room, and the storeroom behind the arcade, in 3D |
 | `js/corridors.js` | what the four running dreams are built from; `js/walk.js` does the running |
 | `js/backdrops.js` | what lies behind the papers when Andy isn't in a room: cork, paper, rain, pills, the red dark, the gold |
-| `js/figures.js` | painted once and stood in the 3D rooms: Walt, the congregation, the stained-glass angel, the face behind the grille, Mom, the shape at the window |
+| `js/figures.js` | Mom, painted once and stood in the 1987 room |
 | `js/controls.js` | How the shooter is held: keys, mouse, two pads, touch; the Controls screen where they are changed (`rr-controls`) |
 | `js/shmup.js` | Rapture Raiders, the engine: weapons, locking on to ships, pickups, bombs, pause; the story's own rolling-ground games |
 | `js/heaven.js` | The whole game: title, five stages, five bosses, and the art. `index.html#raiders` opens it alone; the Laddertop page links to it |
@@ -155,7 +134,7 @@ have one thing to do, which is to hold (mouse, finger, any key, A). Nothing can 
 | `assets/photos/gen/` | generated photographs (`manifest.js` lists which slots have one; the rest use mock-ups) |
 | `tools/` | `build-site.ps1` (the folder that gets published), `gen_photos.py` (OpenAI Images API), `install_photo.py`, `make_clips.py` (ffmpeg) and the photo job list |
 | `docs/PHOTO_PROMPTS.md` | every photo slot, where it appears and its prompt |
-| `universe/tabby.universe.json` | the canon: the rules, the four accounts of what happened, people, evidence and the planned ARG layers. It is the TABBY universe in Prose; after an edit, `prose --universe-import <path>` |
+| `universe/tabby.universe.json` | the canon: the rules, people, places, evidence and the game. It is the TABBY universe in Prose; after an edit, `prose --universe-import <path>` |
 | `docs/REVIEW.md` | what to keep, polish and drop, and where the story goes next |
 | `docs/RELEASE.md` | the 1.0 milestone and what has been verified |
 

@@ -25,7 +25,7 @@ TW.Browser = (() => {
     return true;
   }
 
-  const MARKS = [['board', 'RR Truther Board'], ['inn', 'Rainbow Motor Inn'], ['find', 'Lodestar'], ['cords', 'Cords'], ['knots', 'bracelets'], ['you', '']];
+  const MARKS = [['board', 'RR Truther Board'], ['inn', 'Rainbow Motor Inn'], ['find', 'Lodestar'], ['cords', 'Cords'], ['knots', 'bracelets']];
 
   /* ---------- the browser ---------- */
   const same = (a, b) => a && b && a.k === b.k && a.id === b.id && (a.q || '') === (b.q || '');
@@ -46,7 +46,7 @@ TW.Browser = (() => {
     $('.nb-loc input', bar).value = where;
     const m = $('.nb-marks', bar); m.innerHTML = '';
     for (const [k, t] of [...MARKS, ...TW.Web.found().map(k => [k, TW.Web.PAGES[k].title])]) { if (TW.Web.PAGES[k] && !TW.Web.open(k)) continue; const b = el('button', c.k === k ? 'on' : ''); b.textContent = t || TW.playerName || 'guest'; b.onclick = () => web(k); m.appendChild(b); }
-    status.innerHTML = `<span>Document: Done</span><span>Internet Archive Scraper v1.3 &middot; retrieved <b>October 31, 2019</b></span><span>objects remembered: <b>${TW.save.d.done ? '6/9' : '7/9'}</b></span>`;
+    status.innerHTML = `<span>Document: Done</span><span>Internet Archive Scraper v1.3 &middot; retrieved <b>October 31, 2019</b></span><span>objects recovered: <b>7 of 9</b></span>`;
   }
   const keep = () => { if (cur()) cur().top = page.scrollTop; };
   function go(e) {

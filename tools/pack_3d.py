@@ -31,7 +31,7 @@ TEXTURES = {
     "floor_tiles_06": 1024, "interior_tiles": 1024, "painted_metal_shutter": 512, "painted_plaster_wall": 512,
 }
 
-LOCAL = {"falls": "assets/found/photos/niagara_horseshoe.jpg", "glass_angel": "assets/found/photos/angel_stained_glass.jpg"}  # the painting over the beds; the chapel window
+LOCAL = {"falls": "assets/found/photos/niagara_horseshoe.jpg", "glass_angel": "assets/found/photos/angel_stained_glass.jpg"}  # the painting over the beds
 
 
 def get(url):
