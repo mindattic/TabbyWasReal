@@ -133,3 +133,5 @@ _Nothing recorded yet._
 | TWR-T110 | 2026-12-23 | feature | closed | Owner 2026-12-23: weeks and months of looking for proof, told in cutscenes, brief play and vignettes: Dad's office with unicorn paper under it, Maya, the bus window, the lopsided house, inkblots that are Tabby until the doctor looks, a hypnotherapist who is lying | e0d7e79 |
 | TWR-T111 | 2026-12-23 | feature | closed | Owner 2026-12-23: Andy works at an arcade in college; in the back is a cabinet spray painted black, a higher quality Rapture Raiders in Russian; he learns the size of a Russian coin, makes a mold and casts one | 9845ebb |
 | TWR-T112 | 2026-12-23 | fix | closed | No man in a suit, no shrinking room, no lines that give an answer; two photos repainted and one emptied | d6d003c |
+| TWR-T113 | 2026-12-23 | feature | closed | The browser's Back button must never leave the game: on the forum it goes back a page, elsewhere it does nothing | 69d13a6 |
+| TWR-T114 | 2026-12-23 | feature | closed | A small outside web on the forum's browser and the motel laptop: some links work, some are broken and must be typed, some addresses are finished by a Bible verse or a floppy | fc05ee2 |
