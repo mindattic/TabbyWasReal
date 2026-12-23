@@ -183,8 +183,10 @@ TW.STORY = (() => {
       a.ophan(40); a.ophan(200);
       t.immortal = false; t.hp = t.max * .5;
       S0.state = 2;
-      await a.until(() => t.crit > 0, 20000);
-      if (t.crit > 0) a.say('She started to flash. <b>You let go when they flash.</b> That was the rule.', 0);
+      await a.until(() => t.crit > 0, 10000);
+      if (S0.state !== 2) return; // she sank away first, and the scene has moved on
+      if (!t.crit) t.crit = .001; // not shot enough (the guns were cleared, or you let go): she flashes anyway
+      a.say('She started to flash. <b>You let go when they flash.</b> That was the rule.', 0);
     }
     async function interrupt(a, result) {
       t0(a);
