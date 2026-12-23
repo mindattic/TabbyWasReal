@@ -188,7 +188,8 @@ TW.VN = (() => {
     p.classList.add('enter');
     collage.appendChild(p);
     pieces[id] = p;
-    p.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => { if (pieces[id] === p) (upP === p ? hold : place)(p); }); });
+    const again = () => { if (pieces[id] !== p) return; (upP === p ? hold : place)(p); setTimeout(() => { placeHot(); if (strings.length) drawStrings(); }, 500); }; // its size changed: lay it out, then measure what sits on it
+    p.addEventListener('swap', again); p.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', again); });
     place(p); if (TW.fit.compact && p.matches('.doc, .clip, .note')) hold(p); // small screens: read it first, then it goes on the board
     if (o.sfx !== false) AU.sfx(o.sfx || 'click');
     return p;
