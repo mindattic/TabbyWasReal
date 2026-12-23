@@ -478,9 +478,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } body { overscro
 
 /* the 1987 game under a thumb */
 #thumbs { display: none; } .by-touch #thumbs { display: block; }
-#thumbs button { position: absolute; z-index: 5; width: 84px; height: 84px; border-radius: 50%; border: 2px solid rgba(242,215,122,.6); background: rgba(20,14,8,.45); color: #f2d77a; font: bold 14px "Courier New", monospace; touch-action: none; }
-#thumbs button:active { background: rgba(242,215,122,.35); }
-#thumbs [data-k=pause] { right: calc(12px + var(--sr)); top: calc(12px + var(--st)); width: 46px; height: 46px; }
+#thumbs button { position: absolute; z-index: 5; border-radius: 50%; border: 2px solid rgba(242,215,122,.6); background: rgba(20,14,8,.45); color: #f2d77a; font: bold 13px "Courier New", monospace; touch-action: none; } #thumbs button.dn { background: rgba(242,215,122,.4); }
+#thumbs .tp-f { width: 92px; height: 92px; right: calc(20px + var(--sr)); bottom: calc(24px + var(--sb, 0px)); } #thumbs .tp-k { width: 72px; height: 72px; right: calc(122px + var(--sr)); bottom: calc(14px + var(--sb, 0px)); border-color: #7cf8ff; color: #7cf8ff; } #thumbs .tp-b { width: 58px; height: 58px; right: calc(34px + var(--sr)); bottom: calc(126px + var(--sb, 0px)); font-size: 11px; } #thumbs .tp-p { width: 46px; height: 46px; right: calc(12px + var(--sr)); top: calc(12px + var(--st)); }
+.tp-l { position: absolute; z-index: 4; width: 0; height: 0; opacity: 0; pointer-events: none; } .tp-l.on { opacity: 1; } .tp-l::before { content: ''; position: absolute; left: -50px; top: -50px; width: 96px; height: 96px; border: 2px solid rgba(242,215,122,.45); border-radius: 50%; } .tp-l i { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; background: rgba(242,215,122,.45); }
 .by-touch #game.in3d #game-help { bottom: auto; top: calc(14px + var(--st)); padding: 0 64px; } .by-touch #game.in3d #game-caption { bottom: auto; top: calc(58px + var(--st)); }
 
 /* the drawer, the fridge, the laptop */
@@ -509,3 +509,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } body { overscro
   .f-head h1 { font-size: 20px; letter-spacing: 1px; } .f-head .halo { width: 44px; height: 44px; }
 }
 .low .nb-status, .low .nb-tools button span { display: none; } .low .nb-tools button { min-height: 32px; min-width: 40px; }
+
+/* Rapture Raiders with the whole window to itself (js/heaven.js), its menus and the controls screen */
+#cab.full { padding: 0; border-radius: 0; background: #000; box-shadow: none; } #cab.full #game-caption { bottom: 13%; padding: 0 8%; text-shadow: 0 0 6px #000, 0 0 2px #000; color: #fff; pointer-events: none; } #game:has(#cab.full) #game-help { display: none; } .by-touch.tall #game:has(#cab.full) { justify-content: flex-start; padding-top: var(--st); }
+body:has(#cab.full) #scan, body:has(#cab.full) #vignette, body:has(#cab.full) #grain { display: none; }
+.ovl.ctl, .ovl.rr-title { z-index: 946; } .ctl .ovl-win { background: #100c0a; color: #e8dcc0; border: 1px solid #8a6a2c; padding: 20px 24px; width: min(620px, 96vw); max-height: 94vh; overflow: auto; font: 15px Georgia, serif; text-align: center; } .ctl h2 { margin: 0 0 8px; letter-spacing: 3px; font-size: 20px; } .ctl-s { font-size: 13px; color: #a89878; margin: 0 0 12px; } .ctl-m { font-size: 13px; color: #f8c050; margin: 10px 0; }
+.ctl button, .rr-title button { position: static; font: 16px Georgia, serif; color: #f0e4c8; background: #241a12; border: 1px solid #8a6a2c; padding: 8px 14px; min-height: 40px; cursor: pointer; } .ctl button:hover, .rr-title button:hover { background: #4a3418; } .ctl button.ask { background: #6a2a14; }
+.ctl-t { display: grid; grid-template-columns: 1.1fr 1.3fr 1.3fr; gap: 5px 8px; align-items: center; text-align: left; } .ctl-t button { font-size: 14px; min-height: 34px; padding: 4px 6px; } .pm .ovl-win { width: min(320px, 90vw); } .pm-b { display: block; width: 100%; margin: 8px 0; }
+.rr-title { background: none !important; } .rr-title .ovl-win { background: none; border: 0; box-shadow: none; width: min(400px, 92vw); max-height: 98vh; overflow: hidden auto; padding: 0 10px; margin-top: 26vh; text-align: center; } .rr-title h1 { font: 900 clamp(32px, 9vmin, 62px)/.9 Georgia, serif; margin: 0; letter-spacing: 2px; color: #fff4d8; text-shadow: 0 3px 0 #8a2010, 0 0 24px #000; } .rr-sub { font: italic 15px Georgia, serif; color: #f0dcb0; text-shadow: 0 0 5px #000; margin: 10px 0; }
+.rr-title button { display: block; width: 100%; margin: 6px 0; background: rgba(20,12,8,.78); } .rr-title .rr-go { font-size: 22px; background: rgba(138,32,16,.88); color: #fff; } .rr-hi { font: 13px "Courier New", monospace; color: #f8c050; margin: 6px 0; } .low .rr-title .ovl-win { margin-top: 0; } .low .rr-title button { display: inline-block; width: 47%; margin: 3px 1%; min-height: 34px; padding: 4px; font-size: 14px; } .low .rr-title h1 { font-size: 32px; } .low .rr-sub { margin: 3px 0; }
+body:has(.ovl) #thumbs { display: none; } .by-touch:not(.tall) #thumbs .tp-k { right: calc(30px + var(--sr)); bottom: calc(126px + var(--sb, 0px)); } .by-touch:not(.tall) #thumbs .tp-b { right: calc(37px + var(--sr)); bottom: calc(206px + var(--sb, 0px)); }
+.low .rr-title .ovl-win { display: block; }

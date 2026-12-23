@@ -119,8 +119,7 @@
     const b = i => !!(p.buttons[i] && p.buttons[i].pressed), ax = i => p.axes[i] || 0, hit = i => { const d = b(i), h = d && !was[i]; was[i] = d; return h; };
     if (p.buttons.some(q => q.pressed) || p.axes.slice(0, 4).some(a => Math.abs(a) > .4)) use('pad');
     const A = hit(0), Bk = hit(1), st = hit(9);
-    if (st && active('#game')) TW.pressed.p = true;
-    const w = where(); if (!w || active('#game') || active('#run')) { rep.d = null; return; }
+    const w = where(); if (!w || TW.Ctl.listening || (active('#game') || active('#run')) && !document.querySelector('.ovl')) { rep.d = null; return; }
     const dx = b(14) || ax(0) < -.5 ? -1 : b(15) || ax(0) > .5 ? 1 : 0, dy = dx ? 0 : b(12) || ax(1) < -.5 ? -1 : b(13) || ax(1) > .5 ? 1 : 0, d = dx || dy ? dx + ',' + dy : null;
     if (d !== rep.d) { rep.d = d; rep.t = now + 380; if (d) move(dx, dy); } else if (d && now > rep.t) { rep.t = now + 130; move(dx, dy); }
     if (Math.abs(ax(3)) > .25) { const sc = w.r ? scroller(w.r) : box; if (sc) sc.scrollTop += ax(3) * 14; }
@@ -146,20 +145,6 @@
     const o = el('div', 'ovl on ask', `<div class="ovl-win"><p>${text}</p><button class="ask-y">yes</button> <button class="ovl-x">no</button></div>`), end = v => { o.remove(); res(v); };
     o.querySelector('.ask-y').onclick = () => end(true); o.querySelector('.ovl-x').onclick = () => end(false); body.appendChild(o);
   });
-
-  /* ---------- the 1987 game, under a thumb ----------
-     Drag anywhere: the ship follows the finger. It fires by itself. */
-  const T = TW.thumb = { on: false, dx: 0, dy: 0 };
-  const g = $('#game'), pads = el('div', '', '<button data-k="pause">II</button>'); pads.id = 'thumbs'; g.appendChild(pads);
-  let fid = null, lx = 0, ly = 0;
-  g.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse') return; const k = e.target.dataset && e.target.dataset.k; e.preventDefault();
-    if (k) { TW.pressed.p = true; return; }
-    if (fid == null) { fid = e.pointerId; lx = e.clientX; ly = e.clientY; T.on = true; }
-  });
-  g.addEventListener('pointermove', e => { if (e.pointerId !== fid) return; T.dx += e.clientX - lx; T.dy += e.clientY - ly; lx = e.clientX; ly = e.clientY; });
-  const off = e => { if (e.pointerId === fid) { fid = null; T.on = false; T.dx = T.dy = 0; } };
-  addEventListener('pointerup', off); addEventListener('pointercancel', off);
 
   use(matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse');
 })();

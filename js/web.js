@@ -50,6 +50,7 @@ TW.Web = (() => {
     laddertop: { title: 'Laddertop Software Online', find: 'laddertop software kestrel games kowal rapture raiders', url: 'http://www.starhaven.com/SiliconValley/Lab/1986/', cls: 'w-grey', html: n => `<center><h1>LADDERTOP SOFTWARE</h1><p><i>Games For The Thinking Family since 1985</i></p><hr>
       <p><b>Welcome to the World Wide Web!</b></p></center>
       <p><b>RAPTURE RAIDERS</b> &mdash; Kestrel 48 disk, console cartridge. 1 or 2 players. <b>SOLD OUT.</b><br>Please do not write to us asking for more copies. Every copy is spoken for.</p>
+      <p><a data-play="1"><b>PLAY IT HERE!</b></a> <small>(new! for visitors with a fast computer)</small></p>
       <p>Mrs. Kowal says hello. She says she does not know us. That is all right.</p>
       <p>E-mail: <u>gm@laddertop.invalid</u></p><hr><center><p class="w-counter">Visitors: <b>000000</b></p><p class="w-small">This page was made on a Kestrel 48.<br>Last updated: June 3, 1986</p></center>${RING(n)}` },
     tabby: { title: 'tabbys page!!!', need: 5, url: 'http://members.seraphfire.net/~tabby/', cls: 'w-pink', html: n => `<h1 class="w-rainbow">~*~ TABBYS PAGE ~*~</h1>
@@ -138,6 +139,7 @@ TW.Web = (() => {
   function wire(root, pg, go, ctx) {
     root.querySelectorAll('[data-go]').forEach(a => { a.onclick = () => go(a.dataset.go, ''); });
     root.querySelectorAll('[data-url]').forEach(a => { a.onclick = () => go(...resolve(a.dataset.url, ctx)); });
+    const pl = root.querySelector('[data-play]'); if (pl) pl.onclick = () => { const from = document.querySelector('.screen.active').id, up = [...document.querySelectorAll('.ovl')]; up.forEach(o => { o.style.display = 'none'; o.classList.replace('ovl', 'ovl-off'); }); TW.Heaven.title({ quit: 'Back' }).then(() => { up.forEach(o => { o.style.display = ''; o.classList.replace('ovl-off', 'ovl'); }); TW.VN.show(from); }); };
     const q = root.querySelector('.w-q'), v = root.querySelector('.w-verse');
     if (q) { const f = () => go('find', q.value.trim()); root.querySelector('.w-qb').onclick = f; q.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') f(); }; }
     if (v) TW.Motel.loadKJV().then(() => {

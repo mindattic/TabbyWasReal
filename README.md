@@ -54,7 +54,12 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
 | Walk | hold the left button | push the stick at the bottom centre | up / W | left stick |
 | Turn, steer | move | lean the stick | left and right | left stick |
 | Inspect, pick up, put back | right button or Space | tap the thing | Space | A |
-| The game: move (it fires by itself) | arrows | drag anywhere | arrows | left stick |
+| Rapture Raiders: fly | WASD or arrows | left thumb, anywhere on the left | WASD or arrows | left stick or d-pad |
+| fire (hold) | left button | FIRE | Z or Space | A or RT |
+| lock on to a ship, let go | right button | LOCK | X or left Shift | X or RB |
+| aim the turret | pointer | drag on FIRE | finds its own targets | right stick |
+| bomb | wheel button | BOMB | C or B | B or LB |
+| pause | | II | P or Esc | Start |
 | The game: pause | P | II | P | Start |
 | Running dreams | hold the button | hold the screen | hold any key | hold A |
 
@@ -63,8 +68,8 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
 - **Story:** click or press Space / Enter to advance. Number keys pick choices. Collage pieces can be dragged, and a tap
   holds one up to read. On small screens a paper is held up first and then goes on the board.
 - **Rapture Raiders:** moving and dodging is all there is to do; the guns fire by themselves. **P** pauses.
-  Fly into a golden ship to cling to it, and steer off its edge to let go. The rapid-fire cannon only works while you
-  cling. The enemies all aim at you, so they hit the ship instead, and when it starts flashing you let go.
+  Every key and button can be changed under Pause, Controls. Fly close to a golden ship and press LOCK to stand on it: the
+  turret only works while you're on one. The enemies all aim at you, so they hit the ship instead, and when it starts flashing you let go.
 - **Running dreams:** hold any key (or the mouse) to keep going. The camera does all the looking, nothing can be missed
   or failed, and if you let go it still takes you there, slowly.
 - **Walking (the motel room and the walkway):** move the mouse to turn left and right. There is no looking up or down to do: when
@@ -138,7 +143,9 @@ have one thing to do, which is to hold (mouse, finger, any key, A). Nothing can 
 | `js/corridors.js` | what the four running dreams are built from; `js/walk.js` does the running |
 | `js/backdrops.js` | what lies behind the papers when Andy isn't in a room: cork, paper, rain, pills, the red dark, the gold |
 | `js/figures.js` | painted once and stood in the 3D rooms: Walt, the congregation, the stained-glass angel, the face behind the grille, Mom, the shape at the window |
-| `js/shmup.js` | Rapture Raiders: Axelay-style rolling ground, ship clinging, the impossible rear view, Yaldabaoth |
+| `js/controls.js` | How the shooter is held: keys, mouse, two pads, touch; the Controls screen where they are changed (`rr-controls`) |
+| `js/shmup.js` | Rapture Raiders, the engine: weapons, locking on to ships, pickups, bombs, pause; the story's own rolling-ground games |
+| `js/heaven.js` | The whole game: title, five stages, five bosses, and the art. `index.html#raiders` opens it alone; the Laddertop page links to it |
 | `lib/babylon.js` | Babylon.js 9.25.0, unmodified, loaded in the background from the gate; `lib/babylon.gltf.js` is its glTF loader |
 | `assets/3d/` | models and surfaces, each packed into one script so they load from disk without a server. Made by `tools/pack_3d.py` |
 | `js/main.js`, `js/util.js` | start-up, the flow from forum to story to motel, saving, shared helpers |

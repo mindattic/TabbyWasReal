@@ -58,6 +58,8 @@
     }
   }
   let away = false;
+  // index.html#raiders: just the game
+  if (/raiders/.test(location.hash)) { $('#gate').classList.remove('active'); const again = () => TW.Heaven.title({ quit: 'Back to the board' }).then(() => { VN.show('gate-none'); $('#gate').classList.add('active'); $('#game').classList.remove('active'); }); again(); }
   async function enter() {
     const name = clean(inp.value || '').trim().slice(0, 16) || 'guest';
     TW.playerName = name; TW.save.set('name', name);

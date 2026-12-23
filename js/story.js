@@ -22,8 +22,8 @@ TW.STORY = (() => {
     return new Promise(res => {
       V.hideText(); V.show('game');
       $('#cab').className = cfg.mode;
-      const only = (cfg.moves || {}).cling === false, more = cfg.help || (only ? 'it fires by itself' : 'it fires by itself &middot; fly into a golden ship to hold on &middot; steer off its edge to let go');
-      const helpNow = () => { $('#game-help').innerHTML = TW.prompt({ mouse: 'ARROWS move &nbsp; <b>P</b> pause', keys: 'ARROWS move &nbsp; <b>P</b> pause', touch: 'drag anywhere to fly', pad: 'STICK move &nbsp; <b>START</b> pause' }) + '<br>' + more; };
+      const only = (cfg.moves || {}).cling === false, C = TW.Ctl.label;
+      const helpNow = () => { $('#game-help').innerHTML = TW.prompt({ mouse: 'arrows or WASD fly', keys: 'arrows or WASD fly', touch: 'left thumb flies', pad: 'left stick flies' }) + ` &nbsp; <b>${C('fire')}</b> fire` + (only ? '' : ` &nbsp; <b>${C('lock')}</b> lock on to a big ship, and let go`) + ` &nbsp; <b>${C('pause')}</b> pause`; };
       helpNow(); addEventListener('hands', helpNow);
       AU.setDrone(0, 800);
       AU.music(cfg.music || cfg.mode, { vol: 1 });
