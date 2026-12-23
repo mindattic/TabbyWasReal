@@ -34,7 +34,7 @@ TW.VN = (() => {
     const drop = () => { if (!drag) return; const p = drag; p.classList.remove('dragging'); drag = null; if (far < 8) { if (upP === p) settle(); else hold(p); } }; // a tap holds it up to read
     collage.addEventListener('pointerup', drop); collage.addEventListener('pointercancel', drop);
     collage.addEventListener('animationend', e => { if (e.animationName === 'pieceIn' && strings.length) drawStrings(); }); // pins go on once the paper has landed
-    addEventListener('resize', () => { const up = upP; upP = null; Object.values(pieces).forEach(p => { p.moved = false; place(p); }); if (up) hold(up); placeHot(); if (strings.length) setTimeout(drawStrings, 400); });
+    addEventListener('resize', () => { const up = upP; upP = null; Object.values(pieces).forEach(p => { p.moved = false; place(p); }); if (up) hold(up); placeHot(); setTimeout(() => { placeHot(); if (strings.length) drawStrings(); }, 400); }); // again once the pictures have finished moving
   }
   let zTop = 0;
 
