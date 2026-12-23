@@ -124,3 +124,8 @@ _Nothing recorded yet._
 | TWR-T101 | 2026-12-22 | fix | closed | js/room.js ready() with js/novel.js bg(): after bg() went flat, ready() can load the room but nobody mounts it, so clicks do nothing for 8 s and the flat screen stays (found by bughunt) | 963f5e7 |
 | TWR-T102 | 2026-12-22 | fix | closed | js/art.js real(): wrap.replaceChildren(fr) also removes the tape js/novel.js add() put on the piece, so a taped photo has none once the real one loads (found by bughunt) | f5dbaf4 |
 | TWR-T103 | 2026-12-22 | feature | closed | If the player's ship is destroyed while holding TABITHA, the story says so instead of 'I let go of her' | 1bca6c9 |
+| TWR-T104 | 2026-12-23 | feature | open | Owner 2026-12-23: review the game for what needs polish and what is too much a trope; create a new Prose universe TABBY as the canon for a deep ARG/creepypasta about what it means to exist | — |
+| TWR-T105 | 2026-12-23 | feature | open | Tall man becomes an ordinary man of Andy's age; no 'at you' ending; Gnostic answer demoted to a 1993 belief; pills never unlock truth; glitches and 'This is fake' cut back; beds instead of a shrinking room | — |
+| TWR-T106 | 2026-12-23 | feature | open | ARG layers 3 and 4: the player must establish that Andy existed; the player follows one invented row of a life table | — |
+| TWR-T107 | 2026-12-23 | feature | open | ARG layers 1 and 2: the household form that is one different; small fixed differences between visitors' copies | — |
+| TWR-T108 | 2026-12-23 | feature | open | ARG layers 5 to 7 and the new ending: things I know about you | — |
