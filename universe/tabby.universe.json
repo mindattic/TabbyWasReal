@@ -7,14 +7,14 @@
   "setting": "Worcester, Massachusetts and Niagara Falls, New York, in the ordinary world. Motels, offices, church basements and a message board. Nothing in it is impossible; it only fails to add up, by one.",
   "logline": "A man who prices death for a living is trying to prove that he had a little sister. Every test he puts her to, she fails. Then somebody puts the same tests to him, and then to you.",
   "rules": [
-   "No answer: nothing anywhere confirms or denies that Tabby existed. No author, note, hidden file or later work may settle it.",
+   "No answer: nothing anywhere confirms or denies that Tabby existed. The authors don't know either, and never will. No author, note, hidden file or later work may settle it; if an answer is ever written down, even privately, delete it.",
    "Four accounts, always four: she was taken; he made her up; he is the one who was made up; the question means nothing and it hurts anyway. Every piece of evidence serves at least two of them.",
    "Every account has one fact it cannot survive. Players find that fact by being thorough, not by being clever.",
    "The tests run both ways: any test Andy has put Tabby to is later put to Andy, and at last to the player, with the same forms and the same politeness.",
    "Tell the truth about the real world. The science, the arithmetic and the history are real and can be looked up. What frightens is what is true.",
    "Kindness is the horror. Nobody sneers, chases or threatens. People are patient, helpful and sorry they could not find anything.",
    "She has no face, and nobody remarks on it.",
-   "There is no villain and no organisation behind it. Whoever looks responsible turns out to be doing paperwork.",
+   "Never say who or what is behind it, and never say that nobody is. That is an answer too. Whoever looks responsible is busy with something ordinary when we meet them.",
    "There is always a dull explanation, it is a good one, and it leaves exactly one thing over.",
    "Count things. Plates, hats, toothbrushes, beds, replies. The dread is a number that is off by one.",
    "The game may be wrong about itself but never lies about the player: it says only what the player really did.",
@@ -207,9 +207,9 @@
    "name": "He is the one",
    "summary": "There was a girl in Room 12 who had a big brother, and nobody else remembers him. She has been keeping him going for twelve years by writing down what he would have said.",
    "details": {
-    "best_evidence": "The list in pencil, 'things i know about andy'; k_brennan searching the member list for him and finding nobody; 'she kept my place'",
+    "best_evidence": "The list in pencil, 'things i know about andy'; k_brennan searching the member list for him and finding nobody; 'she saved my place'",
     "cannot_survive": "He is tired, and his jaw hurts, and Junie was born on a Tuesday",
-    "said_as": "\"he said he would stay up\""
+    "said_as": "\"he said he would be right back\""
    },
    "relations": [
     {
@@ -322,7 +322,7 @@
    "id": "mom",
    "type": "character",
    "name": "L. Hanson (Mom)",
-   "summary": "She does not remember a daughter. Her hands do.",
+   "summary": "She says she never had a daughter. She folds nothing, small, and packs it where there is no room.",
    "details": {
     "does": "Folds nothing, small, and packs it. Sets one plate too many and puts it back. Wears down a black crayon.",
     "dull": "Tired women do things with their hands. She lost her husband that week.",
@@ -475,7 +475,7 @@
    "summary": "The board's moderator, an archivist in Albany. Answers every true thing with \"This is fake.\"",
    "details": {
     "polish": "The joke and the hidden note under it are used about fourteen times. Keep the first, the one about ruth and the last.",
-    "deepen": "His reason is wrong. Nobody cleans anything up. He is the one deleting the posts, he keeps the printouts, and the printouts fade because it is thermal paper."
+    "deepen": "He gives a reason for saying it, and later he gives a different one. Posts go missing. He keeps printouts, and the printouts fade, because it is thermal paper."
    },
    "relations": [
     {
@@ -491,7 +491,7 @@
    "id": "k-brennan",
    "type": "character",
    "name": "k_brennan",
-   "summary": "Has a reason for everything on the board and nobody ever wants it. She is right nearly every time.",
+   "summary": "Has a reason for everything on the board, and nobody ever wants it.",
    "details": {
     "deepen": "She posts more than anybody. She has never said who she lost. In one thread she uses the past tense about a sister and then edits it."
    },
@@ -681,7 +681,7 @@
    "summary": "An address on a form. When two counts of the same people differ by one, a form is sent asking somebody to look again. It has never asked for anything else.",
    "details": {
     "dull": "A mailing house in Buffalo that lost its contract in 1991 and never cancelled the post box.",
-    "rule": "Not a conspiracy. It does not know anything. It is only very thorough. It is invented, must never look like a real government body, and must say so in its small print."
+    "rule": "Nobody says what it is for. It is invented, must never look like a real government body, and must say so in its small print."
    },
    "relations": [
     {
@@ -933,9 +933,11 @@
    "id": "room-1987",
    "type": "event",
    "name": "The night in Niagara Falls",
-   "summary": "Two children stay up with a game. He falls asleep.",
+   "summary": "They play together. Andy gets up to use the bathroom, and Tabby says \"I'll save your place.\" When he comes back the second controller is coiled up with a rubber band around it, as if nobody had used it the whole trip.",
    "details": {
-    "date": "1987-06-03"
+    "date": "1987-06-03",
+    "never": "No light, no sound, no fade. She is not seen to go. Nobody but Andy remembers her.",
+    "dull": "Mom's version is that he woke up crying at seven in the morning."
    },
    "relations": [
     {
@@ -990,10 +992,13 @@
    "id": "the-mall",
    "type": "event",
    "name": "The storeroom at Galaxy Games",
-   "summary": "He finds the game in a dying mall and somebody shouts.",
+   "summary": "He works nights at an arcade in a dying mall. In the back is a cabinet spray painted black. It plays a better Rapture Raiders, in Russian, and only takes a 15-kopek coin, so he casts one.",
    "details": {
     "date": "1992-10-30",
-    "deepen": "Three years later he reads about an experiment in which people were made to remember being lost in a shopping mall. It is the first time he checks his own memory for the join."
+    "deepen": "Three years later he reads about an experiment in which people were made to remember being lost in a shopping mall. It is the first time he checks his own memory for the join.",
+    "coin": "19.56 mm; a penny is 19.05. The glue one shrinks to the size of a dime. The pewter one works.",
+    "word": "The Russian word on the title screen means delight, and it also means the Rapture.",
+    "name": "The last ship is called Tavifa, which is how a Russian Bible spells Tabitha (Acts 9). The game is full of names out of the Bible."
    },
    "relations": [
     {
@@ -1009,7 +1014,7 @@
    "id": "minute-and-a-half",
    "type": "event",
    "name": "A minute and a half",
-   "summary": "He dies in an ambulance and comes back saying \"she kept my place.\"",
+   "summary": "He dies in an ambulance and comes back saying \"she saved my place.\"",
    "details": {
     "date": "1994-02-11"
    },
@@ -1385,7 +1390,7 @@
    "summary": "A cover-up is comforting. It means somebody knows.",
    "details": {
     "verdict": "cut back",
-    "instead": "Mike deletes the posts himself."
+    "instead": "Posts go missing. Nobody says who."
    },
    "relations": [],
    "tags": [
@@ -1436,6 +1441,140 @@
    "tags": [
     "review",
     "fix"
+   ]
+  },
+  {
+   "id": "maya",
+   "type": "character",
+   "name": "Maya",
+   "summary": "Tabby's best friend, Andy says. She says she doesn't know Tabby, \"or you, Booger Nose!\"",
+   "details": {
+    "dull": "She is seven, and he is somebody's big brother at a fence.",
+    "left_over": "Only Tabby called him that."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "does-not-know"
+    }
+   ],
+   "tags": [
+    "1987"
+   ]
+  },
+  {
+   "id": "the-bus-window",
+   "type": "event",
+   "name": "The bus window",
+   "summary": "He looks out of the school bus and the glass shows the seat across the aisle, with Maya and somebody beside her. He turns around. Maya is by herself, turning a friendship bracelet around and around.",
+   "details": {
+    "date": "1987-09-14",
+    "rule": "The text never mentions what the glass showed.",
+    "dull": "Everybody had those bracelets that year."
+   },
+   "relations": [
+    {
+     "to": "maya",
+     "kind": "involves"
+    },
+    {
+     "to": "andrew-hanson",
+     "kind": "involves"
+    }
+   ],
+   "tags": [
+    "1987"
+   ]
+  },
+  {
+   "id": "the-back-window",
+   "type": "event",
+   "name": "The back window",
+   "summary": "They leave the motel with Andy's face against the back window of the wagon, watching the door of the room get small.",
+   "details": {
+    "date": "1987-06-04"
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "involves"
+    }
+   ],
+   "tags": [
+    "1987"
+   ]
+  },
+  {
+   "id": "the-office",
+   "type": "object",
+   "name": "Dad's office",
+   "summary": "The room at the end of the hall. Under a corner of the brown striped wallpaper there is another paper, purple and pink, with unicorns.",
+   "details": {
+    "dull": "It came with the house. The pattern was sold from 1978 to 1982, and they bought in 1979."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "peeled-by"
+    }
+   ],
+   "tags": [
+    "1987"
+   ]
+  },
+  {
+   "id": "the-lopsided-house",
+   "type": "object",
+   "name": "The lopsided house",
+   "summary": "Five photographs, all on the left of the mantel. Four hooks and three coats. Empty corners in the album, a clipping with a square cut out, a swimming trophy with his name on it, and he can't swim. Nobody else sees that it leans.",
+   "details": {
+    "dull": "Photographs fall out. Coupons are on the backs of things. He took lessons once, and quit."
+   },
+   "relations": [
+    {
+     "to": "mom",
+     "kind": "kept-by"
+    }
+   ],
+   "tags": [
+    "1987"
+   ]
+  },
+  {
+   "id": "the-ink-cards",
+   "type": "object",
+   "name": "The ink cards",
+   "summary": "The doctor's cards show him Tabby in black ink. When the doctor turns them around they are blots, the same on both sides.",
+   "details": {
+    "dull": "An ink blot is what you bring to it. That is the whole test."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "shown-to"
+    }
+   ],
+   "tags": [
+    "1987"
+   ]
+  },
+  {
+   "id": "mrs-pell",
+   "type": "character",
+   "name": "Mrs. Pell",
+   "summary": "A hypnotherapist over a carpet store. She is lying, and Andy knows it the way you know a floor is wet. She mentions a rabbit he never told her about.",
+   "details": {
+    "rule": "Never say what she is lying about, or for whom.",
+    "dull": "It would have been in his chart. His chart goes from page four to page six, but charts do that."
+   },
+   "relations": [
+    {
+     "to": "andrew-hanson",
+     "kind": "treated"
+    }
+   ],
+   "tags": [
+    "1987"
    ]
   }
  ]

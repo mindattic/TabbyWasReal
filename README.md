@@ -12,14 +12,14 @@ cabinet from 1992 and the Kenoma at the end.
 Andrew Hanson remembers his little sister Tabitha. Nobody else does. There are no birth records and no school
 records, and every family photo has a gap the width of a seven-year-old. On his thirteenth birthday, June 3, 1987, in
 Niagara Falls, New York, on a "family vacation" that was really his father's gambling trip (there is a racetrack across
-the river), a tall man in a gift shop at the back of a tourist arcade gave them a game cartridge: a cheap import, paler
+the river), a man in a gift shop at the back of a tourist arcade gave them a game cartridge: a cheap import, paler
 than a real one, no seal, a typed label with an angel drawn on in pen. Tabby blew into it before they had ever put it in anything.
 
 His father drank and gambled. On Andy's fifteenth birthday in June 1989, he drove drunk through a red light and
 killed himself and a family of three. On the ward, as the machines went off, he said "Take care of your mom... and
 Tabby": the only time anyone else ever said her name. Andy has spent twelve years, a stretch of antipsychotics, a
-two-year binge, a math degree and every vacation looking for the game that took her. Like Polybius, the game doesn't
-just take people. It eats the memory of them.
+two-year binge, a math degree and every vacation looking for the game that took her. He was gone two minutes, in the bathroom. She said she would
+save his place. When he came back the second controller was coiled up with the rubber band still on it.
 
 It is June 1999. He is twenty-four, an actuary with a wife, a two-year-old, a baby and the laptop he bought for
 school in 1995, and a man on the board has offered him the 1.0 gold master: the 3½" disk Laddertop Software sent
@@ -29,7 +29,7 @@ this year. He left Worcester, Massachusetts five days early and drove west in th
 felt like it meant anything since he was thirteen. He eats out of the vending machine, and the other guests already know his name, his
 job and his middle name, though he never told them. At night, when everyone should be asleep, he can hear them
 talking about him through the wall. He is writing it all down from Room 12. The window is only white, and the door is
-chained from the inside. Every night the room is smaller and the game is better. Take your pills.
+chained from the inside. Every night the game is better. Take your pills.
 
 ## Play
 
@@ -74,7 +74,7 @@ keyboard alone or gamepad alone**. The prompts name whichever was used last.
 - **The nights are about Tabby, not the room.** Nearly everything he looks at holds a trace of her and a dull reason it
   isn't one, and each night before he writes he keeps a short list of what he knows about her (`KNOWN` in `js/motel.js`).
   New text has to keep both readings open: nothing may settle whether she was real, and she never has a face.
-- **Pills:** every night ends at the bottle. Skip them and you see his dreams.
+- **Pills:** every night ends at the bottle. Skip them and you see his dreams; take them and you get something else, no truer.
 
 Progress is saved in `localStorage`. The forum footer link clears it.
 
@@ -90,6 +90,19 @@ Progress is saved in `localStorage`. The forum footer link clears it.
   seconds of standing still turns the eyes slowly toward the nearest thing not yet seen. No pixel hunting, no two sticks to
   master, nothing to fail. The parts that are literally a video game stay simple and easy to read.
 
+- **Nobody knows, and that includes whoever writes it.** There is no private answer in the notes, the tickets or the
+  canon file (`universe/tabby.universe.json`). If one is ever written down, delete it.
+
+## The years between
+
+The year after 1987 and the college cabinet are told in short scenes (`js/vignettes.js`): some only play, and the rest
+have one thing to do, which is to hold (mouse, finger, any key, A). Nothing can be missed or failed.
+
+- **1987:** the back window of the wagon, the wallpaper under Dad's office, Maya on the school bus, the lopsided mantel,
+  the doctor's ink cards and Mrs. Pell.
+- **1992:** the spray-painted cabinet at Galaxy Games, where Andy works. It plays Rapture Raiders in Russian and only
+  takes a 15-kopek coin (19.56 mm; a penny is 19.05), so he casts one, first in glue and then in pewter.
+
 ## Structure
 
 | File | What it is |
@@ -98,7 +111,8 @@ Progress is saved in `localStorage`. The forum footer link clears it.
 | `js/forum.js` | the RR Truther Board hub and the ARG threads |
 | `js/novel.js` | the visual novel and collage engine (typewriter, words that get eaten, hotspots, red string) |
 | `js/story.js`, `js/story2.js` | Andy's seven pages, the finale and the game configs |
-| `js/motel.js` | the motel nights, the room getting worse, fridge, Gideon Bible, laptop desktop, pills, dreams, road trip |
+| `js/vignettes.js` | the small painted scenes between (`TW.Vig.play(name)`): the back window, the wallpaper, the bus, the mantel, the black cabinet and the coin |
+| `js/motel.js` | the motel nights, fridge, Gideon Bible, laptop desktop, pills, dreams, road trip |
 | `js/glass.js` | the fogged bathroom mirror: the verse with a word missing, the leet reference, writing the word back in |
 | `js/chapel.js` | the Silver Bells Chapel across the lot: the baptism register, the drive-up confessional, the requiem and the cup |
 | `js/stage.js` | the Babylon.js core and the rooms Rapture Raiders is played in: the 1987 hotel TV, the 1999 motel TV, the arcade, the void. Glass, glint, silhouettes, and reflections with nobody in front of them (`ghosted()`) |
@@ -147,7 +161,7 @@ game's files have uncommitted changes. By hand, from MindAttic.Deploy: `node --u
   reversed (`tools/make_clips.py`). The other falls backgrounds play the found clips themselves.
 - Photographs in `assets/photos/gen/` were generated for this game with the OpenAI Images API
   (`tools/photo_jobs.json`). The people in them are fictional. The exception is `fog_drive`, which is the found photo
-  `fog_road_2` (Carol M. Highsmith, Library of Congress) with a figure and a date stamp added.
+  `fog_road_2` (Carol M. Highsmith, Library of Congress) with a date stamp added.
 - Everything in `assets/found/` is listed in `assets/found/CREDITS.md`.
 - `assets/images/` holds the original story's reference images. Before hosting publicly, check the rights to them;
   `image4` is signed third-party artwork.

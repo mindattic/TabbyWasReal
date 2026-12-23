@@ -28,7 +28,7 @@ man in a suit turns up.
 | "He is looking past me. At you." | The standard last line | End on a short list of what the player really did |
 | "It was a cup... That is the only reason. I fell asleep" | Any story that explains itself | Keep it as something he believed in 1993 and is embarrassed by. As written it **answers the question**, which the game promises never to do |
 | Skipping your pills shows you the truth | Very common, and unkind to players who take them | Both choices show something, and neither is truer |
-| "They read the boards too" | Every conspiracy story | Mike deletes the posts himself. A cover-up is comforting, because it means somebody knows |
+| "They read the boards too" | Every conspiracy story | Posts go missing and nobody says who does it. A cover-up is comforting, because it means somebody knows |
 | TABBY TABBY TABBY, glitches, whispers | Jump-scare grammar | Silence, and a wrong number |
 | The room that shrinks | *House of Leaves*, *1408* | The number of beds, which already changes: 2, 2, 1, 1, 1, 1, 2 |
 
@@ -39,8 +39,7 @@ These are period errors in a story about whether records can be trusted.
 - **Fixed:** "Mandela Effect" in a post dated May 1994. The name dates from around 2010, so it now says "confabulation".
 - **Fixed:** "your phone app" in a post dated May 1999. It is now a CD-ROM.
 - **Fixed:** the SLIDERS thread was dated May 1994, but the TV show the slang comes from began in 1995. It is now May 1995.
-- **Left alone:** an online auction with a throwaway .ru account in February 1993. That thread comes from the original story
-  page (`assets/TabbyWasReal.html`), so changing it is the author's decision. Around 1998 would fit.
+- **Fixed:** an online auction with a throwaway .ru account was dated February 1993. It is now 1998.
 
 ## Polish
 
@@ -49,6 +48,15 @@ These are period errors in a story about whether records can be trusted.
   other way. Andy's own existence is never tested at all.
 - **Explaining lines** after a strong image, such as "That was the horror of it" and "That was the worst part". Cut them.
 - **Andy's wife has no name** in anything he writes. Leave it, and let the player be the one who notices.
+
+## What changed after this review
+
+- **No answer, anywhere.** The author's rule: this is a mystery that nobody will ever know, the people writing it included.
+  Lines that gave a reason, a culprit, or said there was no culprit are gone from the game and the canon.
+- **How she goes.** No light and no fade. Andy goes to the bathroom, she says "I'll save your place", and when he comes back
+  the second controller is coiled up with a rubber band on it.
+- **The year after** and **the college cabinet** are played as short scenes: see "The years between" in the README.
+- The man in the suit, the shrinking room and the line said to the player are out.
 
 ## Where it goes next
 
