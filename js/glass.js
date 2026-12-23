@@ -16,7 +16,7 @@ TW.Glass = (() => {
   function open(n, bible) {
     const q = GLASS[n], tall = innerHeight > innerWidth, W = tall ? 640 : 960, H = tall ? 860 : 620;
     return new Promise(res => {
-      const o = el('div', 'ovl glass', `<div class="ovl-win" style="aspect-ratio:${W}/${H}"><canvas width="${W}" height="${H}"></canvas><input class="gl-in" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="the missing word"><div class="gl-bar"><button class="gl-go">write it in</button><button class="gl-bib">the Bible in the drawer</button></div><button class="ovl-x">leave it</button></div>`);
+      const o = el('div', 'ovl glass', `<div class="ovl-win" style="--ar:${W / H};aspect-ratio:${W}/${H}"><canvas width="${W}" height="${H}"></canvas><input class="gl-in" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="the missing word"><div class="gl-bar"><button class="gl-go">write it in</button><button class="gl-bib">the Bible in the drawer</button></div><button class="ovl-x">leave it</button></div>`);
       const cv = o.querySelector('canvas'), g = cv.getContext('2d'), inp = o.querySelector('.gl-in'), F = document.createElement('canvas'); F.width = W; F.height = H; const f = F.getContext('2d');
       let done = solved(n), t = 0, inkT = done ? 1 : 0, ranT = done ? 1 : 0, miss = 0, last = performance.now(), up = true;
       if (done) o.classList.add('solved');
