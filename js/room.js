@@ -17,6 +17,8 @@ TW.Room = (() => {
   const drop = () => { inp.stick = null; knob.style.transform = ''; stick.classList.remove('held'); };
   const showStick = on => { if (stick.on !== on) { stick.on = on; stick.classList.toggle('on', on); if (!on) drop(); } };
   const busyUI = e => e.target.closest && e.target.closest('.ovl, #choices, button, input');
+  const press = e => { if (e.button === 2) inp.inspect = true; else if (e.button === 0) { inp.down = true; inp.moved = 0; inp.at = performance.now(); grab(); } };
+  const lift = () => { if (inp.down) { inp.down = false; inp.click = performance.now() - inp.at < 300; } };
   addEventListener('pointerdown', e => {
     if (!cur || busyUI(e)) return;
     if (e.pointerType !== 'mouse') { // a finger or a pen
@@ -25,7 +27,7 @@ TW.Room = (() => {
       if (!inp.touch) inp.touch = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, at: performance.now(), far: 0 };
       return;
     }
-    if (e.button === 2) inp.inspect = true; else if (e.button === 0) { inp.down = true; inp.moved = 0; inp.at = performance.now(); grab(); }
+    press(e);
   });
   addEventListener('pointermove', e => {
     if (!cur) return;
@@ -35,6 +37,8 @@ TW.Room = (() => {
       inp.dx += (e.clientX - t.px) * k * 1.1; inp.dy += (e.clientY - t.py) * k * 1.1;
       t.px = e.clientX; t.py = e.clientY; t.far = Math.max(t.far, Math.hypot(t.px - t.x, t.py - t.y)); return;
     }
+    // a second button pressed or let go while another is held comes as a move, not a down or an up
+    if (e.button === 0 && !(e.buttons & 1)) lift(); else if ((e.button === 0 || e.button === 2 && e.buttons & 2) && !busyUI(e)) press(e);
     if (!cur.set.body.wants) return;
     inp.dx += clamp(e.movementX, -150, 150); inp.dy += clamp(e.movementY, -150, 150); inp.moved += Math.abs(e.movementX) + Math.abs(e.movementY);
     inp.x = document.pointerLockElement ? 0 : (e.clientX / innerWidth - .5) * 2;
@@ -46,7 +50,7 @@ TW.Room = (() => {
       if (e.type === 'pointerup' && t.far < 14 && performance.now() - t.at < 350) { inp.inspect = true; inp.tap = [t.px / innerWidth * 2 - 1, 1 - t.py / innerHeight * 2]; }
       return;
     }
-    if (e.button === 0 && inp.down) { inp.down = false; inp.click = performance.now() - inp.at < 300; }
+    if (e.type === 'pointercancel') inp.down = false; else if (!(e.buttons & 1)) lift(); // the last button up may be the right one
   };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   addEventListener('contextmenu', e => { if (cur) e.preventDefault(); });
