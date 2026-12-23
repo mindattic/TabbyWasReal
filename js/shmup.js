@@ -229,7 +229,7 @@ TW.Raiders = (() => {
       if (T.on) { // a finger: the ship goes where the finger has gone since it touched
         const q = 1.25 * W / Math.min(innerWidth, innerHeight * 1.05);
         if (!S.finger) S.finger = { x: p.x, y: p.y };
-        const f = S.finger; f.x = clamp(f.x + T.dx * q, Math.max(8, p.x - 70), Math.min(W - 8, p.x + 70)); f.y = clamp(f.y + T.dy * q, Math.max(8, p.y - 70), Math.min(H - 10, p.y + 70)); T.dx = T.dy = 0;
+        const f = S.finger; f.x = clamp(f.x + T.dx * q, Math.max(8, p.x - 70), Math.min(W - 8, p.x + 70)); f.y = clamp(f.y + T.dy * q, Math.max(8, p.y - 70), p.cling ? p.y + 70 : Math.min(H - 10, p.y + 70)); T.dx = T.dy = 0; // (a hull carries you below the flying floor)
         F.l = f.x < p.x - 1.6; F.r = f.x > p.x + 1.6; F.u = f.y < p.y - 1.6; F.d = f.y > p.y + 1.6;
       } else S.finger = null;
       return {
@@ -261,6 +261,12 @@ TW.Raiders = (() => {
         AU.sfx('coin'); API.banner(opts.continueText || 'CONTINUE', 1600);
         if (opts.onContinue) opts.onContinue(API);
       } else { API.end({ gameover: true }); }
+      if (!p.isP2) dropFinger();
+    }
+    // the ship was put somewhere else: a finger still down starts again from there
+    function dropFinger() {
+      S.finger = null; TW.thumb.dx = TW.thumb.dy = 0;
+      if (S.view === 'rear') { const q = proj(S.rp.x, S.rp.y, PZ); S.player.x = q.x; S.player.y = q.y; }
     }
     function updatePlayer(p, dt) {
       if (!p.alive) { handleDead(p, dt); return; }
@@ -273,6 +279,7 @@ TW.Raiders = (() => {
         const c = p.cling;
         if (c.dead) { p.cling = null; }
         else {
+          if (!p.isP2 && S.finger) S.finger.y += c.y + p.cy - p.y; // the finger's mark sinks with the hull
           // crawl along the hull
           p.cx = clamp(p.cx + mx * spd, -c.w / 2 - 4, c.w / 2 + 4);
           p.cy = clamp(p.cy + my * spd, -c.h / 2 + 4, c.h / 2 - 4);
@@ -344,10 +351,10 @@ TW.Raiders = (() => {
     API.rear = (sec, o = {}) => {
       S.view = 'rear'; S.rearEnd = S.t + sec; S.flip = 1; S.bullets = []; S.shots = []; S.enemies = [];
       S.carriers = []; S.player.cling = null; if (S.p2) S.p2.cling = null; S.rearSpawn = 1; S.rearOpts = o;
-      S.rp.x = 0; S.rp.y = .55; AU.sfx('reverse');
+      S.rp.x = 0; S.rp.y = .55; dropFinger(); AU.sfx('reverse');
       if (o.say) API.say(o.say, 4000);
     };
-    function toTop() { S.view = 'top'; S.flip = 1; S.r3 = []; S.r3b = []; S.r3s = []; AU.sfx('reverse'); S.player.x = W / 2; S.player.y = H - 40; if (opts.onTop) opts.onTop(API); }
+    function toTop() { S.view = 'top'; S.flip = 1; S.r3 = []; S.r3b = []; S.r3s = []; AU.sfx('reverse'); S.player.x = W / 2; S.player.y = H - 40; dropFinger(); if (opts.onTop) opts.onTop(API); }
     const RF = () => W * 1.1, RCY = () => H * .38, PZ = 2.4;
     function cam() { return { x: S.rp.x * .3, y: S.rp.y * .1 }; }
     function proj(x, y, z) { const c = cam(), sc = RF() / Math.max(z, .4); return { x: W / 2 + (x - c.x) * sc, y: RCY() + (y - c.y) * sc, s: sc }; }
