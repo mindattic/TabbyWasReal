@@ -5,7 +5,7 @@ TW.VN = (() => {
   let stage, collage, hot, tbox, tspk, ttext, chs, card, bgc, bgg;
   const pieces = {};
   const FAST = location.hash === '#fast'; // debug: instant text
-  let bgMode = 'black', bgT = 0, bgOpts = {};
+  let bgMode = 'black', bgT = 0, bgOpts = {}, bgMs = 0;
 
   function show(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
@@ -76,10 +76,11 @@ TW.VN = (() => {
     stage.classList.toggle('paper', mode === 'paper');
   }
   const N = 320, M = 180;
-  function bgLoop() {
+  function bgLoop(ms) {
     requestAnimationFrame(bgLoop);
+    const dt = Math.min(.05, (ms - bgMs) / 1000); bgMs = ms; // by the clock, not the frame: a 144 Hz screen is no faster
     if (!stage.classList.contains('active')) return;
-    bgT += 1 / 60;
+    bgT += dt;
     const g = bgg, t = bgT; if (!flat && TW.Room.SETS[bgMode]) { g.fillStyle = '#000'; g.fillRect(0, 0, N, M); return; }
     if (BD.draw[bgMode]) { BD.draw[bgMode](g, BD.W, BD.H, t, bgOpts); if (BD.still[bgMode]) bgMode = 'still'; return; }
     switch (bgMode) {
@@ -110,7 +111,7 @@ TW.VN = (() => {
       case 'falls': {
         const fr = bgOpts.freak || 0;
         // stutter: the footage freezes, as if the tape caught
-        if (t > V_.holdUntil && Math.random() < .004 + fr * .01) { V_.holdUntil = t + .2 + Math.random() * (.4 + fr); vid && vid.pause(); }
+        if (t > V_.holdUntil && Math.random() < (.004 + fr * .01) * 60 * dt) { V_.holdUntil = t + .2 + Math.random() * (.4 + fr); vid && vid.pause(); }
         if (V_.holdUntil && t > V_.holdUntil) { V_.holdUntil = 0; vid && vid.play().catch(() => {}); }
         // and sometimes the water goes back up
         const goingUp = fr > .3 && (Math.sin(t * .37) > .985 - fr * .1);

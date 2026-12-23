@@ -25,8 +25,9 @@ TW.Backdrops = (() => {
   }), 0, 0);
 
   /* rain on a window at night, with streetlights a long way behind it */
-  let drops = null; const R0 = TW.seeded(3);
+  let drops = null, rainT = 0; const R0 = TW.seeded(3);
   const rain = (g, w, h, t) => {
+    const dt = Math.min(.05, t > rainT ? t - rainT : t); rainT = t; // t starts again from zero with each new scene
     g.drawImage(layer('rain', q => {
       const s = q.createLinearGradient(0, 0, 0, H); s.addColorStop(0, '#05080d'); s.addColorStop(.6, '#0c141d'); s.addColorStop(1, '#0a0d10'); q.fillStyle = s; q.fillRect(0, 0, W, H); const R = TW.seeded(44); q.globalCompositeOperation = 'lighter';
       for (let i = 0; i < 34; i++) { const x = R() * W, y = H * .42 + R() * H * .3, r = 14 + R() * 52, c = ['255,176,92', '255,206,140', '190,214,255', '255,84,60'][R() * 4 | 0]; q.fillStyle = `rgba(${c},${.05 + R() * .13})`; q.beginPath(); q.arc(x, y, r, 0, 7); q.fill(); q.strokeStyle = `rgba(${c},.08)`; q.lineWidth = 2; q.stroke(); }
@@ -34,7 +35,7 @@ TW.Backdrops = (() => {
     }), 0, 0);
     if (!drops) drops = [...Array(230)].map(() => ({ x: R0() * W, y: R0() * H, r: 1.4 + Math.pow(R0(), 3) * 8, v: 0, w: R0() * 9 }));
     for (const d of drops) {
-      const run = d.r > 5; if (run) { d.w -= 1 / 60; if (d.w < 0) { d.v = 60 + d.r * 24; if (Math.random() < .03) { d.v = 0; d.w = Math.random() * 3; } } else d.v = 0; d.y += d.v / 60; d.x += d.v ? Math.sin(d.y * .05 + d.r) * .35 : 0; if (d.y > H + 20) { d.y = -20; d.x = Math.random() * W; d.w = Math.random() * 6; } }
+      const run = d.r > 5; if (run) { d.w -= dt; if (d.w < 0) { d.v = 60 + d.r * 24; if (Math.random() < 1.8 * dt) { d.v = 0; d.w = Math.random() * 3; } } else d.v = 0; d.y += d.v * dt; d.x += d.v ? Math.sin(d.y * .05 + d.r) * 21 * dt : 0; if (d.y > H + 20) { d.y = -20; d.x = Math.random() * W; d.w = Math.random() * 6; } }
       if (d.v) { const s = g.createLinearGradient(0, d.y - 130, 0, d.y); s.addColorStop(0, 'rgba(190,212,236,0)'); s.addColorStop(1, 'rgba(190,212,236,.16)'); g.fillStyle = s; g.fillRect(d.x - d.r * .6, d.y - 130, d.r * 1.2, 130); }
       const l = d.v ? 1.5 : 1.12; g.fillStyle = 'rgba(8,12,18,.6)'; g.beginPath(); g.ellipse(d.x, d.y, d.r, d.r * l, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(214,226,240,.4)'; g.beginPath(); g.ellipse(d.x, d.y + d.r * .42 * l, d.r * .72, d.r * .4, 0, 0, 7); g.fill(); if (d.r > 2.5) { g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(d.x - d.r * .3, d.y - d.r * .42 * l, d.r * .17, 0, 7); g.fill(); }
     }

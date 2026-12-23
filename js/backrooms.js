@@ -53,7 +53,7 @@
       who.update(dt, t); st.fade = ST.toward(st.fade, st.ready ? 1 : 0, 2, dt); pipe.imageProcessing.exposure = st.fade * 1.15;
       const f = Math.sin(t * .37) > .93 && Math.random() < .3 ? .45 : 1; l2.intensity = .7 * f; tube.emissiveIntensity = .7 + f * .3; a.intensity = .5 + f * .06;
       const m = !!live.machines; box.forEach(b => b.setEnabled(m)); st.on = ST.toward(st.on, live.off ? 0 : 1, .9, dt); green.intensity = m ? st.on * .5 : 0; sm.emissiveColor.set(st.on, st.on, st.on);
-      if (m && st.on > .02 && st.n++ % 2 === 0) { // the trace
+      if (m && st.on > .02) for (st.n += dt * 30; st.n >= 1; st.n--) { // the trace, thirty steps a second
         const x = st.x, nx = (x + 3) % 256, y = q => { const p = (q % 86) / 86; return 80 - (p > .4 && p < .44 ? 44 : p >= .44 && p < .48 ? -18 : p > .6 && p < .7 ? 8 : 0); }; g.fillStyle = '#020604'; g.fillRect(x, 0, 16, 192); g.lineWidth = 3; g.strokeStyle = '#5cff98'; g.beginPath(); g.moveTo(x, y(x)); g.lineTo(x + 3, y(x + 3)); g.stroke();
         g.strokeStyle = '#ffe070'; g.beginPath(); g.moveTo(x, 146 + Math.sin(x * .074) * 14); g.lineTo(x + 3, 146 + Math.sin((x + 3) * .074) * 14); g.stroke(); st.x = nx < 3 ? 0 : nx; scr.update();
       }
