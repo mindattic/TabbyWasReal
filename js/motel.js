@@ -190,17 +190,17 @@
   async function bible() {
     const p = overlay('bible', `<div class="bib-head">THE HOLY BIBLE<br><small>Placed by The Gideons</small></div>
       <div class="bib-nav"><select class="bib-b"></select><select class="bib-c"></select><input class="bib-ref" placeholder="look up: Book 1:2:3"><button class="bib-go">find</button></div>
-      <div class="bib-text">opening the drawer&hellip;</div>
+      <div class="bib-text"><div class="bib-cols">opening the drawer&hellip;</div></div>
       <div class="bib-fly">Inside the front cover, in ballpoint, not Andy's handwriting:<br><i>Matthew 7:7:1 &middot; Matthew 2:13:26 &middot; Matthew 2:13:27 &middot; Judges 19:26:21 &middot; Matthew 2:13:3 &middot; Daniel 6:18:4</i></div>`);
     const o = overlay.last; AU.sfx('click');
     await loadKJV().catch(() => null);
-    const tx = o.querySelector('.bib-text'), sb = o.querySelector('.bib-b'), sc = o.querySelector('.bib-c');
-    if (!TW.KJV) { tx.textContent = 'The pages are stuck together.'; return p; }
+    const tx = o.querySelector('.bib-text'), cols = tx.firstElementChild, sb = o.querySelector('.bib-b'), sc = o.querySelector('.bib-c');
+    if (!TW.KJV) { cols.textContent = 'The pages are stuck together.'; return p; }
     TW.KJV.forEach((b, i) => sb.appendChild(new Option(b[0], i)));
     const fillC = () => { sc.innerHTML = ''; TW.KJV[sb.value][1].forEach((_, i) => sc.appendChild(new Option('Chapter ' + (i + 1), i))); };
     const show = (bi, ci, hv, hw) => {
       const b = TW.KJV[bi]; sb.value = bi; fillC(); sc.value = ci;
-      tx.innerHTML = `<h3>${b[0].toUpperCase()} ${ci + 1}</h3>` + b[1][ci].map((v, i) => {
+      cols.innerHTML = `<h3>${b[0].toUpperCase()} ${ci + 1}</h3>` + b[1][ci].map((v, i) => {
         let h = v; if (hv === i + 1 && hw) { let n = 0; h = v.split(/(\s+)/).map(w => (/\S/.test(w) && ++n === hw) ? `<mark>${w}</mark>` : w).join(''); }
         return `<p${hv === i + 1 ? ' class="hv"' : ''}><sup>${i + 1}</sup> ${h}</p>`; }).join('');
       const hvEl = tx.querySelector('.hv'); if (hvEl) hvEl.scrollIntoView({ block: 'center' }); else tx.scrollTop = 0;
@@ -209,7 +209,7 @@
     o.querySelector('.bib-go').onclick = () => {
       const r = lookup(o.querySelector('.bib-ref').value); if (!r) { AU.sfx('static'); return; }
       const bi = TW.KJV.findIndex(b => b[0] === r.book); show(bi, r.c - 1, r.v, r.wi);
-      if (r.wi && !r.word) { tx.insertAdjacentHTML('afterbegin', '<p class="bib-none">[there is no word there. the verse ends.]</p>'); TW.save.set('noword', 1); }
+      if (r.wi && !r.word) { cols.insertAdjacentHTML('afterbegin', '<p class="bib-none">[there is no word there. the verse ends.]</p>'); TW.save.set('noword', 1); }
     };
     o.querySelector('.bib-ref').onkeydown = e => { if (e.key === 'Enter') o.querySelector('.bib-go').click(); e.stopPropagation(); };
     nudge('fly', o.querySelector('.bib-fly'));

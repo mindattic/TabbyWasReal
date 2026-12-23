@@ -263,12 +263,13 @@ body:has(#game.in3d) #scan { display: none; } body:has(#game.in3d) #grain { opac
 .bib-nav { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #b9a77f; font: 12px Georgia, serif; }
 .bib-nav select, .bib-nav input, .bib-nav button { font: 12px Georgia, serif; background: #fbf6e7; border: 1px solid #a8956a; color: #1c140c; }
 .bib-nav input { flex: 1; }
-.bib-text { flex: 1; overflow-y: auto; padding: 10px 28px 30px; column-count: 2; column-gap: 26px; column-rule: 1px solid #c9b88e; font-size: 13px; line-height: 1.45; text-align: justify; }
+.bib-text { flex: 1; overflow-y: auto; padding: 10px 28px 30px; font-size: 13px; line-height: 1.45; text-align: justify; }
+.bib-cols { column-count: 2; column-gap: 26px; column-rule: 1px solid #c9b88e; } /* its own box, as tall as the chapter: columns on the scrolling box itself would run off sideways */
 .bib-text h3 { column-span: all; text-align: center; font-size: 14px; letter-spacing: .2em; margin: 6px 0 10px; }
 .bib-text p { margin: 0 0 3px; } .bib-text sup { font-size: 8px; color: #7a2a1a; }
 .bib-text p.hv { background: rgba(160,40,20,.12); }
 .bib-text mark { background: #1c140c; color: #f1ead6; padding: 0 2px; }
-.bib-none { column-span: all; color: #8a1a10; font-style: italic; text-align: center; }
+.bib-none { column-span: all; position: sticky; top: -10px; background: #f1ead6; color: #8a1a10; font-style: italic; text-align: center; }
 .bib-fly { padding: 8px 14px; font: 12px "Segoe Print", "Comic Sans MS", cursive; color: #22306a; background: #e8dfc4; border-top: 1px solid #b9a77f; }
 
 /* the fridge */
@@ -466,7 +467,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } body { overscro
 .ovl-win { zoom: max(1, var(--t)); max-height: calc(92vh / max(1, var(--t))); max-width: calc(96vw / max(1, var(--t))); } .ovl.bible .ovl-win, .ovl.desk .ovl-win { height: calc(84vh / max(1, var(--t))); }
 .by-touch .ovl-x { padding: 9px 16px; font-size: 14px; } .by-touch .dk-ic { padding: 4px 0; } .by-touch .ovl input, .by-touch .ovl select, .by-touch .ovl button { min-height: 36px; font-size: 16px; }
 .compact .ovl { padding: 0; } .compact .ovl.desk .ovl-win { width: 100%; max-width: 100vw; height: 100%; max-height: 100%; border-width: 8px; } .compact .ovl.bible .ovl-win { width: 100%; max-width: 100vw; height: 100%; max-height: 100%; border-width: 8px; }
-.tall.compact .bib-text { column-count: 1; font-size: 16px; padding: 10px 16px 30px; } .compact .ovl.fridge .ovl-win { overflow-y: auto; }
+.tall.compact .bib-text { font-size: 16px; padding: 10px 16px 30px; } .tall.compact .bib-cols { column-count: 1; } .compact .ovl.fridge .ovl-win { overflow-y: auto; }
 .ovl.ask { z-index: 940; } .ovl.ask .ovl-win { background: #111; color: #ddd; border: 1px solid #844; padding: 22px 26px; font: 17px "Courier New", monospace; display: block; text-align: center; }
 .ovl.ask p { margin: 0 0 18px; } .ovl.ask button, .osk button { position: static; font: 17px "Courier New", monospace; background: #1a0808; color: #eee; border: 1px solid #844; padding: 8px 22px; cursor: pointer; }
 .osk { position: fixed; inset: 0; z-index: 945; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.55); } .osk-win { width: min(720px, 98vw); padding: 14px; background: #0c0c0c; border: 1px solid #555; zoom: max(1, var(--t)); }

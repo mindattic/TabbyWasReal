@@ -87,7 +87,7 @@
     const w = where(); if (!w) return; const typing = document.activeElement && document.activeElement.tagName === 'INPUT', eat = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     if (w.r) {
       if (DIR[e.key] && !(typing && DIR[e.key][0])) { move(...DIR[e.key]); return eat(); }
-      if ((e.key === 'PageDown' || e.key === 'PageUp') && scroller(w.r)) { scroller(w.r).scrollBy({ top: (e.key === 'PageDown' ? .8 : -.8) * innerHeight, behavior: 'smooth' }); return eat(); }
+      if ((e.key === 'PageDown' || e.key === 'PageUp') && scroller(w.r)) { const sc = scroller(w.r); sc.scrollBy({ top: (e.key === 'PageDown' ? .8 : -.8) * Math.min(innerHeight, sc.clientHeight), behavior: 'smooth' }); return eat(); }
       if (e.key === 'Escape') { back(); return eat(); }
       if ((e.key === 'Enter' || e.key === ' ') && !typing) { if (!e.repeat) press(); return eat(); }
     }
