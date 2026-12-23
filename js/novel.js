@@ -63,10 +63,12 @@ TW.VN = (() => {
     if (mode !== 'drive') TW.Walk.endBackdrop(); if (!TW.Room.SETS[mode] && !opts.keep) TW.Room.end();
     // keep: a tape plays over the room without taking it down, so the walk is still there afterwards
     const room = $('#stagecv'); if (room) room.style.visibility = opts.keep ? 'hidden' : ''; if (TW.Room.cur) document.body.classList.toggle('fps', !opts.keep);
-    if (mode === 'drive') TW.Stage.load().then(() => { if (now() && !TW.Walk.backdrop(host, mode, opts)) { bgMode = 'video'; startVideo(opts); } });
-    else if (mode === 'walkway') TW.Room.load().then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts))) { bgMode = 'video'; startVideo(opts); } });
-    else if (mode !== 'motel' && TW.Room.SETS[mode]) TW.Room.load(mode).then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts))) flat = true; });
-    else if (mode === 'motel') TW.Room.load().then(ok => { if (now() && !(ok && TW.Room.mount(host, mode, opts, TW.Motel.ROOMS[opts.lvl || 0]))) flat = true; });
+    // a dream or the game has the 3D canvas while the novel is away: a set that arrives late waits for the novel, if it is still wanted
+    const due = async () => { while (now() && !stage.classList.contains('active')) await sleep(100); return now(); };
+    if (mode === 'drive') TW.Stage.load().then(async () => { if (await due() && !TW.Walk.backdrop(host, mode, opts)) { bgMode = 'video'; startVideo(opts); } });
+    else if (mode === 'walkway') TW.Room.load().then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts))) { bgMode = 'video'; startVideo(opts); } });
+    else if (mode !== 'motel' && TW.Room.SETS[mode]) TW.Room.load(mode).then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts))) flat = true; });
+    else if (mode === 'motel') TW.Room.load().then(async ok => { if (await due() && !(ok && TW.Room.mount(host, mode, opts, TW.Motel.ROOMS[opts.lvl || 0]))) flat = true; });
     if (mode === 'falls' || mode === 'video') startVideo(opts); else stopVideo();
     const big = BD.draw[mode] ? [BD.W, BD.H] : [N, M]; if (bgc.width !== big[0]) [bgc.width, bgc.height] = big;
     bgMode = mode; bgOpts = opts; bgT = 0; V_.holdUntil = 0;
