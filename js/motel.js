@@ -517,8 +517,8 @@
     { eat: 'Nobody at the vending machine. One thing left in it: B4. Already paid for. I left it for her.',
       pool: true, talk: ['They were all out by the pool. The woman from the ice machine, the man in the Boeing jacket, the nurse, the man who drives the train. Bathrobes. Slippers. All of them looking at my window.', 'Nobody said anything. I wanted them to whisper. Whispering would have meant there was still something left to keep from me.'] },
   ];
-  // is the walkable set up? (waits for it. false: no WebGL, use the flat one)
-  async function up3d(kind) { if (!await TW.Room.load()) return false; for (let i = 0; i < 60 && !TW.Room.here(kind); i++) await sleep(50); return TW.Room.here(kind); }
+  // is the walkable set up? (waits for it, however slow the download. false: no WebGL, use the flat one)
+  const up3d = kind => TW.Room.ready(kind);
   async function vending(n) {
     const V = TW.VN, v = VEND[n - 1]; if (!v) return;
     V.clear(); V.bg('walkway', { n, src: 'assets/found/video/motel_pool_dusk.webm', tint: 'rgba(20,30,60,.35)' }); AU.sfx('click');
