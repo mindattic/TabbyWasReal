@@ -11,6 +11,9 @@ TW.STORY = (() => {
   const ANDY = { child: true, c: '#b03a2a', hair: '#3a2a1a', ht: .5 };
   const TAB = m => ({ child: true, c: '#d07aa0', hair: '#7a5a3a', ht: .4, missing: m });
 
+  // cherubs arrive one by one, on game time so PAUSE and a hidden tab hold the rest of the wave
+  const wave = (a, n, gap, add) => { for (let i = 0; i < n; i++) a.sleep(i * gap).then(() => a.S.running && add(i)); };
+
   /* ---------- launchers ---------- */
   async function game(cfg) {
     await TW.Stage.load(); // instant once it has loaded; the title screens cover the first time
@@ -85,13 +88,13 @@ TW.STORY = (() => {
       mode: 'nes', title: true, room: 'hotel87', music: 'nes', p2: true, lives: 3, credits: 99, noDeath: true, continueText: '2P PRESSED START FOR YOU',
       script: [
         [0, a => { a.banner('STAGE 1   ABOVE THE FALLS', 2600); a.say('Tabby took the second controller. She always took the second of anything.', 4200); }],
-        [2.5, a => { for (let i = 0; i < 5; i++) setTimeout(() => a.cherub(40 + i * 44, { path: 'sine' }), i * 300); }],
+        [2.5, a => { wave(a, 5, 300, i => a.cherub(40 + i * 44, { path: 'sine' })); }],
         [5, a => a.carrier({ x: 80 })],
         [6, a => a.say('You could barely shoot in open sky. You had to <b>hold on</b> to the big gold ships. Fly into one.', 5200)],
         [9, a => { for (let i = 0; i < 4; i++) a.cherub(null, { path: 'dive' }); }],
         [12, a => a.say('Holding on, the cannon woke up. Nobody had to press anything. To let go, you flew off the <b>edge</b>.', 5000)],
         [14, a => { a.carrier({ x: 180 }); a.ophan(120); }],
-        [18, a => { for (let i = 0; i < 6; i++) setTimeout(() => a.cherub(null, { path: TW.pick(['sine', 'dive']) }), i * 400); }],
+        [18, a => { wave(a, 6, 400, i => a.cherub(null, { path: TW.pick(['sine', 'dive']) })); }],
         [20, a => a.say('They never aimed at the ships. They aimed at <i>you</i>. The ship was just in the way.', 4800)],
         [23, a => { a.carrier({ x: 70 }); a.carrier({ x: 190, vy: .25 }); }],
         [25, a => a.say('When the ship started flashing you let go. That was the rule. Tabby made up the rule.', 4800)],
@@ -100,7 +103,7 @@ TW.STORY = (() => {
         [34, a => { a.S.flags.tabby = .88; a.rear(17, { say: 'And then the picture turned around.' }); a.wait(x => x.S.view === 'top'); }],
         [34.5, a => a.say('That machine could not do that. I have read the hardware manuals since. Two kilobytes of memory. It could not do that.', 5200)],
         [36, a => { a.carrier({ x: 128 }); a.seraph(); }],
-        [42, a => { for (let i = 0; i < 8; i++) setTimeout(() => a.cherub(null, { red: true, path: 'dive' }), i * 350); }],
+        [42, a => { wave(a, 8, 350, i => a.cherub(null, { red: true, path: 'dive' })); }],
         [45, a => { a.carrier({ x: 60 }); a.carrier({ x: 200 }); }],
         [50, a => { a.banner('THE ALMIGHTY APPROACHES', 3000, '#f83800'); AU.sfx('choir'); }],
         [53, a => { a.throne(); a.say('The manual called him The Almighty. Tabby called him the Lion Man.', 5000); a.wait(x => x.S.flags.bossDead); }],
@@ -131,13 +134,13 @@ TW.STORY = (() => {
       help: 'steer off the edge of a ship to let go &mdash; the board was warm. it had been on for a long time.',
       script: [
         [0, a => { a.banner('RAPTURE RAIDERS', 3000, '#f8b800'); a.say('It was the same game. It was the same game the way a photograph is the same as a face.', 5000); }],
-        [3, a => { for (let i = 0; i < 6; i++) setTimeout(() => a.cherub(30 + i * 36, { path: 'sine' }), i * 250); }],
+        [3, a => { wave(a, 6, 250, i => a.cherub(30 + i * 36, { path: 'sine' })); }],
         [5, a => a.carrier({ x: 70 })],
         [8, a => { a.ophan(170); for (let i = 0; i < 4; i++) a.cherub(null, { path: 'dive' }); }],
         [11, a => a.carrier({ x: 170 })],
         [12, a => a.say('Better colors. Better sound. Like someone had finally finished it.', 4200)],
         [15, a => { a.seraph(); a.carrier({ x: 60 }); }],
-        [21, a => { for (let i = 0; i < 9; i++) setTimeout(() => a.cherub(null, { red: i % 2 === 0, path: TW.pick(['dive', 'sine']) }), i * 260); }],
+        [21, a => { wave(a, 9, 260, i => a.cherub(null, { red: i % 2 === 0, path: TW.pick(['dive', 'sine']) })); }],
         [25, a => { a.rear(20, { say: 'The arcade board could do it too. That should have been a relief.' }); a.wait(x => x.S.view === 'top'); }],
         [26, a => a.say('The ships had names. On our hotel TV I had never been able to read them.', 5000)],
         [27, a => { a.carrier({ x: 60, name: 'ATHOTH' }); a.carrier({ x: 180, name: 'YAO' }); a.ophan(120); }],
