@@ -486,7 +486,7 @@ TW.ART = (() => {
       const fr = document.createElement('div'); fr.className = 'ph70 solo'; const box = document.createElement('div'); box.className = 'ph70-im'; box.style.height = 'auto';
       box.appendChild(im); if (o.date !== false) { const d = document.createElement('b'); d.className = 'ph70-date'; d.textContent = o.date || "'87 6 3"; box.appendChild(d); }
       fr.appendChild(box); if (o.caption) { const c = document.createElement('figcaption'); c.textContent = o.caption; fr.appendChild(c); }
-      wrap.replaceChildren(fr); wrap.dispatchEvent(new Event('swap', { bubbles: true })); // bigger than the stand-in: whoever placed it places it again
+      fallback.replaceWith(fr); wrap.dispatchEvent(new Event('swap', { bubbles: true })); // bigger than the stand-in: whoever placed it places it again
     };
     if ((TW.GEN || []).includes(id)) im.src = 'assets/photos/gen/' + id + '.jpg';
     return wrap;
