@@ -13,7 +13,9 @@ TW.STORY = (() => {
   const TAB = m => ({ child: true, c: '#d07aa0', hair: '#7a5a3a', ht: .4, missing: m });
 
   // the picture from the falls. he remembers it with her in it. the print is the same picture.
-  const atFalls = her => V.add('fam', A.photo({ seed: 31, scene: 'falls', people: [DAD, MOM, ANDY, TAB(her ? 'turned' : 'empty')], caption: 'the falls! \u2014 \'87', date: "'87 6 2", w: 340, h: 235 }), { x: 33, y: 7, r: -3, tape: true });
+  const FALLS = { caption: "the falls! \u2014 '87", date: "'87 6 2", w: 440 };
+  const atFalls = her => V.add('fam', A.real(her ? 'falls_family' : 'falls_three', A.photo({ seed: 31, scene: 'falls', people: [DAD, MOM, ANDY, TAB(her ? 'turned' : 'empty')], caption: FALLS.caption, date: FALLS.date, w: 340, h: 235 }), FALLS), { x: 29, y: 5, r: -3, tape: true });
+  const ready = id => { if ((TW.GEN || []).includes(id)) new Image().src = 'assets/photos/gen/' + id + '.jpg'; }; // so the drawn stand-in never shows first
 
   const fit = c => { c.style.width = `min(${c.width}px, 80vw)`; c.style.height = 'auto'; return c; }; // a drawing that has to be seen whole on a phone
 
@@ -147,6 +149,7 @@ TW.STORY = (() => {
      1 — The box
      ========================================================= */
   async function part1() {
+    ready('falls_family');
     await V.chapter('1 OF 7', 'The box', 'June 2nd, 1987');
     V.bg('paper', { color: '#b9a98a' }); AU.setDrone(.35); AU.music('lullaby', { vol: .4 });
     await say('I should tell you what kind of house it was, or the rest of this won\'t sound strange.');
@@ -158,7 +161,7 @@ TW.STORY = (() => {
     V.add('box', A.doc({ head: 'in the box', width: 250, body: '100-IN-1<br>100-IN-1<br>52-IN-1<br>9999-IN-1<br>100-IN-1 (cracked)<br>76-IN-1<br>no label<br>100-IN-1<br><br><span class="hand">$5 for all of it</span>' }), { x: 8, y: 8, r: -3, tape: true });
     await say('It rained. Outside Batavia there was a flea market in the lot of a drive-in movie, all tarps and puddles. Dad came back to the car with a cardboard box full of game cartridges. Five dollars for the whole thing. I never saw who he bought it from. It was a man at a flea market.');
     await say('It let up about the time we found the motel, and we walked down to the falls before it got dark. Dad set the camera on the wall and ran around in front of it.');
-    V.clear(); atFalls(true);
+    V.clear(); ready('falls_three'); atFalls(true);
     await say('Tabby wouldn\'t turn around. She was up on her toes at the rail. She said it looked like it was going up, if you didn\'t blink.');
     V.clear();
     await say('We went through the box that night at the motel, one after another. They all said they had a hundred games on them. They had about six, with the names changed. And every one of them quit after the first level. You won, and the screen went grey and hummed. We thought we were doing something wrong.');

@@ -12,9 +12,8 @@ Add this style line to every prompt:
 
 ## Waiting for a new picture
 
-`falls_family`, `souvenir` and `falls1900` have no generated picture: the old ones showed another town. Until they are
-generated from the prompts below, `falls_family` uses the drawn mock-up and the other two use the Library of Congress
-prints. `rail_man`, `guests_pool` and `vending` are still the old pictures with the wrong background cropped or painted out.
+`souvenir` and `falls1900` have no generated picture: the old ones showed another town. Until they are generated they use the
+Library of Congress prints. `rail_man`, `guests_pool` and `vending` are still the old pictures with the wrong background cropped or painted out.
 
 ## Generating them all at once
 
@@ -43,7 +42,8 @@ back to the mock-up.
 
 | slot | where it appears | prompt |
 |---|---|---|
-| `falls_family` | Night 1, the first photo | A family of four at the iron railing above the Horseshoe Falls at Niagara Falls, New York, early morning in June 1987, with mist rising behind them. No readable signs. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water. |
+| `falls_family` | Part 1, the picture at the falls, the first time | The four of them on the American side on a wet evening just after rain, taken with the self-timer from a low wall: the father, the mother and a boy of almost thirteen on the left, facing the camera; on the right, apart from them, a girl of seven in a pink windbreaker up on her toes at the railing with her back to the camera. No part of her face. |
+| `falls_three` | Part 1, the same print after she is gone | `falls_family` with the girl painted out and nothing else changed. In `tools/photo_jobs.json` a job with `from` and `box` repaints only that part of the picture and keeps every other pixel. |
 | `birthday_gap` | Night 3, the album | A child's birthday party in a wood-paneled 1970s basement, 1976. A cake with candles, an avocado-green shag carpet, paper party hats. A mustached father, a mother with a perm, and a boy of 8 blowing out the candles. Between the boy and the mother there is an obvious empty space at the table, with an extra party hat on an empty chair. |
 | `rail_man` | Night 2, the hotel window | Seen through a 1970s motel window, slightly out of focus: the walkway along the Niagara gorge at dawn, an iron railing, mist rising behind it. One ordinary man in a windbreaker stands at the rail with his back to the motel. He is too far away to know. No readable signs. |
 | `girls_2018` | Night 7, "Find him" | A 1999 disposable-camera snapshot: a man in his mid-twenties holding a baby girl of about ten months, with a two-year-old girl holding his other hand, at a scenic overlook. Far in the background on the right, an ordinary man in a jacket and jeans stands at the railing with his back to the camera, looking at the view. |

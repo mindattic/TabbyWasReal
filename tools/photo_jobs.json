@@ -5,10 +5,24 @@
   {
    "key": "falls_family",
    "target": "falls_family",
+   "aspect": "3:2",
    "meta": {
-    "where": "Night 1, the first photo"
+    "where": "Part 1, the picture at the falls, the first time"
    },
-   "prompt": "A family of four at the iron railing above the Horseshoe Falls at Niagara Falls, New York, early morning in June 1987, with mist rising behind them. No readable signs. The father has a thick mustache and wears a short-sleeve plaid shirt. The mother has a curly perm, big sunglasses and a windbreaker. The boy is about 10, with a feathered bowl cut, facing the camera. A girl of about 7 stands at the railing with her back to the camera, looking at the water."
+   "style": "An amateur family snapshot from June 1987 on 35mm drugstore film, taken with the camera's self-timer from a low stone wall: slightly crooked, soft focus, visible grain, faded warm print colour, flat grey evening light. Full frame with no white border, no date stamp and no writing. Not cinematic, not retouched, not HDR. The people are ordinary and fictional, and no one is famous. Photorealistic photograph, not an illustration.",
+   "prompt": "A family of four at the iron railing above Niagara Falls on the American side, on a wet evening just after rain, with the pale curve of the falls and a tall plume of mist behind them. Wide shot, everyone small and full length in the middle distance. On the left the father, about 40, with a thick mustache and a short-sleeve plaid shirt, a little out of breath from running into place; beside him the mother with a curly perm, big glasses and a windbreaker; then a boy of almost thirteen in a red T-shirt, looking at the camera. On the right, with a clear gap of empty wet pavement and railing between her and the boy, a girl of seven in a pink windbreaker, blue pants and sneakers stands at the railing up on her toes with her back fully to the camera, looking at the water; only the back of her head is visible, no part of her face. No other people. No readable signs."
+  },
+  {
+   "key": "falls_three",
+   "target": "falls_three",
+   "aspect": "3:2",
+   "meta": {
+    "where": "Part 1, the same print after she is gone"
+   },
+   "from": "falls_family",
+   "box": [0.7, 0.27, 0.905, 1.0],
+   "style": "",
+   "prompt": "Remove the girl in pink from this photograph. Where she stood there is only the iron railing, the wet pavement, the mist and the falls, continuing naturally. No person, no shadow, no trace. Change nothing else."
   },
   {
    "key": "birthday_gap",

@@ -11,22 +11,28 @@ OPENAI_API_KEY when that is set. Each slot's full-size picture is kept in genera
 rerun skips it and costs nothing), then tools/install_photo.py shrinks it into assets/photos/gen/<slot>.jpg and lists
 it in manifest.js.
 
+A job with "from" is the same picture as that slot with one part repainted: "box" is that part, as fractions of the
+picture (left, top, right, bottom). Everything outside the box is copied from the original, so the two match exactly.
+
 Options: --model (default gpt-image-2.6-sunburst; gpt-image-2.6-flare is faster and cheaper), --quality VALUE (sent only
 when given), --jobs FILE.
 """
 import argparse
 import base64
+import io
 import json
 import os
 import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RAW = os.path.join(ROOT, "generated")
 API = "https://api.openai.com/v1/images/generations"
+EDITS = "https://api.openai.com/v1/images/edits"
 SIZES = {"1:1": "1024x1024", "4:3": "1536x1024", "3:2": "1536x1024", "3:4": "1024x1536", "2:3": "1024x1536"}
 
 sys.path.insert(0, HERE)
@@ -55,17 +61,57 @@ def load_jobs(path):
         style = j.get("style", spec.get("style", ""))
         jobs.append({"slot": j.get("target") or j["key"], "prompt": (j["prompt"] + "\n\n" + style).strip(),
                      "size": SIZES.get(j.get("aspect", spec.get("aspect", "1:1")), "1024x1024"),
-                     "install": j.get("install", True)})
+                     "install": j.get("install", True), "from": j.get("from"), "box": j.get("box")})
     return jobs
+
+
+def png(im):
+    b = io.BytesIO()
+    im.save(b, "PNG")
+    return b.getvalue()
+
+
+def edit_parts(job):
+    """The original picture, and the job's box in pixels."""
+    from PIL import Image
+    im = Image.open(os.path.join(RAW, job["from"] + ".png")).convert("RGB")
+    box = [round(v * (im.width, im.height)[i % 2]) for i, v in enumerate(job["box"])]
+    return im, box
+
+
+def multipart(fields, files):
+    mark = uuid.uuid4().hex
+    out = b"".join(f'--{mark}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
+    for k, data in files.items():
+        out += f'--{mark}\r\nContent-Disposition: form-data; name="{k}"; filename="{k}.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + data + b"\r\n"
+    return out + f"--{mark}--\r\n".encode(), "multipart/form-data; boundary=" + mark
+
+
+def keep_outside(job, data):
+    """Only the box comes from the new picture, with a soft edge; the rest is the original's own pixels."""
+    from PIL import Image, ImageDraw, ImageFilter
+    im, box = edit_parts(job)
+    new = Image.open(io.BytesIO(data)).convert("RGBA").resize(im.size)
+    if new.crop(box).getchannel("A").getextrema()[0] < 255:
+        raise RuntimeError("the picture came back with a hole in it")
+    new = new.convert("RGB")
+    soft, m = im.width // 60, Image.new("L", im.size, 0)
+    inner = [box[0] + soft if box[0] else 0, box[1] + soft if box[1] else 0,
+             box[2] - soft if box[2] < im.width else im.width, box[3] - soft if box[3] < im.height else im.height]
+    ImageDraw.Draw(m).rectangle(inner, fill=255)
+    return png(Image.composite(new, im, m.filter(ImageFilter.GaussianBlur(soft / 2))))
 
 
 def generate(key, job, model, quality):
     req_body = {"model": model, "prompt": job["prompt"], "size": job["size"], "n": 1}
     if quality:
         req_body["quality"] = quality
-    body = json.dumps(req_body).encode()
+    url, body, kind = API, json.dumps(req_body).encode(), "application/json"
+    if job["from"]:
+        url = EDITS  # no mask: sent one, the model hands the masked part back empty
+        body, kind = multipart(req_body, {"image": png(edit_parts(job)[0])})
     for attempt in range(1, 5):
-        req = urllib.request.Request(API, body, {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+        req = urllib.request.Request(url, body, {"Authorization": "Bearer " + key, "Content-Type": kind})
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 item = json.load(r)["data"][0]
@@ -128,7 +174,9 @@ def main(argv=None):
         t = time.time()
         try:
             data = generate(key, j, a.model, a.quality)
-        except RuntimeError as e:
+            if j["from"]:
+                data = keep_outside(j, data)
+        except (RuntimeError, OSError) as e:
             print(f"  FAILED {j['slot']}: {e}", flush=True)
             failed.append(j["slot"])
             continue
