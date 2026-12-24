@@ -140,3 +140,4 @@ _Nothing recorded yet._
 | TWR-T117 | 2026-12-23 | feature | closed | Rapture Raiders plays like a normal vertical shooter: two fallen angels assault heaven, lock onto large ships and turn them into spread-shot turret bases; fire, lock and bomb buttons, dual analog, keyboard, touch, rebinding, every aspect ratio | e99ff98 |
 | TWR-T118 | 2026-12-23 | feature | closed | The story is a few hours in one motel room, waiting for the man with the master copy; the box of flea-market games; the religious family; a believable room; an ending that closes but not completely | eb68841 |
 | TWR-T119 | 2026-12-23 | feature | open | TABBY: the universe, and a polish pass on the game works as one: wire its features together and prove the epic's acceptance end to end | — |
+| TWR-T120 | 2026-12-23 | feature | closed | Generated photographs for the picture at the falls: one print with Tabby at the rail, back turned, and the same print without her | b222805 |
